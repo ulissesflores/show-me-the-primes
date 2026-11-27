@@ -82,7 +82,11 @@ def test_no_forbidden_strings_in_text_files() -> None:
     hits: list[str] = []
     for path in _walk():
         rel = path.relative_to(ROOT)
+        # Third-party files are kept verbatim: license texts and the timestamp authority's
+        # certificates (which carry the authority's own contact address).
         if path.name in TEXT_SKIP_NAMES or rel.parts[0] == "LICENSES":
+            continue
+        if rel.parts[:2] == ("data", "timestamps"):
             continue
         try:
             text = path.read_text(encoding="utf-8")
