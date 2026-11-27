@@ -39,7 +39,25 @@ downgraded to "not blind" and declared.
 
 ## 2. Cost-model components, tolerance and the RSA-240 x RSA-250 consistency check
 
-To be completed before the freeze (not yet written).
+Fixed here before the cost model (`twoprimes.scale`) is run for the first time; the reasoning is
+in `docs/adr/0003-cost-model-tolerance.md`.
+
+- Model: cost(b) = A x L(b), L[1/3, (64/9)^(1/3)] with o(1) = 0; A calibrated per hardware class.
+- Component: total reported compute (sieving + linear algebra + filtering). Sieving-only figures
+  are labelled when no total exists.
+- Output: every extrapolated cost or energy value is a [min, max] band; a single number fails a test.
+- Consistency check (known result, NOT blind): predicted RSA-250 / RSA-240 ratio = 2.713.
+  Tolerance: observed total-compute ratio in [1.81, 4.07]. RSA-240 and RSA-250 are excluded from
+  calibration. If the observed ratio falls outside, all bands are widened by the observed error
+  factor and the failure is reported in `docs/findings.md`.
+- Software drift RSA-768 -> RSA-240 is reported as measured and not used as a correction.
+- Statement carried by every output that reaches 1024 or 2048 bits: "extrapolation, not validated".
+
+## 3. Decision rule for the article
+
+The article reports, for each of the checks above, the pre-registered outcome label
+("consistent", "inconsistent", "untested", "not blind") exactly as produced by the code. No
+check is dropped after its result is known.
 
 ## Amendments
 
