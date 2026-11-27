@@ -1,0 +1,19 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "Show Me the Primes: the real order of magnitude of breaking RSA and ECC",
+  "version": "0.1.0",
+  "license": "https://spdx.org/licenses/Apache-2.0",
+  "codeRepository": "https://github.com/ulissesflores/show-me-the-primes",
+  "programmingLanguage": "Python",
+  "description": "A catalogue of verified integer-factoring and discrete-logarithm records, paired with a calibrated cost model that reports uncertainty bands instead of point estimates, and a verification standard for claims about breaking RSA and ECC (two primes or it didn't happen).",
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0000-0002-6034-7765",
+      "givenName": "Carlos Ulisses",
+      "familyName": "Flores",
+      "affiliation": { "@type": "Organization", "name": "Codex Hash Ltda." }
+    }
+  ]
+}

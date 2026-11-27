@@ -1,0 +1,15 @@
+{
+  "title": "Show Me the Primes: the real order of magnitude of breaking RSA and ECC",
+  "version": "0.1.0",
+  "upload_type": "software",
+  "access_right": "closed",
+  "license": "Apache-2.0",
+  "creators": [
+    {
+      "name": "Flores, Carlos Ulisses",
+      "orcid": "0000-0002-6034-7765",
+      "affiliation": "Codex Hash Ltda."
+    }
+  ],
+  "notes": "No DOI without operator's explicit authorization."
+}

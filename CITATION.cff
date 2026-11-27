@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using the metadata below."
+title: "Show Me the Primes: the real order of magnitude of breaking RSA and ECC"
+version: 0.1.0
+authors:
+  - family-names: Flores
+    given-names: "Carlos Ulisses"
+    orcid: "https://orcid.org/0000-0002-6034-7765"
+    affiliation: "Codex Hash Ltda."
+license: Apache-2.0
+repository-code: "https://github.com/ulissesflores/show-me-the-primes"
+abstract: >-
+  A catalogue of verified integer-factoring and discrete-logarithm records,
+  paired with a calibrated cost model that reports uncertainty bands instead of
+  point estimates. The repository also proposes a verification standard for
+  claims about breaking RSA and ECC, summed up as "two primes or it didn't happen".

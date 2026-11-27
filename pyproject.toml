@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "show-me-the-primes"
+version = "0.1.0"
+description = "Show Me the Primes: the real order of magnitude of breaking RSA and ECC"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Carlos Ulisses Flores" }]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/ulissesflores/show-me-the-primes"
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "hypothesis",
+    "ruff",
+    "mypy",
+    "interrogate",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/twoprimes"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "D"]
+ignore = ["D203", "D213"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+
+[tool.interrogate]
+fail-under = 100
+verbose = 1
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

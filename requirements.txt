@@ -1,0 +1,2 @@
+# Runtime is standard-library only (no third-party packages required).
+# Development dependencies are declared in pyproject.toml and pinned in uv.lock.
