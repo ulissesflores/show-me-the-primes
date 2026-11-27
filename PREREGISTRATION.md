@@ -1,9 +1,10 @@
 # Pre-registration — Show Me the Primes cost model
 
 Author: Carlos Ulisses Flores (ORCID 0000-0002-6034-7765), Codex Hash Ltda.
-Status: DRAFT. This file becomes immutable once its SHA-256 is recorded in a commit titled
-"Freeze pre-registration". After that point, changes are only allowed as dated amendments in the
-"Amendments" section at the end; earlier text is never rewritten.
+Status: FROZEN on 2026-11-27. The SHA-256 of everything above the "Amendments" heading is
+stored in `data/preregistration.sha256` and checked by `tests/test_preregistration.py`. From
+here on, changes are only allowed as dated amendments in the "Amendments" section at the end;
+earlier text is never rewritten.
 
 ## 1. RSA-270 prediction (written 2026-11-27 20:05 -03:00, before any search for its cost)
 
