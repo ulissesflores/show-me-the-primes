@@ -1,0 +1,140 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
+/**
+ * The certificate frame: running head (issue date, key-size selector, seal with the chain
+ * hash), clause navigation, the clause wrapper every scene uses, and the traceability footer.
+ */
+import { results } from "./data/sources";
+import { h, s } from "./lib/dom";
+import { cite } from "./lib/trace";
+
+export const KEY_EVENT = "smtp:key";
+
+/** Key sizes the selector offers: every record and projection except the RSA-270 check row. */
+export function keySizes(): { bits: number; name: string }[] {
+  const rows = [
+    ...results.scale.anchors.map((a) => ({ bits: a.bits, name: a.name })),
+    ...results.scale.projections
+      .filter((p) => p.status !== "near calibration anchor")
+      .map((p) => ({ bits: p.bits, name: `RSA-${p.bits}` })),
+  ];
+  return rows.sort((a, b) => a.bits - b.bits);
+}
+
+/** Tell every scene which key size to highlight. */
+export function selectKey(doc: Document, bits: number): void {
+  doc.dispatchEvent(new CustomEvent<number>(KEY_EVENT, { detail: bits }));
+}
+
+/** Run `apply` now with the selector's value and again on every change. */
+export function onKey(doc: Document, apply: (bits: number) => void): void {
+  doc.addEventListener(KEY_EVENT, (event) => apply((event as CustomEvent<number>).detail));
+}
+
+function seal(doc: Document): HTMLElement {
+  const ring = s(doc, "svg", { viewBox: "0 0 96 96", width: 120, height: 120, "aria-hidden": "true", class: "seal-ring" },
+    s(doc, "circle", { cx: 48, cy: 48, r: 46 }),
+    s(doc, "circle", { cx: 48, cy: 48, r: 41 }),
+    s(doc, "circle", { cx: 48, cy: 48, r: 36 }),
+  );
+  return h(doc, "div", { class: "seal" }, ring,
+    h(doc, "span", { class: "seal-text" }, h(doc, "span", { class: "lab" }, "Sealed · chain"), cite(doc, "provenance", "chain_hash", "hash")),
+  );
+}
+
+function selector(doc: Document): HTMLElement {
+  const select = h(doc, "select", { id: "key-size", name: "key-size" });
+  for (const k of keySizes()) select.append(h(doc, "option", { value: String(k.bits) }, `${k.name} · ${k.bits} bits`));
+  select.value = String(keySizes().at(-1)?.bits ?? "");
+  select.addEventListener("change", () => selectKey(doc, Number(select.value)));
+  // A scene may switch the key (the verifier's "largest factored key" button): follow it.
+  onKey(doc, (bits) => {
+    if (select.value !== String(bits) && keySizes().some((k) => k.bits === bits)) select.value = String(bits);
+  });
+  return h(doc, "div", { class: "key" }, h(doc, "label", { for: "key-size", class: "lab" }, "Key size in every clause"), select);
+}
+
+export interface Clause {
+  readonly id: string;
+  readonly short: string;
+}
+
+/**
+ * Running head and clause navigation, as siblings: the navigation must be a child of the
+ * sheet (not of the header) for `position: sticky` to hold it while the clauses scroll.
+ */
+export function head(doc: Document, clauses: readonly Clause[]): DocumentFragment {
+  const nav = h(doc, "nav", { class: "clauses", "aria-label": "Clauses" });
+  const list = h(doc, "ol", {});
+  clauses.forEach((c, i) => {
+    list.append(h(doc, "li", {}, h(doc, "a", { href: `#${c.id}`, "data-clause": c.id }, `§${i + 1} ${c.short}`)));
+  });
+  nav.append(list);
+  const header = h(doc, "header", { class: "head" },
+    h(doc, "div", { class: "running guil" },
+      h(doc, "p", { class: "cert-line" }, "Certificate of Measurement · Show Me the Primes · Issued ", cite(doc, "results", "claims.as_of", "text")),
+      selector(doc),
+      seal(doc),
+    ),
+  );
+  const parts = doc.createDocumentFragment();
+  parts.append(header, nav);
+  return parts;
+}
+
+/** Mark the clause in view as current (`aria-current`), once the page is mounted. */
+export function trackClauses(doc: Document, win: Window): void {
+  const links = [...doc.querySelectorAll<HTMLAnchorElement>("a[data-clause]")];
+  const mark = (id: string): void => links.forEach((a) => {
+    if (a.dataset["clause"] === id) a.setAttribute("aria-current", "location");
+    else a.removeAttribute("aria-current");
+  });
+  if (links[0]) mark(links[0].dataset["clause"] ?? "");
+  const IO = (win as Window & typeof globalThis).IntersectionObserver as typeof IntersectionObserver | undefined;
+  if (!IO) return;
+  const observer = new IO((entries) => {
+    for (const e of entries) if (e.isIntersecting) mark(e.target.id);
+  }, { rootMargin: "-40% 0px -55% 0px" });
+  for (const a of links) {
+    const target = doc.getElementById(a.dataset["clause"] ?? "");
+    if (target) observer.observe(target);
+  }
+}
+
+/**
+ * One clause of the certificate: number, title, the Statement of Result (the sentence to
+ * cite), then the scene body. `statement` is built from bound numbers and plain words only.
+ */
+export function clause(
+  doc: Document,
+  n: number,
+  c: Clause,
+  title: string,
+  statement: readonly (Node | string)[],
+  ...body: (Node | null)[]
+): HTMLElement {
+  const box = h(doc, "div", { class: "stmt" },
+    h(doc, "div", {}, h(doc, "span", { class: "lab" }, "Statement of result"), h(doc, "p", { class: "prose" }, ...statement)),
+  );
+  // The clause number hangs in the left margin on wide screens and sits inline below; it is
+  // the same reading-order number as the navigation (§1..§5), not the internal scene id.
+  return h(doc, "section", { id: c.id, class: "clause", "aria-labelledby": `${c.id}-title` },
+    h(doc, n === 1 ? "h1" : "h2", { id: `${c.id}-title` }, h(doc, "span", { class: "cl-no" }, `§${n}`), " ", title),
+    box,
+    ...body,
+  );
+}
+
+/** Technical layer of a scene: one step away from the plain reading. */
+export function layer(doc: Document, summary: string, ...children: (Node | string)[]): HTMLDetailsElement {
+  const chevron = s(doc, "svg", { viewBox: "0 0 12 12", width: 12, height: 12, class: "chev", "aria-hidden": "true" },
+    s(doc, "path", { d: "M4 2.5 L7.5 6 L4 9.5" }));
+  return h(doc, "details", { class: "layer" }, h(doc, "summary", {}, chevron, summary), h(doc, "div", { class: "layer-body" }, ...children));
+}
+
+export function foot(doc: Document): HTMLElement {
+  return h(doc, "footer", { class: "foot" },
+    h(doc, "p", { class: "mono" }, "Traceability: output/results.json · data/sources.lock.json · data/challenge-ladder.json · output/provenance.json"),
+    h(doc, "p", { class: "lab" }, "Carlos Ulisses Flores · Codex Hash Research"),
+  );
+}

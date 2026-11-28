@@ -5,3 +5,10 @@ Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
 Source code is licensed under the Apache License 2.0 (see LICENSES/Apache-2.0.txt).
 Text, figures, data descriptions and the website content are licensed under
 Creative Commons Attribution 4.0 International, CC-BY-4.0 (see LICENSES/CC-BY-4.0.txt).
+
+The website bundles three typefaces, each under the SIL Open Font License 1.1, installed
+from npm (Fontsource) and served from the site itself:
+- Source Serif 4, by Adobe (@fontsource-variable/source-serif-4)
+- Public Sans, Copyright 2015 The Public Sans Project Authors (@fontsource/public-sans)
+- JetBrains Mono, Copyright 2020 The JetBrains Mono Project Authors (@fontsource/jetbrains-mono)
+The licence text ships with each package (LICENSE in node_modules/<package>/).

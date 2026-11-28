@@ -22,6 +22,8 @@ path = [
   "benchmarks/results/*.json",
   "benchmarks/*.md",
   "*.md",
+  "site/PRODUCT.md",
+  "site/DESIGN.md",
   "NOTICE",
   "CITATION.cff",
   "codemeta.json",

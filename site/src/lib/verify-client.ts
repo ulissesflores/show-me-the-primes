@@ -49,7 +49,14 @@ export function verifyInWorker(
   const problem = precheck(n, p);
   if (problem !== null) return Promise.resolve({ status: "invalid", message: problem });
   return new Promise((resolve) => {
-    const worker = factory();
+    let worker: WorkerLike;
+    try {
+      worker = factory();
+    } catch {
+      // No worker (blocked by policy or unsupported): report it instead of hanging on "Checking".
+      resolve({ status: "error", message: "this browser could not start the verifier worker" });
+      return;
+    }
     const finish = (reply: ClientReply): void => {
       clearTimeout(timer);
       worker.terminate();

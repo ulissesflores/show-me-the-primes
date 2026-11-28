@@ -57,4 +57,11 @@ describe("verifyInWorker", () => {
     expect(reply.status).toBe("done");
     expect(log).toEqual(["terminated"]);
   });
+
+  it("reports an error instead of hanging when the worker cannot start", async () => {
+    const reply = await verifyInWorker("15", "3", 50, () => {
+      throw new Error("blocked");
+    });
+    expect(reply.status).toBe("error");
+  });
 });

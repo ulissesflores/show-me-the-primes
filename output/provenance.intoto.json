@@ -23,7 +23,7 @@
       "byproducts": [
         {
           "digest": {
-            "sha256": "b7bfaff02927bf02e095641652b693503bb98650db94f901bd765b2e0a283f18"
+            "sha256": "89f961daeaa7b606ea9353fb4da666fe708e700fb8247db09a692c8a4fe1d630"
           },
           "name": "chain_hash"
         }
@@ -907,7 +907,7 @@
     },
     {
       "digest": {
-        "sha256": "dd6a60a11867a67b5889726c07f9b1feb9d42ed8b62cc29110dd4bcb88e2bc15"
+        "sha256": "ec7a3ecb971712111321145f92025caa869886d4922c83df0157d5089b5ddf05"
       },
       "name": "tests/test_hygiene.py"
     },

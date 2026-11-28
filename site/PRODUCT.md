@@ -1,0 +1,85 @@
+# Product
+
+
+## Platform
+
+web
+
+## Stack
+
+Vite + TypeScript (strict) + three.js, static site, no backend. Content in Brazilian Portuguese
+first; other languages in a later phase.
+
+## Users
+
+Three audiences, each served at its own depth:
+
+- **Curious layperson** who read a headline such as "RSA broken" and got scared. Needs plain
+  language and magnitudes made physical.
+- **Developer or security engineer** who wants the cost model, the uncertainty bands, the
+  formulas and the sources.
+- **Journalist** who must judge the next claim quickly and needs citable, dated sentences and a
+  way to check a claimed factorization.
+
+Every scene therefore has layers: a plain layer first, a technical layer and a citable layer one
+step away. No audience is served by hiding another's layer.
+
+## Product Purpose
+
+Show the real order of magnitude of breaking RSA and elliptic-curve cryptography in 2026, with
+measured and sourced numbers, so that fear follows evidence. Success: a visitor can say what has
+actually been broken (RSA-896 and below), what it cost, how far RSA-2048 and secp256k1 are, which
+public claims were real, and what to do (post-quantum migration on the published deadlines).
+
+## Positioning
+
+Every number on the site is the number of a frozen, sealed, reproducible repository
+(`output/results.json`, `data/sources.lock.json`, hash chain), and the page proves it: each
+rendered number carries its source path and is re-checked by tests. Claims are judged with a
+fixed taxonomy (verified / real, not factoring / credible, unverified / asymptotic only / rumor),
+and "two primes posted?" is asked only of factoring claims. A neighbor site that only writes
+explanations cannot copy this.
+
+## Operating Context
+
+Read on phones and laptops after a news item. The verifier is used by people who paste a number
+and a claimed factor. The site is linked from the repository, the paper (Codex Hash Research) and
+social posts. It is published only after a privacy review.
+
+## Capabilities and Constraints
+
+- Scenes in the MVP: (1) scale ladder from records to RSA-2048 and secp256k1; (2) verifier in a
+  Web Worker; (5) timeline of panics with verdicts; (7) what IS at risk / what to do; (6) static
+  challenge ladder verified locally. Scenes 3, 4 and the illustrated explainers come later.
+- Every scene has a text version, keyboard access and a reduced-motion path; WCAG 2.2 AA,
+  Lighthouse accessibility >= 95, axe 0 violations.
+- Strict CSP, no external resources, no analytics, no HTML injection sinks.
+- Numbers only through the bound-number layer (ADR-0006). No number typed by hand.
+- A real attack is never shown next to a rumor with the same visual "NO".
+
+## Brand Commitments
+
+Name: Show Me the Primes. Feel of the whole site: beautiful, modern, educational and scientific.
+Visual reference: pequalnp.com (dot clusters where area = quantity and color = state), the source
+of the scale idea (one dot = one GPU-year) and of the claims map. Author: Carlos Ulisses Flores
+(Codex Hash Research).
+
+## Evidence on Hand
+
+`output/results.json` (scale anchors and projections, crossover, quantum gap, claims register),
+`data/sources.lock.json` (147 sourced facts: 132 archived, 15 recorded as unarchivable with the reason), `data/challenge-ladder.json`,
+`data/test-vectors.json`, measured runs in `data/n2/`, `docs/findings.md`. No testimonials, no
+users, no press: none may be invented.
+
+## Product Principles
+
+1. Evidence before adjectives: a number is shown with its unit, its band and its source.
+2. Calm, not dismissive: what is really at risk (RSA-1024 and below, harvest-now-decrypt-later)
+   is stated as plainly as what is not.
+3. Verify, do not trust: the visitor can check a factorization and the provenance of every number.
+4. One layer per audience, never one page per audience.
+
+## Accessibility & Inclusion
+
+WCAG 2.2 AA; full keyboard navigation; text version of every 3D scene; `prefers-reduced-motion`
+honored; works without WebGL.

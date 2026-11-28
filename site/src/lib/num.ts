@@ -13,12 +13,31 @@ const FORMATS = {
   int: new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }),
   sci: new Intl.NumberFormat("en-US", { notation: "scientific", maximumSignificantDigits: 3 }),
   usd: new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", notation: "compact", maximumSignificantDigits: 3 }),
+  // Key sizes inside names ("RSA-2048"): no grouping separator.
+  plain: new Intl.NumberFormat("en-US", { maximumFractionDigits: 0, useGrouping: false }),
+  // Stored constants shown exactly as stored (1.923 stays 1.923).
+  exact: new Intl.NumberFormat("en-US", { maximumFractionDigits: 20 }),
+  // Very large values in words: 1.05 trillion.
+  words: new Intl.NumberFormat("en-US", { notation: "compact", compactDisplay: "long", maximumSignificantDigits: 3 }),
 } as const;
 
-export type Format = keyof typeof FORMATS;
+/** String formats: `text` shows the stored string as is; `hash` shows a digest as `first8…last4`. */
+const TEXT_FORMATS = {
+  text: (s: string): string => s,
+  hash: (s: string): string => {
+    if (!/^[0-9a-f]{64}$/.test(s)) throw new TypeError(`not a sha256 hex digest: ${s}`);
+    return `${s.slice(0, 8)}…${s.slice(-4)}`;
+  },
+} as const;
 
-/** Format a finite number; anything else is a data error and throws. */
+export type Format = keyof typeof FORMATS | keyof typeof TEXT_FORMATS;
+
+/** Format a finite number (or a string, for the string formats); anything else throws. */
 export function format(value: unknown, how: Format): string {
+  if (how === "text" || how === "hash") {
+    if (typeof value !== "string" || value === "") throw new TypeError(`not a non-empty string: ${String(value)}`);
+    return TEXT_FORMATS[how](value);
+  }
   if (typeof value !== "number" || !Number.isFinite(value)) {
     throw new TypeError(`not a finite number: ${String(value)}`);
   }

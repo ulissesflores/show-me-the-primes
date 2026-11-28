@@ -50,6 +50,8 @@ function valueParity(bound) {
     results: JSON.parse(readFileSync(join(SITE, "../output/results.json"), "utf8")),
     ladder: JSON.parse(readFileSync(join(SITE, "../data/challenge-ladder.json"), "utf8")),
     lock: JSON.parse(readFileSync(join(SITE, "../data/sources.lock.json"), "utf8")),
+    provenance: JSON.parse(readFileSync(join(SITE, "../output/provenance.json"), "utf8")),
+    challenges: JSON.parse(readFileSync(join(SITE, "../data/challenges.json"), "utf8")),
   };
   const errors = [];
   for (const { src, value } of bound) {
@@ -61,7 +63,8 @@ function valueParity(bound) {
       parts = parts.slice(1);
     }
     for (const p of parts) node = node?.[p];
-    if (String(node) !== value) errors.push(`${src}: page ${value}, source ${String(node)}`);
+    if (node === undefined) errors.push(`${src}: path not found in ${source}`);
+    else if (String(node) !== value) errors.push(`${src}: page ${value}, source ${String(node)}`);
   }
   return errors;
 }
@@ -92,16 +95,25 @@ try {
   );
   report.gates.axe = { violations: axe.violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length })) };
 
+  // Identify each focusable by its position in document order: identical buttons (one
+  // "Load into the verifier" per rung) must still count as distinct stops.
+  const FOCUSABLE = "a[href], button, input, textarea, select, summary, [tabindex]:not([tabindex='-1'])";
   const focusables = await page.evaluate(
-    () =>
-      [...document.querySelectorAll("a[href], button, input, textarea, select, [tabindex]:not([tabindex='-1'])")].filter(
-        (el) => !el.disabled && el.getClientRects().length > 0,
+    // Content of a closed <details> is not focusable until it opens: not a tab stop.
+    (sel) =>
+      [...document.querySelectorAll(sel)].filter(
+        (el) => !el.disabled && el.getClientRects().length > 0 && !el.closest("details:not([open]) > :not(summary)"),
       ).length,
+    FOCUSABLE,
   );
   const reached = new Set();
   for (let i = 0; i < focusables + 3; i++) {
     await page.keyboard.press("Tab");
-    reached.add(await page.evaluate(() => document.activeElement?.outerHTML.slice(0, 120) ?? ""));
+    const at = await page.evaluate(
+      (sel) => [...document.querySelectorAll(sel)].indexOf(document.activeElement),
+      FOCUSABLE,
+    );
+    if (at >= 0) reached.add(at);
   }
   report.gates.keyboard = { focusables, reached: reached.size };
 
