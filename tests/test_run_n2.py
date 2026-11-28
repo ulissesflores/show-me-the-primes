@@ -32,16 +32,16 @@ P, Q = 1000000007, 998244353  # two primes; N = P * Q
 
 
 def _log(sieve: float, la: float, total: float, factors: tuple[int, ...] = (P, Q)) -> str:
-    """Build a console log shaped like the CUDA-MPQS timing summary."""
+    """Build a console log shaped like the CUDA-MPQS v1.0.8 timing summary (labels end in ":")."""
     rows = [
         "[12:00:01.5] [INFO]   Pipeline Timing Summary",
-        f"[12:00:01.5] [INFO]   {'Tuning':<17s} {0.5:8.2f} s",
-        f"[12:00:01.5] [INFO]   {'Sieve':<17s} {sieve:8.2f} s    (1,234 relations; LP: 56)",
-        f"[12:00:01.5] [INFO]   {'Matrix':<17s} {1.0:8.2f} s    (10 x 12; 0.500% density)",
-        f"[12:00:01.5] [INFO]   {'Linear Algebra':<17s} {la:8.2f} s",
-        f"[12:00:01.5] [INFO]   {'Sqrt':<17s} {0.25:8.2f} s",
-        f"[12:00:01.5] [INFO]   {'Core (S+LA+Sq)':<17s} {sieve + la + 0.25:8.2f} s",
-        f"[12:00:01.5] [INFO]   {'Total':<17s} {total:8.2f} s",
+        f"[12:00:01.5] [INFO]   {'Tuning:':<17s} {0.5:8.2f} s",
+        f"[12:00:01.5] [INFO]   {'Sieve:':<17s} {sieve:8.2f} s    (1,234 relations; LP: 56)",
+        f"[12:00:01.5] [INFO]   {'Matrix:':<17s} {1.0:8.2f} s    (10 x 12; 0.500% density)",
+        f"[12:00:01.5] [INFO]   {'Linear Algebra:':<17s} {la:8.2f} s",
+        f"[12:00:01.5] [INFO]   {'Sqrt:':<17s} {0.25:8.2f} s",
+        f"[12:00:01.5] [INFO]   {'Core (S+LA+Sq):':<17s} {sieve + la + 0.25:8.2f} s",
+        f"[12:00:01.5] [INFO]   {'Total:':<17s} {total:8.2f} s",
         "[12:00:01.5] [RESULT] Factors found:",
         *(f"[12:00:01.5] [RESULT]  {f}" for f in factors),
     ]

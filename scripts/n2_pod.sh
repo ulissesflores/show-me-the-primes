@@ -18,6 +18,8 @@ set -euo pipefail
 
 COMMIT=99c61967585b97a71b28fbaf19690af83ac88c17  # tag v1.0.8
 OUT=/workspace/n2-${N2_LABEL:?}
+# Non-interactive ssh does not load the image profile: put nvcc and pip-installed cmake on PATH.
+export PATH="/usr/local/cuda/bin:$HOME/.local/bin:/usr/local/bin:$PATH"
 START=$(date +%s)
 mkdir -p "$OUT"
 cd /workspace
@@ -43,7 +45,6 @@ except FileNotFoundError:
 EOF
 }
 need_cmake || pip install -q 'cmake>=3.24' >> "$OUT/build.log" 2>&1
-export PATH="$HOME/.local/bin:/usr/local/bin:$PATH"
 
 [ -d cuda-mpqs ] || git clone -q https://github.com/drjanosch42/cuda-mpqs.git
 git -C cuda-mpqs checkout -q "$COMMIT"

@@ -53,7 +53,7 @@ from twoprimes.primality import is_bpsw_prime  # noqa: E402
 
 PHASES = ("Tuning", "Autotune", "Sieve", "Matrix", "Linear Algebra", "Sqrt", "Core", "Total")
 _PHASE_RE = re.compile(
-    r"(Tuning|Autotune|Sieve|Matrix|Linear Algebra|Sqrt|Core \(S\+LA\+Sq\)|Total)\s+([0-9.]+) s"
+    r"(Tuning|Autotune|Sieve|Matrix|Linear Algebra|Sqrt|Core \(S\+LA\+Sq\)|Total):\s+([0-9.]+) s"
 )
 BAND = (1.1, 2.5)  # registered expectation for the H100/B200 ratio of total time
 PINNED_H100 = 29.18  # authors' README, H100 SXM, RSA-100, v1.0.8
