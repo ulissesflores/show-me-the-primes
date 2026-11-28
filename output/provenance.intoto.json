@@ -23,7 +23,7 @@
       "byproducts": [
         {
           "digest": {
-            "sha256": "e0acd071a588ce941013f04bdef5880db0304b2e89e340cdddf165aa48b502a0"
+            "sha256": "232c2fcc9461d800b5b751d603d03b28b62a5fcbe53c1ff715ef2c677717eb7c"
           },
           "name": "chain_hash"
         }
@@ -523,7 +523,7 @@
     },
     {
       "digest": {
-        "sha256": "ddd281fc3fd1341ec694fdb146ad18d54959c9c7726add1480a026b0c7324423"
+        "sha256": "ab5692c250ae880a56efd89ba3884a8ab57f11435d282137c559377e63fc15cd"
       },
       "name": "scripts/generate_measure_ladder.py"
     },
@@ -652,6 +652,12 @@
         "sha256": "e66959b5e4738e4fc2fbb1a11b1172cd3aa9047979a2b4b2d76e738bc4a670d1"
       },
       "name": "tests/test_ecpp_verify.py"
+    },
+    {
+      "digest": {
+        "sha256": "0acd2effb13bea009d58c5c67f62f0d7496e508905b280d1d41da702a84da81f"
+      },
+      "name": "tests/test_generate_measure_ladder.py"
     },
     {
       "digest": {

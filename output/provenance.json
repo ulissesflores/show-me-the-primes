@@ -1,6 +1,6 @@
 {
   "artifact": "show-me-the-primes",
-  "chain_hash": "e0acd071a588ce941013f04bdef5880db0304b2e89e340cdddf165aa48b502a0",
+  "chain_hash": "232c2fcc9461d800b5b751d603d03b28b62a5fcbe53c1ff715ef2c677717eb7c",
   "informational": {
     "figures_sha256": {
       "output/figures/fig-cost-bands.png": "92a04de574222256112e5b8f85f261f9e74c25af9ae9228ef7de86a49e9337af",
@@ -8,7 +8,7 @@
       "output/figures/fig-crossover.png": "a672d80e690e6ec921f1226c4657aa998745c28123cdc8c928c85a0cb97a0864",
       "output/figures/fig-crossover.svg": "dab25521119815045ba3e1b0cc386ca8b61b9b624987da6e864ffccac5f01dec"
     },
-    "git_commit": "d0ee67adae718b5b15e83d0a47e0402273ca6750",
+    "git_commit": "01c59c84ab03e836dfcacdfdf470a9521c9315a0",
     "lock_and_proof_files_sha256": {
       "data/preregistration.sha256.ots": "42a621a28ed0c95014c1c6d76815d32ecbec90b437b20fc23900f6a5e650fc0f",
       "requirements.lock": "ce0083405e84207cd9085cab0703dbf9943ad889696129dac0026ea342b58841",
@@ -28,7 +28,7 @@
       "scripts/build_results.py": "7919bcf20ad29bffc67f56783c51e59facdcb3c2d107de616e27e2e441e552ca",
       "scripts/build_test_vectors.py": "b4029e9527670a052b4078d5b4461ff597d97d996a98aaa54e334f8d08e87cef",
       "scripts/generate_ladder.py": "ca37eac05d1f9cec73803c51fee1f2537e23cc1a3fcf82627d7d5cfd96d4820d",
-      "scripts/generate_measure_ladder.py": "ddd281fc3fd1341ec694fdb146ad18d54959c9c7726add1480a026b0c7324423",
+      "scripts/generate_measure_ladder.py": "ab5692c250ae880a56efd89ba3884a8ab57f11435d282137c559377e63fc15cd",
       "scripts/generate_nums_series.py": "0d9a97722ff5782a411fd1cc7fe67990b7e215c61dad2635f5a901010c159a92",
       "scripts/make_figures.py": "43331363dc336167383672824572499a4433e4c5927a45fd2c9aa20ae1a2f9e1",
       "scripts/run_measure_ladder.py": "26f5cbd3ae995359b4f1c399adb58bad2580ebfc6f79726a2dea79f1d274dbc3",
@@ -129,6 +129,7 @@
       "tests/test_claims.py": "1eea8b5f997cc9488f479c1223b781efcbad14c18ae08497295a557f5d1b403e",
       "tests/test_crossover.py": "991677a3e870f439dddd434e570986c5d8a6d41972f1d354562f8084ae8ce526",
       "tests/test_ecpp_verify.py": "e66959b5e4738e4fc2fbb1a11b1172cd3aa9047979a2b4b2d76e738bc4a670d1",
+      "tests/test_generate_measure_ladder.py": "0acd2effb13bea009d58c5c67f62f0d7496e508905b280d1d41da702a84da81f",
       "tests/test_hygiene.py": "0469ece77b7a58986289538450fd4a37b4c44add0bc63e11bdc4b9edad1f90c5",
       "tests/test_lab.py": "d4816a0a19b6fb0469aaac8cd441dfeacf9e14c1df44449b442d91857ccdd4fa",
       "tests/test_lab_audit.py": "6a82acf4f004354c13be8e053866986e8f18ba99e5e2744c323f5e0167fddb3f",

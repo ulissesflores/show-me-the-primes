@@ -6,11 +6,12 @@ Purpose
 -------
 Build the inputs of the measured factoring ladder pre-registered in amendment A1 of
 ``PREREGISTRATION.md``: five semiprimes N = p * q for each size of 60, 65, ..., 100 decimal
-digits, with p and q of half the size each, drawn with ``secrets`` (no seed) and tested with
-Baillie-PSW in memory. Only N, its size, its instance number and the SHA-256 of its decimal
-form are written, plus a random run order (also drawn with ``secrets``) so that time-of-night
-drift is not confounded with size. The factors are discarded; the measurement recovers them
-with CADO-NFS. The script refuses to overwrite an existing file unless ``--force`` is given.
+digits, with p and q of half the size each (both in [sqrt(10^(d-1)), sqrt(10^d)), so odd sizes
+work too), drawn with ``secrets`` (no seed) and tested with Baillie-PSW in memory. Only N, its
+size, its instance number and the SHA-256 of its decimal form are written, plus a random run
+order (also drawn with ``secrets``) so that time-of-night drift is not confounded with size. The
+factors are discarded; the measurement recovers them with CADO-NFS. The script refuses to
+overwrite an existing file unless ``--force`` is given.
 
 Inputs
 ------
@@ -37,6 +38,7 @@ https://github.com/ulissesflores/show-me-the-primes
 import argparse
 import hashlib
 import json
+import math
 import secrets
 import sys
 from pathlib import Path
@@ -55,24 +57,50 @@ NOTE = (
 )
 
 
-def _random_prime(digits: int) -> int:
-    """Draw a random prime with exactly ``digits`` decimal digits.
+def _random_prime_in(low: int, high: int) -> int:
+    """Draw a random prime in ``[low, high)``.
 
     Parameters
     ----------
-    digits : int
-        Number of decimal digits of the prime.
+    low, high : int
+        Bounds of the interval, ``2 < low < high``.
 
     Returns
     -------
     int
-        A BPSW probable prime in ``[10**(digits-1), 10**digits)``.
+        A BPSW probable prime ``p`` with ``low <= p < high``.
     """
-    low = 10 ** (digits - 1)
     while True:
-        candidate = (low + secrets.randbelow(9 * low)) | 1
-        if is_bpsw_prime(candidate):
+        candidate = low + secrets.randbelow(high - low)
+        if candidate < high and is_bpsw_prime(candidate):
             return candidate
+
+
+def balanced_pair(digits: int) -> tuple[int, int]:
+    """Draw two distinct primes whose product has exactly ``digits`` decimal digits.
+
+    Both primes lie in ``[ceil(sqrt(10**(digits-1))), ceil(sqrt(10**digits)))``, so their product
+    is in ``[10**(digits-1), 10**digits)`` for every size, odd or even, and the larger factor is
+    less than sqrt(10) times the smaller one (at most two bits longer): balanced, as RSA moduli are.
+
+    Parameters
+    ----------
+    digits : int
+        Number of decimal digits of N, at least 4.
+
+    Returns
+    -------
+    tuple of int
+        ``(p, q)`` with ``p != q``.
+    """
+    if digits < 4:
+        raise ValueError("digits must be at least 4")
+    low = math.isqrt(10 ** (digits - 1) - 1) + 1  # ceil(sqrt(10**(digits-1)))
+    high = math.isqrt(10**digits - 1) + 1  # ceil(sqrt(10**digits)): x < high gives x*x < 10**digits
+    while True:
+        p, q = _random_prime_in(low, high), _random_prime_in(low, high)
+        if p != q:
+            return p, q
 
 
 def generate_semiprime(digits: int) -> int:
@@ -81,22 +109,15 @@ def generate_semiprime(digits: int) -> int:
     Parameters
     ----------
     digits : int
-        Number of decimal digits of N; must be even and at least 4.
+        Number of decimal digits of N, at least 4 (odd sizes such as 65 are allowed).
 
     Returns
     -------
     int
-        N = p * q with p != q, both of ``digits // 2`` digits. The primes are not returned.
+        N = p * q from :func:`balanced_pair`. The primes are not returned.
     """
-    if digits < 4 or digits % 2:
-        raise ValueError("digits must be even and at least 4")
-    half = digits // 2
-    while True:
-        p = _random_prime(half)
-        q = _random_prime(half)
-        n = p * q
-        if p != q and len(str(n)) == digits:
-            return n
+    p, q = balanced_pair(digits)
+    return p * q
 
 
 def build(sizes: tuple[int, ...] = SIZES, per_size: int = INSTANCES_PER_SIZE) -> dict[str, object]:
