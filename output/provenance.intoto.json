@@ -23,7 +23,7 @@
       "byproducts": [
         {
           "digest": {
-            "sha256": "e14499ee928d71001cabb3162dee6f963531ab7f9620ec25bfc46975768e8565"
+            "sha256": "2289af2896162ea7b53a442488915cf3ffb9bb623ee7c3b82d0278b536c4188e"
           },
           "name": "chain_hash"
         }
@@ -415,7 +415,7 @@
     },
     {
       "digest": {
-        "sha256": "96aa37a528d1c46a80fe90c197a39a4a03973db08429206422df9e19cbee9302"
+        "sha256": "4c430fb1255dbdc925919e00eae37f4d86792af00bb4be8de167fb494817951a"
       },
       "name": "data/sources.lock.json"
     },

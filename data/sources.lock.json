@@ -492,7 +492,7 @@
     "sha256": "0ccf115516dab3cbeee15167f2dea62fcb29d03a19224cb4a9ae69a5ce402993",
     "capture": "cogentic-det-factoring-pdf.pdf",
     "reason": null,
-    "open_question": "Wayback save pending (HTTP 429 on 2026-11-27); retry before the seal",
+    "open_question": "Wayback save failed (Internet Archive HTTP 523, 2026-11-27/28); retry before release",
     "reported_by": null
   },
   {
@@ -652,7 +652,7 @@
     "sha256": "694f90b9771170003a92856ef431d552aefbd4f03779276ee039b930f756a5c5",
     "capture": "slait-readme.md",
     "reason": null,
-    "open_question": "Repo is a fork (Slait) of kaarelkaarelson/fast-ecdlp; original also captured. Not subexponential by itself, contra Zhejiang abstract. ; Wayback save pending (HTTP 429 on 2026-11-27); retry before the seal",
+    "open_question": "Repo is a fork (Slait) of kaarelkaarelson/fast-ecdlp; original also captured. Not subexponential by itself, contra Zhejiang abstract. ; Wayback save failed (Internet Archive HTTP 523, 2026-11-27/28); retry before release",
     "reported_by": null
   },
   {
@@ -668,7 +668,7 @@
     "sha256": "694f90b9771170003a92856ef431d552aefbd4f03779276ee039b930f756a5c5",
     "capture": "slait-readme.md",
     "reason": null,
-    "open_question": "Wayback save pending (HTTP 429 on 2026-11-27); retry before the seal",
+    "open_question": "Wayback save failed (Internet Archive HTTP 523, 2026-11-27/28); retry before release",
     "reported_by": null
   },
   {
@@ -684,7 +684,7 @@
     "sha256": "694f90b9771170003a92856ef431d552aefbd4f03779276ee039b930f756a5c5",
     "capture": "slait-readme.md",
     "reason": null,
-    "open_question": "README says 'about a billion times earlier than version 1' but 5e11/6.292e7 is ~8e3; inconsistent as stated (probably refers to p, not loglog p). ; Wayback save pending (HTTP 429 on 2026-11-27); retry before the seal",
+    "open_question": "README says 'about a billion times earlier than version 1' but 5e11/6.292e7 is ~8e3; inconsistent as stated (probably refers to p, not loglog p). ; Wayback save failed (Internet Archive HTTP 523, 2026-11-27/28); retry before release",
     "reported_by": null
   },
   {
@@ -700,7 +700,7 @@
     "sha256": "f2024750550bd9cee655dd4c7fb7482777b100ae3de42c25102ad34813de8b8b",
     "capture": "slait-verification.md",
     "reason": null,
-    "open_question": "The 'sorry' in the Lean file is the Challenge statement by design, not a gap. Isogeny-labs assessment flags 'its disclosed sorry'. ; Wayback save pending (HTTP 429 on 2026-11-27); retry before the seal",
+    "open_question": "The 'sorry' in the Lean file is the Challenge statement by design, not a gap. Isogeny-labs assessment flags 'its disclosed sorry'. ; Wayback save failed (Internet Archive HTTP 523, 2026-11-27/28); retry before release",
     "reported_by": null
   },
   {
@@ -716,7 +716,7 @@
     "sha256": "694f90b9771170003a92856ef431d552aefbd4f03779276ee039b930f756a5c5",
     "capture": "slait-readme.md",
     "reason": null,
-    "open_question": "Wayback save pending (HTTP 429 on 2026-11-27); retry before the seal",
+    "open_question": "Wayback save failed (Internet Archive HTTP 523, 2026-11-27/28); retry before release",
     "reported_by": null
   },
   {
@@ -732,7 +732,7 @@
     "sha256": "804af8a99d6e66b8ac043761c86a82d22006b47b99eaa871302e6e4dc2d0f5d5",
     "capture": "isogeny-pr4672.html",
     "reason": null,
-    "open_question": "'unverified' describes THEIR assessment, not a refutation of Kaarelson. ; Wayback save pending (HTTP 429 on 2026-11-27); retry before the seal",
+    "open_question": "'unverified' describes THEIR assessment, not a refutation of Kaarelson. ; Wayback save failed (Internet Archive HTTP 523, 2026-11-27/28); retry before release",
     "reported_by": "github.com"
   },
   {
@@ -844,7 +844,7 @@
     "sha256": "a848762fef334c6bd14dcafceca249ec19de494ad1651fc9f28ca4b1daf1d4b4",
     "capture": "zenodo-szeider.html",
     "reason": null,
-    "open_question": "Wayback save pending (HTTP 429 on 2026-11-27); retry before the seal",
+    "open_question": "Wayback save failed (Internet Archive HTTP 523, 2026-11-27/28); retry before release",
     "reported_by": null
   },
   {
@@ -860,7 +860,7 @@
     "sha256": "a848762fef334c6bd14dcafceca249ec19de494ad1651fc9f28ca4b1daf1d4b4",
     "capture": "zenodo-szeider.html",
     "reason": null,
-    "open_question": "131071 = 2^17-1. ; Wayback save pending (HTTP 429 on 2026-11-27); retry before the seal",
+    "open_question": "131071 = 2^17-1. ; Wayback save failed (Internet Archive HTTP 523, 2026-11-27/28); retry before release",
     "reported_by": null
   },
   {
@@ -876,7 +876,7 @@
     "sha256": "a848762fef334c6bd14dcafceca249ec19de494ad1651fc9f28ca4b1daf1d4b4",
     "capture": "zenodo-szeider.html",
     "reason": null,
-    "open_question": "Wayback save pending (HTTP 429 on 2026-11-27); retry before the seal",
+    "open_question": "Wayback save failed (Internet Archive HTTP 523, 2026-11-27/28); retry before release",
     "reported_by": null
   },
   {
@@ -892,7 +892,7 @@
     "sha256": "a848762fef334c6bd14dcafceca249ec19de494ad1651fc9f28ca4b1daf1d4b4",
     "capture": "zenodo-szeider.html",
     "reason": null,
-    "open_question": "Primary now captured: hexagon-eth-anthropic. ; Wayback save pending (HTTP 429 on 2026-11-27); retry before the seal",
+    "open_question": "Primary now captured: hexagon-eth-anthropic. ; Wayback save failed (Internet Archive HTTP 523, 2026-11-27/28); retry before release",
     "reported_by": "doi.org"
   },
   {
@@ -1313,7 +1313,7 @@
   },
   {
     "id": "cloudflare-radar-pq-72-6",
-    "fact": "Cloudflare Radar: 72.6% of HTTPS requests PQ-encrypted, 7 days to 2026-11-27 ",
+    "fact": "Cloudflare Radar: 72.6% of HTTPS requests PQ-encrypted, 7 days to 2026-11-27 (read in a logged-in browser)",
     "value": "72.6%",
     "quote": "Post-quantum encrypted 72.6%",
     "url": "https://radar.cloudflare.com/post-quantum",
@@ -1420,7 +1420,7 @@
     "sha256": "3049cdfdd7c20417cf588a3d55ace6e8813982d1499502b7ef69e9593b2dc280",
     "capture": "nist-ir-8547.pdf",
     "reason": null,
-    "open_question": "Final Oct 2026 text; also states Dec 31, 2030 (key establishment) / Dec 31, 2031 (signatures) for the most sensitive federal systems. ; Wayback save pending (HTTP 429 on 2026-11-27); retry before the seal",
+    "open_question": "Final Oct 2026 text; also states Dec 31, 2030 (key establishment) / Dec 31, 2031 (signatures) for the most sensitive federal systems. ; Wayback save failed (Internet Archive HTTP 523, 2026-11-27/28); retry before release",
     "reported_by": null
   },
   {
@@ -1528,7 +1528,7 @@
     "class": "primary",
     "accessed": "2026-11-27",
     "status": "archived",
-    "wayback_url": null,
+    "wayback_url": "https://web.archive.org/web/20261116114845/https://storage.googleapis.com/deepmind-media/papers/Faster_Affine_Root_and_a_1024bit%20Computation.pdf",
     "sha256": "929d88bfb8a3eebd3652b9ab4fae087f89eaa6bed760d83dce3632ec44c155cc",
     "capture": "deepmind-modular-roots.pdf",
     "reason": null,
@@ -1544,7 +1544,7 @@
     "class": "primary",
     "accessed": "2026-11-27",
     "status": "archived",
-    "wayback_url": null,
+    "wayback_url": "https://web.archive.org/web/20261116114845/https://storage.googleapis.com/deepmind-media/papers/Faster_Affine_Root_and_a_1024bit%20Computation.pdf",
     "sha256": "929d88bfb8a3eebd3652b9ab4fae087f89eaa6bed760d83dce3632ec44c155cc",
     "capture": "deepmind-modular-roots.pdf",
     "reason": null,
@@ -1560,7 +1560,7 @@
     "class": "primary",
     "accessed": "2026-11-27",
     "status": "archived",
-    "wayback_url": null,
+    "wayback_url": "https://web.archive.org/web/20261116114845/https://storage.googleapis.com/deepmind-media/papers/Faster_Affine_Root_and_a_1024bit%20Computation.pdf",
     "sha256": "929d88bfb8a3eebd3652b9ab4fae087f89eaa6bed760d83dce3632ec44c155cc",
     "capture": "deepmind-modular-roots.pdf",
     "reason": null,
@@ -1576,7 +1576,7 @@
     "class": "primary",
     "accessed": "2026-11-27",
     "status": "archived",
-    "wayback_url": null,
+    "wayback_url": "https://web.archive.org/web/20261116114845/https://storage.googleapis.com/deepmind-media/papers/Faster_Affine_Root_and_a_1024bit%20Computation.pdf",
     "sha256": "929d88bfb8a3eebd3652b9ab4fae087f89eaa6bed760d83dce3632ec44c155cc",
     "capture": "deepmind-modular-roots.pdf",
     "reason": null,
@@ -1592,7 +1592,7 @@
     "class": "primary",
     "accessed": "2026-11-27",
     "status": "archived",
-    "wayback_url": null,
+    "wayback_url": "https://web.archive.org/web/20261116114845/https://storage.googleapis.com/deepmind-media/papers/Fan_Factories_Multiple_Number_Fields_in_Factorization_Factories_and_Batch_NFS.pdf",
     "sha256": "8eacf071a9bf2c8a1d48cb8d991cda4cea7b26c740f6ada20231cea212366468",
     "capture": "deepmind-fan-factories.pdf",
     "reason": null,
@@ -1608,7 +1608,7 @@
     "class": "primary",
     "accessed": "2026-11-27",
     "status": "archived",
-    "wayback_url": null,
+    "wayback_url": "https://web.archive.org/web/20261116114845/https://storage.googleapis.com/deepmind-media/papers/Fan_Factories_Multiple_Number_Fields_in_Factorization_Factories_and_Batch_NFS.pdf",
     "sha256": "8eacf071a9bf2c8a1d48cb8d991cda4cea7b26c740f6ada20231cea212366468",
     "capture": "deepmind-fan-factories.pdf",
     "reason": null,
@@ -1624,7 +1624,7 @@
     "class": "primary",
     "accessed": "2026-11-27",
     "status": "archived",
-    "wayback_url": null,
+    "wayback_url": "https://web.archive.org/web/20261116114845/https://storage.googleapis.com/deepmind-media/papers/Fan_Factories_Multiple_Number_Fields_in_Factorization_Factories_and_Batch_NFS.pdf",
     "sha256": "8eacf071a9bf2c8a1d48cb8d991cda4cea7b26c740f6ada20231cea212366468",
     "capture": "deepmind-fan-factories.pdf",
     "reason": null,
@@ -1656,7 +1656,7 @@
     "class": "primary",
     "accessed": "2026-11-27",
     "status": "archived",
-    "wayback_url": null,
+    "wayback_url": "https://web.archive.org/web/20261027060030/https://hexagonmath.org/2610.00577",
     "sha256": "58d7a14d82224df819855f28467b5c1b20d6f5aa4869d74aa4f99e4dbb37011f",
     "capture": "hexagon-2610-00577.html",
     "reason": null,
@@ -1672,7 +1672,7 @@
     "class": "primary",
     "accessed": "2026-11-27",
     "status": "archived",
-    "wayback_url": null,
+    "wayback_url": "https://web.archive.org/web/20261027060030/https://hexagonmath.org/2610.00577",
     "sha256": "58d7a14d82224df819855f28467b5c1b20d6f5aa4869d74aa4f99e4dbb37011f",
     "capture": "hexagon-2610-00577.html",
     "reason": null,
@@ -1688,7 +1688,7 @@
     "class": "primary",
     "accessed": "2026-11-27",
     "status": "archived",
-    "wayback_url": null,
+    "wayback_url": "https://web.archive.org/web/20261030045757/https://hexagonmath.org/2610.00600",
     "sha256": "705e8840badc87337aaa95538ac896c064a293557fdb1659ebf8e81780548903",
     "capture": "hexagon-2610-00600.html",
     "reason": null,
@@ -1704,7 +1704,7 @@
     "class": "primary",
     "accessed": "2026-11-27",
     "status": "archived",
-    "wayback_url": null,
+    "wayback_url": "https://web.archive.org/web/20261128004942/https://hexagonmath.org/pdf/2610.00711v1",
     "sha256": "4f1b8139a6bc973bd71b344ac320d931ed8a986c8ee30855fba4f591e6d4cdae",
     "capture": "hexagon-2610-00711.pdf",
     "reason": null,
@@ -1720,7 +1720,7 @@
     "class": "primary",
     "accessed": "2026-11-27",
     "status": "archived",
-    "wayback_url": null,
+    "wayback_url": "https://web.archive.org/web/20261117100042/https://newsroom.ibm.com/2026-11-11-ibm-quantum-nighthawk-demonstrates-new-levels-of-speed-and-quality,-with-plans-to-scale-beyond-1,000-qubits-in-2027",
     "sha256": "92265720834f03247a723fed3fa4f87817269f2af266bf38caa2f10099d779a5",
     "capture": "ibm-newsroom-2026-11-11.html",
     "reason": null,
@@ -1736,7 +1736,7 @@
     "class": "primary",
     "accessed": "2026-11-27",
     "status": "archived",
-    "wayback_url": null,
+    "wayback_url": "https://web.archive.org/web/20261104194328/https://www.ibm.com/quantum/hardware",
     "sha256": "dcdb0b930e2201ec6c81cf238f9a80490f05e0fdebbee7892f562f69d6cde4ef",
     "capture": "ibm-hardware.html",
     "reason": null,
@@ -1752,7 +1752,7 @@
     "class": "primary",
     "accessed": "2026-11-27",
     "status": "archived",
-    "wayback_url": null,
+    "wayback_url": "https://web.archive.org/web/20261128000548/https://atom-computing.com/atom-computing-finalizes-100-million-u-s-department-of-commerce-rd-award-to-accelerate-fault-tolerant-utility-scale-quantum-computing/",
     "sha256": "8a97b0dc423aba9aeaf8ebfe3dcbd0a966ee4ed2215e613fb8d10d6b70fffc6f",
     "capture": "atom-computing-2026-11-13.html",
     "reason": null,
@@ -1768,7 +1768,7 @@
     "class": "primary",
     "accessed": "2026-11-27",
     "status": "archived",
-    "wayback_url": null,
+    "wayback_url": "https://web.archive.org/web/20261118042552/https://www.nvidia.com/en-us/data-center/h100/",
     "sha256": "5afb669447e3c98ca2609bf05bf1285c4fffdb85edd6d7a75cfbd2abc98f2e12",
     "capture": "nvidia-h100.html",
     "reason": null,
@@ -1784,7 +1784,7 @@
     "class": "primary",
     "accessed": "2026-11-27",
     "status": "archived",
-    "wayback_url": null,
+    "wayback_url": "https://web.archive.org/web/20261117015321/https://www.runpod.io/gpu-models/h100-sxm",
     "sha256": "00257921db6b5ffdc8f7e91bb12208ff3cea839218a0a958cb43844ee6d5ac29",
     "capture": "runpod-h100.html",
     "reason": null,

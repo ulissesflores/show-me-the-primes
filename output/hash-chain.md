@@ -1,6 +1,6 @@
 # Hash chain
 
-- **chain_hash** (SHA-256 over code, tests, declared data and derived results): `e14499ee928d71001cabb3162dee6f963531ab7f9620ec25bfc46975768e8565`
+- **chain_hash** (SHA-256 over code, tests, declared data and derived results): `2289af2896162ea7b53a442488915cf3ffb9bb623ee7c3b82d0278b536c4188e`
 - Recompute with `python make_provenance.py --verify`; cross-check with `shasum -a 256 -c SHA256SUMS`.
 - The chain depends on file bytes only. Running `python run_all.py` on any machine rebuilds the derived results and must reproduce this value.
 
@@ -119,7 +119,7 @@
 - `b7d8f6d907bd380eaaafd29f03f126ad38239d5c13a8da4ec4dc34350f49fe6f`  data/preregistration.sha256.tsr
 - `d46e2cb75ecb5e3a6b34e68cfd1b7701a9e095fa13da14913a4212351b035d56`  data/primality-adversarial.json
 - `5bd64015ef188ea693e448731c465f5cd47f7e0ef7dbb3830a9d801467600d40`  data/quantum-table.json
-- `96aa37a528d1c46a80fe90c197a39a4a03973db08429206422df9e19cbee9302`  data/sources.lock.json
+- `4c430fb1255dbdc925919e00eae37f4d86792af00bb4be8de167fb494817951a`  data/sources.lock.json
 - `490f414390bb5a70be84ea69cb14a8079e7562dc0f1f850a92581e40d79fb4f4`  data/test-vectors.json
 - `2151b61137ffa86bf664691ba67e7da0b19f98c758e3d228d5d8ebf27e044438`  data/timestamps/freetsa-cacert.pem
 - `8bfb0305bb64e2571ca507552ef3245cb1c2fee8728e0ff8689225081ea13467`  data/timestamps/freetsa-tsa.crt
@@ -138,7 +138,7 @@
 - Recorded, not hashed: these values vary by machine or toolchain, or are upgraded after the seal, so folding them into chain_hash would break the guarantee.
 - platform: `macOS-26.7.3-arm64-arm-64bit-Mach-O`
 - python: `3.13.9`
-- git_commit: `312d0a84fdb1eff791e6d7b65d5f7bc8dd82f8cc`
+- git_commit: `cf93fef837f776f60e30e0406ee854c9df78d8c1`
 - `eca88e67ae83443053a988b836da1ada7c52b9585f80fdd6706fcec8bed993de`  data/preregistration.sha256.ots
 - `ce0083405e84207cd9085cab0703dbf9943ad889696129dac0026ea342b58841`  requirements.lock
 - `7fada7ce1af17a119196d8a68f1aa157e6715f63acddfcb58642d27a1bbf5793`  uv.lock
