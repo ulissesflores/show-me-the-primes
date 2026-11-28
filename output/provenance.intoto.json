@@ -23,7 +23,7 @@
       "byproducts": [
         {
           "digest": {
-            "sha256": "2289af2896162ea7b53a442488915cf3ffb9bb623ee7c3b82d0278b536c4188e"
+            "sha256": "e0acd071a588ce941013f04bdef5880db0304b2e89e340cdddf165aa48b502a0"
           },
           "name": "chain_hash"
         }
@@ -37,7 +37,7 @@
   "subject": [
     {
       "digest": {
-        "sha256": "e21350091a46720748c61c38deef26b8deeb452d174ec7b33239f6f9da29e949"
+        "sha256": "542e2d97b15fd16c4963500ec2b5841f1ecb82e804c330a587350e5f8bf4f2f2"
       },
       "name": "PREREGISTRATION.md"
     },
@@ -523,6 +523,12 @@
     },
     {
       "digest": {
+        "sha256": "ddd281fc3fd1341ec694fdb146ad18d54959c9c7726add1480a026b0c7324423"
+      },
+      "name": "scripts/generate_measure_ladder.py"
+    },
+    {
+      "digest": {
         "sha256": "0d9a97722ff5782a411fd1cc7fe67990b7e215c61dad2635f5a901010c159a92"
       },
       "name": "scripts/generate_nums_series.py"
@@ -532,6 +538,12 @@
         "sha256": "43331363dc336167383672824572499a4433e4c5927a45fd2c9aa20ae1a2f9e1"
       },
       "name": "scripts/make_figures.py"
+    },
+    {
+      "digest": {
+        "sha256": "26f5cbd3ae995359b4f1c399adb58bad2580ebfc6f79726a2dea79f1d274dbc3"
+      },
+      "name": "scripts/run_measure_ladder.py"
     },
     {
       "digest": {
@@ -574,6 +586,12 @@
         "sha256": "668e241fd14969bb2dfd06472e8e3151d809a9f40be39a6517ea8822466f21ec"
       },
       "name": "src/twoprimes/lab.py"
+    },
+    {
+      "digest": {
+        "sha256": "4979473469b9dee2631e73caf4a355f7bf16a80829fbf22273a97f3f3caeb844"
+      },
+      "name": "src/twoprimes/ladder_fit.py"
     },
     {
       "digest": {
@@ -658,6 +676,12 @@
         "sha256": "e00c6e8988e11f2c3fdb18858f12df82a9017dd2a6b6f32af0290e14c98c5da2"
       },
       "name": "tests/test_ladder.py"
+    },
+    {
+      "digest": {
+        "sha256": "94aa6f528d542f441f647ca2522174b1e0a3c39f74fbe0ad7ca03645b0509bf0"
+      },
+      "name": "tests/test_ladder_fit.py"
     },
     {
       "digest": {

@@ -1,6 +1,6 @@
 # Hash chain
 
-- **chain_hash** (SHA-256 over code, tests, declared data and derived results): `2289af2896162ea7b53a442488915cf3ffb9bb623ee7c3b82d0278b536c4188e`
+- **chain_hash** (SHA-256 over code, tests, declared data and derived results): `e0acd071a588ce941013f04bdef5880db0304b2e89e340cdddf165aa48b502a0`
 - Recompute with `python make_provenance.py --verify`; cross-check with `shasum -a 256 -c SHA256SUMS`.
 - The chain depends on file bytes only. Running `python run_all.py` on any machine rebuilds the derived results and must reproduce this value.
 
@@ -14,8 +14,10 @@
 - `7919bcf20ad29bffc67f56783c51e59facdcb3c2d107de616e27e2e441e552ca`  scripts/build_results.py
 - `b4029e9527670a052b4078d5b4461ff597d97d996a98aaa54e334f8d08e87cef`  scripts/build_test_vectors.py
 - `ca37eac05d1f9cec73803c51fee1f2537e23cc1a3fcf82627d7d5cfd96d4820d`  scripts/generate_ladder.py
+- `ddd281fc3fd1341ec694fdb146ad18d54959c9c7726add1480a026b0c7324423`  scripts/generate_measure_ladder.py
 - `0d9a97722ff5782a411fd1cc7fe67990b7e215c61dad2635f5a901010c159a92`  scripts/generate_nums_series.py
 - `43331363dc336167383672824572499a4433e4c5927a45fd2c9aa20ae1a2f9e1`  scripts/make_figures.py
+- `26f5cbd3ae995359b4f1c399adb58bad2580ebfc6f79726a2dea79f1d274dbc3`  scripts/run_measure_ladder.py
 - `4947bb3b6b14b29c9dc09563308283a5394b2aeb5bed746873497995df19ee34`  scripts/verify_paper_numbers.py
 - `e2fd0fcd6b8372c67b59bf4a969d67a60b179df3200e576dc6cae581bd6c6020`  src/twoprimes/__init__.py
 - `25275e4d20d550d58d129ac09ee09c59e8ddf53d17f9e171fecafbc4ae78115a`  src/twoprimes/__main__.py
@@ -23,6 +25,7 @@
 - `26dd80dba0fecbffe259248b4605455a4e22709d7dc75fa75e57dade1edcfd8e`  src/twoprimes/crossover.py
 - `8aa38fa912a80ec2cfbfbe5380f1d8f091f1fac1114b8c36ec6b3fa955cd2b27`  src/twoprimes/ecpp_verify.py
 - `668e241fd14969bb2dfd06472e8e3151d809a9f40be39a6517ea8822466f21ec`  src/twoprimes/lab.py
+- `4979473469b9dee2631e73caf4a355f7bf16a80829fbf22273a97f3f3caeb844`  src/twoprimes/ladder_fit.py
 - `bd85dfd7b1d765a3b451624591878149b8533f097873a632d94f673b1c630079`  src/twoprimes/primality.py
 - `023338f1a95812264b27feaa740c4d821bf35514cf75f96af512c307c6f9bb6c`  src/twoprimes/quantum.py
 - `b714c617f9fda389a23000b2d2138738a6913f88b42034feb9dce39f8453404a`  src/twoprimes/scale.py
@@ -40,6 +43,7 @@
 - `d4816a0a19b6fb0469aaac8cd441dfeacf9e14c1df44449b442d91857ccdd4fa`  tests/test_lab.py
 - `6a82acf4f004354c13be8e053866986e8f18ba99e5e2744c323f5e0167fddb3f`  tests/test_lab_audit.py
 - `e00c6e8988e11f2c3fdb18858f12df82a9017dd2a6b6f32af0290e14c98c5da2`  tests/test_ladder.py
+- `94aa6f528d542f441f647ca2522174b1e0a3c39f74fbe0ad7ca03645b0509bf0`  tests/test_ladder_fit.py
 - `9194b83d4681d14275b8fafc81158eb6ad1dc659e3ea69bb27877d2aa7459ab3`  tests/test_metadata.py
 - `b547d9f2073960ddaabddf94b21161b2604c0f008f957fd4e5a3425691cb97b9`  tests/test_metamorphic.py
 - `c737c5d443e0772e2d23ef44e2859978d6c8e08ed5578b23e3fdf002d9e7c9b6`  tests/test_nums_series.py
@@ -56,7 +60,7 @@
 
 ## Declared data and frozen evidence (hashed)
 
-- `e21350091a46720748c61c38deef26b8deeb452d174ec7b33239f6f9da29e949`  PREREGISTRATION.md
+- `542e2d97b15fd16c4963500ec2b5841f1ecb82e804c330a587350e5f8bf4f2f2`  PREREGISTRATION.md
 - `858fd86fb1caccc81e2380f965d520b95fb83c8ee69e8ae2259245c52a49d95e`  data/certificates/RSA-100-p.gp
 - `0524a7be97f90dfd7a9078c6cc0420291ad1ae9828c13ca44fe257a0198ce88c`  data/certificates/RSA-100-q.gp
 - `fdabcdc1ff1e3f4afa96f10aac917e5ab7f72c90b22a63a74a7b3c7e87f37af6`  data/certificates/RSA-110-p.gp
@@ -138,8 +142,8 @@
 - Recorded, not hashed: these values vary by machine or toolchain, or are upgraded after the seal, so folding them into chain_hash would break the guarantee.
 - platform: `macOS-26.7.3-arm64-arm-64bit-Mach-O`
 - python: `3.13.9`
-- git_commit: `cf93fef837f776f60e30e0406ee854c9df78d8c1`
-- `eca88e67ae83443053a988b836da1ada7c52b9585f80fdd6706fcec8bed993de`  data/preregistration.sha256.ots
+- git_commit: `d0ee67adae718b5b15e83d0a47e0402273ca6750`
+- `42a621a28ed0c95014c1c6d76815d32ecbec90b437b20fc23900f6a5e650fc0f`  data/preregistration.sha256.ots
 - `ce0083405e84207cd9085cab0703dbf9943ad889696129dac0026ea342b58841`  requirements.lock
 - `7fada7ce1af17a119196d8a68f1aa157e6715f63acddfcb58642d27a1bbf5793`  uv.lock
 - `92a04de574222256112e5b8f85f261f9e74c25af9ae9228ef7de86a49e9337af`  output/figures/fig-cost-bands.png

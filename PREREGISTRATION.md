@@ -62,4 +62,40 @@ check is dropped after its result is known.
 
 ## Amendments
 
-None.
+### A1 — Measured factoring ladder, 60 to 100 digits (2026-11-28, before any instance was run)
+
+Added as the central validation of the cost model's shape on hardware the author controls. The
+RSA-270 check of section 1 is unchanged (its outcome stays `untested`).
+
+- Inputs: 45 balanced semiprimes, five per size of 60, 65, ..., 100 decimal digits, p and q of
+  half the size each, drawn with `secrets` (no seed) by `scripts/generate_measure_ladder.py`.
+  Only N is written (`data/measure-ladder.json`), committed before the first run; the factors
+  are known only from the measurement. A random run order, also drawn with `secrets`, is stored
+  in the same file, so night-time drift is not confounded with size.
+- Software: CADO-NFS commit 692ecb7e62f0f3bdab88ee44cc60b8ded0ea1a1b (2026-10-02), default
+  parameter files, Apple clang 17, GMP 6.3.0, 8 threads (`-t 8`), `nice -n 19`.
+- Hardware: Apple M4 Pro (10 performance + 4 efficiency cores, 48 GB), on mains power; the runner
+  pauses before an instance while on battery. Thermal state is logged per instance.
+- Primary measure: total CPU seconds of the whole factorization as reported by CADO-NFS. Wall
+  time, per-phase times and peak resident memory are secondary. A run is accepted only if the
+  printed factors multiply to N and both pass Baillie-PSW.
+- Cap: 6 hours of wall time per instance. A run that fails or hits the cap is reported as
+  censored, never dropped and never re-run with other settings.
+- Pilot: before generating the ladder, one 60-digit and one 80-digit number (not in the ladder)
+  are factored to check the pipeline and the duration estimate; they are not data.
+- C1 (out-of-sample, the decision check): fit ln T = a + ln L[1/3, (64/9)^(1/3)] (o(1) = 0, only
+  a free) on the uncensored runs of 60 to 95 digits; s = residual standard deviation. Predicted
+  band for the median CPU time at 100 digits: exp(yhat +/- 2 s), yhat = a + ln L(mean bits of
+  the 100-digit runs). Outcome "consistent" if the observed median falls inside, otherwise
+  "inconsistent". Censored 100-digit runs enter the median at their cap.
+- C2 (shape comparison, reported in full): Gaussian AIC on all uncensored runs for five laws:
+  L[1/3] with fixed constant (1 parameter), L[1/3] with free constant, L[1/2] with free
+  constant, exponential in bits, power of bits (2 parameters each). Delta-AIC of every model is
+  reported. Expectation, stated so it can fail: the fixed-constant L[1/3] law is within
+  delta-AIC 2 of the best model. In a range this narrow the laws may not be distinguishable;
+  that is itself reported, not hidden.
+- C3 (descriptive): spread of CPU time between the five instances of each size (coefficient of
+  variation), the control missing from a single-number calibration.
+- C4 (descriptive): share of linear algebra in total CPU time, per size.
+- Code fixed before the data: `src/twoprimes/ladder_fit.py`, tested on synthetic data with known
+  answers by `tests/test_ladder_fit.py`.
