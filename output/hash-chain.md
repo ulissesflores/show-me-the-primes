@@ -1,6 +1,6 @@
 # Hash chain
 
-- **chain_hash** (SHA-256 over code, tests, declared data and derived results): `478a8f81239a83b22d4f175bec0be8c66d9321fb52d1d23e73b805a4536bbd72`
+- **chain_hash** (SHA-256 over code, tests, declared data and derived results): `51185fccf2aa2e3c467f9ed51df61b1f2d1683ab996ea7123cfd7de5354120d3`
 - Recompute with `python make_provenance.py --verify`; cross-check with `shasum -a 256 -c SHA256SUMS`.
 - The chain depends on file bytes only. Running `python run_all.py` on any machine rebuilds the derived results and must reproduce this value.
 
@@ -122,6 +122,7 @@
 - `f12f66ce167f1841acc99aba3b326822107c98706d64517aaac56d53e7a0e18d`  data/challenge-ladder.json
 - `e9746544d490309a068a4229aceadfef8e18a50836f1b78a6aa2265df1c12386`  data/challenges.json
 - `916c5c87cc21e11ea9ffaee1f5f8147dc61e01650c9a627018213c11486406e4`  data/claims.json
+- `411ae2783b44996115cab1dc568838dabc45ba403d75fae78be1bd3ed3e3c402`  data/en3-instances.json
 - `df28feabea345df78aab82b68d8b02bd35ba9151b7d4291156fccdc23bc58b89`  data/measure-ladder-analysis.json
 - `a3e5adecb81bb3a24dd1fd1179c195cabafef7299485baf541f3ea03d9831eff`  data/measure-ladder-results.json
 - `c6a33e83dc3153621cb835c6de895adc68e17981cb9db34ba51e2746814143ff`  data/measure-ladder.json
@@ -150,7 +151,7 @@
 - Recorded, not hashed: these values vary by machine or toolchain, or are upgraded after the seal, so folding them into chain_hash would break the guarantee.
 - platform: `macOS-26.7.3-arm64-arm-64bit-Mach-O`
 - python: `3.13.9`
-- git_commit: `8fc7e4f313990bbd6b8df5042ec29764af364453`
+- git_commit: `14c70c45a2f8d922d535641392c6cf4d1f7686c0`
 - `42a621a28ed0c95014c1c6d76815d32ecbec90b437b20fc23900f6a5e650fc0f`  data/preregistration.sha256.ots
 - `ce0083405e84207cd9085cab0703dbf9943ad889696129dac0026ea342b58841`  requirements.lock
 - `c20d17464864792806fe85d9aef1ff66b36f70e49fe7fb781c5308d3583214f2`  uv.lock
