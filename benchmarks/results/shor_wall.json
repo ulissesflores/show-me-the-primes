@@ -1,0 +1,187 @@
+{
+  "benchmark": "shor-simulation-wall",
+  "informational": "machine dependent; not sealed; asserted by no test",
+  "machine": "arm64, Darwin",
+  "memory_cap_bytes": 2000000000,
+  "method": "dense state vector of 2^(t+4) complex amplitudes (N = 15, a = 7), pure Python, one process per size, peak resident memory from ru_maxrss",
+  "points": [
+    {
+      "amplitudes": 256,
+      "counting_qubits": 4,
+      "dense_state_bytes": 4096,
+      "matches_closed_form": true,
+      "peak_rss_bytes": 24952832,
+      "seconds": 0.00010158296208828688,
+      "state_vector_qubits": 8
+    },
+    {
+      "amplitudes": 512,
+      "counting_qubits": 5,
+      "dense_state_bytes": 8192,
+      "matches_closed_form": true,
+      "peak_rss_bytes": 25296896,
+      "seconds": 0.00019158306531608105,
+      "state_vector_qubits": 9
+    },
+    {
+      "amplitudes": 1024,
+      "counting_qubits": 6,
+      "dense_state_bytes": 16384,
+      "matches_closed_form": true,
+      "peak_rss_bytes": 24985600,
+      "seconds": 0.0004004579968750477,
+      "state_vector_qubits": 10
+    },
+    {
+      "amplitudes": 2048,
+      "counting_qubits": 7,
+      "dense_state_bytes": 32768,
+      "matches_closed_form": true,
+      "peak_rss_bytes": 25100288,
+      "seconds": 0.0008364160312339664,
+      "state_vector_qubits": 11
+    },
+    {
+      "amplitudes": 4096,
+      "counting_qubits": 8,
+      "dense_state_bytes": 65536,
+      "matches_closed_form": true,
+      "peak_rss_bytes": 24985600,
+      "seconds": 0.0017719169845804572,
+      "state_vector_qubits": 12
+    },
+    {
+      "amplitudes": 8192,
+      "counting_qubits": 9,
+      "dense_state_bytes": 131072,
+      "matches_closed_form": true,
+      "peak_rss_bytes": 25346048,
+      "seconds": 0.0045389169827103615,
+      "state_vector_qubits": 13
+    },
+    {
+      "amplitudes": 16384,
+      "counting_qubits": 10,
+      "dense_state_bytes": 262144,
+      "matches_closed_form": true,
+      "peak_rss_bytes": 25296896,
+      "seconds": 0.010347958072088659,
+      "state_vector_qubits": 14
+    },
+    {
+      "amplitudes": 32768,
+      "counting_qubits": 11,
+      "dense_state_bytes": 524288,
+      "matches_closed_form": true,
+      "peak_rss_bytes": 25886720,
+      "seconds": 0.02343691699206829,
+      "state_vector_qubits": 15
+    },
+    {
+      "amplitudes": 65536,
+      "counting_qubits": 12,
+      "dense_state_bytes": 1048576,
+      "matches_closed_form": true,
+      "peak_rss_bytes": 27131904,
+      "seconds": 0.0535736249294132,
+      "state_vector_qubits": 16
+    },
+    {
+      "amplitudes": 131072,
+      "counting_qubits": 13,
+      "dense_state_bytes": 2097152,
+      "matches_closed_form": null,
+      "peak_rss_bytes": 29179904,
+      "seconds": 0.12041358300484717,
+      "state_vector_qubits": 17
+    },
+    {
+      "amplitudes": 262144,
+      "counting_qubits": 14,
+      "dense_state_bytes": 4194304,
+      "matches_closed_form": null,
+      "peak_rss_bytes": 33734656,
+      "seconds": 0.2595630419673398,
+      "state_vector_qubits": 18
+    },
+    {
+      "amplitudes": 524288,
+      "counting_qubits": 15,
+      "dense_state_bytes": 8388608,
+      "matches_closed_form": null,
+      "peak_rss_bytes": 43892736,
+      "seconds": 0.5705121669452637,
+      "state_vector_qubits": 19
+    },
+    {
+      "amplitudes": 1048576,
+      "counting_qubits": 16,
+      "dense_state_bytes": 16777216,
+      "matches_closed_form": null,
+      "peak_rss_bytes": 61620224,
+      "seconds": 1.2231872921111062,
+      "state_vector_qubits": 20
+    },
+    {
+      "amplitudes": 2097152,
+      "counting_qubits": 17,
+      "dense_state_bytes": 33554432,
+      "matches_closed_form": null,
+      "peak_rss_bytes": 105857024,
+      "seconds": 2.57394945807755,
+      "state_vector_qubits": 21
+    },
+    {
+      "amplitudes": 4194304,
+      "counting_qubits": 18,
+      "dense_state_bytes": 67108864,
+      "matches_closed_form": null,
+      "peak_rss_bytes": 177881088,
+      "seconds": 5.630329708917998,
+      "state_vector_qubits": 22
+    },
+    {
+      "amplitudes": 8388608,
+      "counting_qubits": 19,
+      "dense_state_bytes": 134217728,
+      "matches_closed_form": null,
+      "peak_rss_bytes": 371752960,
+      "seconds": 14.535350208054297,
+      "state_vector_qubits": 23
+    },
+    {
+      "amplitudes": 16777216,
+      "counting_qubits": 20,
+      "dense_state_bytes": 268435456,
+      "matches_closed_form": null,
+      "peak_rss_bytes": 646512640,
+      "seconds": 47.03599562495947,
+      "state_vector_qubits": 24
+    },
+    {
+      "amplitudes": 33554432,
+      "counting_qubits": 21,
+      "dense_state_bytes": 536870912,
+      "matches_closed_form": null,
+      "peak_rss_bytes": 1194622976,
+      "seconds": 111.10146575002,
+      "state_vector_qubits": 25
+    }
+  ],
+  "project_simulator": {
+    "simulate_15_base_7_seconds": 0.002718209056183696,
+    "simulate_21_base_2_seconds": 0.04289320798125118
+  },
+  "python": "3.13.9",
+  "rsa_2048_for_scale": {
+    "dense_state_bytes_log10": 1850.7324133421562,
+    "reading": "the dense state would take 10^(dense_state_bytes_log10) bytes",
+    "state_vector_qubits_textbook": 6144
+  },
+  "stopped": {
+    "at_counting_qubits": 22,
+    "cap_seconds": 120.0,
+    "reason": "time cap"
+  },
+  "time_cap_seconds": 120.0
+}

@@ -30,6 +30,7 @@ https://github.com/ulissesflores/show-me-the-primes
 
 import json
 import math
+import random
 from pathlib import Path
 from typing import Any
 
@@ -201,3 +202,123 @@ def test_published_part_is_current_and_labelled() -> None:
     assert runs[(15, 7)]["period_found"] == 4
     assert runs[(21, 2)]["factors"] == [3, 7]
     assert runs[(21, 4)]["factors"] is None
+
+
+SHOTS = 20_000
+Z_P001 = 3.0902  # standard normal quantile for a 0.1 % one-sided error
+
+
+def theoretical_distribution(n: int, a: int, qubits: int) -> list[float]:
+    """Return the exact outcome law of Shor's counting register, from a closed form.
+
+    For a period ``r`` and ``Q = 2**t`` the branch of the work register that starts at
+    ``x0 < r`` holds ``M = ceil((Q - x0) / r)`` basis states, and the Fourier amplitude at ``k``
+    is a geometric sum whose squared modulus is ``sin^2(pi M r k / Q) / sin^2(pi r k / Q)``
+    (``M^2`` where the denominator vanishes). Nothing here is shared with the simulation.
+
+    Parameters
+    ----------
+    n : int
+        Modulus.
+    a : int
+        Base, coprime to ``n``.
+    qubits : int
+        Size ``t`` of the counting register.
+
+    Returns
+    -------
+    list of float
+        ``P(k)`` for ``k`` in ``range(2**t)``.
+    """
+    q = 2**qubits
+    r = quantum.classical_order(a, n)
+    law = []
+    for k in range(q):
+        total = 0.0
+        for x0 in range(r):
+            m = -(-(q - x0) // r)
+            if (r * k) % q == 0:
+                total += m * m
+            else:
+                total += (math.sin(math.pi * m * r * k / q) / math.sin(math.pi * r * k / q)) ** 2
+        law.append(total / q**2)
+    return law
+
+
+def chi_square(counts: dict[int, int], law: list[float], shots: int) -> tuple[float, int]:
+    """Pearson chi-square of observed counts against a law, pooling cells with expectation < 5.
+
+    Parameters
+    ----------
+    counts : dict
+        Observed count per outcome.
+    law : list of float
+        Probability of each outcome.
+    shots : int
+        Number of draws.
+
+    Returns
+    -------
+    tuple
+        The statistic and its degrees of freedom. An outcome the law gives probability zero
+        but that was observed makes the statistic infinite.
+    """
+    stat, cells, pooled_e, pooled_o = 0.0, 0, 0.0, 0
+    for k, p in enumerate(law):
+        expected, seen = p * shots, counts.get(k, 0)
+        if expected < 1e-6:  # float noise around an exact zero
+            if seen:
+                return math.inf, 1
+            continue
+        if expected < 5:
+            pooled_e, pooled_o = pooled_e + expected, pooled_o + seen
+        else:
+            stat, cells = stat + (seen - expected) ** 2 / expected, cells + 1
+    if pooled_e > 1e-6:
+        stat, cells = stat + (pooled_o - pooled_e) ** 2 / pooled_e, cells + 1
+    return stat, cells - 1
+
+
+def critical_value(dof: int) -> float:
+    """Chi-square critical value at 0.1 % by the Wilson-Hilferty approximation.
+
+    Parameters
+    ----------
+    dof : int
+        Degrees of freedom.
+
+    Returns
+    -------
+    float
+        The value exceeded with probability about 0.001 under the null.
+    """
+    h = 2.0 / (9.0 * dof)
+    return dof * (1.0 - h + Z_P001 * math.sqrt(h)) ** 3
+
+
+@pytest.mark.parametrize(("n", "a"), [(15, 7), (15, 2), (15, 11), (21, 2), (21, 4), (21, 5)])
+def test_simulated_distribution_matches_the_theoretical_peaks(n: int, a: int) -> None:
+    """The simulated law equals the closed form and a seeded sample passes chi-square.
+
+    The sample is drawn with a fixed seed, so the test is deterministic. A wrong period
+    (the negative control) must fail the same chi-square with a huge statistic.
+    """
+    result = quantum.simulate(n, a)
+    law = theoretical_distribution(n, a, result.counting_qubits)
+    assert sum(law) == pytest.approx(1.0, abs=1e-9)
+    assert max(abs(x - y) for x, y in zip(result.probabilities, law, strict=True)) < 1e-12
+    rng = random.Random(20261127)
+    ks = range(len(law))
+    draws = rng.choices(ks, weights=result.probabilities, k=SHOTS)
+    counts: dict[int, int] = {}
+    for k in draws:
+        counts[k] = counts.get(k, 0) + 1
+    stat, dof = chi_square(counts, law, SHOTS)
+    assert dof >= 1
+    assert stat < critical_value(dof), (stat, dof)
+    wrong = [0.0] * len(law)  # every peak moved to a different period
+    r = quantum.classical_order(a, n)
+    for j in range(r + 1):
+        wrong[(j * len(law)) // (r + 1)] = 1.0 / (r + 1)
+    bad_stat, bad_dof = chi_square(counts, wrong, SHOTS)
+    assert bad_stat > 10 * critical_value(max(bad_dof, 1))

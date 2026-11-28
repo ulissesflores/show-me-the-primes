@@ -216,3 +216,36 @@ rumors, producing has no cost to state because nothing was produced. Claims the 
 describe on its own (Schnorr's paper was withdrawn on 2021-06-05; the D-Wave headline describes a
 different cipher from the paper) keep their verdict and carry the detail in `outcome`, as
 ADR-0005 requires.
+
+## Independent checks added on 2026-11-27
+
+These additions change no published number; they add ways to check the existing ones.
+
+- **A second primality verifier for the record factors.** `twoprimes.ecpp_verify` re-checks the
+  52 PARI/GP certificates in pure Python from the Goldwasser-Kilian theorem (curve, Hasse bound,
+  `m P = O`, `(m/q) P != O`, gcd checks, last prime below 2^64) and accepts all 52. A
+  single-integer change to any step is rejected, with one exact exception that both
+  implementations agree on: on a step with `a4 = 0` the curve is `y^2 = x^3 + b` with `b` forced
+  by the point, so moving `x` or `y` lands on another twist, and about one case in ten stays a
+  correct proof of the same prime.
+- **Adversarial primality vectors.** `data/primality-adversarial.json` lists six Carmichael
+  numbers of Chernick's form (up to 611 bits), ten strong pseudoprimes to the first prime
+  bases (2047 to 3317044064679887385961981) and two prime squares, plus Mersenne primes as
+  controls. Every layer of `twoprimes.primality` rejects the composites. No Arnault composite is
+  included: it could not be reproduced exactly from the published construction here, and an
+  unchecked number is not a vector.
+- **Relations instead of values.** `tests/test_metamorphic.py` checks that cost grows with
+  size, that `l_ratio` is transitive, that a band contains its own anchor projections and only
+  widens when widened, that each inverted crossover threshold substituted back returns
+  `2^(b/2)` to 1e-12, and that the written results do not depend on the order of their inputs.
+  The last relation found a real defect: the `scale` and `claims` parts were written in input
+  order; both now use a canonical order that leaves the committed bytes unchanged.
+- **The Shor simulation matches theory.** A seeded sample of 20,000 shots passes a chi-square
+  test against the closed-form law of the counting register for six (N, a) pairs, and a
+  deliberately wrong period fails it.
+- **Pi-derived composites.** `data/nums-series.json` (ADR-0005, section 2, amendment of
+  2026-11-27) holds six composites of 256 to 2048 bits derived from the digits of pi. They are
+  composites of unknown factorization, not RSA-style semiprimes.
+- **Verifying versus producing, measured** (informational, outside the seal, in
+  `benchmarks/results/`): see `benchmarks/README.md`.
+

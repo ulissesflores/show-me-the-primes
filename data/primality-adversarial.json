@@ -1,0 +1,253 @@
+{
+  "composites": [
+    {
+      "bits": 11,
+      "factors": [
+        "7",
+        "13",
+        "19"
+      ],
+      "k": "1",
+      "kind": "carmichael-chernick",
+      "n": "1729"
+    },
+    {
+      "bits": 19,
+      "factors": [
+        "37",
+        "73",
+        "109"
+      ],
+      "k": "6",
+      "kind": "carmichael-chernick",
+      "n": "294409"
+    },
+    {
+      "bits": 26,
+      "factors": [
+        "211",
+        "421",
+        "631"
+      ],
+      "k": "35",
+      "kind": "carmichael-chernick",
+      "n": "56052361"
+    },
+    {
+      "bits": 27,
+      "factors": [
+        "271",
+        "541",
+        "811"
+      ],
+      "k": "45",
+      "kind": "carmichael-chernick",
+      "n": "118901521"
+    },
+    {
+      "bits": 191,
+      "factors": [
+        "6917529027641083837",
+        "13835058055282167673",
+        "20752587082923251509"
+      ],
+      "k": "1152921504606847306",
+      "kind": "carmichael-chernick",
+      "n": "1986114220962193666411479745396577410163873092323808013209"
+    },
+    {
+      "bits": 611,
+      "factors": [
+        "9641628265553941653251772554046975615133217962696757013939901",
+        "19283256531107883306503545108093951230266435925393514027879801",
+        "28924884796661824959755317662140926845399653888090271041819701"
+      ],
+      "k": "1606938044258990275541962092341162602522202993782792835656650",
+      "kind": "carmichael-chernick",
+      "n": "5377772177269766874232080591343744851712130316986198225961248395362836998557079866008414430638847802993176369317639051761961411289502195288539878268234591001899188628886596700209749401"
+    },
+    {
+      "bits": 11,
+      "kind": "strong-pseudoprime",
+      "n": "2047",
+      "strong_to_bases": [
+        2
+      ]
+    },
+    {
+      "bits": 21,
+      "kind": "strong-pseudoprime",
+      "n": "1373653",
+      "strong_to_bases": [
+        2,
+        3
+      ]
+    },
+    {
+      "bits": 25,
+      "kind": "strong-pseudoprime",
+      "n": "25326001",
+      "strong_to_bases": [
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "bits": 32,
+      "kind": "strong-pseudoprime",
+      "n": "3215031751",
+      "strong_to_bases": [
+        2,
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "bits": 41,
+      "kind": "strong-pseudoprime",
+      "n": "2152302898747",
+      "strong_to_bases": [
+        2,
+        3,
+        5,
+        7,
+        11
+      ]
+    },
+    {
+      "bits": 42,
+      "kind": "strong-pseudoprime",
+      "n": "3474749660383",
+      "strong_to_bases": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13
+      ]
+    },
+    {
+      "bits": 49,
+      "kind": "strong-pseudoprime",
+      "n": "341550071728321",
+      "strong_to_bases": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17
+      ]
+    },
+    {
+      "bits": 62,
+      "kind": "strong-pseudoprime",
+      "n": "3825123056546413051",
+      "strong_to_bases": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23
+      ]
+    },
+    {
+      "bits": 79,
+      "kind": "strong-pseudoprime",
+      "n": "318665857834031151167461",
+      "strong_to_bases": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37
+      ]
+    },
+    {
+      "bits": 82,
+      "kind": "strong-pseudoprime",
+      "n": "3317044064679887385961981",
+      "strong_to_bases": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41
+      ]
+    },
+    {
+      "bits": 62,
+      "kind": "prime-square",
+      "n": "4611686014132420609",
+      "root": "2147483647"
+    },
+    {
+      "bits": 122,
+      "kind": "prime-square",
+      "n": "5316911983139663487003542222693990401",
+      "root": "2305843009213693951"
+    }
+  ],
+  "controls": [
+    {
+      "bits": 31,
+      "exponent": 31,
+      "kind": "mersenne-prime",
+      "n": "2147483647"
+    },
+    {
+      "bits": 61,
+      "exponent": 61,
+      "kind": "mersenne-prime",
+      "n": "2305843009213693951"
+    },
+    {
+      "bits": 89,
+      "exponent": 89,
+      "kind": "mersenne-prime",
+      "n": "618970019642690137449562111"
+    },
+    {
+      "bits": 107,
+      "exponent": 107,
+      "kind": "mersenne-prime",
+      "n": "162259276829213363391578010288127"
+    },
+    {
+      "bits": 127,
+      "exponent": 127,
+      "kind": "mersenne-prime",
+      "n": "170141183460469231731687303715884105727"
+    },
+    {
+      "bits": 521,
+      "exponent": 521,
+      "kind": "mersenne-prime",
+      "n": "6864797660130609714981900799081393217269435300143305409394463459185543183397656052122559640661454554977296311391480858037121987999716643812574028291115057151"
+    }
+  ],
+  "note": "Shared vector file for every primality implementation of Show Me the Primes, including the JavaScript verifier of the website. A correct implementation answers 'composite' to every entry of 'composites' and 'prime' to every entry of 'controls'. Integers are decimal strings. 'strong_to_bases' lists the prime bases to which the number is a strong probable prime, so a Miller-Rabin test restricted to those bases must be fooled and any complete test (Baillie-PSW, or Miller-Rabin with another base) must not be. Generated by scripts/build_primality_vectors.py, which recomputes every stated property."
+}

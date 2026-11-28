@@ -610,7 +610,7 @@ def build_part() -> dict[str, Any]:
             "calibration": a.calibration,
             "source_ids": list(a.source_ids),
         }
-        for a in ANCHORS
+        for a in sorted(ANCHORS, key=lambda a: (a.bits, a.name))  # canonical, input-order free
     ]
     return {
         "model": {

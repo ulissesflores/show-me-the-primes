@@ -57,6 +57,17 @@ can smear people. The decisions below are made before the code that depends on t
 5. **The lesson is stated.** The site says the smallest rungs fall in a blink and that a
    512-bit semiprime falls in hours with CADO-NFS for a few dollars; the point is the
    distance to 2048 bits, not the prize.
+6. **Amendment 2026-11-27: a second series that needs no trust in the author.** The ladder
+   above asks the reader to believe that the author never kept p and q. A second series,
+   `data/nums-series.json` (`scripts/generate_nums_series.py`), removes that assumption for
+   six sizes (256 to 2048 bits): each number is a deterministic function of the binary digits
+   of pi, `N(b) = (floor(pi * 2^(b-2)) | 1) + 2k` with the smallest `k` that gives exactly `b`
+   bits, no prime factor below 10^7 and a Baillie-PSW composite, so the author had no freedom
+   to pick a number he could factor. The series is **not** a set of RSA-style semiprimes: the
+   factors are unknown to the author by construction and may be unbalanced or more than two
+   primes, and the file says so. It sits beside the ladder, does not replace it, and the frozen
+   `data/challenge-ladder.json` is not touched. The same rules apply: no prize, no backend, a
+   solution is a factor checked by division.
 
 ### 3. The verifier (`twoprimes.verify`)
 

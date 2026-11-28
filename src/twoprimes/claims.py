@@ -422,10 +422,11 @@ def build_part() -> dict[str, Any]:
     Returns
     -------
     dict
-        The taxonomy, counts per verdict and every claim row.
+        The taxonomy, counts per verdict and every claim row, ordered by date then id.
     """
     doc = load_claims()
-    rows = doc["claims"]
+    # Canonical order (date, id) so the written part does not depend on the order of the input file.
+    rows = sorted(doc["claims"], key=lambda r: (r["date"], r["id"]))
     counts = {v: sum(1 for r in rows if r["verdict"] == v) for v in VERDICTS}
     return {"as_of": doc["as_of"], "counts": counts, "claims": rows, "verdicts": list(VERDICTS)}
 

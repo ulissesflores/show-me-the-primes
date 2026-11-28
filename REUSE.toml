@@ -18,6 +18,8 @@ path = [
   "SHA256SUMS",
   "output/**",
   "docs/**",
+  "benchmarks/results/*.json",
+  "benchmarks/*.md",
   "*.md",
   "NOTICE",
   "CITATION.cff",

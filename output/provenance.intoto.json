@@ -23,7 +23,7 @@
       "byproducts": [
         {
           "digest": {
-            "sha256": "734acae0a90d459ad983779584ee11173ca2db05a2edd5cbffdca832e61d9037"
+            "sha256": "e14499ee928d71001cabb3162dee6f963531ab7f9620ec25bfc46975768e8565"
           },
           "name": "chain_hash"
         }
@@ -379,6 +379,12 @@
     },
     {
       "digest": {
+        "sha256": "83124713f0d2b477d74f771bafafad94985352e517ede135378b504ad0367510"
+      },
+      "name": "data/nums-series.json"
+    },
+    {
+      "digest": {
         "sha256": "9c6efefd1a3c8ab05c9f96b3650e1ae00ff4764f57f8e6731443f6ce8f4cc5a1"
       },
       "name": "data/preregistration.sha256"
@@ -394,6 +400,12 @@
         "sha256": "b7d8f6d907bd380eaaafd29f03f126ad38239d5c13a8da4ec4dc34350f49fe6f"
       },
       "name": "data/preregistration.sha256.tsr"
+    },
+    {
+      "digest": {
+        "sha256": "d46e2cb75ecb5e3a6b34e68cfd1b7701a9e095fa13da14913a4212351b035d56"
+      },
+      "name": "data/primality-adversarial.json"
     },
     {
       "digest": {
@@ -487,6 +499,12 @@
     },
     {
       "digest": {
+        "sha256": "0486fca654ae347f778ba4a837f4f78249bd0ee489fd28c22ce769f85cb538e9"
+      },
+      "name": "scripts/build_primality_vectors.py"
+    },
+    {
+      "digest": {
         "sha256": "7919bcf20ad29bffc67f56783c51e59facdcb3c2d107de616e27e2e441e552ca"
       },
       "name": "scripts/build_results.py"
@@ -502,6 +520,12 @@
         "sha256": "ca37eac05d1f9cec73803c51fee1f2537e23cc1a3fcf82627d7d5cfd96d4820d"
       },
       "name": "scripts/generate_ladder.py"
+    },
+    {
+      "digest": {
+        "sha256": "0d9a97722ff5782a411fd1cc7fe67990b7e215c61dad2635f5a901010c159a92"
+      },
+      "name": "scripts/generate_nums_series.py"
     },
     {
       "digest": {
@@ -529,7 +553,7 @@
     },
     {
       "digest": {
-        "sha256": "fdca79992cf8a133b2d2ae2501d04ed669558391a7773436b8aa42125273d5fa"
+        "sha256": "404c3c41e76cabb9ccf6fe030f6264c69e0af8a8fbcec578262f8fb0b0bc8e7b"
       },
       "name": "src/twoprimes/claims.py"
     },
@@ -538,6 +562,12 @@
         "sha256": "26dd80dba0fecbffe259248b4605455a4e22709d7dc75fa75e57dade1edcfd8e"
       },
       "name": "src/twoprimes/crossover.py"
+    },
+    {
+      "digest": {
+        "sha256": "8aa38fa912a80ec2cfbfbe5380f1d8f091f1fac1114b8c36ec6b3fa955cd2b27"
+      },
+      "name": "src/twoprimes/ecpp_verify.py"
     },
     {
       "digest": {
@@ -559,7 +589,7 @@
     },
     {
       "digest": {
-        "sha256": "809b3d493d00493c90afb1e0a3cd81047b7eb03f4619390798cc7847266c7696"
+        "sha256": "b714c617f9fda389a23000b2d2138738a6913f88b42034feb9dce39f8453404a"
       },
       "name": "src/twoprimes/scale.py"
     },
@@ -601,6 +631,12 @@
     },
     {
       "digest": {
+        "sha256": "e66959b5e4738e4fc2fbb1a11b1172cd3aa9047979a2b4b2d76e738bc4a670d1"
+      },
+      "name": "tests/test_ecpp_verify.py"
+    },
+    {
+      "digest": {
         "sha256": "0469ece77b7a58986289538450fd4a37b4c44add0bc63e11bdc4b9edad1f90c5"
       },
       "name": "tests/test_hygiene.py"
@@ -613,6 +649,12 @@
     },
     {
       "digest": {
+        "sha256": "6a82acf4f004354c13be8e053866986e8f18ba99e5e2744c323f5e0167fddb3f"
+      },
+      "name": "tests/test_lab_audit.py"
+    },
+    {
+      "digest": {
         "sha256": "e00c6e8988e11f2c3fdb18858f12df82a9017dd2a6b6f32af0290e14c98c5da2"
       },
       "name": "tests/test_ladder.py"
@@ -622,6 +664,18 @@
         "sha256": "9194b83d4681d14275b8fafc81158eb6ad1dc659e3ea69bb27877d2aa7459ab3"
       },
       "name": "tests/test_metadata.py"
+    },
+    {
+      "digest": {
+        "sha256": "b547d9f2073960ddaabddf94b21161b2604c0f008f957fd4e5a3425691cb97b9"
+      },
+      "name": "tests/test_metamorphic.py"
+    },
+    {
+      "digest": {
+        "sha256": "c737c5d443e0772e2d23ef44e2859978d6c8e08ed5578b23e3fdf002d9e7c9b6"
+      },
+      "name": "tests/test_nums_series.py"
     },
     {
       "digest": {
@@ -643,13 +697,19 @@
     },
     {
       "digest": {
+        "sha256": "ebd8b3d9ab3a0cf1f23a4a14684dd7767d0ea3194acdd99c86181b6c3df4dd82"
+      },
+      "name": "tests/test_primality_adversarial.py"
+    },
+    {
+      "digest": {
         "sha256": "868d5625051b228c81262353746395c1d58c33ae7cb98a43867d74febe6511e8"
       },
       "name": "tests/test_provenance.py"
     },
     {
       "digest": {
-        "sha256": "878f617f91f354f4a9a4ac2c0da45ce9aee178666336bb7954f314d5dbb3accd"
+        "sha256": "e12453301d59368b61af088919e0e29e99ac396f74d8eee5eb38217bc5ccbd76"
       },
       "name": "tests/test_quantum.py"
     },
