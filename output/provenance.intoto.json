@@ -23,7 +23,7 @@
       "byproducts": [
         {
           "digest": {
-            "sha256": "51185fccf2aa2e3c467f9ed51df61b1f2d1683ab996ea7123cfd7de5354120d3"
+            "sha256": "127dca09d5b2caab35d26b79f3ab4553a454837e4c3c332986993986fb76abc4"
           },
           "name": "chain_hash"
         }
@@ -379,9 +379,21 @@
     },
     {
       "digest": {
+        "sha256": "4e54a61869c9a64f6c550dce0d00f016e900f0f509674cd939df7937227c5e20"
+      },
+      "name": "data/en3-analysis.json"
+    },
+    {
+      "digest": {
         "sha256": "411ae2783b44996115cab1dc568838dabc45ba403d75fae78be1bd3ed3e3c402"
       },
       "name": "data/en3-instances.json"
+    },
+    {
+      "digest": {
+        "sha256": "80b94cd2223ee550ec989636378aae0f4070a9a13a6ea82c810c7a827eae7475"
+      },
+      "name": "data/en3-results.json"
     },
     {
       "digest": {

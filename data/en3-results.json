@@ -1,0 +1,1483 @@
+[
+ {
+  "id": "b36-2",
+  "method": "anneal",
+  "bits": 36,
+  "started_utc": "2026-11-28T14:13:21+00:00",
+  "censored": false,
+  "seconds": 2.6548367920331657,
+  "reps": 1
+ },
+ {
+  "id": "b28-3",
+  "method": "qs",
+  "bits": 28,
+  "started_utc": "2026-11-28T14:13:24+00:00",
+  "censored": false,
+  "seconds": 0.02328994885707895,
+  "reps": 9
+ },
+ {
+  "id": "b60-4",
+  "method": "genetic",
+  "bits": 60,
+  "started_utc": "2026-11-28T14:13:24+00:00",
+  "censored": true,
+  "seconds": null,
+  "reps": 0,
+  "cap_seconds": 120.0
+ },
+ {
+  "id": "b20-3",
+  "method": "rho",
+  "bits": 20,
+  "started_utc": "2026-11-28T14:15:24+00:00",
+  "censored": false,
+  "seconds": 3.033353753928523e-06,
+  "reps": 65934
+ },
+ {
+  "id": "b52-4",
+  "method": "genetic",
+  "bits": 52,
+  "started_utc": "2026-11-28T14:15:25+00:00",
+  "censored": false,
+  "seconds": 34.57939491700381,
+  "reps": 1
+ },
+ {
+  "id": "b44-5",
+  "method": "qs",
+  "bits": 44,
+  "started_utc": "2026-11-28T14:15:59+00:00",
+  "censored": false,
+  "seconds": 0.017516069463454187,
+  "reps": 12
+ },
+ {
+  "id": "b20-3",
+  "method": "genetic",
+  "bits": 20,
+  "started_utc": "2026-11-28T14:16:00+00:00",
+  "censored": false,
+  "seconds": 0.003035177756100893,
+  "reps": 75
+ },
+ {
+  "id": "b44-2",
+  "method": "qs",
+  "bits": 44,
+  "started_utc": "2026-11-28T14:16:00+00:00",
+  "censored": false,
+  "seconds": 0.017463444576909144,
+  "reps": 12
+ },
+ {
+  "id": "b60-4",
+  "method": "rho",
+  "bits": 60,
+  "started_utc": "2026-11-28T14:16:00+00:00",
+  "censored": false,
+  "seconds": 0.011862044030910028,
+  "reps": 17
+ },
+ {
+  "id": "b28-5",
+  "method": "genetic",
+  "bits": 28,
+  "started_utc": "2026-11-28T14:16:00+00:00",
+  "censored": false,
+  "seconds": 0.06825908343307674,
+  "reps": 3
+ },
+ {
+  "id": "b68-2",
+  "method": "qs",
+  "bits": 68,
+  "started_utc": "2026-11-28T14:16:01+00:00",
+  "censored": false,
+  "seconds": 0.028435421729227528,
+  "reps": 8
+ },
+ {
+  "id": "b68-1",
+  "method": "anneal",
+  "bits": 68,
+  "started_utc": "2026-11-28T14:16:01+00:00",
+  "censored": true,
+  "seconds": null,
+  "reps": 0,
+  "cap_seconds": 120.0
+ },
+ {
+  "id": "b28-4",
+  "method": "rho",
+  "bits": 28,
+  "started_utc": "2026-11-28T14:18:01+00:00",
+  "censored": false,
+  "seconds": 1.9734184734144703e-05,
+  "reps": 10135
+ },
+ {
+  "id": "b60-5",
+  "method": "rho",
+  "bits": 60,
+  "started_utc": "2026-11-28T14:18:01+00:00",
+  "censored": false,
+  "seconds": 0.003436339569230706,
+  "reps": 59
+ },
+ {
+  "id": "b20-5",
+  "method": "qs",
+  "bits": 20,
+  "started_utc": "2026-11-28T14:18:01+00:00",
+  "censored": false,
+  "seconds": 0.04890032503753901,
+  "reps": 5
+ },
+ {
+  "id": "b68-1",
+  "method": "genetic",
+  "bits": 68,
+  "started_utc": "2026-11-28T14:18:02+00:00",
+  "censored": true,
+  "seconds": null,
+  "reps": 0,
+  "cap_seconds": 120.0
+ },
+ {
+  "id": "b76-3",
+  "method": "qs",
+  "bits": 76,
+  "started_utc": "2026-11-28T14:20:02+00:00",
+  "censored": false,
+  "seconds": 0.16003318736329675,
+  "reps": 2
+ },
+ {
+  "id": "b52-1",
+  "method": "qs",
+  "bits": 52,
+  "started_utc": "2026-11-28T14:20:02+00:00",
+  "censored": false,
+  "seconds": 0.015663378316765793,
+  "reps": 13
+ },
+ {
+  "id": "b28-3",
+  "method": "anneal",
+  "bits": 28,
+  "started_utc": "2026-11-28T14:20:02+00:00",
+  "censored": false,
+  "seconds": 0.302221667021513,
+  "reps": 1
+ },
+ {
+  "id": "b36-2",
+  "method": "genetic",
+  "bits": 36,
+  "started_utc": "2026-11-28T14:20:03+00:00",
+  "censored": false,
+  "seconds": 1.2461581667885184,
+  "reps": 1
+ },
+ {
+  "id": "b28-4",
+  "method": "genetic",
+  "bits": 28,
+  "started_utc": "2026-11-28T14:20:04+00:00",
+  "censored": false,
+  "seconds": 0.07522517727920786,
+  "reps": 4
+ },
+ {
+  "id": "b44-4",
+  "method": "qs",
+  "bits": 44,
+  "started_utc": "2026-11-28T14:20:04+00:00",
+  "censored": false,
+  "seconds": 0.012025453300927491,
+  "reps": 17
+ },
+ {
+  "id": "b44-4",
+  "method": "genetic",
+  "bits": 44,
+  "started_utc": "2026-11-28T14:20:04+00:00",
+  "censored": false,
+  "seconds": 8.754943582927808,
+  "reps": 1
+ },
+ {
+  "id": "b44-3",
+  "method": "qs",
+  "bits": 44,
+  "started_utc": "2026-11-28T14:20:13+00:00",
+  "censored": false,
+  "seconds": 0.010961589930382999,
+  "reps": 19
+ },
+ {
+  "id": "b20-1",
+  "method": "qs",
+  "bits": 20,
+  "started_utc": "2026-11-28T14:20:13+00:00",
+  "censored": false,
+  "seconds": 0.1361361671006307,
+  "reps": 2
+ },
+ {
+  "id": "b68-2",
+  "method": "genetic",
+  "bits": 68,
+  "started_utc": "2026-11-28T14:20:14+00:00",
+  "censored": true,
+  "seconds": null,
+  "reps": 0,
+  "cap_seconds": 120.0
+ },
+ {
+  "id": "b28-5",
+  "method": "rho",
+  "bits": 28,
+  "started_utc": "2026-11-28T14:22:14+00:00",
+  "censored": false,
+  "seconds": 1.794354885437595e-05,
+  "reps": 11147
+ },
+ {
+  "id": "b28-5",
+  "method": "anneal",
+  "bits": 28,
+  "started_utc": "2026-11-28T14:22:14+00:00",
+  "censored": false,
+  "seconds": 0.11409419433524211,
+  "reps": 3
+ },
+ {
+  "id": "b36-1",
+  "method": "qs",
+  "bits": 36,
+  "started_utc": "2026-11-28T14:22:14+00:00",
+  "censored": false,
+  "seconds": 0.00894466314829238,
+  "reps": 23
+ },
+ {
+  "id": "b68-4",
+  "method": "rho",
+  "bits": 68,
+  "started_utc": "2026-11-28T14:22:15+00:00",
+  "censored": false,
+  "seconds": 0.06491317693144083,
+  "reps": 4
+ },
+ {
+  "id": "b44-2",
+  "method": "rho",
+  "bits": 44,
+  "started_utc": "2026-11-28T14:22:15+00:00",
+  "censored": false,
+  "seconds": 0.000566854086248125,
+  "reps": 353
+ },
+ {
+  "id": "b20-5",
+  "method": "anneal",
+  "bits": 20,
+  "started_utc": "2026-11-28T14:22:15+00:00",
+  "censored": false,
+  "seconds": 0.005689861617881704,
+  "reps": 37
+ },
+ {
+  "id": "b20-2",
+  "method": "rho",
+  "bits": 20,
+  "started_utc": "2026-11-28T14:22:15+00:00",
+  "censored": false,
+  "seconds": 1.0208058543303644e-05,
+  "reps": 19593
+ },
+ {
+  "id": "b60-2",
+  "method": "genetic",
+  "bits": 60,
+  "started_utc": "2026-11-28T14:22:16+00:00",
+  "censored": true,
+  "seconds": null,
+  "reps": 0,
+  "cap_seconds": 120.0
+ },
+ {
+  "id": "b60-2",
+  "method": "rho",
+  "bits": 60,
+  "started_utc": "2026-11-28T14:24:16+00:00",
+  "censored": false,
+  "seconds": 0.0072101741347328895,
+  "reps": 28
+ },
+ {
+  "id": "b44-1",
+  "method": "genetic",
+  "bits": 44,
+  "started_utc": "2026-11-28T14:24:16+00:00",
+  "censored": false,
+  "seconds": 11.567052415804937,
+  "reps": 1
+ },
+ {
+  "id": "b68-3",
+  "method": "qs",
+  "bits": 68,
+  "started_utc": "2026-11-28T14:24:27+00:00",
+  "censored": false,
+  "seconds": 0.05637293722247705,
+  "reps": 4
+ },
+ {
+  "id": "b20-2",
+  "method": "qs",
+  "bits": 20,
+  "started_utc": "2026-11-28T14:24:28+00:00",
+  "censored": false,
+  "seconds": 0.14567862497642636,
+  "reps": 2
+ },
+ {
+  "id": "b52-3",
+  "method": "rho",
+  "bits": 52,
+  "started_utc": "2026-11-28T14:24:28+00:00",
+  "censored": false,
+  "seconds": 0.0015988759641047743,
+  "reps": 126
+ },
+ {
+  "id": "b20-5",
+  "method": "rho",
+  "bits": 20,
+  "started_utc": "2026-11-28T14:24:28+00:00",
+  "censored": false,
+  "seconds": 2.8695025391076365e-06,
+  "reps": 69699
+ },
+ {
+  "id": "b52-5",
+  "method": "qs",
+  "bits": 52,
+  "started_utc": "2026-11-28T14:24:29+00:00",
+  "censored": false,
+  "seconds": 0.016136147314682603,
+  "reps": 13
+ },
+ {
+  "id": "b76-3",
+  "method": "anneal",
+  "bits": 76,
+  "started_utc": "2026-11-28T14:24:29+00:00",
+  "censored": true,
+  "seconds": null,
+  "reps": 0,
+  "cap_seconds": 120.0
+ },
+ {
+  "id": "b68-5",
+  "method": "qs",
+  "bits": 68,
+  "started_utc": "2026-11-28T14:26:29+00:00",
+  "censored": false,
+  "seconds": 0.04550464996136725,
+  "reps": 5
+ },
+ {
+  "id": "b44-1",
+  "method": "rho",
+  "bits": 44,
+  "started_utc": "2026-11-28T14:26:30+00:00",
+  "censored": false,
+  "seconds": 0.0006224551116642745,
+  "reps": 322
+ },
+ {
+  "id": "b44-1",
+  "method": "qs",
+  "bits": 44,
+  "started_utc": "2026-11-28T14:26:30+00:00",
+  "censored": false,
+  "seconds": 0.009851638759885515,
+  "reps": 21
+ },
+ {
+  "id": "b36-1",
+  "method": "rho",
+  "bits": 36,
+  "started_utc": "2026-11-28T14:26:30+00:00",
+  "censored": false,
+  "seconds": 4.7862585524792846e-05,
+  "reps": 4179
+ },
+ {
+  "id": "b76-2",
+  "method": "genetic",
+  "bits": 76,
+  "started_utc": "2026-11-28T14:26:30+00:00",
+  "censored": true,
+  "seconds": null,
+  "reps": 0,
+  "cap_seconds": 120.0
+ },
+ {
+  "id": "b52-2",
+  "method": "genetic",
+  "bits": 52,
+  "started_utc": "2026-11-28T14:28:30+00:00",
+  "censored": false,
+  "seconds": 6.116332249948755,
+  "reps": 1
+ },
+ {
+  "id": "b36-3",
+  "method": "genetic",
+  "bits": 36,
+  "started_utc": "2026-11-28T14:28:36+00:00",
+  "censored": false,
+  "seconds": 0.45333274942822754,
+  "reps": 2
+ },
+ {
+  "id": "b36-5",
+  "method": "anneal",
+  "bits": 36,
+  "started_utc": "2026-11-28T14:28:37+00:00",
+  "censored": false,
+  "seconds": 32.511513291159645,
+  "reps": 1
+ },
+ {
+  "id": "b52-3",
+  "method": "genetic",
+  "bits": 52,
+  "started_utc": "2026-11-28T14:29:10+00:00",
+  "censored": false,
+  "seconds": 50.054781125159934,
+  "reps": 1
+ },
+ {
+  "id": "b20-4",
+  "method": "genetic",
+  "bits": 20,
+  "started_utc": "2026-11-28T14:30:00+00:00",
+  "censored": false,
+  "seconds": 0.007873373839891317,
+  "reps": 33
+ },
+ {
+  "id": "b28-3",
+  "method": "rho",
+  "bits": 28,
+  "started_utc": "2026-11-28T14:30:00+00:00",
+  "censored": false,
+  "seconds": 9.358150556114602e-06,
+  "reps": 21372
+ },
+ {
+  "id": "b76-2",
+  "method": "qs",
+  "bits": 76,
+  "started_utc": "2026-11-28T14:30:01+00:00",
+  "censored": false,
+  "seconds": 0.14130262448452413,
+  "reps": 2
+ },
+ {
+  "id": "b52-1",
+  "method": "rho",
+  "bits": 52,
+  "started_utc": "2026-11-28T14:30:01+00:00",
+  "censored": false,
+  "seconds": 0.002077454504240112,
+  "reps": 97
+ },
+ {
+  "id": "b68-3",
+  "method": "anneal",
+  "bits": 68,
+  "started_utc": "2026-11-28T14:30:01+00:00",
+  "censored": true,
+  "seconds": null,
+  "reps": 0,
+  "cap_seconds": 120.0
+ },
+ {
+  "id": "b52-2",
+  "method": "rho",
+  "bits": 52,
+  "started_utc": "2026-11-28T14:32:02+00:00",
+  "censored": false,
+  "seconds": 0.0029454398489392854,
+  "reps": 68
+ },
+ {
+  "id": "b36-4",
+  "method": "anneal",
+  "bits": 36,
+  "started_utc": "2026-11-28T14:32:02+00:00",
+  "censored": false,
+  "seconds": 90.18167829094455,
+  "reps": 1
+ },
+ {
+  "id": "b44-2",
+  "method": "anneal",
+  "bits": 44,
+  "started_utc": "2026-11-28T14:33:32+00:00",
+  "censored": true,
+  "seconds": null,
+  "reps": 0,
+  "cap_seconds": 120.0
+ },
+ {
+  "id": "b44-2",
+  "method": "genetic",
+  "bits": 44,
+  "started_utc": "2026-11-28T14:35:32+00:00",
+  "censored": false,
+  "seconds": 5.231020666891709,
+  "reps": 1
+ },
+ {
+  "id": "b76-5",
+  "method": "qs",
+  "bits": 76,
+  "started_utc": "2026-11-28T14:35:37+00:00",
+  "censored": false,
+  "seconds": 0.2025878329295665,
+  "reps": 1
+ },
+ {
+  "id": "b68-4",
+  "method": "qs",
+  "bits": 68,
+  "started_utc": "2026-11-28T14:35:37+00:00",
+  "censored": false,
+  "seconds": 0.03762470818279932,
+  "reps": 6
+ },
+ {
+  "id": "b44-3",
+  "method": "anneal",
+  "bits": 44,
+  "started_utc": "2026-11-28T14:35:38+00:00",
+  "censored": true,
+  "seconds": null,
+  "reps": 0,
+  "cap_seconds": 120.0
+ },
+ {
+  "id": "b76-4",
+  "method": "rho",
+  "bits": 76,
+  "started_utc": "2026-11-28T14:37:38+00:00",
+  "censored": false,
+  "seconds": 0.11948212492279708,
+  "reps": 2
+ },
+ {
+  "id": "b52-4",
+  "method": "rho",
+  "bits": 52,
+  "started_utc": "2026-11-28T14:37:38+00:00",
+  "censored": false,
+  "seconds": 0.001782209527950767,
+  "reps": 113
+ },
+ {
+  "id": "b20-3",
+  "method": "anneal",
+  "bits": 20,
+  "started_utc": "2026-11-28T14:37:38+00:00",
+  "censored": false,
+  "seconds": 0.011437055499603352,
+  "reps": 18
+ },
+ {
+  "id": "b36-4",
+  "method": "rho",
+  "bits": 36,
+  "started_utc": "2026-11-28T14:37:38+00:00",
+  "censored": false,
+  "seconds": 7.385308859438728e-05,
+  "reps": 2709
+ },
+ {
+  "id": "b28-2",
+  "method": "anneal",
+  "bits": 28,
+  "started_utc": "2026-11-28T14:37:39+00:00",
+  "censored": false,
+  "seconds": 0.33385712490417063,
+  "reps": 1
+ },
+ {
+  "id": "b76-3",
+  "method": "genetic",
+  "bits": 76,
+  "started_utc": "2026-11-28T14:37:39+00:00",
+  "censored": true,
+  "seconds": null,
+  "reps": 0,
+  "cap_seconds": 120.0
+ },
+ {
+  "id": "b20-1",
+  "method": "anneal",
+  "bits": 20,
+  "started_utc": "2026-11-28T14:39:39+00:00",
+  "censored": false,
+  "seconds": 0.017960265869847857,
+  "reps": 13
+ },
+ {
+  "id": "b20-2",
+  "method": "genetic",
+  "bits": 20,
+  "started_utc": "2026-11-28T14:39:39+00:00",
+  "censored": false,
+  "seconds": 0.0027854333476473887,
+  "reps": 75
+ },
+ {
+  "id": "b60-3",
+  "method": "anneal",
+  "bits": 60,
+  "started_utc": "2026-11-28T14:39:39+00:00",
+  "censored": true,
+  "seconds": null,
+  "reps": 0,
+  "cap_seconds": 120.0
+ },
+ {
+  "id": "b20-1",
+  "method": "genetic",
+  "bits": 20,
+  "started_utc": "2026-11-28T14:41:39+00:00",
+  "censored": false,
+  "seconds": 0.0012771862849688075,
+  "reps": 157
+ },
+ {
+  "id": "b28-1",
+  "method": "qs",
+  "bits": 28,
+  "started_utc": "2026-11-28T14:41:40+00:00",
+  "censored": false,
+  "seconds": 0.05004979169461876,
+  "reps": 4
+ },
+ {
+  "id": "b52-3",
+  "method": "anneal",
+  "bits": 52,
+  "started_utc": "2026-11-28T14:41:40+00:00",
+  "censored": true,
+  "seconds": null,
+  "reps": 0,
+  "cap_seconds": 120.0
+ },
+ {
+  "id": "b60-1",
+  "method": "qs",
+  "bits": 60,
+  "started_utc": "2026-11-28T14:43:40+00:00",
+  "censored": false,
+  "seconds": 0.017588659732912976,
+  "reps": 12
+ },
+ {
+  "id": "b68-5",
+  "method": "rho",
+  "bits": 68,
+  "started_utc": "2026-11-28T14:43:40+00:00",
+  "censored": false,
+  "seconds": 0.060604708502069116,
+  "reps": 4
+ },
+ {
+  "id": "b44-4",
+  "method": "anneal",
+  "bits": 44,
+  "started_utc": "2026-11-28T14:43:40+00:00",
+  "censored": true,
+  "seconds": null,
+  "reps": 0,
+  "cap_seconds": 120.0
+ },
+ {
+  "id": "b36-3",
+  "method": "qs",
+  "bits": 36,
+  "started_utc": "2026-11-28T14:45:40+00:00",
+  "censored": false,
+  "seconds": 0.011057131617379031,
+  "reps": 19
+ },
+ {
+  "id": "b28-4",
+  "method": "anneal",
+  "bits": 28,
+  "started_utc": "2026-11-28T14:45:41+00:00",
+  "censored": false,
+  "seconds": 0.4634879168588668,
+  "reps": 1
+ },
+ {
+  "id": "b76-2",
+  "method": "rho",
+  "bits": 76,
+  "started_utc": "2026-11-28T14:45:41+00:00",
+  "censored": false,
+  "seconds": 0.14604664547368884,
+  "reps": 2
+ },
+ {
+  "id": "b52-3",
+  "method": "qs",
+  "bits": 52,
+  "started_utc": "2026-11-28T14:45:41+00:00",
+  "censored": false,
+  "seconds": 0.019040988737039945,
+  "reps": 11
+ },
+ {
+  "id": "b28-1",
+  "method": "rho",
+  "bits": 28,
+  "started_utc": "2026-11-28T14:45:42+00:00",
+  "censored": false,
+  "seconds": 1.676801820023274e-05,
+  "reps": 11928
+ },
+ {
+  "id": "b20-4",
+  "method": "anneal",
+  "bits": 20,
+  "started_utc": "2026-11-28T14:45:42+00:00",
+  "censored": false,
+  "seconds": 0.004922660544696377,
+  "reps": 41
+ },
+ {
+  "id": "b68-2",
+  "method": "rho",
+  "bits": 68,
+  "started_utc": "2026-11-28T14:45:42+00:00",
+  "censored": false,
+  "seconds": 0.05332126043504104,
+  "reps": 4
+ },
+ {
+  "id": "b44-4",
+  "method": "rho",
+  "bits": 44,
+  "started_utc": "2026-11-28T14:45:42+00:00",
+  "censored": false,
+  "seconds": 0.00043161126086488366,
+  "reps": 464
+ },
+ {
+  "id": "b68-1",
+  "method": "rho",
+  "bits": 68,
+  "started_utc": "2026-11-28T14:45:43+00:00",
+  "censored": false,
+  "seconds": 0.02662993734702468,
+  "reps": 8
+ },
+ {
+  "id": "b52-2",
+  "method": "qs",
+  "bits": 52,
+  "started_utc": "2026-11-28T14:45:43+00:00",
+  "censored": false,
+  "seconds": 0.020407579327002167,
+  "reps": 10
+ },
+ {
+  "id": "b36-4",
+  "method": "qs",
+  "bits": 36,
+  "started_utc": "2026-11-28T14:45:43+00:00",
+  "censored": false,
+  "seconds": 0.010552883577091913,
+  "reps": 19
+ },
+ {
+  "id": "b60-4",
+  "method": "anneal",
+  "bits": 60,
+  "started_utc": "2026-11-28T14:45:43+00:00",
+  "censored": true,
+  "seconds": null,
+  "reps": 0,
+  "cap_seconds": 120.0
+ },
+ {
+  "id": "b68-2",
+  "method": "anneal",
+  "bits": 68,
+  "started_utc": "2026-11-28T14:47:43+00:00",
+  "censored": true,
+  "seconds": null,
+  "reps": 0,
+  "cap_seconds": 120.0
+ },
+ {
+  "id": "b28-4",
+  "method": "qs",
+  "bits": 28,
+  "started_utc": "2026-11-28T14:49:43+00:00",
+  "censored": false,
+  "seconds": 0.009612200415826269,
+  "reps": 21
+ },
+ {
+  "id": "b36-4",
+  "method": "genetic",
+  "bits": 36,
+  "started_utc": "2026-11-28T14:49:44+00:00",
+  "censored": false,
+  "seconds": 0.7860831671860069,
+  "reps": 1
+ },
+ {
+  "id": "b68-4",
+  "method": "genetic",
+  "bits": 68,
+  "started_utc": "2026-11-28T14:49:44+00:00",
+  "censored": true,
+  "seconds": null,
+  "reps": 0,
+  "cap_seconds": 120.0
+ },
+ {
+  "id": "b68-3",
+  "method": "rho",
+  "bits": 68,
+  "started_utc": "2026-11-28T14:51:44+00:00",
+  "censored": false,
+  "seconds": 0.04182672495953739,
+  "reps": 5
+ },
+ {
+  "id": "b60-2",
+  "method": "qs",
+  "bits": 60,
+  "started_utc": "2026-11-28T14:51:45+00:00",
+  "censored": false,
+  "seconds": 0.025664942630100995,
+  "reps": 8
+ },
+ {
+  "id": "b20-4",
+  "method": "qs",
+  "bits": 20,
+  "started_utc": "2026-11-28T14:51:45+00:00",
+  "censored": false,
+  "seconds": 0.10118541598785669,
+  "reps": 2
+ },
+ {
+  "id": "b52-5",
+  "method": "genetic",
+  "bits": 52,
+  "started_utc": "2026-11-28T14:51:45+00:00",
+  "censored": false,
+  "seconds": 117.72097799996845,
+  "reps": 1
+ },
+ {
+  "id": "b44-5",
+  "method": "rho",
+  "bits": 44,
+  "started_utc": "2026-11-28T14:53:43+00:00",
+  "censored": false,
+  "seconds": 0.00046789906451165256,
+  "reps": 428
+ },
+ {
+  "id": "b28-5",
+  "method": "qs",
+  "bits": 28,
+  "started_utc": "2026-11-28T14:53:43+00:00",
+  "censored": false,
+  "seconds": 0.018201163038611412,
+  "reps": 11
+ },
+ {
+  "id": "b52-2",
+  "method": "anneal",
+  "bits": 52,
+  "started_utc": "2026-11-28T14:53:43+00:00",
+  "censored": true,
+  "seconds": null,
+  "reps": 0,
+  "cap_seconds": 120.0
+ },
+ {
+  "id": "b60-5",
+  "method": "genetic",
+  "bits": 60,
+  "started_utc": "2026-11-28T14:55:43+00:00",
+  "censored": true,
+  "seconds": null,
+  "reps": 0,
+  "cap_seconds": 120.0
+ },
+ {
+  "id": "b68-1",
+  "method": "qs",
+  "bits": 68,
+  "started_utc": "2026-11-28T14:57:43+00:00",
+  "censored": false,
+  "seconds": 0.04524022508412599,
+  "reps": 5
+ },
+ {
+  "id": "b20-5",
+  "method": "genetic",
+  "bits": 20,
+  "started_utc": "2026-11-28T14:57:43+00:00",
+  "censored": false,
+  "seconds": 0.003312925069147478,
+  "reps": 69
+ },
+ {
+  "id": "b36-1",
+  "method": "genetic",
+  "bits": 36,
+  "started_utc": "2026-11-28T14:57:44+00:00",
+  "censored": false,
+  "seconds": 3.392835417063907,
+  "reps": 1
+ },
+ {
+  "id": "b76-1",
+  "method": "qs",
+  "bits": 76,
+  "started_utc": "2026-11-28T14:57:47+00:00",
+  "censored": false,
+  "seconds": 0.2747187919449061,
+  "reps": 1
+ },
+ {
+  "id": "b68-3",
+  "method": "genetic",
+  "bits": 68,
+  "started_utc": "2026-11-28T14:57:47+00:00",
+  "censored": true,
+  "seconds": null,
+  "reps": 0,
+  "cap_seconds": 120.0
+ },
+ {
+  "id": "b76-4",
+  "method": "anneal",
+  "bits": 76,
+  "started_utc": "2026-11-28T14:59:47+00:00",
+  "censored": true,
+  "seconds": null,
+  "reps": 0,
+  "cap_seconds": 120.0
+ },
+ {
+  "id": "b52-1",
+  "method": "anneal",
+  "bits": 52,
+  "started_utc": "2026-11-28T15:01:47+00:00",
+  "censored": true,
+  "seconds": null,
+  "reps": 0,
+  "cap_seconds": 120.0
+ },
+ {
+  "id": "b20-2",
+  "method": "anneal",
+  "bits": 20,
+  "started_utc": "2026-11-28T15:03:47+00:00",
+  "censored": false,
+  "seconds": 0.012577960907947272,
+  "reps": 16
+ },
+ {
+  "id": "b36-5",
+  "method": "rho",
+  "bits": 36,
+  "started_utc": "2026-11-28T15:03:48+00:00",
+  "censored": false,
+  "seconds": 0.00010561761288945941,
+  "reps": 1894
+ },
+ {
+  "id": "b52-5",
+  "method": "rho",
+  "bits": 52,
+  "started_utc": "2026-11-28T15:03:48+00:00",
+  "censored": false,
+  "seconds": 0.0031301769959100056,
+  "reps": 64
+ },
+ {
+  "id": "b60-1",
+  "method": "genetic",
+  "bits": 60,
+  "started_utc": "2026-11-28T15:03:48+00:00",
+  "censored": true,
+  "seconds": null,
+  "reps": 0,
+  "cap_seconds": 120.0
+ },
+ {
+  "id": "b52-1",
+  "method": "genetic",
+  "bits": 52,
+  "started_utc": "2026-11-28T15:05:48+00:00",
+  "censored": false,
+  "seconds": 6.543643666896969,
+  "reps": 1
+ },
+ {
+  "id": "b36-3",
+  "method": "rho",
+  "bits": 36,
+  "started_utc": "2026-11-28T15:05:55+00:00",
+  "censored": false,
+  "seconds": 7.30159896405509e-05,
+  "reps": 2740
+ },
+ {
+  "id": "b76-4",
+  "method": "qs",
+  "bits": 76,
+  "started_utc": "2026-11-28T15:05:55+00:00",
+  "censored": true,
+  "seconds": null,
+  "reps": 0,
+  "cap_seconds": 120.0
+ },
+ {
+  "id": "b36-5",
+  "method": "qs",
+  "bits": 36,
+  "started_utc": "2026-11-28T15:05:55+00:00",
+  "censored": false,
+  "seconds": 0.0077291923091531945,
+  "reps": 26
+ },
+ {
+  "id": "b76-4",
+  "method": "genetic",
+  "bits": 76,
+  "started_utc": "2026-11-28T15:05:55+00:00",
+  "censored": true,
+  "seconds": null,
+  "reps": 0,
+  "cap_seconds": 120.0
+ },
+ {
+  "id": "b36-1",
+  "method": "anneal",
+  "bits": 36,
+  "started_utc": "2026-11-28T15:07:55+00:00",
+  "censored": false,
+  "seconds": 7.487804582808167,
+  "reps": 1
+ },
+ {
+  "id": "b76-2",
+  "method": "anneal",
+  "bits": 76,
+  "started_utc": "2026-11-28T15:08:03+00:00",
+  "censored": true,
+  "seconds": null,
+  "reps": 0,
+  "cap_seconds": 120.0
+ },
+ {
+  "id": "b36-5",
+  "method": "genetic",
+  "bits": 36,
+  "started_utc": "2026-11-28T15:10:03+00:00",
+  "censored": false,
+  "seconds": 2.2247252920642495,
+  "reps": 1
+ },
+ {
+  "id": "b60-3",
+  "method": "qs",
+  "bits": 60,
+  "started_utc": "2026-11-28T15:10:05+00:00",
+  "censored": true,
+  "seconds": null,
+  "reps": 0,
+  "cap_seconds": 120.0
+ },
+ {
+  "id": "b20-1",
+  "method": "rho",
+  "bits": 20,
+  "started_utc": "2026-11-28T15:10:05+00:00",
+  "censored": false,
+  "seconds": 2.7033945169208297e-06,
+  "reps": 73982
+ },
+ {
+  "id": "b20-3",
+  "method": "qs",
+  "bits": 20,
+  "started_utc": "2026-11-28T15:10:06+00:00",
+  "censored": false,
+  "seconds": 0.27658683294430375,
+  "reps": 1
+ },
+ {
+  "id": "b68-5",
+  "method": "anneal",
+  "bits": 68,
+  "started_utc": "2026-11-28T15:10:06+00:00",
+  "censored": true,
+  "seconds": null,
+  "reps": 0,
+  "cap_seconds": 120.0
+ },
+ {
+  "id": "b44-5",
+  "method": "anneal",
+  "bits": 44,
+  "started_utc": "2026-11-28T15:12:06+00:00",
+  "censored": true,
+  "seconds": null,
+  "reps": 0,
+  "cap_seconds": 120.0
+ },
+ {
+  "id": "b60-3",
+  "method": "genetic",
+  "bits": 60,
+  "started_utc": "2026-11-28T15:14:06+00:00",
+  "censored": true,
+  "seconds": null,
+  "reps": 0,
+  "cap_seconds": 120.0
+ },
+ {
+  "id": "b28-3",
+  "method": "genetic",
+  "bits": 28,
+  "started_utc": "2026-11-28T15:16:06+00:00",
+  "censored": false,
+  "seconds": 0.02358292064375498,
+  "reps": 11
+ },
+ {
+  "id": "b44-1",
+  "method": "anneal",
+  "bits": 44,
+  "started_utc": "2026-11-28T15:16:07+00:00",
+  "censored": false,
+  "seconds": 118.64799125003628,
+  "reps": 1
+ },
+ {
+  "id": "b52-5",
+  "method": "anneal",
+  "bits": 52,
+  "started_utc": "2026-11-28T15:18:05+00:00",
+  "censored": true,
+  "seconds": null,
+  "reps": 0,
+  "cap_seconds": 120.0
+ },
+ {
+  "id": "b76-5",
+  "method": "genetic",
+  "bits": 76,
+  "started_utc": "2026-11-28T15:20:05+00:00",
+  "censored": true,
+  "seconds": null,
+  "reps": 0,
+  "cap_seconds": 120.0
+ },
+ {
+  "id": "b28-1",
+  "method": "genetic",
+  "bits": 28,
+  "started_utc": "2026-11-28T15:22:05+00:00",
+  "censored": false,
+  "seconds": 0.05021907748388393,
+  "reps": 7
+ },
+ {
+  "id": "b76-5",
+  "method": "anneal",
+  "bits": 76,
+  "started_utc": "2026-11-28T15:22:06+00:00",
+  "censored": true,
+  "seconds": null,
+  "reps": 0,
+  "cap_seconds": 120.0
+ },
+ {
+  "id": "b68-5",
+  "method": "genetic",
+  "bits": 68,
+  "started_utc": "2026-11-28T15:24:06+00:00",
+  "censored": true,
+  "seconds": null,
+  "reps": 0,
+  "cap_seconds": 120.0
+ },
+ {
+  "id": "b60-5",
+  "method": "qs",
+  "bits": 60,
+  "started_utc": "2026-11-28T15:26:06+00:00",
+  "censored": false,
+  "seconds": 0.05965026025660336,
+  "reps": 4
+ },
+ {
+  "id": "b60-4",
+  "method": "qs",
+  "bits": 60,
+  "started_utc": "2026-11-28T15:26:06+00:00",
+  "censored": false,
+  "seconds": 0.04433659166097641,
+  "reps": 5
+ },
+ {
+  "id": "b28-2",
+  "method": "genetic",
+  "bits": 28,
+  "started_utc": "2026-11-28T15:26:06+00:00",
+  "censored": false,
+  "seconds": 0.037135726040495295,
+  "reps": 7
+ },
+ {
+  "id": "b60-5",
+  "method": "anneal",
+  "bits": 60,
+  "started_utc": "2026-11-28T15:26:06+00:00",
+  "censored": true,
+  "seconds": null,
+  "reps": 0,
+  "cap_seconds": 120.0
+ },
+ {
+  "id": "b76-1",
+  "method": "rho",
+  "bits": 76,
+  "started_utc": "2026-11-28T15:28:06+00:00",
+  "censored": false,
+  "seconds": 0.11624527059029788,
+  "reps": 2
+ },
+ {
+  "id": "b76-3",
+  "method": "rho",
+  "bits": 76,
+  "started_utc": "2026-11-28T15:28:07+00:00",
+  "censored": false,
+  "seconds": 0.1537194374250248,
+  "reps": 2
+ },
+ {
+  "id": "b60-1",
+  "method": "rho",
+  "bits": 60,
+  "started_utc": "2026-11-28T15:28:07+00:00",
+  "censored": false,
+  "seconds": 0.014278316497802734,
+  "reps": 15
+ },
+ {
+  "id": "b60-3",
+  "method": "rho",
+  "bits": 60,
+  "started_utc": "2026-11-28T15:28:07+00:00",
+  "censored": false,
+  "seconds": 0.002993758684441225,
+  "reps": 67
+ },
+ {
+  "id": "b28-1",
+  "method": "anneal",
+  "bits": 28,
+  "started_utc": "2026-11-28T15:28:07+00:00",
+  "censored": false,
+  "seconds": 0.19016258337069303,
+  "reps": 2
+ },
+ {
+  "id": "b36-3",
+  "method": "anneal",
+  "bits": 36,
+  "started_utc": "2026-11-28T15:28:08+00:00",
+  "censored": false,
+  "seconds": 13.514607499819249,
+  "reps": 1
+ },
+ {
+  "id": "b76-5",
+  "method": "rho",
+  "bits": 76,
+  "started_utc": "2026-11-28T15:28:21+00:00",
+  "censored": false,
+  "seconds": 0.057757843809667975,
+  "reps": 4
+ },
+ {
+  "id": "b44-3",
+  "method": "rho",
+  "bits": 44,
+  "started_utc": "2026-11-28T15:28:22+00:00",
+  "censored": false,
+  "seconds": 0.0002654207229925522,
+  "reps": 754
+ },
+ {
+  "id": "b60-1",
+  "method": "anneal",
+  "bits": 60,
+  "started_utc": "2026-11-28T15:28:22+00:00",
+  "censored": true,
+  "seconds": null,
+  "reps": 0,
+  "cap_seconds": 120.0
+ },
+ {
+  "id": "b76-1",
+  "method": "genetic",
+  "bits": 76,
+  "started_utc": "2026-11-28T15:30:22+00:00",
+  "censored": true,
+  "seconds": null,
+  "reps": 0,
+  "cap_seconds": 120.0
+ },
+ {
+  "id": "b60-2",
+  "method": "anneal",
+  "bits": 60,
+  "started_utc": "2026-11-28T15:32:22+00:00",
+  "censored": true,
+  "seconds": null,
+  "reps": 0,
+  "cap_seconds": 120.0
+ },
+ {
+  "id": "b76-1",
+  "method": "anneal",
+  "bits": 76,
+  "started_utc": "2026-11-28T15:34:22+00:00",
+  "censored": true,
+  "seconds": null,
+  "reps": 0,
+  "cap_seconds": 120.0
+ },
+ {
+  "id": "b52-4",
+  "method": "qs",
+  "bits": 52,
+  "started_utc": "2026-11-28T15:36:22+00:00",
+  "censored": false,
+  "seconds": 0.01726254161136846,
+  "reps": 12
+ },
+ {
+  "id": "b44-3",
+  "method": "genetic",
+  "bits": 44,
+  "started_utc": "2026-11-28T15:36:22+00:00",
+  "censored": false,
+  "seconds": 2.2787886039586738,
+  "reps": 2
+ },
+ {
+  "id": "b44-5",
+  "method": "genetic",
+  "bits": 44,
+  "started_utc": "2026-11-28T15:36:27+00:00",
+  "censored": false,
+  "seconds": 3.7649922501295805,
+  "reps": 1
+ },
+ {
+  "id": "b36-2",
+  "method": "qs",
+  "bits": 36,
+  "started_utc": "2026-11-28T15:36:30+00:00",
+  "censored": false,
+  "seconds": 0.010019622778054326,
+  "reps": 20
+ },
+ {
+  "id": "b52-4",
+  "method": "anneal",
+  "bits": 52,
+  "started_utc": "2026-11-28T15:36:31+00:00",
+  "censored": true,
+  "seconds": null,
+  "reps": 0,
+  "cap_seconds": 120.0
+ },
+ {
+  "id": "b20-4",
+  "method": "rho",
+  "bits": 20,
+  "started_utc": "2026-11-28T15:38:31+00:00",
+  "censored": false,
+  "seconds": 6.384490203681516e-06,
+  "reps": 31326
+ },
+ {
+  "id": "b28-2",
+  "method": "rho",
+  "bits": 28,
+  "started_utc": "2026-11-28T15:38:31+00:00",
+  "censored": false,
+  "seconds": 1.2200663447650947e-05,
+  "reps": 16393
+ },
+ {
+  "id": "b28-2",
+  "method": "qs",
+  "bits": 28,
+  "started_utc": "2026-11-28T15:38:32+00:00",
+  "censored": false,
+  "seconds": 0.04016264975070953,
+  "reps": 5
+ },
+ {
+  "id": "b36-2",
+  "method": "rho",
+  "bits": 36,
+  "started_utc": "2026-11-28T15:38:32+00:00",
+  "censored": false,
+  "seconds": 6.230305629422437e-05,
+  "reps": 3211
+ },
+ {
+  "id": "b68-4",
+  "method": "anneal",
+  "bits": 68,
+  "started_utc": "2026-11-28T15:38:32+00:00",
+  "censored": true,
+  "seconds": null,
+  "reps": 0,
+  "cap_seconds": 120.0
+ }
+]
