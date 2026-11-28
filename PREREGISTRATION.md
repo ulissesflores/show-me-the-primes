@@ -141,3 +141,50 @@ size of N than Pollard rho? Nothing in sections 1 to 3 or in A1 changes.
   comparable between methods; the constants a are not, and no number here says anything about
   RSA-2048 or about quantum annealers. Statistics written by `scripts/run_en3.py analyse` to
   `data/en3-analysis.json`.
+
+### A3 — N2: one GPU code on an NVIDIA B200 and an H100 SXM (2026-11-28, before any GPU was rented)
+
+Added to measure, with one fixed program, how much faster a B200 is than an H100 SXM and whether
+that ratio is the same in every phase. The cost model joins B200-class and H100 anchors into one
+"GPU class"; this checks that assumption with data the author controls. It is the quadratic
+sieve, not the number field sieve of the records: **QS, not GNFS; the ratio converts no anchor
+and `GPU_CONVERSIONS` stays empty** (section 1's conversion rule needs the same software as the
+anchor). Nothing in sections 1 to 3, A1 or A2 changes.
+
+- Inputs (`data/n2-instances.json`, committed before the first rental): RSA-100, and one balanced
+  110-digit semiprime drawn with `secrets` by `scripts/run_n2.py generate` (only N stored). A
+  70-digit semiprime in the same file is for the build check only and is not data.
+- Software: CUDA-MPQS v1.0.8 (commit 99c61967585b97a71b28fbaf19690af83ac88c17,
+  https://github.com/drjanosch42/cuda-mpqs), built on each machine for its own compute capability
+  (sm_100 on the B200, sm_90 on the H100; the project's documentation maps "Blackwell" to sm_120,
+  which is not the B200). The build, environment record (`nvidia-smi -q`, driver, `nvcc`, host
+  CPU and vCPU count) and the runs are done by `scripts/n2_pod.sh`; the binary's sha256 is kept.
+- Hardware: RunPod on-demand pods, one GPU each, the same image (CUDA 12.8 or newer). If the
+  B200 is not offered on secure cloud, both GPUs move to community cloud, so the two stay alike.
+  The B200 pod has 24 vCPU and the H100 pod 8; the matrix step runs on the CPU, so the Matrix
+  ratio is reported but not read as a GPU ratio.
+- Command, identical on both GPUs (the authors' own protocol for their input-size series):
+  `--autotune --autotune_stage1 --autotune_no_history --lp1_bound 1000000000000`, plus
+  `--cuda_graph_lp_stride 4` for the 110-digit number (the README's setting for RSA-110). Each
+  run gets an empty working directory, so no tuning history carries over.
+- Repetitions: per GPU one RSA-100 warm-up run, discarded, then three timed runs of RSA-100 and
+  three of the 110-digit number. Statistic: median per phase (Tuning, Autotune, Sieve, Matrix,
+  Linear Algebra, Sqrt, Core, Total) as printed by the program's timing summary.
+- Acceptance: a run counts only if the printed factors multiply to N and both pass Baillie-PSW. A
+  run that fails, prints no factors, or passes its cap (900 s for RSA-100, 1500 s for the
+  110-digit number) is censored, reported, never re-run with other settings.
+- Environment check (H100 only): three runs of the authors' pinned H100 command for RSA-100 (the
+  README's v1.0.8 record, median 29.18 s). A median more than 15% away flags the H100 setup as
+  not like theirs; the comparison is still reported, with that flag.
+- Ratios: H100 time / B200 time per phase and per instance. Expectations, stated so they can
+  fail: the Total ratio falls in [1.1, 2.5] (1.1 if the work tracks the number of multiprocessors,
+  148 / 132; up to about 2.4 if it tracks memory bandwidth, 8 / 3.35 TB/s); and the Linear Algebra
+  ratio is larger than the Sieve ratio (the hypothesis that "GPU-year" is not one unit along the
+  pipeline). Statistics written by `scripts/run_n2.py analyse` to `data/n2-analysis.json`.
+- Spending and order: a build check on a cheap GPU first (also compiles for sm_100 without
+  running it); then the B200, capped at 40 minutes from creation; then the H100. If the B200 build
+  fails within 15 minutes, the B200 is deleted, N2 is reported as not executable and the H100 is
+  not rented. Total spend stops before US$ 12; every pod is terminated (not stopped) at the end.
+- Scope: one program, two sizes, two rented machines. The numbers describe this code on these
+  pods; they do not say how a GNFS campaign would scale, nor anything about RSA-2048 by
+  themselves.

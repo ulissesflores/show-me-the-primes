@@ -1,6 +1,6 @@
 # Hash chain
 
-- **chain_hash** (SHA-256 over code, tests, declared data and derived results): `127dca09d5b2caab35d26b79f3ab4553a454837e4c3c332986993986fb76abc4`
+- **chain_hash** (SHA-256 over code, tests, declared data and derived results): `79b9efc66eac0f664a52120e4c4417c3bc8466c2a0eb0ec5d3fce66eff500b62`
 - Recompute with `python make_provenance.py --verify`; cross-check with `shasum -a 256 -c SHA256SUMS`.
 - The chain depends on file bytes only. Running `python run_all.py` on any machine rebuilds the derived results and must reproduce this value.
 
@@ -20,6 +20,7 @@
 - `43331363dc336167383672824572499a4433e4c5927a45fd2c9aa20ae1a2f9e1`  scripts/make_figures.py
 - `171cf65afce38ccab157fc30e5d09dccaac426faa1b3400f898978582928d428`  scripts/run_en3.py
 - `26f5cbd3ae995359b4f1c399adb58bad2580ebfc6f79726a2dea79f1d274dbc3`  scripts/run_measure_ladder.py
+- `2b0b51700d22075ac94441e5756d02be7c84b428c000374ad226f7610851e89c`  scripts/run_n2.py
 - `4947bb3b6b14b29c9dc09563308283a5394b2aeb5bed746873497995df19ee34`  scripts/verify_paper_numbers.py
 - `e2fd0fcd6b8372c67b59bf4a969d67a60b179df3200e576dc6cae581bd6c6020`  src/twoprimes/__init__.py
 - `25275e4d20d550d58d129ac09ee09c59e8ddf53d17f9e171fecafbc4ae78115a`  src/twoprimes/__main__.py
@@ -58,6 +59,7 @@
 - `868d5625051b228c81262353746395c1d58c33ae7cb98a43867d74febe6511e8`  tests/test_provenance.py
 - `e12453301d59368b61af088919e0e29e99ac396f74d8eee5eb38217bc5ccbd76`  tests/test_quantum.py
 - `741ca1284c8c2dc7169460516da190b93426f3d4bec4877b7eca7a97053af426`  tests/test_results_guard.py
+- `19b3dafeafa21b684074f97af9367462b8873383b7935d90d8d61b7e7e02c754`  tests/test_run_n2.py
 - `fc1b2c216feb5ab4e56c596177560a870d2e504494c09890a91be6072b666af8`  tests/test_scale.py
 - `2ea49cb2de59976e3d3244b3efa0b573f81502beef6973830b8966adb161c32c`  tests/test_sources_lock.py
 - `b7a1523bac90bc2aacf1a094bd6f187a00ee4807db9f42c4c1d283215d2162f3`  tests/test_unconventional.py
@@ -65,7 +67,7 @@
 
 ## Declared data and frozen evidence (hashed)
 
-- `b37f8b6b62ae89b96ac51fc4b68cacd45c8a1eafd30f5d5d3077927281a6a125`  PREREGISTRATION.md
+- `a99c5178cd506a24cfabfedf48f664b5ed490eb7efa1f8714700b09d0a627df3`  PREREGISTRATION.md
 - `858fd86fb1caccc81e2380f965d520b95fb83c8ee69e8ae2259245c52a49d95e`  data/certificates/RSA-100-p.gp
 - `0524a7be97f90dfd7a9078c6cc0420291ad1ae9828c13ca44fe257a0198ce88c`  data/certificates/RSA-100-q.gp
 - `fdabcdc1ff1e3f4afa96f10aac917e5ab7f72c90b22a63a74a7b3c7e87f37af6`  data/certificates/RSA-110-p.gp
@@ -128,6 +130,7 @@
 - `df28feabea345df78aab82b68d8b02bd35ba9151b7d4291156fccdc23bc58b89`  data/measure-ladder-analysis.json
 - `a3e5adecb81bb3a24dd1fd1179c195cabafef7299485baf541f3ea03d9831eff`  data/measure-ladder-results.json
 - `c6a33e83dc3153621cb835c6de895adc68e17981cb9db34ba51e2746814143ff`  data/measure-ladder.json
+- `c624dd475933260043e47ff8edfe0ac287d43a2f6e7011d1bdedd1ea4d7e2694`  data/n2-instances.json
 - `83124713f0d2b477d74f771bafafad94985352e517ede135378b504ad0367510`  data/nums-series.json
 - `9c6efefd1a3c8ab05c9f96b3650e1ae00ff4764f57f8e6731443f6ce8f4cc5a1`  data/preregistration.sha256
 - `6cf174a208982a70b17074dafa164a1b11b25dc661b8dc4a1bd84cabf045c52f`  data/preregistration.sha256.tsq
@@ -153,7 +156,7 @@
 - Recorded, not hashed: these values vary by machine or toolchain, or are upgraded after the seal, so folding them into chain_hash would break the guarantee.
 - platform: `macOS-26.7.3-arm64-arm-64bit-Mach-O`
 - python: `3.13.9`
-- git_commit: `a7bc783f370a22b965515d1724b57259fc4f44f7`
+- git_commit: `d5b0c77386c48d437557eebd5798ae8b836d04e5`
 - `42a621a28ed0c95014c1c6d76815d32ecbec90b437b20fc23900f6a5e650fc0f`  data/preregistration.sha256.ots
 - `ce0083405e84207cd9085cab0703dbf9943ad889696129dac0026ea342b58841`  requirements.lock
 - `c20d17464864792806fe85d9aef1ff66b36f70e49fe7fb781c5308d3583214f2`  uv.lock
