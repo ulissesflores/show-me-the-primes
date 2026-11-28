@@ -23,7 +23,7 @@
       "byproducts": [
         {
           "digest": {
-            "sha256": "9bd2d916a51dc1bb97ae6d04eeee4f07aeee164b6c9bc40b549204c0ec545bdf"
+            "sha256": "b79a107c1c364034aba6bf35e0ea51309c53075e54ce09e5622e672e9b9cba9c"
           },
           "name": "chain_hash"
         }
@@ -379,6 +379,18 @@
     },
     {
       "digest": {
+        "sha256": "df28feabea345df78aab82b68d8b02bd35ba9151b7d4291156fccdc23bc58b89"
+      },
+      "name": "data/measure-ladder-analysis.json"
+    },
+    {
+      "digest": {
+        "sha256": "a3e5adecb81bb3a24dd1fd1179c195cabafef7299485baf541f3ea03d9831eff"
+      },
+      "name": "data/measure-ladder-results.json"
+    },
+    {
+      "digest": {
         "sha256": "c6a33e83dc3153621cb835c6de895adc68e17981cb9db34ba51e2746814143ff"
       },
       "name": "data/measure-ladder.json"
@@ -490,6 +502,12 @@
         "sha256": "b7611ffc86ecf3ede8e47ac2c3412f909c729fdb96b212a096675c5844dbbf43"
       },
       "name": "run_all.py"
+    },
+    {
+      "digest": {
+        "sha256": "589ab2b9e43b5754a9759f522d1d1d2fe882a050e0509e26e4a2a89ad1beb901"
+      },
+      "name": "scripts/analyze_measure_ladder.py"
     },
     {
       "digest": {

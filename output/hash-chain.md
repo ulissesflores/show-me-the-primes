@@ -1,6 +1,6 @@
 # Hash chain
 
-- **chain_hash** (SHA-256 over code, tests, declared data and derived results): `9bd2d916a51dc1bb97ae6d04eeee4f07aeee164b6c9bc40b549204c0ec545bdf`
+- **chain_hash** (SHA-256 over code, tests, declared data and derived results): `b79a107c1c364034aba6bf35e0ea51309c53075e54ce09e5622e672e9b9cba9c`
 - Recompute with `python make_provenance.py --verify`; cross-check with `shasum -a 256 -c SHA256SUMS`.
 - The chain depends on file bytes only. Running `python run_all.py` on any machine rebuilds the derived results and must reproduce this value.
 
@@ -8,6 +8,7 @@
 
 - `160f40e29685dbfa99bf55ee4f4b57251e1cb8acee56f9b6d54ad115b90a329d`  make_provenance.py
 - `b7611ffc86ecf3ede8e47ac2c3412f909c729fdb96b212a096675c5844dbbf43`  run_all.py
+- `589ab2b9e43b5754a9759f522d1d1d2fe882a050e0509e26e4a2a89ad1beb901`  scripts/analyze_measure_ladder.py
 - `b201a1dd80b43e8241b0a2df5d8fea895e2aff68c6342a2d82443b5932c0f783`  scripts/build_certificates.py
 - `a288a34b49fead3baf8a402f694113e44e8c930dc8b23927c48e4016b4844dfd`  scripts/build_challenges.py
 - `0486fca654ae347f778ba4a837f4f78249bd0ee489fd28c22ce769f85cb538e9`  scripts/build_primality_vectors.py
@@ -118,6 +119,8 @@
 - `f12f66ce167f1841acc99aba3b326822107c98706d64517aaac56d53e7a0e18d`  data/challenge-ladder.json
 - `e9746544d490309a068a4229aceadfef8e18a50836f1b78a6aa2265df1c12386`  data/challenges.json
 - `916c5c87cc21e11ea9ffaee1f5f8147dc61e01650c9a627018213c11486406e4`  data/claims.json
+- `df28feabea345df78aab82b68d8b02bd35ba9151b7d4291156fccdc23bc58b89`  data/measure-ladder-analysis.json
+- `a3e5adecb81bb3a24dd1fd1179c195cabafef7299485baf541f3ea03d9831eff`  data/measure-ladder-results.json
 - `c6a33e83dc3153621cb835c6de895adc68e17981cb9db34ba51e2746814143ff`  data/measure-ladder.json
 - `83124713f0d2b477d74f771bafafad94985352e517ede135378b504ad0367510`  data/nums-series.json
 - `9c6efefd1a3c8ab05c9f96b3650e1ae00ff4764f57f8e6731443f6ce8f4cc5a1`  data/preregistration.sha256
@@ -144,7 +147,7 @@
 - Recorded, not hashed: these values vary by machine or toolchain, or are upgraded after the seal, so folding them into chain_hash would break the guarantee.
 - platform: `macOS-26.7.3-arm64-arm-64bit-Mach-O`
 - python: `3.13.9`
-- git_commit: `a18c03a8e8262866b332fd02bc2591f0f5ee4e42`
+- git_commit: `b9abf45d02e4462485a13e6753d1ad990f55e6a5`
 - `42a621a28ed0c95014c1c6d76815d32ecbec90b437b20fc23900f6a5e650fc0f`  data/preregistration.sha256.ots
 - `ce0083405e84207cd9085cab0703dbf9943ad889696129dac0026ea342b58841`  requirements.lock
 - `7fada7ce1af17a119196d8a68f1aa157e6715f63acddfcb58642d27a1bbf5793`  uv.lock
