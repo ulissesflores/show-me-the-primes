@@ -23,6 +23,9 @@ dev = [
     "mypy",
     "interrogate",
 ]
+figures = [
+    "matplotlib>=3.11.2",
+]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/twoprimes"]

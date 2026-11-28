@@ -30,3 +30,11 @@ external software.
 
 Until phase 2, the repository states "probable prime (BPSW + 64-base Miller-Rabin)", never
 "proven prime".
+
+## Amendment (2026-11-27)
+
+Layer 3 moved from phase 2 into the first release. `scripts/build_certificates.py` writes one
+PARI/GP `primecert` certificate per factor of every factored record to `data/certificates/`
+(52 files, SHA-256 in `index.json`); `tests/test_certificates.py` re-checks each with
+`primecertisvalid` and rejects a certificate offered for a different number. For those factors
+the repository may say "proven prime (ECPP)"; for any other input the verifier label is unchanged.
