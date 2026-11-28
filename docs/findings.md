@@ -1,0 +1,218 @@
+# Findings
+
+Results of the Show Me the Primes repository, one section per deliverable. Every number below
+is asserted by a test (`tests/test_scale.py`, `tests/test_crossover.py`, `tests/test_quantum.py`,
+`tests/test_lab.py`, `tests/test_claims.py`, `tests/test_results_guard.py`) against the committed
+parts in `output/parts/` and the merged `output/results.json`. Source identifiers in brackets are entries of `data/sources.lock.json`.
+Costs and energy are always `[min, max]` bands, never single numbers.
+
+## Cost model and bands
+
+**Model.** `cost(b) = A x L(b)`, `L(b) = exp(c (b ln 2)^(1/3) (ln(b ln 2))^(2/3))`,
+`c = (64/9)^(1/3)`, `o(1) = 0`, calibrated per hardware class on total reported compute. The
+tolerance and the labels were frozen in `PREREGISTRATION.md` before the model ran.
+
+> [!WARNING]
+> The extrapolation up to 2048 bits is NOT validated. Nothing in this repository tests the model
+> at 1024 or 2048 bits. The records anchor the model between 768 and 896 bits only.
+
+### RSA-240 x RSA-250 (consistency with a known result, not a blind test)
+
+| Quantity | Value |
+|---|---|
+| Model ratio L(829) / L(795) | 2.713 |
+| Reported ratio, 2700 / 1000 core-years [rsa-250-total-core-years, rsa-240-total-core-years] | 2.7 |
+| Pre-registered tolerance | [1.81, 4.07] |
+| Verdict | inside the tolerance; bands are not widened |
+| Sensitivity, sieving only (2450 / 800) | 3.0625, inside |
+| Sensitivity, matrix only (250 / 100) | 2.5, inside |
+
+The check passes, so the consequence written before the run (widen every band by the observed
+error factor) was not triggered. It is labelled a consistency check because the published
+figures were known when the tolerance was chosen; it is not a blind test and does not validate
+extrapolation. A test also runs the failure branch on a synthetic anchor to show the
+consequence is applied, never silenced.
+
+### RSA-768 x RSA-240 drift (reported as measured)
+
+The RSA-768 anchor (2000 core-years on a 2.2 GHz Opteron [rsa-768-opteron-years]) predicts
+4500 core-years for RSA-240 with the model. The reported figure is 1000 core-years on a Xeon Gold
+6130 [rsa-240-total-core-years]. Reported over predicted: 0.22 (predicted over reported: 4.50).
+This ratio mixes software progress and per-core hardware (Opteron versus Xeon cores) and the two
+cannot be separated with the published figures. It is not used to correct the model.
+
+### RSA-270 (searched only after the freeze)
+
+Pre-registered bands, in H100 GPU-year equivalents: total 10 to 90, sieving only 7 to 61. The
+model's own band at 895 bits is 29.2 to 34 GPU-years. The comparison measures variance between
+teams and hardware at constant size (895 versus 896 bits); it is NOT a validation of the scaling
+law.
+
+Outcome: **untested**. On 2026-11-27 no compute cost for RSA-270 was found in any readable
+source: the Wikipedia section states size, date and attribution only [rsa-270-no-cost-found].
+The primary announcement, a forum post cited by Wikipedia, answered HTTP 403 and was not read
+[rsa-270-mersenneforum-primary]. It may contain a cost. Whether a cost was public before the
+pre-registration hash was fixed cannot be evaluated without that post, so the "not blind" clause
+stays open. When the post is read, setting `RSA270_OBSERVED_GPU_YEARS` in
+`src/twoprimes/scale.py` changes the label with no other code change; a figure in another GPU
+model is "not comparable" unless a public same-software benchmark exists. RSA-260 itself ran on
+B200, GB200 and GB300 GPUs, not H100 [rsa-260-cognition-gpu-models], so GPU-years are not
+converted across models anywhere in this repository.
+
+### Projections (bands)
+
+GPU class, two anchors kept apart by GPU model: RSA-260 (13.5 GPU-years on B200, GB200 and
+GB300) and RSA-896 (30 GPU-years on H100). A B200-class GPU-year is not assumed equal to an H100
+GPU-year: no readable primary or vendor source gives a same-software throughput ratio between
+them (the RSA-260 post reports per-model workunit times but no H100 figure), so none is invented
+and `GPU_CONVERSIONS` in `src/twoprimes/scale.py` is empty. Each model is projected from its own
+anchor and the band spans both projections; a test fails if anchors of different models are
+pooled without a conversion factor. If a sourced ratio appears, the choice can be revisited with
+a dated amendment. Dollars apply H100 market prices of US$2.69 to US$4.39 per GPU-hour
+[h100-runpod-secure-4-39, rsa-260-cognition-usd] to GPU-years of unconverted models and are
+indicative only.
+
+Energy is the band over two methods: the RSA-896 run scaled by the model at the 700 W H100 board
+power [h100-sxm-tdp-700w], and the RSA-768 estimate of 500,000 kWh
+[rsa-768-energy-half-million-kwh] scaled by the model. Both are lower bounds that exclude the
+memory and linear-algebra constraint (which dominates at large sizes), cooling and host
+machines. The run is not known to be physically realisable at 2048 bits. Every energy figure,
+including years of world electricity (28,200 TWh in 2025 [iea-electricity-2025]), carries this
+label in its unit field in `output/parts/scale.json`.
+
+| Bits | GPU-years | US dollars | Energy (kWh) | Years of world electricity (excludes the memory and linear-algebra constraint) | Status |
+|---|---|---|---|---|---|
+| 895 | 29.2 to 34 | 6.88e+05 to 1.31e+06 | 1.79e+05 to 1.98e+07 | 6.35e-09 to 7.02e-07 | next to the anchors |
+| 1024 | 900 to 1.05e+03 | 2.12e+07 to 4.04e+07 | 5.52e+06 to 6.11e+08 | 1.96e-07 to 2.17e-05 | extrapolation, not validated |
+| 2048 | 1.05e+12 to 1.22e+12 | 2.47e+16 to 4.7e+16 | 6.43e+15 to 7.11e+17 | 228 to 2.52e+04 | extrapolation, not validated |
+
+Limits of these bands. They span only the spread between the two per-model projections, so the
+GPU band is narrow (about 1.2 times) and is a lower bound on the uncertainty: the throughput gap
+between GPU models is unknown and both anchors come from related GNFS software lines. The energy band is wide (up to about 100 times)
+because the two methods disagree by that much. No CPU band is published: with RSA-240 and RSA-250
+excluded from calibration the CPU class keeps a single anchor (RSA-768) and a band would collapse
+to one number. For reference, published extrapolations (about 1,050 GPU-years and US$30 million
+for RSA-1024 [rsa-1024-cognition-78x, rsa-1024-cognition-usd]; two million 2 GHz core-years
+[rsa-1024-lenstra-2013]) are inputs to compare with, not outputs of this model.
+
+Figure: `output/figures/fig-cost-bands.png` (and `.svg`).
+
+## Elliptic-curve and ETH crossover
+
+Question per result: does it state an explicit constant or threshold? Without one, no crossover
+with a deployed size can be claimed. The hidden constant `c` is never an axis of any figure.
+
+| Result | Explicit constant or threshold? | What is stated |
+|---|---|---|
+| Google, unconditional factoring [cogentic-factoring-105] | yes | `L_N[1/3, 105]`; at 2048 bits the work exponent is about e^4424 against about e^81 for GNFS (2^6382 against 2^117) |
+| Kaarelson, Semaev index calculus [kaarelson-crossover-v2] | yes | bites only for log2 log2 p at least 6.292e7 (v2; 5e11 in v1), that is b above 2^62920000; unverified (Lean proof with a deliberate sorry) |
+| Bochum / MPI-SP [menezes-bochum-bitlength] | labelled | threshold stated by a third party (comment by Menezes): b about 2^(2^17); the paper's own phrase is ambiguous and says nothing about P-256 or Ed25519 |
+| Zhejiang [zhejiang-no-explicit-constant] | no | time `2^(O(b / sqrt(log log b)))`, no constant, no crossover in bits; conditional on the unrefereed OpenAI claim |
+| OpenAI, ETH [openai-eth-abstract] | no | `2^(n / (log n)^(1/2 + o(1)))` for counting k-SAT; a third-party analysis finds a gain only for n about 10^32 with C = 2 [dias-lima-n-1e32] |
+
+### Inverted threshold per row
+
+A claim `2^(c x shape(b))` beats the generic `2^(b/2)` (for b = 256 that is 2^128) if and only
+if `c < (b/2) / shape(b)`. Lower-order terms set to zero. Only forms that state an exponent shape
+without a constant can be inverted.
+
+| Row | Form | b | log base | Generic reference | c must be below |
+|---|---|---|---|---|---|
+| Zhejiang | b / sqrt(log log b) | 256 | log2 | 2^128 | 0.866 |
+| Zhejiang | b / sqrt(log log b) | 256 | ln | 2^128 | 0.654 |
+| Bochum | b / (log b)^(1/4) | 256 | log2 | 2^128 | 0.841 |
+| Bochum | b / (log b)^(1/4) | 256 | ln | 2^128 | 0.767 |
+
+Thresholds for 384 and 521 bits are in `output/results.json` under `crossover`. They are all
+below 0.9: a constant of order one or larger gives no win at these sizes, and the sources give no
+constant at all, so no win can be claimed.
+
+### Deployed sizes
+
+For every row and each deployed size (256, 384, 521 bits) the results file carries
+`claimed_win: false`, the reason and the warning "asymptotic only: no effect at deployed sizes".
+A test fails any record at 521 bits or fewer that claims a win without a warning, in the code and
+in `output/results.json`.
+
+Figure: `output/figures/fig-crossover.png` (and `.svg`).
+
+## Quantum factoring
+
+Dates are as of 2026-11-27.
+
+### Shor, simulated classically
+
+A classical state-vector simulation (not a quantum computer) of the order-finding step finds
+the period for the only two numbers it supports:
+
+| N | base a | counting qubits | true period | period read from the distribution | factors | chance one measurement gives the period |
+|---|---|---|---|---|---|---|
+| 15 | 7 | 8 | 4 | 4 | 3 x 5 | 0.5 |
+| 15 | 11 | 8 | 2 | 2 | 3 x 5 | 0.5 |
+| 21 | 2 | 10 | 6 | 6 | 3 x 7 | 0.322273 |
+| 21 | 4 | 10 | 3 | 3 | none (odd period) | 0.65523 |
+| 21 | 20 | 10 | 2 | 2 | none (a^1 = -1 mod 21) | 0.5 |
+
+Runs that find the period and still yield no factor are kept in the table on purpose: Shor's
+algorithm is randomized and some bases fail.
+
+### The quantum gap
+
+The quantum table (15 rows, each citing the source lock) separates two regimes in the
+`qubit_regime` column: `physical` and `below threshold`. The only row below threshold is
+Google's Willow (105 qubits). The best published estimate for RSA-2048 needs 897,864 physical
+noisy qubits (Gidney 2025, 4.96 days, assuming 0.1% gate error); the largest demonstrated
+physical array is 1,180 qubits (neutral atoms, 2023). The distance is therefore a band, not a
+number: 761x the largest physical array and 8,551x the below-threshold chip, counts only,
+fidelity not included. The demonstrations are tiny (15 and 21; the runs for 21 use compiled
+circuits), and a compiled circuit is not evidence of scaling (Smolin, Smith and Vargo 2013).
+
+## The attack lab
+
+
+Seven attacks recover the synthetic key built for each, in milliseconds, on keys of 63 to 128
+bits generated with a fixed seed: trial division (a 20-bit prime), Pollard rho (two 32-bit
+primes), Pollard p-1 (p - 1 smooth below 72), Fermat (two primes less than 2^20 apart), shared
+prime across keys (pairwise gcd), Wiener (a 28-bit private exponent) and the unpadded
+small-exponent message (e = 3). Each also fails where it should: trial division with a small
+bound on two 32-bit primes, Fermat on far primes, Wiener on e = 65537. The lab refuses any
+modulus above 256 bits and any non-integer input, so it cannot be pointed at a real key
+(ADR-0005). Timings are in `benchmarks/lab_scaling.py`, outside the seal.
+
+## The claims register
+
+
+23 claims from 2021 to 2026, each with a verdict from the five-value taxonomy:
+
+| verdict | rows |
+|---|---|
+| verified | 3 |
+| real, not factoring | 1 |
+| credible, unverified | 6 |
+| asymptotic only | 6 |
+| rumor | 7 |
+
+The three verified rows are the factorizations of RSA-260, RSA-270 and RSA-896: both primes
+are posted and multiply back to N (checked against `data/challenges.json`). The one real
+non-factoring attack is the raw-oracle signature forgery (Shea et al.). The five rumors of
+November 2026 and the two older ones (Schnorr 2021, the D-Wave "military-grade" headline of 2024) have
+no artifact; in the rumor rows the verdict qualifies the claim, and the people who relayed
+them are listed separately under `reported_by`.
+
+### Verifying a claim costs less than producing it
+
+Every row also says how it could be checked and what checking and producing cost, as sourced
+text or as an explicit reason why no figure exists (never a bare number):
+
+| verification | rows | what checks it |
+|---|---|---|
+| two-primes | 8 | multiply the posted primes back to N and test both for primality |
+| non-trivial | 15 | referees, a reproduction, or a machine that does not exist; `verification_note` says which |
+
+For the three verified factorizations the asymmetry is the whole story: checking takes one
+multiplication and two probable-prime tests, well under a second on a laptop, while producing
+RSA-896 took about 30 GPU-years as declared by its authors [rsa-896-weis-gpu-years]. For the
+rumors, producing has no cost to state because nothing was produced. Claims the taxonomy cannot
+describe on its own (Schnorr's paper was withdrawn on 2021-06-05; the D-Wave headline describes a
+different cipher from the paper) keep their verdict and carry the detail in `outcome`, as
+ADR-0005 requires.

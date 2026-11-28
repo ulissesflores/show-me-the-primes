@@ -1,0 +1,331 @@
+{
+  "deployed_sizes_bits": [
+    256,
+    384,
+    521
+  ],
+  "figure_rule": "the hidden constant c is never an axis; thresholds appear in tables only",
+  "generic_reference": "2^128 at b = 256 (Pollard rho, 2^(b/2))",
+  "qualifier": "lower-order terms set to zero",
+  "rows": [
+    {
+      "conditional_on": null,
+      "constant": 105.0,
+      "deployed_checks": [
+        {
+          "b_bits": 256,
+          "claimed_win": false,
+          "explicit": "yes",
+          "row": "google-cogentic",
+          "status": "constant 105 is above the GNFS constant: no win at any size",
+          "warning": "asymptotic only: no effect at deployed sizes (at most 521 bits); the form is not a statement about P-256, P-384, P-521, secp256k1 or Ed25519"
+        },
+        {
+          "b_bits": 384,
+          "claimed_win": false,
+          "explicit": "yes",
+          "row": "google-cogentic",
+          "status": "constant 105 is above the GNFS constant: no win at any size",
+          "warning": "asymptotic only: no effect at deployed sizes (at most 521 bits); the form is not a statement about P-256, P-384, P-521, secp256k1 or Ed25519"
+        },
+        {
+          "b_bits": 521,
+          "claimed_win": false,
+          "explicit": "yes",
+          "row": "google-cogentic",
+          "status": "constant 105 is above the GNFS constant: no win at any size",
+          "warning": "asymptotic only: no effect at deployed sizes (at most 521 bits); the form is not a statement about P-256, P-384, P-521, secp256k1 or Ed25519"
+        }
+      ],
+      "explicit": "yes",
+      "form": "L_N[1/3, 105], Las Vegas, unconditional",
+      "gnfs_constant": 1.923,
+      "id": "google-cogentic",
+      "problem": "factoring",
+      "reading": "constant is explicit and about 55 times the GNFS constant; at 2048 bits the work exponent is about e^4424 against about e^81: impractical",
+      "result": "Google, unconditional integer factorization",
+      "source_ids": [
+        "cogentic-factoring-105"
+      ],
+      "work_at_2048_bits": {
+        "gnfs_bits": 116.884,
+        "gnfs_ln": 81.0177,
+        "google_bits": 6382.11,
+        "google_ln": 4423.74
+      }
+    },
+    {
+      "conditional_on": null,
+      "deployed_checks": [
+        {
+          "b_bits": 256,
+          "claimed_win": false,
+          "explicit": "yes",
+          "row": "kaarelson",
+          "status": "threshold not met: log2(b) = 8.00 < 6.292e+07",
+          "warning": "asymptotic only: no effect at deployed sizes (at most 521 bits); the form is not a statement about P-256, P-384, P-521, secp256k1 or Ed25519"
+        },
+        {
+          "b_bits": 384,
+          "claimed_win": false,
+          "explicit": "yes",
+          "row": "kaarelson",
+          "status": "threshold not met: log2(b) = 8.58 < 6.292e+07",
+          "warning": "asymptotic only: no effect at deployed sizes (at most 521 bits); the form is not a statement about P-256, P-384, P-521, secp256k1 or Ed25519"
+        },
+        {
+          "b_bits": 521,
+          "claimed_win": false,
+          "explicit": "yes",
+          "row": "kaarelson",
+          "status": "threshold not met: log2(b) = 9.03 < 6.292e+07",
+          "warning": "asymptotic only: no effect at deployed sizes (at most 521 bits); the form is not a statement about P-256, P-384, P-521, secp256k1 or Ed25519"
+        }
+      ],
+      "explicit": "yes",
+      "form": "p^(2/m + o(1)); stated crossover on log2 log2 p",
+      "id": "kaarelson",
+      "problem": "elliptic-curve discrete logarithm",
+      "reading": "the claim bites only when log2(b) >= 6.292e7 (v2), i.e. b above 2^62920000; the author labels the work unverified (Lean proof with a deliberate sorry)",
+      "result": "Kaarelson, Semaev index calculus on elliptic curves",
+      "source_ids": [
+        "kaarelson-crossover-v2",
+        "kaarelson-crossover-v1",
+        "kaarelson-lean-sorry",
+        "isogeny-pr4672-unverified"
+      ],
+      "threshold_log10_b_required": {
+        "v1": 150515000000.0,
+        "v2": 18940800.0
+      },
+      "threshold_log2_log2_p": {
+        "v1": 500000000000.0,
+        "v2": 62920000.0
+      }
+    },
+    {
+      "conditional_on": "OpenAI exponential-time-hypothesis claim (unrefereed)",
+      "deployed_checks": [
+        {
+          "b_bits": 256,
+          "claimed_win": false,
+          "explicit": "labelled",
+          "row": "bochum-via-menezes",
+          "status": "threshold not met: log2(b) = 8.00 < 1.311e+05",
+          "warning": "asymptotic only: no effect at deployed sizes (at most 521 bits); the form is not a statement about P-256, P-384, P-521, secp256k1 or Ed25519"
+        },
+        {
+          "b_bits": 384,
+          "claimed_win": false,
+          "explicit": "labelled",
+          "row": "bochum-via-menezes",
+          "status": "threshold not met: log2(b) = 8.58 < 1.311e+05",
+          "warning": "asymptotic only: no effect at deployed sizes (at most 521 bits); the form is not a statement about P-256, P-384, P-521, secp256k1 or Ed25519"
+        },
+        {
+          "b_bits": 521,
+          "claimed_win": false,
+          "explicit": "labelled",
+          "row": "bochum-via-menezes",
+          "status": "threshold not met: log2(b) = 9.03 < 1.311e+05",
+          "warning": "asymptotic only: no effect at deployed sizes (at most 521 bits); the form is not a statement about P-256, P-384, P-521, secp256k1 or Ed25519"
+        }
+      ],
+      "explicit": "labelled",
+      "form": "2^(c b / (log b)^(1/4))",
+      "id": "bochum-via-menezes",
+      "label": "threshold stated by a third party (comment by Menezes), not by the authors",
+      "problem": "elliptic-curve discrete logarithm",
+      "reading": "reading of the Menezes comment: bitlength b about 2^(2^17); the paper's own phrase ('networks of size at least 2^(2^17)') is ambiguous; the authors write that it says nothing about P-256 or Ed25519",
+      "result": "Bochum / MPI-SP, subexponential elliptic-curve discrete logarithm",
+      "source_ids": [
+        "bochum-complexity",
+        "bochum-limitation-threshold",
+        "menezes-bochum-bitlength",
+        "bochum-no-concrete-impact"
+      ],
+      "threshold_log10_b_required": 39456.6,
+      "threshold_log2_b": 131072.0,
+      "thresholds": [
+        {
+          "b_bits": 256,
+          "c_below": 0.840896,
+          "form": "b / (log b)^(1/4)",
+          "generic_reference": "2^128 (2^(b/2))",
+          "log_base": "log2",
+          "qualifier": "lower-order terms set to zero"
+        },
+        {
+          "b_bits": 256,
+          "c_below": 0.767271,
+          "form": "b / (log b)^(1/4)",
+          "generic_reference": "2^128 (2^(b/2))",
+          "log_base": "ln",
+          "qualifier": "lower-order terms set to zero"
+        },
+        {
+          "b_bits": 384,
+          "c_below": 0.855864,
+          "form": "b / (log b)^(1/4)",
+          "generic_reference": "2^192 (2^(b/2))",
+          "log_base": "log2",
+          "qualifier": "lower-order terms set to zero"
+        },
+        {
+          "b_bits": 384,
+          "c_below": 0.780928,
+          "form": "b / (log b)^(1/4)",
+          "generic_reference": "2^192 (2^(b/2))",
+          "log_base": "ln",
+          "qualifier": "lower-order terms set to zero"
+        },
+        {
+          "b_bits": 521,
+          "c_below": 0.86663,
+          "form": "b / (log b)^(1/4)",
+          "generic_reference": "2^260 (2^(b/2))",
+          "log_base": "log2",
+          "qualifier": "lower-order terms set to zero"
+        },
+        {
+          "b_bits": 521,
+          "c_below": 0.790751,
+          "form": "b / (log b)^(1/4)",
+          "generic_reference": "2^260 (2^(b/2))",
+          "log_base": "ln",
+          "qualifier": "lower-order terms set to zero"
+        }
+      ]
+    },
+    {
+      "conditional_on": "OpenAI exponential-time-hypothesis claim (unrefereed)",
+      "deployed_checks": [
+        {
+          "b_bits": 256,
+          "claimed_win": false,
+          "explicit": "no",
+          "row": "zhejiang",
+          "status": "no win can be claimed: no explicit constant",
+          "warning": "asymptotic only: no effect at deployed sizes (at most 521 bits); the form is not a statement about P-256, P-384, P-521, secp256k1 or Ed25519"
+        },
+        {
+          "b_bits": 384,
+          "claimed_win": false,
+          "explicit": "no",
+          "row": "zhejiang",
+          "status": "no win can be claimed: no explicit constant",
+          "warning": "asymptotic only: no effect at deployed sizes (at most 521 bits); the form is not a statement about P-256, P-384, P-521, secp256k1 or Ed25519"
+        },
+        {
+          "b_bits": 521,
+          "claimed_win": false,
+          "explicit": "no",
+          "row": "zhejiang",
+          "status": "no win can be claimed: no explicit constant",
+          "warning": "asymptotic only: no effect at deployed sizes (at most 521 bits); the form is not a statement about P-256, P-384, P-521, secp256k1 or Ed25519"
+        }
+      ],
+      "explicit": "no",
+      "form": "2^(c b / sqrt(log log b)) time; space 2^(c' b / (log b)^(1/4))",
+      "id": "zhejiang",
+      "problem": "elliptic-curve discrete logarithm",
+      "reading": "no constant and no crossover in bits; the table gives the inverted threshold any future constant would have to meet, not a result of the paper",
+      "result": "Zhejiang, deterministic subexponential elliptic-curve discrete logarithm",
+      "source_ids": [
+        "zhejiang-no-explicit-constant",
+        "zhejiang-abstract",
+        "zhejiang-conditional-openai"
+      ],
+      "thresholds": [
+        {
+          "b_bits": 256,
+          "c_below": 0.866025,
+          "form": "b / sqrt(log log b)",
+          "generic_reference": "2^128 (2^(b/2))",
+          "log_base": "log2",
+          "qualifier": "lower-order terms set to zero"
+        },
+        {
+          "b_bits": 256,
+          "c_below": 0.654394,
+          "form": "b / sqrt(log log b)",
+          "generic_reference": "2^128 (2^(b/2))",
+          "log_base": "ln",
+          "qualifier": "lower-order terms set to zero"
+        },
+        {
+          "b_bits": 384,
+          "c_below": 0.880598,
+          "form": "b / sqrt(log log b)",
+          "generic_reference": "2^192 (2^(b/2))",
+          "log_base": "log2",
+          "qualifier": "lower-order terms set to zero"
+        },
+        {
+          "b_bits": 384,
+          "c_below": 0.667739,
+          "form": "b / sqrt(log log b)",
+          "generic_reference": "2^192 (2^(b/2))",
+          "log_base": "ln",
+          "qualifier": "lower-order terms set to zero"
+        },
+        {
+          "b_bits": 521,
+          "c_below": 0.890779,
+          "form": "b / sqrt(log log b)",
+          "generic_reference": "2^260 (2^(b/2))",
+          "log_base": "log2",
+          "qualifier": "lower-order terms set to zero"
+        },
+        {
+          "b_bits": 521,
+          "c_below": 0.677034,
+          "form": "b / sqrt(log log b)",
+          "generic_reference": "2^260 (2^(b/2))",
+          "log_base": "ln",
+          "qualifier": "lower-order terms set to zero"
+        }
+      ]
+    },
+    {
+      "conditional_on": null,
+      "deployed_checks": [
+        {
+          "b_bits": 256,
+          "claimed_win": false,
+          "explicit": "no",
+          "row": "openai-eth",
+          "status": "no win can be claimed: no explicit constant",
+          "warning": "asymptotic only: no effect at deployed sizes (at most 521 bits); the form is not a statement about P-256, P-384, P-521, secp256k1 or Ed25519"
+        },
+        {
+          "b_bits": 384,
+          "claimed_win": false,
+          "explicit": "no",
+          "row": "openai-eth",
+          "status": "no win can be claimed: no explicit constant",
+          "warning": "asymptotic only: no effect at deployed sizes (at most 521 bits); the form is not a statement about P-256, P-384, P-521, secp256k1 or Ed25519"
+        },
+        {
+          "b_bits": 521,
+          "claimed_win": false,
+          "explicit": "no",
+          "row": "openai-eth",
+          "status": "no win can be claimed: no explicit constant",
+          "warning": "asymptotic only: no effect at deployed sizes (at most 521 bits); the form is not a statement about P-256, P-384, P-521, secp256k1 or Ed25519"
+        }
+      ],
+      "explicit": "no",
+      "form": "(n+m)^(O_k(1)) 2^(n / (log n)^(1/2 + o(1)))",
+      "id": "openai-eth",
+      "problem": "counting k-SAT (no elliptic-curve claim of its own)",
+      "reading": "no explicit constant; a third-party analysis (Dias and Lima) finds a gain only for n about 10^32 with C = 2, for the SAT problem, not for any curve",
+      "result": "OpenAI, claimed refutation of the exponential time hypothesis",
+      "source_ids": [
+        "openai-eth-abstract",
+        "dias-lima-n-1e32",
+        "szeider-thresholds"
+      ]
+    }
+  ]
+}

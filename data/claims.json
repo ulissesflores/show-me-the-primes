@@ -1,0 +1,777 @@
+{
+  "note": "Register of public claims against RSA and ECC, 2021-2026, with a verdict from a fixed five-value taxonomy. claimed_by is the author of the claim (or 'unattributed'); reported_by lists who relayed it. The verdict qualifies the claim, never the reporter. two_primes_posted is a boolean only for factoring claims: true when both primes of a named challenge number are posted and multiply back to it, false otherwise; it is null for every other kind of claim. Sources are ids of sources.lock.json. verification is 'two-primes' (checkable by multiplying posted primes) for factoring claims and 'non-trivial' for every other kind, with verification_note saying what would verify it. verify_cost and produce_cost are sourced descriptions or ranges, never a bare number; each is {text, reason, source_ids} with exactly one of text or reason set.",
+  "license": "CC-BY-4.0",
+  "as_of": "2026-11-27",
+  "verdicts": [
+    "verified",
+    "real, not factoring",
+    "credible, unverified",
+    "asymptotic only",
+    "rumor"
+  ],
+  "claims": [
+    {
+      "id": "schnorr-2021-svp-factoring",
+      "date": "2021-03-02",
+      "claim": "Lattice reduction factors 400-bit and 800-bit integers faster than the number field sieve: 'This destroys the RSA cryptosystem.'",
+      "claim_type": "factoring",
+      "claimed_by": "Claus Schnorr",
+      "reported_by": [
+        "Bruce Schneier"
+      ],
+      "verdict": "rumor",
+      "verdict_basis": "No artifact: no RSA challenge number or any other factorization was posted, only operation counts.",
+      "outcome": "Withdrawn on the ePrint server on 2021-06-05; the reporter's verdict at the time was 'No, RSA Is Not Broken'.",
+      "two_primes_posted": false,
+      "challenge": null,
+      "primary_source": "schnorr-2021-destroys-rsa",
+      "source_ids": [
+        "schnorr-2021-destroys-rsa",
+        "schnorr-2021-withdrawn",
+        "schneier-2021-not-broken"
+      ],
+      "verification": "two-primes",
+      "verification_note": null,
+      "verify_cost": {
+        "text": "One multiplication p * q plus probable-prime tests on both factors: well under a second on a laptop.",
+        "reason": null,
+        "source_ids": []
+      },
+      "produce_cost": {
+        "text": null,
+        "reason": "No factorization was produced, so there is nothing to cost.",
+        "source_ids": []
+      }
+    },
+    {
+      "id": "yan-2022-372-qubits",
+      "date": "2022-12-23",
+      "claim": "372 physical qubits and a circuit depth of thousands would be enough to challenge RSA-2048.",
+      "claim_type": "quantum",
+      "claimed_by": "Yan et al.",
+      "reported_by": [
+        "Scott Aaronson"
+      ],
+      "verdict": "asymptotic only",
+      "verdict_basis": "Extrapolation with no demonstration at deployed size; an expert reviewer called the paper one of the most actively misleading in 25 years.",
+      "outcome": null,
+      "two_primes_posted": null,
+      "challenge": null,
+      "primary_source": "yan-2022-372-qubits",
+      "source_ids": [
+        "yan-2022-372-qubits",
+        "aaronson-2023-yan-no-just-no"
+      ],
+      "verification": "non-trivial",
+      "verification_note": "A machine with that many qubits factoring a challenge number of cryptographic size, or an independent re-derivation of the estimate.",
+      "verify_cost": {
+        "text": null,
+        "reason": "No cost published; verification depends on referees or on a machine that does not exist, and no source states a figure.",
+        "source_ids": []
+      },
+      "produce_cost": {
+        "text": null,
+        "reason": "No production cost is stated in the cited sources.",
+        "source_ids": []
+      }
+    },
+    {
+      "id": "yan-2022-48-bits",
+      "date": "2022-12-23",
+      "claim": "A superconducting processor with 10 qubits factored integers up to 48 bits (Schnorr lattice method with QAOA).",
+      "claim_type": "factoring",
+      "claimed_by": "Yan et al.",
+      "reported_by": [
+        "Scott Aaronson"
+      ],
+      "verdict": "credible, unverified",
+      "verdict_basis": "Paper with an experimental demonstration; no independent replication found; 48 bits is trivial classically.",
+      "outcome": null,
+      "two_primes_posted": false,
+      "challenge": null,
+      "primary_source": "yan-2022-48-bits",
+      "source_ids": [
+        "yan-2022-48-bits",
+        "aaronson-2023-yan-no-just-no"
+      ],
+      "verification": "two-primes",
+      "verification_note": null,
+      "verify_cost": {
+        "text": "One multiplication p * q plus probable-prime tests on both factors: well under a second on a laptop.",
+        "reason": null,
+        "source_ids": []
+      },
+      "produce_cost": {
+        "text": null,
+        "reason": "No compute cost is stated in the cited sources.",
+        "source_ids": []
+      }
+    },
+    {
+      "id": "dwave-2024-22-bits",
+      "date": "2024-05",
+      "claim": "A D-Wave annealer factored the 22-bit RSA integer 2269753.",
+      "claim_type": "factoring",
+      "claimed_by": "Wang Chao et al.",
+      "reported_by": [
+        "CSO Online"
+      ],
+      "verdict": "credible, unverified",
+      "verdict_basis": "Paper in the journal CJC (2024); trivially small and checkable by multiplication, but the machine run is not independently verified.",
+      "outcome": null,
+      "two_primes_posted": false,
+      "challenge": null,
+      "primary_source": "cjc-dwave-22bit",
+      "source_ids": [
+        "cjc-dwave-22bit",
+        "csoonline-dwave-22bit"
+      ],
+      "verification": "two-primes",
+      "verification_note": null,
+      "verify_cost": {
+        "text": "One multiplication p * q plus probable-prime tests on both factors: well under a second on a laptop.",
+        "reason": null,
+        "source_ids": []
+      },
+      "produce_cost": {
+        "text": null,
+        "reason": "No compute cost is stated in the cited sources.",
+        "source_ids": []
+      }
+    },
+    {
+      "id": "dwave-2024-military-grade",
+      "date": "2024-10-14",
+      "claim": "Chinese scientists hacked military-grade encryption with a quantum computer.",
+      "claim_type": "quantum",
+      "claimed_by": "unattributed",
+      "reported_by": [
+        "South China Morning Post",
+        "The Register"
+      ],
+      "verdict": "rumor",
+      "verdict_basis": "No artifact at a deployed size: the underlying paper factors 22 bits.",
+      "outcome": "Secondary reports disagree with the paper: they describe symmetric ciphers (SPN) while the paper is about RSA integer factoring.",
+      "two_primes_posted": null,
+      "challenge": null,
+      "primary_source": null,
+      "source_ids": [
+        "scmp-dwave-spn-article",
+        "theregister-dwave-spn",
+        "cjc-dwave-classification"
+      ],
+      "verification": "non-trivial",
+      "verification_note": "A factorization of a challenge number of cryptographic size, with both primes posted.",
+      "verify_cost": {
+        "text": null,
+        "reason": "No cost published; verification depends on referees or on a machine that does not exist, and no source states a figure.",
+        "source_ids": []
+      },
+      "produce_cost": {
+        "text": null,
+        "reason": "No production cost is stated in the cited sources.",
+        "source_ids": []
+      }
+    },
+    {
+      "id": "gidney-2025-rsa-2048",
+      "date": "2025-05-21",
+      "claim": "RSA-2048 could be factored in under a week with under a million noisy qubits.",
+      "claim_type": "quantum",
+      "claimed_by": "Craig Gidney (Google Quantum AI)",
+      "reported_by": [],
+      "verdict": "credible, unverified",
+      "verdict_basis": "A resource estimate under stated assumptions (0.1% gate error, 1 microsecond cycle); no machine exists to test it.",
+      "outcome": null,
+      "two_primes_posted": null,
+      "challenge": null,
+      "primary_source": "gidney-2025-qubits-week",
+      "source_ids": [
+        "gidney-2025-qubits-week",
+        "gidney-2025-assumptions",
+        "gidney-2025-physical-897864"
+      ],
+      "verification": "non-trivial",
+      "verification_note": "A machine with that many qubits at the stated error rate running the circuit, or an independent re-derivation of the resource count.",
+      "verify_cost": {
+        "text": null,
+        "reason": "No cost published; verification depends on referees or on a machine that does not exist, and no source states a figure.",
+        "source_ids": []
+      },
+      "produce_cost": {
+        "text": null,
+        "reason": "No production cost is stated in the cited sources.",
+        "source_ids": []
+      }
+    },
+    {
+      "id": "shea-2026-raw-oracle-forgery",
+      "date": "2026-09",
+      "claim": "With temporary access to a raw RSA signing oracle, a 1024-bit signature can be forged in 1380 core-years.",
+      "claim_type": "forgery",
+      "claimed_by": "Shea, Haller, Suhl, Heninger and Thome",
+      "reported_by": [],
+      "verdict": "real, not factoring",
+      "verdict_basis": "A real attack with a paper and measured cost; it needs a raw oracle (a hardware module without padding), it does not factor the modulus and does not touch 2048-bit keys.",
+      "outcome": null,
+      "two_primes_posted": null,
+      "challenge": null,
+      "primary_source": "shea-core-years",
+      "source_ids": [
+        "shea-core-years",
+        "shea-raw-oracle"
+      ],
+      "verification": "non-trivial",
+      "verification_note": "Replication of the attack against a raw-oracle instance with the query trace; a forged signature verifies under the public key, but that alone does not show the forger lacked the key.",
+      "verify_cost": {
+        "text": "One public-key exponentiation checks a forged signature; checking the attack itself means replaying it.",
+        "reason": null,
+        "source_ids": [
+          "shea-raw-oracle"
+        ]
+      },
+      "produce_cost": {
+        "text": "1380 CPU core-years and 2^32 oracle queries for the precomputation, then 180 core-years per forgery.",
+        "reason": null,
+        "source_ids": [
+          "shea-core-years",
+          "shea-forge-180"
+        ]
+      }
+    },
+    {
+      "id": "rsa-260-2026",
+      "date": "2026-09-03",
+      "claim": "RSA-260 (862 bits) was factored.",
+      "claim_type": "factoring",
+      "claimed_by": "Eric Lu (Cognition)",
+      "reported_by": [
+        "Wikipedia"
+      ],
+      "verdict": "verified",
+      "verdict_basis": "The two primes are posted and p * q equals RSA-260 (checked by test).",
+      "outcome": null,
+      "two_primes_posted": true,
+      "challenge": "RSA-260",
+      "primary_source": "rsa-260-cognition-gpu-days",
+      "source_ids": [
+        "rsa-260-factored-date",
+        "rsa-260-cognition-gpu-days"
+      ],
+      "verification": "two-primes",
+      "verification_note": null,
+      "verify_cost": {
+        "text": "One multiplication p * q plus probable-prime tests on both factors: well under a second on a laptop.",
+        "reason": null,
+        "source_ids": []
+      },
+      "produce_cost": {
+        "text": "About 4,900 GPU-days (13.5 GPU-years), roughly USD 400k at market prices.",
+        "reason": null,
+        "source_ids": [
+          "rsa-260-cognition-gpu-days",
+          "rsa-260-cognition-usd"
+        ]
+      }
+    },
+    {
+      "id": "rsa-896-2026",
+      "date": "2026-09-19",
+      "claim": "RSA-896 was factored with Claude orchestrating a GPU port of CADO-NFS.",
+      "claim_type": "factoring",
+      "claimed_by": "Stephen A. Weis",
+      "reported_by": [],
+      "verdict": "verified",
+      "verdict_basis": "Both primes are posted on the author's blog and p * q equals RSA-896 (checked by test); the author states no algorithmic improvement and no effect on RSA-2048.",
+      "outcome": null,
+      "two_primes_posted": true,
+      "challenge": "RSA-896",
+      "primary_source": "rsa-896-weis-factors",
+      "source_ids": [
+        "rsa-896-weis-factors",
+        "rsa-896-weis-no-rsa2048-impact",
+        "rsa-896-weis-gnfs-not-improved"
+      ],
+      "verification": "two-primes",
+      "verification_note": null,
+      "verify_cost": {
+        "text": "One multiplication p * q plus probable-prime tests on both factors: well under a second on a laptop.",
+        "reason": null,
+        "source_ids": []
+      },
+      "produce_cost": {
+        "text": "About 30 GPU-years declared (20.3 GPU-years of sieving) over 10.07 days.",
+        "reason": null,
+        "source_ids": [
+          "rsa-896-weis-gpu-years",
+          "rsa-896-weis-sieving-gpu-hours"
+        ]
+      }
+    },
+    {
+      "id": "openai-2026-eth",
+      "date": "2026-10-26",
+      "claim": "The Exponential Time Hypothesis is false: deterministic exact counting of k-CNF solutions in time 2^(n / (log n)^(1/2+o(1))).",
+      "claim_type": "complexity",
+      "claimed_by": "OpenAI",
+      "reported_by": [],
+      "verdict": "asymptotic only",
+      "verdict_basis": "A theory result with no effect at deployed key sizes: the gain over brute force starts only around n = 10^32; an independent working group has not given a verdict.",
+      "outcome": null,
+      "two_primes_posted": null,
+      "challenge": null,
+      "primary_source": "openai-eth-abstract",
+      "source_ids": [
+        "openai-eth-abstract",
+        "openai-eth-working-group",
+        "dias-lima-n-1e32",
+        "szeider-no-judgement"
+      ],
+      "verification": "non-trivial",
+      "verification_note": "Independent referees or the working group's verdict plus a machine-checked proof; any effect on keys needs an explicit constant.",
+      "verify_cost": {
+        "text": null,
+        "reason": "No cost published; verification depends on referees or on a machine that does not exist, and no source states a figure.",
+        "source_ids": []
+      },
+      "produce_cost": {
+        "text": null,
+        "reason": "No production cost is stated in the cited sources.",
+        "source_ids": []
+      }
+    },
+    {
+      "id": "anthropic-2026-eth",
+      "date": "2026-10-27",
+      "claim": "A deterministic 2^o(n) algorithm for 3-SAT refutes the Exponential Time Hypothesis (Lean-formalized).",
+      "claim_type": "complexity",
+      "claimed_by": "Anthropic",
+      "reported_by": [
+        "Szeider"
+      ],
+      "verdict": "asymptotic only",
+      "verdict_basis": "Unrefereed preprint; theory result with no effect at deployed key sizes.",
+      "outcome": null,
+      "two_primes_posted": null,
+      "challenge": null,
+      "primary_source": "hexagon-eth-anthropic",
+      "source_ids": [
+        "hexagon-eth-anthropic",
+        "szeider-addendum-anthropic"
+      ],
+      "verification": "non-trivial",
+      "verification_note": "A machine-checked proof accepted by independent referees; any effect on keys needs an explicit constant.",
+      "verify_cost": {
+        "text": null,
+        "reason": "No cost published; verification depends on referees or on a machine that does not exist, and no source states a figure.",
+        "source_ids": []
+      },
+      "produce_cost": {
+        "text": "Found by an internal model run, about 14M output tokens, no human input stated.",
+        "reason": null,
+        "source_ids": [
+          "hexagon-eth-anthropic-provenance"
+        ]
+      }
+    },
+    {
+      "id": "aliceandbob-2026-secp256k1",
+      "date": "2026-10-28",
+      "claim": "secp256k1 can be broken with at most 30,000 cat qubits in one hour.",
+      "claim_type": "quantum",
+      "claimed_by": "Alice & Bob",
+      "reported_by": [
+        "Charles Guillemet"
+      ],
+      "verdict": "credible, unverified",
+      "verdict_basis": "A resource estimate that is not peer reviewed and assumes a machine nobody has built, with no bit-flip errors.",
+      "outcome": null,
+      "two_primes_posted": null,
+      "challenge": null,
+      "primary_source": "aliceandbob-secp256k1",
+      "source_ids": [
+        "aliceandbob-secp256k1",
+        "aliceandbob-assumptions",
+        "guillemet-x-aliceandbob-2026-10-30"
+      ],
+      "verification": "non-trivial",
+      "verification_note": "Peer review of the estimate and a cat-qubit machine without bit-flips running the circuit.",
+      "verify_cost": {
+        "text": null,
+        "reason": "No cost published; verification depends on referees or on a machine that does not exist, and no source states a figure.",
+        "source_ids": []
+      },
+      "produce_cost": {
+        "text": null,
+        "reason": "No production cost is stated in the cited sources.",
+        "source_ids": []
+      }
+    },
+    {
+      "id": "bochum-2026-subexp-ecdlp",
+      "date": "2026-10-29",
+      "claim": "Subexponential-time elliptic-curve discrete logarithm, conditional on the OpenAI result.",
+      "claim_type": "discrete logarithm",
+      "claimed_by": "Akshima et al. (Bochum and MPI-SP)",
+      "reported_by": [
+        "Charles Guillemet",
+        "ellipticnews"
+      ],
+      "verdict": "asymptotic only",
+      "verdict_basis": "The authors state the result is purely asymptotic with no improved attack on P-256, P-521 or Ed25519; the stated saving starts only for astronomically large sizes.",
+      "outcome": null,
+      "two_primes_posted": null,
+      "challenge": null,
+      "primary_source": "bochum-no-concrete-impact",
+      "source_ids": [
+        "bochum-no-concrete-impact",
+        "bochum-limitation-threshold",
+        "guillemet-x-ecc-2026-10-30"
+      ],
+      "verification": "non-trivial",
+      "verification_note": "An explicit constant and crossover size, and acceptance of the premise it depends on (the OpenAI result); then a solved discrete log on a challenge curve.",
+      "verify_cost": {
+        "text": null,
+        "reason": "No cost published; verification depends on referees or on a machine that does not exist, and no source states a figure.",
+        "source_ids": []
+      },
+      "produce_cost": {
+        "text": null,
+        "reason": "No production cost is stated in the cited sources.",
+        "source_ids": []
+      }
+    },
+    {
+      "id": "kaarelson-2026-semaev",
+      "date": "2026-10-31",
+      "claim": "Las Vegas elliptic-curve discrete logarithm by Semaev index calculus in expected time p^(2/m+o(1)); a crossover exists at log2 log2 p >= 6.292e7.",
+      "claim_type": "discrete logarithm",
+      "claimed_by": "Kaarelson",
+      "reported_by": [
+        "isogeny-labs"
+      ],
+      "verdict": "credible, unverified",
+      "verdict_basis": "Public repository with an explicit crossover and a Lean statement; no independent verification: the only assessment is labelled unverified; the crossover is astronomically beyond any deployed curve.",
+      "outcome": null,
+      "two_primes_posted": null,
+      "challenge": null,
+      "primary_source": "kaarelson-complexity",
+      "source_ids": [
+        "kaarelson-complexity",
+        "kaarelson-crossover-v2",
+        "isogeny-pr4672-unverified"
+      ],
+      "verification": "non-trivial",
+      "verification_note": "Independent verification of the proof (the Lean statement is not enough) and an implementation that solves a discrete log on a challenge curve.",
+      "verify_cost": {
+        "text": null,
+        "reason": "No cost published; verification depends on referees or on a machine that does not exist, and no source states a figure.",
+        "source_ids": []
+      },
+      "produce_cost": {
+        "text": null,
+        "reason": "No production cost is stated in the cited sources.",
+        "source_ids": []
+      }
+    },
+    {
+      "id": "deepmind-2026-estimates",
+      "date": "2026-11-05",
+      "claim": "Forging 1024-bit signatures is about 1600 times cheaper and each further key about 30 times cheaper.",
+      "claim_type": "forgery",
+      "claimed_by": "Google DeepMind",
+      "reported_by": [
+        "NGlobe News",
+        "edgeX news"
+      ],
+      "verdict": "credible, unverified",
+      "verdict_basis": "The 1600x and 30x figures are labelled estimates by the authors; the measured result is 3.5x fewer core-years; no fan factory was implemented; the authors state no threat to RSA-2048.",
+      "outcome": null,
+      "two_primes_posted": null,
+      "challenge": null,
+      "primary_source": "deepmind-modular-roots-391",
+      "source_ids": [
+        "deepmind-x-post",
+        "deepmind-modular-roots-391",
+        "deepmind-fan-factories-not-implemented",
+        "deepmind-no-threat-2048",
+        "deepmind-estimates-nglobenews"
+      ],
+      "verification": "non-trivial",
+      "verification_note": "Released code and a replication on the same instance for the measured 3.5x; the 1600x and 30x estimates need an implemented fan factory, which does not exist.",
+      "verify_cost": {
+        "text": "A replication costs about as much as production: 391 core-years for the first root.",
+        "reason": null,
+        "source_ids": [
+          "deepmind-modular-roots-391"
+        ]
+      },
+      "produce_cost": {
+        "text": "Measured: 391 core-years against 1,380; the 1600x and 30x figures are estimates, not measurements.",
+        "reason": null,
+        "source_ids": [
+          "deepmind-modular-roots-391",
+          "deepmind-x-post"
+        ]
+      }
+    },
+    {
+      "id": "rsa-270-2026",
+      "date": "2026-11-12",
+      "claim": "RSA-270 (895 bits) was factored.",
+      "claim_type": "factoring",
+      "claimed_by": "Eric Lu (Cognition)",
+      "reported_by": [
+        "Wikipedia"
+      ],
+      "verdict": "verified",
+      "verdict_basis": "Both primes are listed by FactorDB and p * q equals RSA-270 (checked by test); the announcement itself was read only through Wikipedia.",
+      "outcome": "895 bits is smaller than RSA-896: this fills a gap in the table, it is not a size record.",
+      "two_primes_posted": true,
+      "challenge": "RSA-270",
+      "primary_source": "rsa-270-factors-factordb",
+      "source_ids": [
+        "rsa-270-size-date-attribution",
+        "rsa-270-factors-factordb"
+      ],
+      "verification": "two-primes",
+      "verification_note": null,
+      "verify_cost": {
+        "text": "One multiplication p * q plus probable-prime tests on both factors: well under a second on a laptop.",
+        "reason": null,
+        "source_ids": []
+      },
+      "produce_cost": {
+        "text": null,
+        "reason": "Cost deliberately not recorded: it is the subject of a pre-registered blind prediction.",
+        "source_ids": []
+      }
+    },
+    {
+      "id": "rumor-2026-factoring-in-p",
+      "date": "2026-11-24",
+      "claim": "AI labs are sitting on a proof that factoring is in P.",
+      "claim_type": "factoring",
+      "claimed_by": "unattributed",
+      "reported_by": [
+        "Scott Aaronson",
+        "Charles Guillemet"
+      ],
+      "verdict": "rumor",
+      "verdict_basis": "No paper, algorithm or factored number; one reporter asked not to be cited as an authority for it.",
+      "outcome": null,
+      "two_primes_posted": false,
+      "challenge": null,
+      "primary_source": null,
+      "source_ids": [
+        "aaronson-c23-rumors",
+        "aaronson-c23-retraction",
+        "guillemet-x-rumors-2026-11-25"
+      ],
+      "verification": "two-primes",
+      "verification_note": null,
+      "verify_cost": {
+        "text": "One multiplication p * q plus probable-prime tests on both factors: well under a second on a laptop.",
+        "reason": null,
+        "source_ids": []
+      },
+      "produce_cost": {
+        "text": null,
+        "reason": "No factorization was produced, so there is nothing to cost.",
+        "source_ids": []
+      }
+    },
+    {
+      "id": "zhejiang-2026-ecdlp",
+      "date": "2026-11-24",
+      "claim": "Deterministic subexponential discrete logarithm on prime-order curves, conditional on the OpenAI construction.",
+      "claim_type": "discrete logarithm",
+      "claimed_by": "Liu, Zhang and Ren (Zhejiang)",
+      "reported_by": [],
+      "verdict": "asymptotic only",
+      "verdict_basis": "No explicit constant and no numeric crossover are given, so no crossover with deployed curves can be stated; conditional on an unrefereed premise.",
+      "outcome": null,
+      "two_primes_posted": null,
+      "challenge": null,
+      "primary_source": "zhejiang-abstract",
+      "source_ids": [
+        "zhejiang-abstract",
+        "zhejiang-no-explicit-constant",
+        "zhejiang-conditional-openai"
+      ],
+      "verification": "non-trivial",
+      "verification_note": "An explicit constant and crossover size, and acceptance of the premise it depends on (the OpenAI result); then a solved discrete log on a challenge curve.",
+      "verify_cost": {
+        "text": null,
+        "reason": "No cost published; verification depends on referees or on a machine that does not exist, and no source states a figure.",
+        "source_ids": []
+      },
+      "produce_cost": {
+        "text": null,
+        "reason": "No production cost is stated in the cited sources.",
+        "source_ids": []
+      }
+    },
+    {
+      "id": "cogentic-2026-unconditional-factoring",
+      "date": "2026-11-25",
+      "claim": "Unconditional Las Vegas integer factoring in time L_N[1/3, 105].",
+      "claim_type": "factoring",
+      "claimed_by": "Google (Cogentic papers)",
+      "reported_by": [
+        "Charles Guillemet",
+        "Scott Aaronson"
+      ],
+      "verdict": "asymptotic only",
+      "verdict_basis": "An explicit constant of 105 makes the algorithm impractical against the number field sieve at 2048 bits; both reporters call it theory without practical relevance and not factoring in P; no number was factored.",
+      "outcome": null,
+      "two_primes_posted": false,
+      "challenge": null,
+      "primary_source": "cogentic-factoring-105",
+      "source_ids": [
+        "cogentic-factoring-105",
+        "guillemet-x-google-papers-2026-11-25",
+        "aaronson-10379-google-irrelevant"
+      ],
+      "verification": "two-primes",
+      "verification_note": null,
+      "verify_cost": {
+        "text": "One multiplication p * q plus probable-prime tests on both factors: well under a second on a laptop.",
+        "reason": null,
+        "source_ids": []
+      },
+      "produce_cost": {
+        "text": "Time L_N[1/3, 105]: about exp(4400) at 2048 bits, against about exp(81) for the number field sieve.",
+        "reason": null,
+        "source_ids": [
+          "cogentic-factoring-105"
+        ]
+      }
+    },
+    {
+      "id": "rumor-2026-ecc-broken",
+      "date": "2026-11-25",
+      "claim": "Frontier labs have broken elliptic-curve cryptography.",
+      "claim_type": "discrete logarithm",
+      "claimed_by": "unattributed",
+      "reported_by": [
+        "Charles Guillemet"
+      ],
+      "verdict": "rumor",
+      "verdict_basis": "No paper, algorithm or broken key; the reporter doubts it himself.",
+      "outcome": null,
+      "two_primes_posted": null,
+      "challenge": null,
+      "primary_source": null,
+      "source_ids": [
+        "guillemet-x-rumors-2026-11-25"
+      ],
+      "verification": "non-trivial",
+      "verification_note": "A published algorithm plus a solved discrete log on a challenge curve.",
+      "verify_cost": {
+        "text": null,
+        "reason": "No cost published; verification depends on referees or on a machine that does not exist, and no source states a figure.",
+        "source_ids": []
+      },
+      "produce_cost": {
+        "text": null,
+        "reason": "No production cost is stated in the cited sources.",
+        "source_ids": []
+      }
+    },
+    {
+      "id": "rumor-2026-labs-hold-bombshells",
+      "date": "2026-11-25",
+      "claim": "AI labs hold unpublished bombshell results against deployed cryptography.",
+      "claim_type": "cryptanalysis",
+      "claimed_by": "unattributed",
+      "reported_by": [
+        "Scott Aaronson"
+      ],
+      "verdict": "rumor",
+      "verdict_basis": "The reporter cites unnamed reliable sources and has seen no details; he warns the content may be distorted in retelling.",
+      "outcome": null,
+      "two_primes_posted": null,
+      "challenge": null,
+      "primary_source": null,
+      "source_ids": [
+        "aaronson-10379-bombshells",
+        "aaronson-10379-telephone"
+      ],
+      "verification": "non-trivial",
+      "verification_note": "Publication of the details; until then nothing can be checked.",
+      "verify_cost": {
+        "text": null,
+        "reason": "No cost published; verification depends on referees or on a machine that does not exist, and no source states a figure.",
+        "source_ids": []
+      },
+      "produce_cost": {
+        "text": null,
+        "reason": "No production cost is stated in the cited sources.",
+        "source_ids": []
+      }
+    },
+    {
+      "id": "rumor-2026-riemann-proven",
+      "date": "2026-11-25",
+      "claim": "The Riemann hypothesis has been proven.",
+      "claim_type": "complexity",
+      "claimed_by": "unattributed",
+      "reported_by": [
+        "Charles Guillemet"
+      ],
+      "verdict": "rumor",
+      "verdict_basis": "Stated as a premise with no source.",
+      "outcome": null,
+      "two_primes_posted": null,
+      "challenge": null,
+      "primary_source": null,
+      "source_ids": [
+        "guillemet-x-riemann-unsourced"
+      ],
+      "verification": "non-trivial",
+      "verification_note": "A published proof accepted by referees or checked by a proof assistant.",
+      "verify_cost": {
+        "text": null,
+        "reason": "No cost published; verification depends on referees or on a machine that does not exist, and no source states a figure.",
+        "source_ids": []
+      },
+      "produce_cost": {
+        "text": null,
+        "reason": "No production cost is stated in the cited sources.",
+        "source_ids": []
+      }
+    },
+    {
+      "id": "rumor-2026-ring-lwe",
+      "date": "2026-11-25",
+      "claim": "Ring-LWE is not quantum-resistant.",
+      "claim_type": "cryptanalysis",
+      "claimed_by": "unattributed",
+      "reported_by": [
+        "Charles Guillemet"
+      ],
+      "verdict": "rumor",
+      "verdict_basis": "No paper or attack; the reporter doubts it himself.",
+      "outcome": null,
+      "two_primes_posted": null,
+      "challenge": null,
+      "primary_source": null,
+      "source_ids": [
+        "guillemet-x-rumors-2026-11-25"
+      ],
+      "verification": "non-trivial",
+      "verification_note": "A published attack with parameters, checkable by a reproducible implementation.",
+      "verify_cost": {
+        "text": null,
+        "reason": "No cost published; verification depends on referees or on a machine that does not exist, and no source states a figure.",
+        "source_ids": []
+      },
+      "produce_cost": {
+        "text": null,
+        "reason": "No production cost is stated in the cited sources.",
+        "source_ids": []
+      }
+    }
+  ]
+}

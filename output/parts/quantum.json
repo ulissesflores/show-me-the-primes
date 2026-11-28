@@ -1,0 +1,506 @@
+{
+  "as_of": "2026-11-27",
+  "gap": {
+    "existing_below_threshold_qubits": 105,
+    "existing_physical_qubits_max": 1180,
+    "note": "counts only; fidelity is not captured, so the real distance is larger",
+    "ratio_vs_below_threshold": 8551,
+    "ratio_vs_physical": 761,
+    "required_physical_qubits": 897864
+  },
+  "simulation_label": "classical state-vector simulation; not a quantum computer",
+  "simulations": [
+    {
+      "a": 7,
+      "counting_qubits": 8,
+      "factors": [
+        3,
+        5
+      ],
+      "n": 15,
+      "peaks": [
+        [
+          0,
+          0.25
+        ],
+        [
+          64,
+          0.25
+        ],
+        [
+          128,
+          0.25
+        ],
+        [
+          192,
+          0.25
+        ]
+      ],
+      "period_found": 4,
+      "success_probability": 0.5,
+      "true_period": 4,
+      "work_qubits": 4
+    },
+    {
+      "a": 11,
+      "counting_qubits": 8,
+      "factors": [
+        3,
+        5
+      ],
+      "n": 15,
+      "peaks": [
+        [
+          0,
+          0.5
+        ],
+        [
+          128,
+          0.5
+        ]
+      ],
+      "period_found": 2,
+      "success_probability": 0.5,
+      "true_period": 2,
+      "work_qubits": 4
+    },
+    {
+      "a": 2,
+      "counting_qubits": 10,
+      "factors": [
+        3,
+        7
+      ],
+      "n": 21,
+      "peaks": [
+        [
+          0,
+          0.166668
+        ],
+        [
+          512,
+          0.166668
+        ],
+        [
+          171,
+          0.113987
+        ],
+        [
+          341,
+          0.113987
+        ],
+        [
+          683,
+          0.113987
+        ],
+        [
+          853,
+          0.113987
+        ],
+        [
+          170,
+          0.028497
+        ],
+        [
+          342,
+          0.028497
+        ]
+      ],
+      "period_found": 6,
+      "success_probability": 0.322273,
+      "true_period": 6,
+      "work_qubits": 5
+    },
+    {
+      "a": 4,
+      "counting_qubits": 10,
+      "factors": null,
+      "n": 21,
+      "peaks": [
+        [
+          0,
+          0.333334
+        ],
+        [
+          341,
+          0.227973
+        ],
+        [
+          683,
+          0.227973
+        ],
+        [
+          342,
+          0.056994
+        ],
+        [
+          682,
+          0.056994
+        ],
+        [
+          340,
+          0.014249
+        ],
+        [
+          684,
+          0.014249
+        ],
+        [
+          343,
+          0.009119
+        ]
+      ],
+      "period_found": 3,
+      "success_probability": 0.65523,
+      "true_period": 3,
+      "work_qubits": 5
+    },
+    {
+      "a": 20,
+      "counting_qubits": 10,
+      "factors": null,
+      "n": 21,
+      "peaks": [
+        [
+          0,
+          0.5
+        ],
+        [
+          512,
+          0.5
+        ]
+      ],
+      "period_found": 2,
+      "success_probability": 0.5,
+      "true_period": 2,
+      "work_qubits": 5
+    }
+  ],
+  "table": [
+    {
+      "caveat": "Seven spins in one molecule; the authors state that scalability is not implied by the demonstration.",
+      "duration": null,
+      "evidence": [
+        {
+          "id": "vandersypen-2001-nmr-15",
+          "role": "claim",
+          "shows": "seven spin-1/2 nuclei"
+        },
+        {
+          "id": "vandersypen-2001-not-scalable",
+          "role": "caveat",
+          "shows": "scalability not implied"
+        }
+      ],
+      "id": "vandersypen-2001",
+      "kind": "demonstration",
+      "qubit_kind": "nuclear spins (liquid-state NMR)",
+      "qubit_regime": "physical",
+      "qubits": 7,
+      "target": "N=15",
+      "year": 2001
+    },
+    {
+      "caveat": "Compiled circuit: the period structure is built into the circuit, so the run does not scale with the size of N (see Smolin et al.).",
+      "duration": null,
+      "evidence": [
+        {
+          "id": "martin-lopez-2012-21",
+          "role": "claim",
+          "shows": "two-photon compiled algorithm"
+        },
+        {
+          "id": "smolin-2013-period-length",
+          "role": "caveat",
+          "shows": "period length, not number size"
+        }
+      ],
+      "id": "martin-lopez-2012",
+      "kind": "demonstration",
+      "qubit_kind": "photons (two-photon compiled circuit)",
+      "qubit_regime": "physical",
+      "qubits": null,
+      "target": "N=21",
+      "year": 2012
+    },
+    {
+      "caveat": "Compiled phase-estimation routine; no error correction.",
+      "duration": null,
+      "evidence": [
+        {
+          "id": "skosana-tame-2021-21",
+          "role": "claim",
+          "shows": "5 qubits; compiled"
+        },
+        {
+          "id": "smolin-2013-compiled",
+          "role": "caveat",
+          "shows": "two coherent qubits"
+        }
+      ],
+      "id": "skosana-tame-2021",
+      "kind": "demonstration",
+      "qubit_kind": "superconducting (IBM processors)",
+      "qubit_regime": "physical",
+      "qubits": 5,
+      "target": "N=21",
+      "year": 2021
+    },
+    {
+      "caveat": "Schnorr lattice method plus QAOA, not Shor order finding; Schnorr's own factoring claim was withdrawn (claims register).",
+      "duration": null,
+      "evidence": [
+        {
+          "id": "yan-2022-48-bits",
+          "role": "claim",
+          "shows": "10 superconducting qubits"
+        },
+        {
+          "id": "schnorr-2021-withdrawn",
+          "role": "caveat",
+          "shows": "withdrawn 2021-06-05"
+        }
+      ],
+      "id": "yan-2022-demo",
+      "kind": "demonstration",
+      "qubit_kind": "superconducting",
+      "qubit_regime": "physical",
+      "qubits": 10,
+      "target": "integers up to 48 bits",
+      "year": 2022
+    },
+    {
+      "caveat": "Contested estimate; a quantum-computing expert called the paper one of the most actively misleading in 25 years.",
+      "duration": "circuit depth of thousands (no wall-clock time given)",
+      "evidence": [
+        {
+          "id": "yan-2022-372-qubits",
+          "role": "claim",
+          "shows": "372 physical qubits"
+        },
+        {
+          "id": "aaronson-2023-yan-no-just-no",
+          "role": "caveat",
+          "shows": "critique of the 372-qubit claim"
+        }
+      ],
+      "id": "yan-2022-estimate",
+      "kind": "resource-estimate",
+      "qubit_kind": "physical, no error correction assumed",
+      "qubit_regime": "physical",
+      "qubits": 372,
+      "target": "RSA-2048",
+      "year": 2022
+    },
+    {
+      "caveat": "Annealing, not Shor; the integer is far below cryptographic size.",
+      "duration": null,
+      "evidence": [
+        {
+          "id": "cjc-dwave-22bit",
+          "role": "claim",
+          "shows": "22-bit integer 2269753"
+        }
+      ],
+      "id": "dwave-cjc-2024",
+      "kind": "demonstration",
+      "qubit_kind": "quantum annealer (not Shor)",
+      "qubit_regime": "physical",
+      "qubits": null,
+      "target": "22-bit integer 2269753",
+      "year": 2024
+    },
+    {
+      "caveat": "Estimate for a machine that does not exist; assumes error rate 0.1% and surface-code error correction.",
+      "duration": "8 hours",
+      "evidence": [
+        {
+          "id": "gidney-2019-baseline",
+          "role": "claim",
+          "shows": "20 million qubits; 8 hours"
+        }
+      ],
+      "id": "gidney-ekera-2019",
+      "kind": "resource-estimate",
+      "qubit_kind": "noisy physical",
+      "qubit_regime": "physical",
+      "qubits": 20000000,
+      "target": "RSA-2048",
+      "year": 2019
+    },
+    {
+      "caveat": "Estimate for a machine that does not exist; assumes error rate 0.1%, 1 microsecond cycle, 10 microsecond reaction time.",
+      "duration": "4.96 days",
+      "evidence": [
+        {
+          "id": "gidney-2025-physical-897864",
+          "role": "claim",
+          "shows": "897864 physical qubits"
+        },
+        {
+          "id": "gidney-2025-4-96-days",
+          "role": "claim",
+          "shows": "4.96 days"
+        },
+        {
+          "id": "gidney-2025-qubits-week",
+          "role": "claim",
+          "shows": "< 1,000,000 noisy qubits"
+        },
+        {
+          "id": "gidney-2025-assumptions",
+          "role": "caveat",
+          "shows": "0.1% error; 1 us cycle; 10 us reaction"
+        }
+      ],
+      "id": "gidney-2025",
+      "kind": "resource-estimate",
+      "qubit_kind": "noisy physical",
+      "qubit_regime": "physical",
+      "qubits": 897864,
+      "target": "RSA-2048",
+      "year": 2025
+    },
+    {
+      "caveat": "Not peer reviewed; assumes cat qubits with no bit-flips; machine not built.",
+      "duration": "3.14 days",
+      "evidence": [
+        {
+          "id": "aliceandbob-rsa2048",
+          "role": "claim",
+          "shows": "about 23 000 cat qubits; 3.14 days"
+        },
+        {
+          "id": "aliceandbob-assumptions",
+          "role": "caveat",
+          "shows": "no bit-flips"
+        }
+      ],
+      "id": "alice-bob-2026-rsa2048",
+      "kind": "resource-estimate",
+      "qubit_kind": "cat qubits (physical)",
+      "qubit_regime": "physical",
+      "qubits": 23000,
+      "target": "RSA-2048",
+      "year": 2026
+    },
+    {
+      "caveat": "Upper bound ('at most'); not peer reviewed; assumes cat qubits with no bit-flips; machine not built.",
+      "duration": "1 hour",
+      "evidence": [
+        {
+          "id": "aliceandbob-secp256k1",
+          "role": "claim",
+          "shows": "at most 30 000 cat qubits; 1 hour"
+        },
+        {
+          "id": "aliceandbob-assumptions",
+          "role": "caveat",
+          "shows": "no bit-flips"
+        }
+      ],
+      "id": "alice-bob-2026-secp256k1",
+      "kind": "resource-estimate",
+      "qubit_kind": "cat qubits (physical)",
+      "qubit_regime": "physical",
+      "qubits": 30000,
+      "target": "secp256k1",
+      "year": 2026
+    },
+    {
+      "caveat": "Logical memory below the surface-code threshold; no Shor run at cryptographic size.",
+      "duration": null,
+      "evidence": [
+        {
+          "id": "willow-105-qubits",
+          "role": "claim",
+          "shows": "105 qubits"
+        },
+        {
+          "id": "willow-below-threshold",
+          "role": "claim",
+          "shows": "below threshold"
+        }
+      ],
+      "id": "willow-2024",
+      "kind": "hardware",
+      "qubit_kind": "superconducting",
+      "qubit_regime": "below threshold",
+      "qubits": 105,
+      "target": "none (error-correction experiment)",
+      "year": 2024
+    },
+    {
+      "caveat": "Physical qubits; no below-threshold error correction shown on this chip.",
+      "duration": null,
+      "evidence": [
+        {
+          "id": "ibm-condor-1121",
+          "role": "claim",
+          "shows": "1,121 qubits"
+        }
+      ],
+      "id": "ibm-condor-2023",
+      "kind": "hardware",
+      "qubit_kind": "superconducting",
+      "qubit_regime": "physical",
+      "qubits": 1121,
+      "target": "none",
+      "year": 2023
+    },
+    {
+      "caveat": "Physical qubits in an array; no below-threshold error correction shown here.",
+      "duration": null,
+      "evidence": [
+        {
+          "id": "atom-computing-1180",
+          "role": "claim",
+          "shows": "1,180 qubits"
+        }
+      ],
+      "id": "atom-computing-2023",
+      "kind": "hardware",
+      "qubit_kind": "neutral atoms",
+      "qubit_regime": "physical",
+      "qubits": 1180,
+      "target": "none",
+      "year": 2023
+    },
+    {
+      "caveat": "458 physical qubits of which 120 are programmable; available hardware.",
+      "duration": null,
+      "evidence": [
+        {
+          "id": "ibm-nighthawk-r2-458",
+          "role": "claim",
+          "shows": "458 physical qubits"
+        }
+      ],
+      "id": "ibm-nighthawk-r2",
+      "kind": "hardware",
+      "qubit_kind": "superconducting",
+      "qubit_regime": "physical",
+      "qubits": 458,
+      "target": "none",
+      "year": 2026
+    },
+    {
+      "caveat": "Announced 2026-11-11 as a planned processor; not counted as existing in the gap.",
+      "duration": null,
+      "evidence": [
+        {
+          "id": "ibm-nighthawk-r3-2034",
+          "role": "claim",
+          "shows": "2,034 physical qubits"
+        }
+      ],
+      "id": "ibm-nighthawk-r3",
+      "kind": "hardware (announced)",
+      "qubit_kind": "superconducting",
+      "qubit_regime": "physical",
+      "qubits": 2034,
+      "target": "none",
+      "year": 2026
+    }
+  ]
+}

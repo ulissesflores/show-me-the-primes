@@ -1,0 +1,1852 @@
+{
+  "claims": {
+    "as_of": "2026-11-27",
+    "claims": [
+      {
+        "challenge": null,
+        "claim": "Lattice reduction factors 400-bit and 800-bit integers faster than the number field sieve: 'This destroys the RSA cryptosystem.'",
+        "claim_type": "factoring",
+        "claimed_by": "Claus Schnorr",
+        "date": "2021-03-02",
+        "id": "schnorr-2021-svp-factoring",
+        "outcome": "Withdrawn on the ePrint server on 2021-06-05; the reporter's verdict at the time was 'No, RSA Is Not Broken'.",
+        "primary_source": "schnorr-2021-destroys-rsa",
+        "produce_cost": {
+          "reason": "No factorization was produced, so there is nothing to cost.",
+          "source_ids": [],
+          "text": null
+        },
+        "reported_by": [
+          "Bruce Schneier"
+        ],
+        "source_ids": [
+          "schnorr-2021-destroys-rsa",
+          "schnorr-2021-withdrawn",
+          "schneier-2021-not-broken"
+        ],
+        "two_primes_posted": false,
+        "verdict": "rumor",
+        "verdict_basis": "No artifact: no RSA challenge number or any other factorization was posted, only operation counts.",
+        "verification": "two-primes",
+        "verification_note": null,
+        "verify_cost": {
+          "reason": null,
+          "source_ids": [],
+          "text": "One multiplication p * q plus probable-prime tests on both factors: well under a second on a laptop."
+        }
+      },
+      {
+        "challenge": null,
+        "claim": "372 physical qubits and a circuit depth of thousands would be enough to challenge RSA-2048.",
+        "claim_type": "quantum",
+        "claimed_by": "Yan et al.",
+        "date": "2022-12-23",
+        "id": "yan-2022-372-qubits",
+        "outcome": null,
+        "primary_source": "yan-2022-372-qubits",
+        "produce_cost": {
+          "reason": "No production cost is stated in the cited sources.",
+          "source_ids": [],
+          "text": null
+        },
+        "reported_by": [
+          "Scott Aaronson"
+        ],
+        "source_ids": [
+          "yan-2022-372-qubits",
+          "aaronson-2023-yan-no-just-no"
+        ],
+        "two_primes_posted": null,
+        "verdict": "asymptotic only",
+        "verdict_basis": "Extrapolation with no demonstration at deployed size; an expert reviewer called the paper one of the most actively misleading in 25 years.",
+        "verification": "non-trivial",
+        "verification_note": "A machine with that many qubits factoring a challenge number of cryptographic size, or an independent re-derivation of the estimate.",
+        "verify_cost": {
+          "reason": "No cost published; verification depends on referees or on a machine that does not exist, and no source states a figure.",
+          "source_ids": [],
+          "text": null
+        }
+      },
+      {
+        "challenge": null,
+        "claim": "A superconducting processor with 10 qubits factored integers up to 48 bits (Schnorr lattice method with QAOA).",
+        "claim_type": "factoring",
+        "claimed_by": "Yan et al.",
+        "date": "2022-12-23",
+        "id": "yan-2022-48-bits",
+        "outcome": null,
+        "primary_source": "yan-2022-48-bits",
+        "produce_cost": {
+          "reason": "No compute cost is stated in the cited sources.",
+          "source_ids": [],
+          "text": null
+        },
+        "reported_by": [
+          "Scott Aaronson"
+        ],
+        "source_ids": [
+          "yan-2022-48-bits",
+          "aaronson-2023-yan-no-just-no"
+        ],
+        "two_primes_posted": false,
+        "verdict": "credible, unverified",
+        "verdict_basis": "Paper with an experimental demonstration; no independent replication found; 48 bits is trivial classically.",
+        "verification": "two-primes",
+        "verification_note": null,
+        "verify_cost": {
+          "reason": null,
+          "source_ids": [],
+          "text": "One multiplication p * q plus probable-prime tests on both factors: well under a second on a laptop."
+        }
+      },
+      {
+        "challenge": null,
+        "claim": "A D-Wave annealer factored the 22-bit RSA integer 2269753.",
+        "claim_type": "factoring",
+        "claimed_by": "Wang Chao et al.",
+        "date": "2024-05",
+        "id": "dwave-2024-22-bits",
+        "outcome": null,
+        "primary_source": "cjc-dwave-22bit",
+        "produce_cost": {
+          "reason": "No compute cost is stated in the cited sources.",
+          "source_ids": [],
+          "text": null
+        },
+        "reported_by": [
+          "CSO Online"
+        ],
+        "source_ids": [
+          "cjc-dwave-22bit",
+          "csoonline-dwave-22bit"
+        ],
+        "two_primes_posted": false,
+        "verdict": "credible, unverified",
+        "verdict_basis": "Paper in the journal CJC (2024); trivially small and checkable by multiplication, but the machine run is not independently verified.",
+        "verification": "two-primes",
+        "verification_note": null,
+        "verify_cost": {
+          "reason": null,
+          "source_ids": [],
+          "text": "One multiplication p * q plus probable-prime tests on both factors: well under a second on a laptop."
+        }
+      },
+      {
+        "challenge": null,
+        "claim": "Chinese scientists hacked military-grade encryption with a quantum computer.",
+        "claim_type": "quantum",
+        "claimed_by": "unattributed",
+        "date": "2024-10-14",
+        "id": "dwave-2024-military-grade",
+        "outcome": "Secondary reports disagree with the paper: they describe symmetric ciphers (SPN) while the paper is about RSA integer factoring.",
+        "primary_source": null,
+        "produce_cost": {
+          "reason": "No production cost is stated in the cited sources.",
+          "source_ids": [],
+          "text": null
+        },
+        "reported_by": [
+          "South China Morning Post",
+          "The Register"
+        ],
+        "source_ids": [
+          "scmp-dwave-spn-article",
+          "theregister-dwave-spn",
+          "cjc-dwave-classification"
+        ],
+        "two_primes_posted": null,
+        "verdict": "rumor",
+        "verdict_basis": "No artifact at a deployed size: the underlying paper factors 22 bits.",
+        "verification": "non-trivial",
+        "verification_note": "A factorization of a challenge number of cryptographic size, with both primes posted.",
+        "verify_cost": {
+          "reason": "No cost published; verification depends on referees or on a machine that does not exist, and no source states a figure.",
+          "source_ids": [],
+          "text": null
+        }
+      },
+      {
+        "challenge": null,
+        "claim": "RSA-2048 could be factored in under a week with under a million noisy qubits.",
+        "claim_type": "quantum",
+        "claimed_by": "Craig Gidney (Google Quantum AI)",
+        "date": "2025-05-21",
+        "id": "gidney-2025-rsa-2048",
+        "outcome": null,
+        "primary_source": "gidney-2025-qubits-week",
+        "produce_cost": {
+          "reason": "No production cost is stated in the cited sources.",
+          "source_ids": [],
+          "text": null
+        },
+        "reported_by": [],
+        "source_ids": [
+          "gidney-2025-qubits-week",
+          "gidney-2025-assumptions",
+          "gidney-2025-physical-897864"
+        ],
+        "two_primes_posted": null,
+        "verdict": "credible, unverified",
+        "verdict_basis": "A resource estimate under stated assumptions (0.1% gate error, 1 microsecond cycle); no machine exists to test it.",
+        "verification": "non-trivial",
+        "verification_note": "A machine with that many qubits at the stated error rate running the circuit, or an independent re-derivation of the resource count.",
+        "verify_cost": {
+          "reason": "No cost published; verification depends on referees or on a machine that does not exist, and no source states a figure.",
+          "source_ids": [],
+          "text": null
+        }
+      },
+      {
+        "challenge": null,
+        "claim": "With temporary access to a raw RSA signing oracle, a 1024-bit signature can be forged in 1380 core-years.",
+        "claim_type": "forgery",
+        "claimed_by": "Shea, Haller, Suhl, Heninger and Thome",
+        "date": "2026-09",
+        "id": "shea-2026-raw-oracle-forgery",
+        "outcome": null,
+        "primary_source": "shea-core-years",
+        "produce_cost": {
+          "reason": null,
+          "source_ids": [
+            "shea-core-years",
+            "shea-forge-180"
+          ],
+          "text": "1380 CPU core-years and 2^32 oracle queries for the precomputation, then 180 core-years per forgery."
+        },
+        "reported_by": [],
+        "source_ids": [
+          "shea-core-years",
+          "shea-raw-oracle"
+        ],
+        "two_primes_posted": null,
+        "verdict": "real, not factoring",
+        "verdict_basis": "A real attack with a paper and measured cost; it needs a raw oracle (a hardware module without padding), it does not factor the modulus and does not touch 2048-bit keys.",
+        "verification": "non-trivial",
+        "verification_note": "Replication of the attack against a raw-oracle instance with the query trace; a forged signature verifies under the public key, but that alone does not show the forger lacked the key.",
+        "verify_cost": {
+          "reason": null,
+          "source_ids": [
+            "shea-raw-oracle"
+          ],
+          "text": "One public-key exponentiation checks a forged signature; checking the attack itself means replaying it."
+        }
+      },
+      {
+        "challenge": "RSA-260",
+        "claim": "RSA-260 (862 bits) was factored.",
+        "claim_type": "factoring",
+        "claimed_by": "Eric Lu (Cognition)",
+        "date": "2026-09-03",
+        "id": "rsa-260-2026",
+        "outcome": null,
+        "primary_source": "rsa-260-cognition-gpu-days",
+        "produce_cost": {
+          "reason": null,
+          "source_ids": [
+            "rsa-260-cognition-gpu-days",
+            "rsa-260-cognition-usd"
+          ],
+          "text": "About 4,900 GPU-days (13.5 GPU-years), roughly USD 400k at market prices."
+        },
+        "reported_by": [
+          "Wikipedia"
+        ],
+        "source_ids": [
+          "rsa-260-factored-date",
+          "rsa-260-cognition-gpu-days"
+        ],
+        "two_primes_posted": true,
+        "verdict": "verified",
+        "verdict_basis": "The two primes are posted and p * q equals RSA-260 (checked by test).",
+        "verification": "two-primes",
+        "verification_note": null,
+        "verify_cost": {
+          "reason": null,
+          "source_ids": [],
+          "text": "One multiplication p * q plus probable-prime tests on both factors: well under a second on a laptop."
+        }
+      },
+      {
+        "challenge": "RSA-896",
+        "claim": "RSA-896 was factored with Claude orchestrating a GPU port of CADO-NFS.",
+        "claim_type": "factoring",
+        "claimed_by": "Stephen A. Weis",
+        "date": "2026-09-19",
+        "id": "rsa-896-2026",
+        "outcome": null,
+        "primary_source": "rsa-896-weis-factors",
+        "produce_cost": {
+          "reason": null,
+          "source_ids": [
+            "rsa-896-weis-gpu-years",
+            "rsa-896-weis-sieving-gpu-hours"
+          ],
+          "text": "About 30 GPU-years declared (20.3 GPU-years of sieving) over 10.07 days."
+        },
+        "reported_by": [],
+        "source_ids": [
+          "rsa-896-weis-factors",
+          "rsa-896-weis-no-rsa2048-impact",
+          "rsa-896-weis-gnfs-not-improved"
+        ],
+        "two_primes_posted": true,
+        "verdict": "verified",
+        "verdict_basis": "Both primes are posted on the author's blog and p * q equals RSA-896 (checked by test); the author states no algorithmic improvement and no effect on RSA-2048.",
+        "verification": "two-primes",
+        "verification_note": null,
+        "verify_cost": {
+          "reason": null,
+          "source_ids": [],
+          "text": "One multiplication p * q plus probable-prime tests on both factors: well under a second on a laptop."
+        }
+      },
+      {
+        "challenge": null,
+        "claim": "The Exponential Time Hypothesis is false: deterministic exact counting of k-CNF solutions in time 2^(n / (log n)^(1/2+o(1))).",
+        "claim_type": "complexity",
+        "claimed_by": "OpenAI",
+        "date": "2026-10-26",
+        "id": "openai-2026-eth",
+        "outcome": null,
+        "primary_source": "openai-eth-abstract",
+        "produce_cost": {
+          "reason": "No production cost is stated in the cited sources.",
+          "source_ids": [],
+          "text": null
+        },
+        "reported_by": [],
+        "source_ids": [
+          "openai-eth-abstract",
+          "openai-eth-working-group",
+          "dias-lima-n-1e32",
+          "szeider-no-judgement"
+        ],
+        "two_primes_posted": null,
+        "verdict": "asymptotic only",
+        "verdict_basis": "A theory result with no effect at deployed key sizes: the gain over brute force starts only around n = 10^32; an independent working group has not given a verdict.",
+        "verification": "non-trivial",
+        "verification_note": "Independent referees or the working group's verdict plus a machine-checked proof; any effect on keys needs an explicit constant.",
+        "verify_cost": {
+          "reason": "No cost published; verification depends on referees or on a machine that does not exist, and no source states a figure.",
+          "source_ids": [],
+          "text": null
+        }
+      },
+      {
+        "challenge": null,
+        "claim": "A deterministic 2^o(n) algorithm for 3-SAT refutes the Exponential Time Hypothesis (Lean-formalized).",
+        "claim_type": "complexity",
+        "claimed_by": "Anthropic",
+        "date": "2026-10-27",
+        "id": "anthropic-2026-eth",
+        "outcome": null,
+        "primary_source": "hexagon-eth-anthropic",
+        "produce_cost": {
+          "reason": null,
+          "source_ids": [
+            "hexagon-eth-anthropic-provenance"
+          ],
+          "text": "Found by an internal model run, about 14M output tokens, no human input stated."
+        },
+        "reported_by": [
+          "Szeider"
+        ],
+        "source_ids": [
+          "hexagon-eth-anthropic",
+          "szeider-addendum-anthropic"
+        ],
+        "two_primes_posted": null,
+        "verdict": "asymptotic only",
+        "verdict_basis": "Unrefereed preprint; theory result with no effect at deployed key sizes.",
+        "verification": "non-trivial",
+        "verification_note": "A machine-checked proof accepted by independent referees; any effect on keys needs an explicit constant.",
+        "verify_cost": {
+          "reason": "No cost published; verification depends on referees or on a machine that does not exist, and no source states a figure.",
+          "source_ids": [],
+          "text": null
+        }
+      },
+      {
+        "challenge": null,
+        "claim": "secp256k1 can be broken with at most 30,000 cat qubits in one hour.",
+        "claim_type": "quantum",
+        "claimed_by": "Alice & Bob",
+        "date": "2026-10-28",
+        "id": "aliceandbob-2026-secp256k1",
+        "outcome": null,
+        "primary_source": "aliceandbob-secp256k1",
+        "produce_cost": {
+          "reason": "No production cost is stated in the cited sources.",
+          "source_ids": [],
+          "text": null
+        },
+        "reported_by": [
+          "Charles Guillemet"
+        ],
+        "source_ids": [
+          "aliceandbob-secp256k1",
+          "aliceandbob-assumptions",
+          "guillemet-x-aliceandbob-2026-10-30"
+        ],
+        "two_primes_posted": null,
+        "verdict": "credible, unverified",
+        "verdict_basis": "A resource estimate that is not peer reviewed and assumes a machine nobody has built, with no bit-flip errors.",
+        "verification": "non-trivial",
+        "verification_note": "Peer review of the estimate and a cat-qubit machine without bit-flips running the circuit.",
+        "verify_cost": {
+          "reason": "No cost published; verification depends on referees or on a machine that does not exist, and no source states a figure.",
+          "source_ids": [],
+          "text": null
+        }
+      },
+      {
+        "challenge": null,
+        "claim": "Subexponential-time elliptic-curve discrete logarithm, conditional on the OpenAI result.",
+        "claim_type": "discrete logarithm",
+        "claimed_by": "Akshima et al. (Bochum and MPI-SP)",
+        "date": "2026-10-29",
+        "id": "bochum-2026-subexp-ecdlp",
+        "outcome": null,
+        "primary_source": "bochum-no-concrete-impact",
+        "produce_cost": {
+          "reason": "No production cost is stated in the cited sources.",
+          "source_ids": [],
+          "text": null
+        },
+        "reported_by": [
+          "Charles Guillemet",
+          "ellipticnews"
+        ],
+        "source_ids": [
+          "bochum-no-concrete-impact",
+          "bochum-limitation-threshold",
+          "guillemet-x-ecc-2026-10-30"
+        ],
+        "two_primes_posted": null,
+        "verdict": "asymptotic only",
+        "verdict_basis": "The authors state the result is purely asymptotic with no improved attack on P-256, P-521 or Ed25519; the stated saving starts only for astronomically large sizes.",
+        "verification": "non-trivial",
+        "verification_note": "An explicit constant and crossover size, and acceptance of the premise it depends on (the OpenAI result); then a solved discrete log on a challenge curve.",
+        "verify_cost": {
+          "reason": "No cost published; verification depends on referees or on a machine that does not exist, and no source states a figure.",
+          "source_ids": [],
+          "text": null
+        }
+      },
+      {
+        "challenge": null,
+        "claim": "Las Vegas elliptic-curve discrete logarithm by Semaev index calculus in expected time p^(2/m+o(1)); a crossover exists at log2 log2 p >= 6.292e7.",
+        "claim_type": "discrete logarithm",
+        "claimed_by": "Kaarelson",
+        "date": "2026-10-31",
+        "id": "kaarelson-2026-semaev",
+        "outcome": null,
+        "primary_source": "kaarelson-complexity",
+        "produce_cost": {
+          "reason": "No production cost is stated in the cited sources.",
+          "source_ids": [],
+          "text": null
+        },
+        "reported_by": [
+          "isogeny-labs"
+        ],
+        "source_ids": [
+          "kaarelson-complexity",
+          "kaarelson-crossover-v2",
+          "isogeny-pr4672-unverified"
+        ],
+        "two_primes_posted": null,
+        "verdict": "credible, unverified",
+        "verdict_basis": "Public repository with an explicit crossover and a Lean statement; no independent verification: the only assessment is labelled unverified; the crossover is astronomically beyond any deployed curve.",
+        "verification": "non-trivial",
+        "verification_note": "Independent verification of the proof (the Lean statement is not enough) and an implementation that solves a discrete log on a challenge curve.",
+        "verify_cost": {
+          "reason": "No cost published; verification depends on referees or on a machine that does not exist, and no source states a figure.",
+          "source_ids": [],
+          "text": null
+        }
+      },
+      {
+        "challenge": null,
+        "claim": "Forging 1024-bit signatures is about 1600 times cheaper and each further key about 30 times cheaper.",
+        "claim_type": "forgery",
+        "claimed_by": "Google DeepMind",
+        "date": "2026-11-05",
+        "id": "deepmind-2026-estimates",
+        "outcome": null,
+        "primary_source": "deepmind-modular-roots-391",
+        "produce_cost": {
+          "reason": null,
+          "source_ids": [
+            "deepmind-modular-roots-391",
+            "deepmind-x-post"
+          ],
+          "text": "Measured: 391 core-years against 1,380; the 1600x and 30x figures are estimates, not measurements."
+        },
+        "reported_by": [
+          "NGlobe News",
+          "edgeX news"
+        ],
+        "source_ids": [
+          "deepmind-x-post",
+          "deepmind-modular-roots-391",
+          "deepmind-fan-factories-not-implemented",
+          "deepmind-no-threat-2048",
+          "deepmind-estimates-nglobenews"
+        ],
+        "two_primes_posted": null,
+        "verdict": "credible, unverified",
+        "verdict_basis": "The 1600x and 30x figures are labelled estimates by the authors; the measured result is 3.5x fewer core-years; no fan factory was implemented; the authors state no threat to RSA-2048.",
+        "verification": "non-trivial",
+        "verification_note": "Released code and a replication on the same instance for the measured 3.5x; the 1600x and 30x estimates need an implemented fan factory, which does not exist.",
+        "verify_cost": {
+          "reason": null,
+          "source_ids": [
+            "deepmind-modular-roots-391"
+          ],
+          "text": "A replication costs about as much as production: 391 core-years for the first root."
+        }
+      },
+      {
+        "challenge": "RSA-270",
+        "claim": "RSA-270 (895 bits) was factored.",
+        "claim_type": "factoring",
+        "claimed_by": "Eric Lu (Cognition)",
+        "date": "2026-11-12",
+        "id": "rsa-270-2026",
+        "outcome": "895 bits is smaller than RSA-896: this fills a gap in the table, it is not a size record.",
+        "primary_source": "rsa-270-factors-factordb",
+        "produce_cost": {
+          "reason": "Cost deliberately not recorded: it is the subject of a pre-registered blind prediction.",
+          "source_ids": [],
+          "text": null
+        },
+        "reported_by": [
+          "Wikipedia"
+        ],
+        "source_ids": [
+          "rsa-270-size-date-attribution",
+          "rsa-270-factors-factordb"
+        ],
+        "two_primes_posted": true,
+        "verdict": "verified",
+        "verdict_basis": "Both primes are listed by FactorDB and p * q equals RSA-270 (checked by test); the announcement itself was read only through Wikipedia.",
+        "verification": "two-primes",
+        "verification_note": null,
+        "verify_cost": {
+          "reason": null,
+          "source_ids": [],
+          "text": "One multiplication p * q plus probable-prime tests on both factors: well under a second on a laptop."
+        }
+      },
+      {
+        "challenge": null,
+        "claim": "AI labs are sitting on a proof that factoring is in P.",
+        "claim_type": "factoring",
+        "claimed_by": "unattributed",
+        "date": "2026-11-24",
+        "id": "rumor-2026-factoring-in-p",
+        "outcome": null,
+        "primary_source": null,
+        "produce_cost": {
+          "reason": "No factorization was produced, so there is nothing to cost.",
+          "source_ids": [],
+          "text": null
+        },
+        "reported_by": [
+          "Scott Aaronson",
+          "Charles Guillemet"
+        ],
+        "source_ids": [
+          "aaronson-c23-rumors",
+          "aaronson-c23-retraction",
+          "guillemet-x-rumors-2026-11-25"
+        ],
+        "two_primes_posted": false,
+        "verdict": "rumor",
+        "verdict_basis": "No paper, algorithm or factored number; one reporter asked not to be cited as an authority for it.",
+        "verification": "two-primes",
+        "verification_note": null,
+        "verify_cost": {
+          "reason": null,
+          "source_ids": [],
+          "text": "One multiplication p * q plus probable-prime tests on both factors: well under a second on a laptop."
+        }
+      },
+      {
+        "challenge": null,
+        "claim": "Deterministic subexponential discrete logarithm on prime-order curves, conditional on the OpenAI construction.",
+        "claim_type": "discrete logarithm",
+        "claimed_by": "Liu, Zhang and Ren (Zhejiang)",
+        "date": "2026-11-24",
+        "id": "zhejiang-2026-ecdlp",
+        "outcome": null,
+        "primary_source": "zhejiang-abstract",
+        "produce_cost": {
+          "reason": "No production cost is stated in the cited sources.",
+          "source_ids": [],
+          "text": null
+        },
+        "reported_by": [],
+        "source_ids": [
+          "zhejiang-abstract",
+          "zhejiang-no-explicit-constant",
+          "zhejiang-conditional-openai"
+        ],
+        "two_primes_posted": null,
+        "verdict": "asymptotic only",
+        "verdict_basis": "No explicit constant and no numeric crossover are given, so no crossover with deployed curves can be stated; conditional on an unrefereed premise.",
+        "verification": "non-trivial",
+        "verification_note": "An explicit constant and crossover size, and acceptance of the premise it depends on (the OpenAI result); then a solved discrete log on a challenge curve.",
+        "verify_cost": {
+          "reason": "No cost published; verification depends on referees or on a machine that does not exist, and no source states a figure.",
+          "source_ids": [],
+          "text": null
+        }
+      },
+      {
+        "challenge": null,
+        "claim": "Unconditional Las Vegas integer factoring in time L_N[1/3, 105].",
+        "claim_type": "factoring",
+        "claimed_by": "Google (Cogentic papers)",
+        "date": "2026-11-25",
+        "id": "cogentic-2026-unconditional-factoring",
+        "outcome": null,
+        "primary_source": "cogentic-factoring-105",
+        "produce_cost": {
+          "reason": null,
+          "source_ids": [
+            "cogentic-factoring-105"
+          ],
+          "text": "Time L_N[1/3, 105]: about exp(4400) at 2048 bits, against about exp(81) for the number field sieve."
+        },
+        "reported_by": [
+          "Charles Guillemet",
+          "Scott Aaronson"
+        ],
+        "source_ids": [
+          "cogentic-factoring-105",
+          "guillemet-x-google-papers-2026-11-25",
+          "aaronson-10379-google-irrelevant"
+        ],
+        "two_primes_posted": false,
+        "verdict": "asymptotic only",
+        "verdict_basis": "An explicit constant of 105 makes the algorithm impractical against the number field sieve at 2048 bits; both reporters call it theory without practical relevance and not factoring in P; no number was factored.",
+        "verification": "two-primes",
+        "verification_note": null,
+        "verify_cost": {
+          "reason": null,
+          "source_ids": [],
+          "text": "One multiplication p * q plus probable-prime tests on both factors: well under a second on a laptop."
+        }
+      },
+      {
+        "challenge": null,
+        "claim": "Frontier labs have broken elliptic-curve cryptography.",
+        "claim_type": "discrete logarithm",
+        "claimed_by": "unattributed",
+        "date": "2026-11-25",
+        "id": "rumor-2026-ecc-broken",
+        "outcome": null,
+        "primary_source": null,
+        "produce_cost": {
+          "reason": "No production cost is stated in the cited sources.",
+          "source_ids": [],
+          "text": null
+        },
+        "reported_by": [
+          "Charles Guillemet"
+        ],
+        "source_ids": [
+          "guillemet-x-rumors-2026-11-25"
+        ],
+        "two_primes_posted": null,
+        "verdict": "rumor",
+        "verdict_basis": "No paper, algorithm or broken key; the reporter doubts it himself.",
+        "verification": "non-trivial",
+        "verification_note": "A published algorithm plus a solved discrete log on a challenge curve.",
+        "verify_cost": {
+          "reason": "No cost published; verification depends on referees or on a machine that does not exist, and no source states a figure.",
+          "source_ids": [],
+          "text": null
+        }
+      },
+      {
+        "challenge": null,
+        "claim": "AI labs hold unpublished bombshell results against deployed cryptography.",
+        "claim_type": "cryptanalysis",
+        "claimed_by": "unattributed",
+        "date": "2026-11-25",
+        "id": "rumor-2026-labs-hold-bombshells",
+        "outcome": null,
+        "primary_source": null,
+        "produce_cost": {
+          "reason": "No production cost is stated in the cited sources.",
+          "source_ids": [],
+          "text": null
+        },
+        "reported_by": [
+          "Scott Aaronson"
+        ],
+        "source_ids": [
+          "aaronson-10379-bombshells",
+          "aaronson-10379-telephone"
+        ],
+        "two_primes_posted": null,
+        "verdict": "rumor",
+        "verdict_basis": "The reporter cites unnamed reliable sources and has seen no details; he warns the content may be distorted in retelling.",
+        "verification": "non-trivial",
+        "verification_note": "Publication of the details; until then nothing can be checked.",
+        "verify_cost": {
+          "reason": "No cost published; verification depends on referees or on a machine that does not exist, and no source states a figure.",
+          "source_ids": [],
+          "text": null
+        }
+      },
+      {
+        "challenge": null,
+        "claim": "The Riemann hypothesis has been proven.",
+        "claim_type": "complexity",
+        "claimed_by": "unattributed",
+        "date": "2026-11-25",
+        "id": "rumor-2026-riemann-proven",
+        "outcome": null,
+        "primary_source": null,
+        "produce_cost": {
+          "reason": "No production cost is stated in the cited sources.",
+          "source_ids": [],
+          "text": null
+        },
+        "reported_by": [
+          "Charles Guillemet"
+        ],
+        "source_ids": [
+          "guillemet-x-riemann-unsourced"
+        ],
+        "two_primes_posted": null,
+        "verdict": "rumor",
+        "verdict_basis": "Stated as a premise with no source.",
+        "verification": "non-trivial",
+        "verification_note": "A published proof accepted by referees or checked by a proof assistant.",
+        "verify_cost": {
+          "reason": "No cost published; verification depends on referees or on a machine that does not exist, and no source states a figure.",
+          "source_ids": [],
+          "text": null
+        }
+      },
+      {
+        "challenge": null,
+        "claim": "Ring-LWE is not quantum-resistant.",
+        "claim_type": "cryptanalysis",
+        "claimed_by": "unattributed",
+        "date": "2026-11-25",
+        "id": "rumor-2026-ring-lwe",
+        "outcome": null,
+        "primary_source": null,
+        "produce_cost": {
+          "reason": "No production cost is stated in the cited sources.",
+          "source_ids": [],
+          "text": null
+        },
+        "reported_by": [
+          "Charles Guillemet"
+        ],
+        "source_ids": [
+          "guillemet-x-rumors-2026-11-25"
+        ],
+        "two_primes_posted": null,
+        "verdict": "rumor",
+        "verdict_basis": "No paper or attack; the reporter doubts it himself.",
+        "verification": "non-trivial",
+        "verification_note": "A published attack with parameters, checkable by a reproducible implementation.",
+        "verify_cost": {
+          "reason": "No cost published; verification depends on referees or on a machine that does not exist, and no source states a figure.",
+          "source_ids": [],
+          "text": null
+        }
+      }
+    ],
+    "counts": {
+      "asymptotic only": 6,
+      "credible, unverified": 6,
+      "real, not factoring": 1,
+      "rumor": 7,
+      "verified": 3
+    },
+    "verdicts": [
+      "verified",
+      "real, not factoring",
+      "credible, unverified",
+      "asymptotic only",
+      "rumor"
+    ]
+  },
+  "crossover": {
+    "deployed_sizes_bits": [
+      256,
+      384,
+      521
+    ],
+    "figure_rule": "the hidden constant c is never an axis; thresholds appear in tables only",
+    "generic_reference": "2^128 at b = 256 (Pollard rho, 2^(b/2))",
+    "qualifier": "lower-order terms set to zero",
+    "rows": [
+      {
+        "conditional_on": null,
+        "constant": 105.0,
+        "deployed_checks": [
+          {
+            "b_bits": 256,
+            "claimed_win": false,
+            "explicit": "yes",
+            "row": "google-cogentic",
+            "status": "constant 105 is above the GNFS constant: no win at any size",
+            "warning": "asymptotic only: no effect at deployed sizes (at most 521 bits); the form is not a statement about P-256, P-384, P-521, secp256k1 or Ed25519"
+          },
+          {
+            "b_bits": 384,
+            "claimed_win": false,
+            "explicit": "yes",
+            "row": "google-cogentic",
+            "status": "constant 105 is above the GNFS constant: no win at any size",
+            "warning": "asymptotic only: no effect at deployed sizes (at most 521 bits); the form is not a statement about P-256, P-384, P-521, secp256k1 or Ed25519"
+          },
+          {
+            "b_bits": 521,
+            "claimed_win": false,
+            "explicit": "yes",
+            "row": "google-cogentic",
+            "status": "constant 105 is above the GNFS constant: no win at any size",
+            "warning": "asymptotic only: no effect at deployed sizes (at most 521 bits); the form is not a statement about P-256, P-384, P-521, secp256k1 or Ed25519"
+          }
+        ],
+        "explicit": "yes",
+        "form": "L_N[1/3, 105], Las Vegas, unconditional",
+        "gnfs_constant": 1.923,
+        "id": "google-cogentic",
+        "problem": "factoring",
+        "reading": "constant is explicit and about 55 times the GNFS constant; at 2048 bits the work exponent is about e^4424 against about e^81: impractical",
+        "result": "Google, unconditional integer factorization",
+        "source_ids": [
+          "cogentic-factoring-105"
+        ],
+        "work_at_2048_bits": {
+          "gnfs_bits": 116.884,
+          "gnfs_ln": 81.0177,
+          "google_bits": 6382.11,
+          "google_ln": 4423.74
+        }
+      },
+      {
+        "conditional_on": null,
+        "deployed_checks": [
+          {
+            "b_bits": 256,
+            "claimed_win": false,
+            "explicit": "yes",
+            "row": "kaarelson",
+            "status": "threshold not met: log2(b) = 8.00 < 6.292e+07",
+            "warning": "asymptotic only: no effect at deployed sizes (at most 521 bits); the form is not a statement about P-256, P-384, P-521, secp256k1 or Ed25519"
+          },
+          {
+            "b_bits": 384,
+            "claimed_win": false,
+            "explicit": "yes",
+            "row": "kaarelson",
+            "status": "threshold not met: log2(b) = 8.58 < 6.292e+07",
+            "warning": "asymptotic only: no effect at deployed sizes (at most 521 bits); the form is not a statement about P-256, P-384, P-521, secp256k1 or Ed25519"
+          },
+          {
+            "b_bits": 521,
+            "claimed_win": false,
+            "explicit": "yes",
+            "row": "kaarelson",
+            "status": "threshold not met: log2(b) = 9.03 < 6.292e+07",
+            "warning": "asymptotic only: no effect at deployed sizes (at most 521 bits); the form is not a statement about P-256, P-384, P-521, secp256k1 or Ed25519"
+          }
+        ],
+        "explicit": "yes",
+        "form": "p^(2/m + o(1)); stated crossover on log2 log2 p",
+        "id": "kaarelson",
+        "problem": "elliptic-curve discrete logarithm",
+        "reading": "the claim bites only when log2(b) >= 6.292e7 (v2), i.e. b above 2^62920000; the author labels the work unverified (Lean proof with a deliberate sorry)",
+        "result": "Kaarelson, Semaev index calculus on elliptic curves",
+        "source_ids": [
+          "kaarelson-crossover-v2",
+          "kaarelson-crossover-v1",
+          "kaarelson-lean-sorry",
+          "isogeny-pr4672-unverified"
+        ],
+        "threshold_log10_b_required": {
+          "v1": 150515000000.0,
+          "v2": 18940800.0
+        },
+        "threshold_log2_log2_p": {
+          "v1": 500000000000.0,
+          "v2": 62920000.0
+        }
+      },
+      {
+        "conditional_on": "OpenAI exponential-time-hypothesis claim (unrefereed)",
+        "deployed_checks": [
+          {
+            "b_bits": 256,
+            "claimed_win": false,
+            "explicit": "labelled",
+            "row": "bochum-via-menezes",
+            "status": "threshold not met: log2(b) = 8.00 < 1.311e+05",
+            "warning": "asymptotic only: no effect at deployed sizes (at most 521 bits); the form is not a statement about P-256, P-384, P-521, secp256k1 or Ed25519"
+          },
+          {
+            "b_bits": 384,
+            "claimed_win": false,
+            "explicit": "labelled",
+            "row": "bochum-via-menezes",
+            "status": "threshold not met: log2(b) = 8.58 < 1.311e+05",
+            "warning": "asymptotic only: no effect at deployed sizes (at most 521 bits); the form is not a statement about P-256, P-384, P-521, secp256k1 or Ed25519"
+          },
+          {
+            "b_bits": 521,
+            "claimed_win": false,
+            "explicit": "labelled",
+            "row": "bochum-via-menezes",
+            "status": "threshold not met: log2(b) = 9.03 < 1.311e+05",
+            "warning": "asymptotic only: no effect at deployed sizes (at most 521 bits); the form is not a statement about P-256, P-384, P-521, secp256k1 or Ed25519"
+          }
+        ],
+        "explicit": "labelled",
+        "form": "2^(c b / (log b)^(1/4))",
+        "id": "bochum-via-menezes",
+        "label": "threshold stated by a third party (comment by Menezes), not by the authors",
+        "problem": "elliptic-curve discrete logarithm",
+        "reading": "reading of the Menezes comment: bitlength b about 2^(2^17); the paper's own phrase ('networks of size at least 2^(2^17)') is ambiguous; the authors write that it says nothing about P-256 or Ed25519",
+        "result": "Bochum / MPI-SP, subexponential elliptic-curve discrete logarithm",
+        "source_ids": [
+          "bochum-complexity",
+          "bochum-limitation-threshold",
+          "menezes-bochum-bitlength",
+          "bochum-no-concrete-impact"
+        ],
+        "threshold_log10_b_required": 39456.6,
+        "threshold_log2_b": 131072.0,
+        "thresholds": [
+          {
+            "b_bits": 256,
+            "c_below": 0.840896,
+            "form": "b / (log b)^(1/4)",
+            "generic_reference": "2^128 (2^(b/2))",
+            "log_base": "log2",
+            "qualifier": "lower-order terms set to zero"
+          },
+          {
+            "b_bits": 256,
+            "c_below": 0.767271,
+            "form": "b / (log b)^(1/4)",
+            "generic_reference": "2^128 (2^(b/2))",
+            "log_base": "ln",
+            "qualifier": "lower-order terms set to zero"
+          },
+          {
+            "b_bits": 384,
+            "c_below": 0.855864,
+            "form": "b / (log b)^(1/4)",
+            "generic_reference": "2^192 (2^(b/2))",
+            "log_base": "log2",
+            "qualifier": "lower-order terms set to zero"
+          },
+          {
+            "b_bits": 384,
+            "c_below": 0.780928,
+            "form": "b / (log b)^(1/4)",
+            "generic_reference": "2^192 (2^(b/2))",
+            "log_base": "ln",
+            "qualifier": "lower-order terms set to zero"
+          },
+          {
+            "b_bits": 521,
+            "c_below": 0.86663,
+            "form": "b / (log b)^(1/4)",
+            "generic_reference": "2^260 (2^(b/2))",
+            "log_base": "log2",
+            "qualifier": "lower-order terms set to zero"
+          },
+          {
+            "b_bits": 521,
+            "c_below": 0.790751,
+            "form": "b / (log b)^(1/4)",
+            "generic_reference": "2^260 (2^(b/2))",
+            "log_base": "ln",
+            "qualifier": "lower-order terms set to zero"
+          }
+        ]
+      },
+      {
+        "conditional_on": "OpenAI exponential-time-hypothesis claim (unrefereed)",
+        "deployed_checks": [
+          {
+            "b_bits": 256,
+            "claimed_win": false,
+            "explicit": "no",
+            "row": "zhejiang",
+            "status": "no win can be claimed: no explicit constant",
+            "warning": "asymptotic only: no effect at deployed sizes (at most 521 bits); the form is not a statement about P-256, P-384, P-521, secp256k1 or Ed25519"
+          },
+          {
+            "b_bits": 384,
+            "claimed_win": false,
+            "explicit": "no",
+            "row": "zhejiang",
+            "status": "no win can be claimed: no explicit constant",
+            "warning": "asymptotic only: no effect at deployed sizes (at most 521 bits); the form is not a statement about P-256, P-384, P-521, secp256k1 or Ed25519"
+          },
+          {
+            "b_bits": 521,
+            "claimed_win": false,
+            "explicit": "no",
+            "row": "zhejiang",
+            "status": "no win can be claimed: no explicit constant",
+            "warning": "asymptotic only: no effect at deployed sizes (at most 521 bits); the form is not a statement about P-256, P-384, P-521, secp256k1 or Ed25519"
+          }
+        ],
+        "explicit": "no",
+        "form": "2^(c b / sqrt(log log b)) time; space 2^(c' b / (log b)^(1/4))",
+        "id": "zhejiang",
+        "problem": "elliptic-curve discrete logarithm",
+        "reading": "no constant and no crossover in bits; the table gives the inverted threshold any future constant would have to meet, not a result of the paper",
+        "result": "Zhejiang, deterministic subexponential elliptic-curve discrete logarithm",
+        "source_ids": [
+          "zhejiang-no-explicit-constant",
+          "zhejiang-abstract",
+          "zhejiang-conditional-openai"
+        ],
+        "thresholds": [
+          {
+            "b_bits": 256,
+            "c_below": 0.866025,
+            "form": "b / sqrt(log log b)",
+            "generic_reference": "2^128 (2^(b/2))",
+            "log_base": "log2",
+            "qualifier": "lower-order terms set to zero"
+          },
+          {
+            "b_bits": 256,
+            "c_below": 0.654394,
+            "form": "b / sqrt(log log b)",
+            "generic_reference": "2^128 (2^(b/2))",
+            "log_base": "ln",
+            "qualifier": "lower-order terms set to zero"
+          },
+          {
+            "b_bits": 384,
+            "c_below": 0.880598,
+            "form": "b / sqrt(log log b)",
+            "generic_reference": "2^192 (2^(b/2))",
+            "log_base": "log2",
+            "qualifier": "lower-order terms set to zero"
+          },
+          {
+            "b_bits": 384,
+            "c_below": 0.667739,
+            "form": "b / sqrt(log log b)",
+            "generic_reference": "2^192 (2^(b/2))",
+            "log_base": "ln",
+            "qualifier": "lower-order terms set to zero"
+          },
+          {
+            "b_bits": 521,
+            "c_below": 0.890779,
+            "form": "b / sqrt(log log b)",
+            "generic_reference": "2^260 (2^(b/2))",
+            "log_base": "log2",
+            "qualifier": "lower-order terms set to zero"
+          },
+          {
+            "b_bits": 521,
+            "c_below": 0.677034,
+            "form": "b / sqrt(log log b)",
+            "generic_reference": "2^260 (2^(b/2))",
+            "log_base": "ln",
+            "qualifier": "lower-order terms set to zero"
+          }
+        ]
+      },
+      {
+        "conditional_on": null,
+        "deployed_checks": [
+          {
+            "b_bits": 256,
+            "claimed_win": false,
+            "explicit": "no",
+            "row": "openai-eth",
+            "status": "no win can be claimed: no explicit constant",
+            "warning": "asymptotic only: no effect at deployed sizes (at most 521 bits); the form is not a statement about P-256, P-384, P-521, secp256k1 or Ed25519"
+          },
+          {
+            "b_bits": 384,
+            "claimed_win": false,
+            "explicit": "no",
+            "row": "openai-eth",
+            "status": "no win can be claimed: no explicit constant",
+            "warning": "asymptotic only: no effect at deployed sizes (at most 521 bits); the form is not a statement about P-256, P-384, P-521, secp256k1 or Ed25519"
+          },
+          {
+            "b_bits": 521,
+            "claimed_win": false,
+            "explicit": "no",
+            "row": "openai-eth",
+            "status": "no win can be claimed: no explicit constant",
+            "warning": "asymptotic only: no effect at deployed sizes (at most 521 bits); the form is not a statement about P-256, P-384, P-521, secp256k1 or Ed25519"
+          }
+        ],
+        "explicit": "no",
+        "form": "(n+m)^(O_k(1)) 2^(n / (log n)^(1/2 + o(1)))",
+        "id": "openai-eth",
+        "problem": "counting k-SAT (no elliptic-curve claim of its own)",
+        "reading": "no explicit constant; a third-party analysis (Dias and Lima) finds a gain only for n about 10^32 with C = 2, for the SAT problem, not for any curve",
+        "result": "OpenAI, claimed refutation of the exponential time hypothesis",
+        "source_ids": [
+          "openai-eth-abstract",
+          "dias-lima-n-1e32",
+          "szeider-thresholds"
+        ]
+      }
+    ]
+  },
+  "quantum": {
+    "as_of": "2026-11-27",
+    "gap": {
+      "existing_below_threshold_qubits": 105,
+      "existing_physical_qubits_max": 1180,
+      "note": "counts only; fidelity is not captured, so the real distance is larger",
+      "ratio_vs_below_threshold": 8551,
+      "ratio_vs_physical": 761,
+      "required_physical_qubits": 897864
+    },
+    "simulation_label": "classical state-vector simulation; not a quantum computer",
+    "simulations": [
+      {
+        "a": 7,
+        "counting_qubits": 8,
+        "factors": [
+          3,
+          5
+        ],
+        "n": 15,
+        "peaks": [
+          [
+            0,
+            0.25
+          ],
+          [
+            64,
+            0.25
+          ],
+          [
+            128,
+            0.25
+          ],
+          [
+            192,
+            0.25
+          ]
+        ],
+        "period_found": 4,
+        "success_probability": 0.5,
+        "true_period": 4,
+        "work_qubits": 4
+      },
+      {
+        "a": 11,
+        "counting_qubits": 8,
+        "factors": [
+          3,
+          5
+        ],
+        "n": 15,
+        "peaks": [
+          [
+            0,
+            0.5
+          ],
+          [
+            128,
+            0.5
+          ]
+        ],
+        "period_found": 2,
+        "success_probability": 0.5,
+        "true_period": 2,
+        "work_qubits": 4
+      },
+      {
+        "a": 2,
+        "counting_qubits": 10,
+        "factors": [
+          3,
+          7
+        ],
+        "n": 21,
+        "peaks": [
+          [
+            0,
+            0.166668
+          ],
+          [
+            512,
+            0.166668
+          ],
+          [
+            171,
+            0.113987
+          ],
+          [
+            341,
+            0.113987
+          ],
+          [
+            683,
+            0.113987
+          ],
+          [
+            853,
+            0.113987
+          ],
+          [
+            170,
+            0.028497
+          ],
+          [
+            342,
+            0.028497
+          ]
+        ],
+        "period_found": 6,
+        "success_probability": 0.322273,
+        "true_period": 6,
+        "work_qubits": 5
+      },
+      {
+        "a": 4,
+        "counting_qubits": 10,
+        "factors": null,
+        "n": 21,
+        "peaks": [
+          [
+            0,
+            0.333334
+          ],
+          [
+            341,
+            0.227973
+          ],
+          [
+            683,
+            0.227973
+          ],
+          [
+            342,
+            0.056994
+          ],
+          [
+            682,
+            0.056994
+          ],
+          [
+            340,
+            0.014249
+          ],
+          [
+            684,
+            0.014249
+          ],
+          [
+            343,
+            0.009119
+          ]
+        ],
+        "period_found": 3,
+        "success_probability": 0.65523,
+        "true_period": 3,
+        "work_qubits": 5
+      },
+      {
+        "a": 20,
+        "counting_qubits": 10,
+        "factors": null,
+        "n": 21,
+        "peaks": [
+          [
+            0,
+            0.5
+          ],
+          [
+            512,
+            0.5
+          ]
+        ],
+        "period_found": 2,
+        "success_probability": 0.5,
+        "true_period": 2,
+        "work_qubits": 5
+      }
+    ],
+    "table": [
+      {
+        "caveat": "Seven spins in one molecule; the authors state that scalability is not implied by the demonstration.",
+        "duration": null,
+        "evidence": [
+          {
+            "id": "vandersypen-2001-nmr-15",
+            "role": "claim",
+            "shows": "seven spin-1/2 nuclei"
+          },
+          {
+            "id": "vandersypen-2001-not-scalable",
+            "role": "caveat",
+            "shows": "scalability not implied"
+          }
+        ],
+        "id": "vandersypen-2001",
+        "kind": "demonstration",
+        "qubit_kind": "nuclear spins (liquid-state NMR)",
+        "qubit_regime": "physical",
+        "qubits": 7,
+        "target": "N=15",
+        "year": 2001
+      },
+      {
+        "caveat": "Compiled circuit: the period structure is built into the circuit, so the run does not scale with the size of N (see Smolin et al.).",
+        "duration": null,
+        "evidence": [
+          {
+            "id": "martin-lopez-2012-21",
+            "role": "claim",
+            "shows": "two-photon compiled algorithm"
+          },
+          {
+            "id": "smolin-2013-period-length",
+            "role": "caveat",
+            "shows": "period length, not number size"
+          }
+        ],
+        "id": "martin-lopez-2012",
+        "kind": "demonstration",
+        "qubit_kind": "photons (two-photon compiled circuit)",
+        "qubit_regime": "physical",
+        "qubits": null,
+        "target": "N=21",
+        "year": 2012
+      },
+      {
+        "caveat": "Compiled phase-estimation routine; no error correction.",
+        "duration": null,
+        "evidence": [
+          {
+            "id": "skosana-tame-2021-21",
+            "role": "claim",
+            "shows": "5 qubits; compiled"
+          },
+          {
+            "id": "smolin-2013-compiled",
+            "role": "caveat",
+            "shows": "two coherent qubits"
+          }
+        ],
+        "id": "skosana-tame-2021",
+        "kind": "demonstration",
+        "qubit_kind": "superconducting (IBM processors)",
+        "qubit_regime": "physical",
+        "qubits": 5,
+        "target": "N=21",
+        "year": 2021
+      },
+      {
+        "caveat": "Schnorr lattice method plus QAOA, not Shor order finding; Schnorr's own factoring claim was withdrawn (claims register).",
+        "duration": null,
+        "evidence": [
+          {
+            "id": "yan-2022-48-bits",
+            "role": "claim",
+            "shows": "10 superconducting qubits"
+          },
+          {
+            "id": "schnorr-2021-withdrawn",
+            "role": "caveat",
+            "shows": "withdrawn 2021-06-05"
+          }
+        ],
+        "id": "yan-2022-demo",
+        "kind": "demonstration",
+        "qubit_kind": "superconducting",
+        "qubit_regime": "physical",
+        "qubits": 10,
+        "target": "integers up to 48 bits",
+        "year": 2022
+      },
+      {
+        "caveat": "Contested estimate; a quantum-computing expert called the paper one of the most actively misleading in 25 years.",
+        "duration": "circuit depth of thousands (no wall-clock time given)",
+        "evidence": [
+          {
+            "id": "yan-2022-372-qubits",
+            "role": "claim",
+            "shows": "372 physical qubits"
+          },
+          {
+            "id": "aaronson-2023-yan-no-just-no",
+            "role": "caveat",
+            "shows": "critique of the 372-qubit claim"
+          }
+        ],
+        "id": "yan-2022-estimate",
+        "kind": "resource-estimate",
+        "qubit_kind": "physical, no error correction assumed",
+        "qubit_regime": "physical",
+        "qubits": 372,
+        "target": "RSA-2048",
+        "year": 2022
+      },
+      {
+        "caveat": "Annealing, not Shor; the integer is far below cryptographic size.",
+        "duration": null,
+        "evidence": [
+          {
+            "id": "cjc-dwave-22bit",
+            "role": "claim",
+            "shows": "22-bit integer 2269753"
+          }
+        ],
+        "id": "dwave-cjc-2024",
+        "kind": "demonstration",
+        "qubit_kind": "quantum annealer (not Shor)",
+        "qubit_regime": "physical",
+        "qubits": null,
+        "target": "22-bit integer 2269753",
+        "year": 2024
+      },
+      {
+        "caveat": "Estimate for a machine that does not exist; assumes error rate 0.1% and surface-code error correction.",
+        "duration": "8 hours",
+        "evidence": [
+          {
+            "id": "gidney-2019-baseline",
+            "role": "claim",
+            "shows": "20 million qubits; 8 hours"
+          }
+        ],
+        "id": "gidney-ekera-2019",
+        "kind": "resource-estimate",
+        "qubit_kind": "noisy physical",
+        "qubit_regime": "physical",
+        "qubits": 20000000,
+        "target": "RSA-2048",
+        "year": 2019
+      },
+      {
+        "caveat": "Estimate for a machine that does not exist; assumes error rate 0.1%, 1 microsecond cycle, 10 microsecond reaction time.",
+        "duration": "4.96 days",
+        "evidence": [
+          {
+            "id": "gidney-2025-physical-897864",
+            "role": "claim",
+            "shows": "897864 physical qubits"
+          },
+          {
+            "id": "gidney-2025-4-96-days",
+            "role": "claim",
+            "shows": "4.96 days"
+          },
+          {
+            "id": "gidney-2025-qubits-week",
+            "role": "claim",
+            "shows": "< 1,000,000 noisy qubits"
+          },
+          {
+            "id": "gidney-2025-assumptions",
+            "role": "caveat",
+            "shows": "0.1% error; 1 us cycle; 10 us reaction"
+          }
+        ],
+        "id": "gidney-2025",
+        "kind": "resource-estimate",
+        "qubit_kind": "noisy physical",
+        "qubit_regime": "physical",
+        "qubits": 897864,
+        "target": "RSA-2048",
+        "year": 2025
+      },
+      {
+        "caveat": "Not peer reviewed; assumes cat qubits with no bit-flips; machine not built.",
+        "duration": "3.14 days",
+        "evidence": [
+          {
+            "id": "aliceandbob-rsa2048",
+            "role": "claim",
+            "shows": "about 23 000 cat qubits; 3.14 days"
+          },
+          {
+            "id": "aliceandbob-assumptions",
+            "role": "caveat",
+            "shows": "no bit-flips"
+          }
+        ],
+        "id": "alice-bob-2026-rsa2048",
+        "kind": "resource-estimate",
+        "qubit_kind": "cat qubits (physical)",
+        "qubit_regime": "physical",
+        "qubits": 23000,
+        "target": "RSA-2048",
+        "year": 2026
+      },
+      {
+        "caveat": "Upper bound ('at most'); not peer reviewed; assumes cat qubits with no bit-flips; machine not built.",
+        "duration": "1 hour",
+        "evidence": [
+          {
+            "id": "aliceandbob-secp256k1",
+            "role": "claim",
+            "shows": "at most 30 000 cat qubits; 1 hour"
+          },
+          {
+            "id": "aliceandbob-assumptions",
+            "role": "caveat",
+            "shows": "no bit-flips"
+          }
+        ],
+        "id": "alice-bob-2026-secp256k1",
+        "kind": "resource-estimate",
+        "qubit_kind": "cat qubits (physical)",
+        "qubit_regime": "physical",
+        "qubits": 30000,
+        "target": "secp256k1",
+        "year": 2026
+      },
+      {
+        "caveat": "Logical memory below the surface-code threshold; no Shor run at cryptographic size.",
+        "duration": null,
+        "evidence": [
+          {
+            "id": "willow-105-qubits",
+            "role": "claim",
+            "shows": "105 qubits"
+          },
+          {
+            "id": "willow-below-threshold",
+            "role": "claim",
+            "shows": "below threshold"
+          }
+        ],
+        "id": "willow-2024",
+        "kind": "hardware",
+        "qubit_kind": "superconducting",
+        "qubit_regime": "below threshold",
+        "qubits": 105,
+        "target": "none (error-correction experiment)",
+        "year": 2024
+      },
+      {
+        "caveat": "Physical qubits; no below-threshold error correction shown on this chip.",
+        "duration": null,
+        "evidence": [
+          {
+            "id": "ibm-condor-1121",
+            "role": "claim",
+            "shows": "1,121 qubits"
+          }
+        ],
+        "id": "ibm-condor-2023",
+        "kind": "hardware",
+        "qubit_kind": "superconducting",
+        "qubit_regime": "physical",
+        "qubits": 1121,
+        "target": "none",
+        "year": 2023
+      },
+      {
+        "caveat": "Physical qubits in an array; no below-threshold error correction shown here.",
+        "duration": null,
+        "evidence": [
+          {
+            "id": "atom-computing-1180",
+            "role": "claim",
+            "shows": "1,180 qubits"
+          }
+        ],
+        "id": "atom-computing-2023",
+        "kind": "hardware",
+        "qubit_kind": "neutral atoms",
+        "qubit_regime": "physical",
+        "qubits": 1180,
+        "target": "none",
+        "year": 2023
+      },
+      {
+        "caveat": "458 physical qubits of which 120 are programmable; available hardware.",
+        "duration": null,
+        "evidence": [
+          {
+            "id": "ibm-nighthawk-r2-458",
+            "role": "claim",
+            "shows": "458 physical qubits"
+          }
+        ],
+        "id": "ibm-nighthawk-r2",
+        "kind": "hardware",
+        "qubit_kind": "superconducting",
+        "qubit_regime": "physical",
+        "qubits": 458,
+        "target": "none",
+        "year": 2026
+      },
+      {
+        "caveat": "Announced 2026-11-11 as a planned processor; not counted as existing in the gap.",
+        "duration": null,
+        "evidence": [
+          {
+            "id": "ibm-nighthawk-r3-2034",
+            "role": "claim",
+            "shows": "2,034 physical qubits"
+          }
+        ],
+        "id": "ibm-nighthawk-r3",
+        "kind": "hardware (announced)",
+        "qubit_kind": "superconducting",
+        "qubit_regime": "physical",
+        "qubits": 2034,
+        "target": "none",
+        "year": 2026
+      }
+    ]
+  },
+  "scale": {
+    "anchors": [
+      {
+        "bits": 768,
+        "calibration": true,
+        "hardware": "cpu: 2.2 GHz AMD Opteron",
+        "name": "RSA-768",
+        "reported_total": 2000.0,
+        "source_ids": [
+          "rsa-768-opteron-years"
+        ],
+        "unit": "core-years"
+      },
+      {
+        "bits": 795,
+        "calibration": false,
+        "hardware": "cpu: Intel Xeon Gold 6130 2.1 GHz",
+        "name": "RSA-240",
+        "reported_total": 1000.0,
+        "source_ids": [
+          "rsa-240-total-core-years",
+          "rsa-240-hardware"
+        ],
+        "unit": "core-years"
+      },
+      {
+        "bits": 829,
+        "calibration": false,
+        "hardware": "cpu: Intel Xeon Gold 6130 2.1 GHz",
+        "name": "RSA-250",
+        "reported_total": 2700.0,
+        "source_ids": [
+          "rsa-250-total-core-years",
+          "rsa-240-hardware"
+        ],
+        "unit": "core-years"
+      },
+      {
+        "bits": 862,
+        "calibration": true,
+        "hardware": "gpu: B200, GB200, GB300",
+        "name": "RSA-260",
+        "reported_total": 13.5,
+        "source_ids": [
+          "rsa-260-cognition-gpu-days",
+          "rsa-260-cognition-gpu-models"
+        ],
+        "unit": "GPU-years"
+      },
+      {
+        "bits": 896,
+        "calibration": true,
+        "hardware": "gpu: H100",
+        "name": "RSA-896",
+        "reported_total": 30.0,
+        "source_ids": [
+          "rsa-896-weis-gpu-years",
+          "rsa-896-weis-h100-nodes"
+        ],
+        "unit": "GPU-years"
+      }
+    ],
+    "drift_rsa768_rsa240": {
+      "label": "software plus per-core hardware, not separable; reported, not used to correct",
+      "observed_over_predicted": 0.222199,
+      "predicted_core_years": 4500.48,
+      "predicted_over_observed": 4.50048,
+      "reported_core_years": 1000.0,
+      "source_ids": [
+        "rsa-240-hardware",
+        "rsa-240-total-core-years",
+        "rsa-768-opteron-years"
+      ]
+    },
+    "model": {
+      "c": 1.923,
+      "component": "total reported compute (sieving + linear algebra + filtering)",
+      "cpu_extrapolation": "not published: the CPU class keeps one calibration anchor (RSA-768) because RSA-240 and RSA-250 are excluded, so a CPU band would collapse to one number",
+      "extrapolation": "extrapolation, not validated: nothing in this repository tests the model at 1024 or 2048 bits",
+      "formula": "cost(b) = A * L(b), L(b) = exp(c (b ln 2)^(1/3) (ln(b ln 2))^(2/3))",
+      "note_energy": "lower bound: nominal board power and a 2009 energy estimate; it excludes the memory and linear-algebra constraint, which dominates at large sizes, as well as cooling and host machines; the run is not known to be physically realisable at 2048 bits",
+      "note_gpu_models": "RSA-260 ran on B200/GB200/GB300 and RSA-896 on H100; no sourced throughput ratio exists, so anchors are kept per model and the band spans both",
+      "o1": 0,
+      "price_source_ids": [
+        "h100-runpod-secure-4-39",
+        "rsa-260-cognition-usd"
+      ],
+      "price_usd_per_gpu_hour": [
+        2.69,
+        3.5,
+        4.39
+      ],
+      "sources_energy": [
+        "h100-sxm-tdp-700w",
+        "rsa-768-energy-half-million-kwh",
+        "iea-electricity-2025"
+      ],
+      "validated_bits": [
+        768,
+        896
+      ]
+    },
+    "pair_check": {
+      "consequence": "none: observed ratio inside the tolerance, bands not widened",
+      "label": "consistency with a known result (not a blind test)",
+      "observed_ratio": 2.7,
+      "passed": true,
+      "predicted_ratio": 2.7133,
+      "sensitivity_inside_tolerance": true,
+      "sensitivity_matrix_ratio": 2.5,
+      "sensitivity_sieving_ratio": 3.0625,
+      "source_ids": [
+        "rsa-240-hardware",
+        "rsa-240-total-core-years",
+        "rsa-250-total-core-years"
+      ],
+      "tolerance_factor": 1.5,
+      "tolerance_max": 4.06995,
+      "tolerance_min": 1.80887,
+      "widening_factor": 1.0
+    },
+    "projections": [
+      {
+        "bits": 895,
+        "cost_gpu_years": {
+          "max": 34.0158,
+          "min": 29.1809,
+          "unit": "GPU-years, per-model anchors, not converted across GPU models"
+        },
+        "cost_usd": {
+          "max": 1309020.0,
+          "min": 688101.0,
+          "unit": "US dollars at market GPU-hour prices"
+        },
+        "energy_kwh": {
+          "max": 19802300.0,
+          "min": 179060.0,
+          "unit": "kWh, lower bound that excludes the memory and linear-algebra constraint; the run is not known to be physically realisable at 2048 bits"
+        },
+        "energy_world_years": {
+          "max": 7.02209e-07,
+          "min": 6.34965e-09,
+          "unit": "years of 2025 world electricity, lower bound that excludes the memory and linear-algebra constraint; the run is not known to be physically realisable at 2048 bits"
+        },
+        "note_energy": "lower bound that excludes the memory and linear-algebra constraint; the run is not known to be physically realisable at 2048 bits",
+        "note_usd": "H100 market prices applied to GPU-years of unconverted models; indicative",
+        "status": "near calibration anchor"
+      },
+      {
+        "bits": 1024,
+        "cost_gpu_years": {
+          "max": 1048.83,
+          "min": 899.751,
+          "unit": "GPU-years, per-model anchors, not converted across GPU models"
+        },
+        "cost_usd": {
+          "max": 40361900.0,
+          "min": 21216600.0,
+          "unit": "US dollars at market GPU-hour prices"
+        },
+        "energy_kwh": {
+          "max": 610574000.0,
+          "min": 5521050.0,
+          "unit": "kWh, lower bound that excludes the memory and linear-algebra constraint; the run is not known to be physically realisable at 2048 bits"
+        },
+        "energy_world_years": {
+          "max": 2.16516e-05,
+          "min": 1.95782e-07,
+          "unit": "years of 2025 world electricity, lower bound that excludes the memory and linear-algebra constraint; the run is not known to be physically realisable at 2048 bits"
+        },
+        "note_energy": "lower bound that excludes the memory and linear-algebra constraint; the run is not known to be physically realisable at 2048 bits",
+        "note_usd": "H100 market prices applied to GPU-years of unconverted models; indicative",
+        "status": "extrapolation, not validated: nothing in this repository tests the model at 1024 or 2048 bits"
+      },
+      {
+        "bits": 2048,
+        "cost_gpu_years": {
+          "max": 1221890000000.0,
+          "min": 1048220000000.0,
+          "unit": "GPU-years, per-model anchors, not converted across GPU models"
+        },
+        "cost_usd": {
+          "max": 4.70217e+16,
+          "min": 2.47176e+16,
+          "unit": "US dollars at market GPU-hour prices"
+        },
+        "energy_kwh": {
+          "max": 7.11324e+17,
+          "min": 6432070000000000.0,
+          "unit": "kWh, lower bound that excludes the memory and linear-algebra constraint; the run is not known to be physically realisable at 2048 bits"
+        },
+        "energy_world_years": {
+          "max": 25224.3,
+          "min": 228.088,
+          "unit": "years of 2025 world electricity, lower bound that excludes the memory and linear-algebra constraint; the run is not known to be physically realisable at 2048 bits"
+        },
+        "note_energy": "lower bound that excludes the memory and linear-algebra constraint; the run is not known to be physically realisable at 2048 bits",
+        "note_usd": "H100 market prices applied to GPU-years of unconverted models; indicative",
+        "status": "extrapolation, not validated: nothing in this repository tests the model at 1024 or 2048 bits"
+      }
+    ],
+    "rsa270": {
+      "bits": 895,
+      "found_cost": false,
+      "label": "untested",
+      "model_band_gpu_years": {
+        "max": 34.0158,
+        "min": 29.1809,
+        "unit": "GPU-years, per-model anchors, not converted across GPU models"
+      },
+      "observed_factor": null,
+      "outcome_text": "No compute cost was found in any readable source; the primary announcement (a forum post cited by Wikipedia) could not be read (HTTP 403), so the comparison is untested. Whether the cost was already public before the pre-registration hash was fixed cannot be evaluated without that post; the 'not blind' clause stays open.",
+      "prediction_sieving_gpu_years": {
+        "max": 61.0,
+        "min": 7.0,
+        "unit": "H100 GPU-year equivalents"
+      },
+      "prediction_total_gpu_years": {
+        "max": 90.0,
+        "min": 10.0,
+        "unit": "H100 GPU-year equivalents"
+      },
+      "search_date": "2026-11-27",
+      "size_ratio_rsa896_over_rsa895": 1.02807,
+      "source_ids": [
+        "rsa-270-no-cost-found",
+        "rsa-270-mersenneforum-primary"
+      ],
+      "what_it_tests": "variance between teams and hardware at constant size (895 versus 896 bits); NOT a validation of the scaling law"
+    }
+  }
+}

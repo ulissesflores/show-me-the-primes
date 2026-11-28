@@ -1,0 +1,231 @@
+{
+  "anchors": [
+    {
+      "bits": 768,
+      "calibration": true,
+      "hardware": "cpu: 2.2 GHz AMD Opteron",
+      "name": "RSA-768",
+      "reported_total": 2000.0,
+      "source_ids": [
+        "rsa-768-opteron-years"
+      ],
+      "unit": "core-years"
+    },
+    {
+      "bits": 795,
+      "calibration": false,
+      "hardware": "cpu: Intel Xeon Gold 6130 2.1 GHz",
+      "name": "RSA-240",
+      "reported_total": 1000.0,
+      "source_ids": [
+        "rsa-240-total-core-years",
+        "rsa-240-hardware"
+      ],
+      "unit": "core-years"
+    },
+    {
+      "bits": 829,
+      "calibration": false,
+      "hardware": "cpu: Intel Xeon Gold 6130 2.1 GHz",
+      "name": "RSA-250",
+      "reported_total": 2700.0,
+      "source_ids": [
+        "rsa-250-total-core-years",
+        "rsa-240-hardware"
+      ],
+      "unit": "core-years"
+    },
+    {
+      "bits": 862,
+      "calibration": true,
+      "hardware": "gpu: B200, GB200, GB300",
+      "name": "RSA-260",
+      "reported_total": 13.5,
+      "source_ids": [
+        "rsa-260-cognition-gpu-days",
+        "rsa-260-cognition-gpu-models"
+      ],
+      "unit": "GPU-years"
+    },
+    {
+      "bits": 896,
+      "calibration": true,
+      "hardware": "gpu: H100",
+      "name": "RSA-896",
+      "reported_total": 30.0,
+      "source_ids": [
+        "rsa-896-weis-gpu-years",
+        "rsa-896-weis-h100-nodes"
+      ],
+      "unit": "GPU-years"
+    }
+  ],
+  "drift_rsa768_rsa240": {
+    "label": "software plus per-core hardware, not separable; reported, not used to correct",
+    "observed_over_predicted": 0.222199,
+    "predicted_core_years": 4500.48,
+    "predicted_over_observed": 4.50048,
+    "reported_core_years": 1000.0,
+    "source_ids": [
+      "rsa-240-hardware",
+      "rsa-240-total-core-years",
+      "rsa-768-opteron-years"
+    ]
+  },
+  "model": {
+    "c": 1.923,
+    "component": "total reported compute (sieving + linear algebra + filtering)",
+    "cpu_extrapolation": "not published: the CPU class keeps one calibration anchor (RSA-768) because RSA-240 and RSA-250 are excluded, so a CPU band would collapse to one number",
+    "extrapolation": "extrapolation, not validated: nothing in this repository tests the model at 1024 or 2048 bits",
+    "formula": "cost(b) = A * L(b), L(b) = exp(c (b ln 2)^(1/3) (ln(b ln 2))^(2/3))",
+    "note_energy": "lower bound: nominal board power and a 2009 energy estimate; it excludes the memory and linear-algebra constraint, which dominates at large sizes, as well as cooling and host machines; the run is not known to be physically realisable at 2048 bits",
+    "note_gpu_models": "RSA-260 ran on B200/GB200/GB300 and RSA-896 on H100; no sourced throughput ratio exists, so anchors are kept per model and the band spans both",
+    "o1": 0,
+    "price_source_ids": [
+      "h100-runpod-secure-4-39",
+      "rsa-260-cognition-usd"
+    ],
+    "price_usd_per_gpu_hour": [
+      2.69,
+      3.5,
+      4.39
+    ],
+    "sources_energy": [
+      "h100-sxm-tdp-700w",
+      "rsa-768-energy-half-million-kwh",
+      "iea-electricity-2025"
+    ],
+    "validated_bits": [
+      768,
+      896
+    ]
+  },
+  "pair_check": {
+    "consequence": "none: observed ratio inside the tolerance, bands not widened",
+    "label": "consistency with a known result (not a blind test)",
+    "observed_ratio": 2.7,
+    "passed": true,
+    "predicted_ratio": 2.7133,
+    "sensitivity_inside_tolerance": true,
+    "sensitivity_matrix_ratio": 2.5,
+    "sensitivity_sieving_ratio": 3.0625,
+    "source_ids": [
+      "rsa-240-hardware",
+      "rsa-240-total-core-years",
+      "rsa-250-total-core-years"
+    ],
+    "tolerance_factor": 1.5,
+    "tolerance_max": 4.06995,
+    "tolerance_min": 1.80887,
+    "widening_factor": 1.0
+  },
+  "projections": [
+    {
+      "bits": 895,
+      "cost_gpu_years": {
+        "max": 34.0158,
+        "min": 29.1809,
+        "unit": "GPU-years, per-model anchors, not converted across GPU models"
+      },
+      "cost_usd": {
+        "max": 1309020.0,
+        "min": 688101.0,
+        "unit": "US dollars at market GPU-hour prices"
+      },
+      "energy_kwh": {
+        "max": 19802300.0,
+        "min": 179060.0,
+        "unit": "kWh, lower bound that excludes the memory and linear-algebra constraint; the run is not known to be physically realisable at 2048 bits"
+      },
+      "energy_world_years": {
+        "max": 7.02209e-07,
+        "min": 6.34965e-09,
+        "unit": "years of 2025 world electricity, lower bound that excludes the memory and linear-algebra constraint; the run is not known to be physically realisable at 2048 bits"
+      },
+      "note_energy": "lower bound that excludes the memory and linear-algebra constraint; the run is not known to be physically realisable at 2048 bits",
+      "note_usd": "H100 market prices applied to GPU-years of unconverted models; indicative",
+      "status": "near calibration anchor"
+    },
+    {
+      "bits": 1024,
+      "cost_gpu_years": {
+        "max": 1048.83,
+        "min": 899.751,
+        "unit": "GPU-years, per-model anchors, not converted across GPU models"
+      },
+      "cost_usd": {
+        "max": 40361900.0,
+        "min": 21216600.0,
+        "unit": "US dollars at market GPU-hour prices"
+      },
+      "energy_kwh": {
+        "max": 610574000.0,
+        "min": 5521050.0,
+        "unit": "kWh, lower bound that excludes the memory and linear-algebra constraint; the run is not known to be physically realisable at 2048 bits"
+      },
+      "energy_world_years": {
+        "max": 2.16516e-05,
+        "min": 1.95782e-07,
+        "unit": "years of 2025 world electricity, lower bound that excludes the memory and linear-algebra constraint; the run is not known to be physically realisable at 2048 bits"
+      },
+      "note_energy": "lower bound that excludes the memory and linear-algebra constraint; the run is not known to be physically realisable at 2048 bits",
+      "note_usd": "H100 market prices applied to GPU-years of unconverted models; indicative",
+      "status": "extrapolation, not validated: nothing in this repository tests the model at 1024 or 2048 bits"
+    },
+    {
+      "bits": 2048,
+      "cost_gpu_years": {
+        "max": 1221890000000.0,
+        "min": 1048220000000.0,
+        "unit": "GPU-years, per-model anchors, not converted across GPU models"
+      },
+      "cost_usd": {
+        "max": 4.70217e+16,
+        "min": 2.47176e+16,
+        "unit": "US dollars at market GPU-hour prices"
+      },
+      "energy_kwh": {
+        "max": 7.11324e+17,
+        "min": 6432070000000000.0,
+        "unit": "kWh, lower bound that excludes the memory and linear-algebra constraint; the run is not known to be physically realisable at 2048 bits"
+      },
+      "energy_world_years": {
+        "max": 25224.3,
+        "min": 228.088,
+        "unit": "years of 2025 world electricity, lower bound that excludes the memory and linear-algebra constraint; the run is not known to be physically realisable at 2048 bits"
+      },
+      "note_energy": "lower bound that excludes the memory and linear-algebra constraint; the run is not known to be physically realisable at 2048 bits",
+      "note_usd": "H100 market prices applied to GPU-years of unconverted models; indicative",
+      "status": "extrapolation, not validated: nothing in this repository tests the model at 1024 or 2048 bits"
+    }
+  ],
+  "rsa270": {
+    "bits": 895,
+    "found_cost": false,
+    "label": "untested",
+    "model_band_gpu_years": {
+      "max": 34.0158,
+      "min": 29.1809,
+      "unit": "GPU-years, per-model anchors, not converted across GPU models"
+    },
+    "observed_factor": null,
+    "outcome_text": "No compute cost was found in any readable source; the primary announcement (a forum post cited by Wikipedia) could not be read (HTTP 403), so the comparison is untested. Whether the cost was already public before the pre-registration hash was fixed cannot be evaluated without that post; the 'not blind' clause stays open.",
+    "prediction_sieving_gpu_years": {
+      "max": 61.0,
+      "min": 7.0,
+      "unit": "H100 GPU-year equivalents"
+    },
+    "prediction_total_gpu_years": {
+      "max": 90.0,
+      "min": 10.0,
+      "unit": "H100 GPU-year equivalents"
+    },
+    "search_date": "2026-11-27",
+    "size_ratio_rsa896_over_rsa895": 1.02807,
+    "source_ids": [
+      "rsa-270-no-cost-found",
+      "rsa-270-mersenneforum-primary"
+    ],
+    "what_it_tests": "variance between teams and hardware at constant size (895 versus 896 bits); NOT a validation of the scaling law"
+  }
+}
