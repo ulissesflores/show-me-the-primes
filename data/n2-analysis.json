@@ -1,0 +1,140 @@
+{
+  "note": "N2 statistics of amendment A3, as registered. QS, not GNFS; converts no anchor.",
+  "per_gpu": {
+    "b200": {
+      "n110": {
+        "accepted": 1,
+        "censored": 2,
+        "median_s": {
+          "Tuning": 0.16,
+          "Autotune": 0.02,
+          "Sieve": 1052.42,
+          "Matrix": 0.03,
+          "Linear Algebra": 25.19,
+          "Sqrt": 0.37,
+          "Core": 1077.98,
+          "Total": 1078.19
+        }
+      },
+      "rsa100": {
+        "accepted": 3,
+        "censored": 0,
+        "median_s": {
+          "Tuning": 0.12,
+          "Autotune": 0.01,
+          "Sieve": 94.26,
+          "Matrix": 0.03,
+          "Linear Algebra": 23.49,
+          "Sqrt": 0.24,
+          "Core": 118.33,
+          "Total": 118.49
+        }
+      }
+    },
+    "h100": {
+      "pinned100": {
+        "accepted": 3,
+        "censored": 0,
+        "median_s": {
+          "Tuning": 0.19,
+          "Sieve": 20.39,
+          "Matrix": 0.05,
+          "Linear Algebra": 15.82,
+          "Sqrt": 0.32,
+          "Core": 36.51,
+          "Total": 36.75
+        }
+      },
+      "n110": {
+        "accepted": 2,
+        "censored": 1,
+        "median_s": {
+          "Tuning": 0.14,
+          "Autotune": 0.025,
+          "Sieve": 942.585,
+          "Matrix": 0.04,
+          "Linear Algebra": 26.58,
+          "Sqrt": 0.58,
+          "Core": 969.75,
+          "Total": 969.9549999999999
+        }
+      },
+      "rsa100": {
+        "accepted": 3,
+        "censored": 0,
+        "median_s": {
+          "Tuning": 0.1,
+          "Autotune": 0.02,
+          "Sieve": 85.39,
+          "Matrix": 0.03,
+          "Linear Algebra": 25.97,
+          "Sqrt": 0.46,
+          "Core": 111.77,
+          "Total": 111.92
+        }
+      }
+    }
+  },
+  "h100_over_b200": {
+    "rsa100": {
+      "Tuning": 0.8333333333333334,
+      "Autotune": 2.0,
+      "Sieve": 0.9058985784001697,
+      "Matrix": 1.0,
+      "Linear Algebra": 1.1055768412090252,
+      "Sqrt": 1.9166666666666667,
+      "Core": 0.9445618186427787,
+      "Total": 0.9445522828930712
+    },
+    "n110": {
+      "Tuning": 0.8750000000000001,
+      "Autotune": 1.25,
+      "Sieve": 0.8956357727903308,
+      "Matrix": 1.3333333333333335,
+      "Linear Algebra": 1.0551806272330289,
+      "Sqrt": 1.5675675675675675,
+      "Core": 0.8995992504499156,
+      "Total": 0.8996141681892801
+    }
+  },
+  "verdicts": {
+    "rsa100": {
+      "total_ratio_in_band": false,
+      "la_ratio_above_sieve_ratio": true
+    },
+    "n110": {
+      "total_ratio_in_band": false,
+      "la_ratio_above_sieve_ratio": true
+    }
+  },
+  "h100_pinned_check": {
+    "median_total_s": 36.75,
+    "within_15pct_of_29_18": false
+  },
+  "exploratory_not_registered": {
+    "b200_pinned": {
+      "pinned100": {
+        "accepted": 3,
+        "censored": 0,
+        "median_s": {
+          "Tuning": 0.22,
+          "Sieve": 16.92,
+          "Matrix": 0.04,
+          "Linear Algebra": 14.82,
+          "Sqrt": 0.2,
+          "Core": 31.9,
+          "Total": 32.17
+        }
+      }
+    },
+    "pinned100_h100_over_b200": {
+      "Tuning": 0.8636363636363636,
+      "Sieve": 1.2050827423167847,
+      "Matrix": 1.25,
+      "Linear Algebra": 1.067476383265857,
+      "Sqrt": 1.5999999999999999,
+      "Core": 1.1445141065830722,
+      "Total": 1.1423686664594341
+    }
+  }
+}

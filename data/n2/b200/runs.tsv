@@ -1,0 +1,8 @@
+instance	k	exit	wall_s
+rsa100	0	0	119.802
+rsa100	1	0	121.363
+rsa100	2	0	119.665
+rsa100	3	0	118.626
+n110	1	0	1079.281
+n110	2	killed_operator_ceiling	
+n110	3	not_run_ceiling	

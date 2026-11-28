@@ -117,7 +117,8 @@ def _runs(label_dir: Path) -> list[dict[str, str]]:
     """Rows of ``runs.tsv`` written by the pod script."""
     rows = (label_dir / "runs.tsv").read_text(encoding="utf-8").splitlines()
     head = rows[0].split("\t")
-    return [dict(zip(head, r.split("\t"), strict=False)) for r in rows[1:] if r.strip()]
+    # "\t" check skips marker lines such as the exploratory script's "PINNED DONE".
+    return [dict(zip(head, r.split("\t"), strict=False)) for r in rows[1:] if "\t" in r]
 
 
 def summarise(label_dir: Path, instances: dict[str, str]) -> dict[str, object]:
@@ -186,6 +187,17 @@ def analyse(instances_path: Path, raw: Path, out: Path) -> dict[str, object]:
         "verdicts": verdicts,
         "h100_pinned_check": {"median_total_s": pinned_total, "within_15pct_of_29_18": env_ok},
     }
+    if (raw / "b200-pinned").exists() and pinned:
+        # Declared deviation, not registered in A3: the authors' pinned command also run on the B200
+        # because the registered autotune finds 0 valid configs there (227 KB shared memory).
+        bp = summarise(raw / "b200-pinned", instances)["pinned100"]["median_s"]  # type: ignore[index]
+        hp = pinned["median_s"]  # type: ignore[index]
+        doc["exploratory_not_registered"] = {
+            "b200_pinned": summarise(raw / "b200-pinned", instances),
+            "pinned100_h100_over_b200": {
+                ph: hp[ph] / bp[ph] for ph in PHASES if ph in bp and ph in hp and bp[ph] > 0
+            },
+        }
     out.write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
     return doc
 

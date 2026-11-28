@@ -23,7 +23,7 @@
       "byproducts": [
         {
           "digest": {
-            "sha256": "79b9efc66eac0f664a52120e4c4417c3bc8466c2a0eb0ec5d3fce66eff500b62"
+            "sha256": "183ced7f2f3006658b25f0ab8a2fad0cc016659515ae53de07d860a53e64d058"
           },
           "name": "chain_hash"
         }
@@ -415,9 +415,177 @@
     },
     {
       "digest": {
+        "sha256": "0b40149b94834761c7f4199f4eccf3f137d53add5e105c33970d50b3bf82ee36"
+      },
+      "name": "data/n2-analysis.json"
+    },
+    {
+      "digest": {
         "sha256": "c624dd475933260043e47ff8edfe0ac287d43a2f6e7011d1bdedd1ea4d7e2694"
       },
       "name": "data/n2-instances.json"
+    },
+    {
+      "digest": {
+        "sha256": "83063aa16e01e9e59413d2d8214e6064864aa85c013f6cfb0711be05d2a1c124"
+      },
+      "name": "data/n2/b200-pinned/pinned100-1.log"
+    },
+    {
+      "digest": {
+        "sha256": "fbc07798dc7b4092382000f1a8b3d9adf523ac67dcf36f1d5c2f3985a5bfd325"
+      },
+      "name": "data/n2/b200-pinned/pinned100-2.log"
+    },
+    {
+      "digest": {
+        "sha256": "ac22aed262f08f101cce196bd96629d3d5460e3059fd4813084ecccd2bb31d23"
+      },
+      "name": "data/n2/b200-pinned/pinned100-3.log"
+    },
+    {
+      "digest": {
+        "sha256": "0fb905bb2f48340324fa5242d454e9da5e7480826b06b6f06c2b5683d8bbd2bc"
+      },
+      "name": "data/n2/b200-pinned/runs.tsv"
+    },
+    {
+      "digest": {
+        "sha256": "b9ac4e3a32a7168d90634d9672c04a3addd681766ca42476621ed4002e5bc2fb"
+      },
+      "name": "data/n2/b200/binary.sha256"
+    },
+    {
+      "digest": {
+        "sha256": "55e1bc6c1a712c279d072d4422e19ae129775237605c2168616dfe96890ca264"
+      },
+      "name": "data/n2/b200/build.log"
+    },
+    {
+      "digest": {
+        "sha256": "e4bb7bc286a2f123bdf9bdb04951de2e6b56524d77d8ed4f288bfced2e51454a"
+      },
+      "name": "data/n2/b200/env.txt"
+    },
+    {
+      "digest": {
+        "sha256": "4a255ee290696090a2dd6d9a4f0616be718b9e6469031533fcc16b97a6535d83"
+      },
+      "name": "data/n2/b200/n110-1.log"
+    },
+    {
+      "digest": {
+        "sha256": "452522e091766cb1b8632cb901315d2203f91060b9321a6cf86aa00aaa6ad5a0"
+      },
+      "name": "data/n2/b200/n110-2.log"
+    },
+    {
+      "digest": {
+        "sha256": "84d5ebd80ec10c76dc016a926b0ce6a1bcc8bbea3ab982b731705d768d5d9856"
+      },
+      "name": "data/n2/b200/rsa100-0.log"
+    },
+    {
+      "digest": {
+        "sha256": "9fe23cc8492f1c19aae04d054ce06581315597653fc687d5a1954dd50dae601f"
+      },
+      "name": "data/n2/b200/rsa100-1.log"
+    },
+    {
+      "digest": {
+        "sha256": "75d10a7adb1631435409284f5e090883b6807eaa12bcd1cb07bb9fa74344dd2f"
+      },
+      "name": "data/n2/b200/rsa100-2.log"
+    },
+    {
+      "digest": {
+        "sha256": "d9983c04382365a5bf195e306c3bfcf8ad020cb1470626b2c10335713f65c784"
+      },
+      "name": "data/n2/b200/rsa100-3.log"
+    },
+    {
+      "digest": {
+        "sha256": "99ba1ebf0f93c6bf6cefa9f328642bdfda7a641657b590939d76a65d64407274"
+      },
+      "name": "data/n2/b200/runs.tsv"
+    },
+    {
+      "digest": {
+        "sha256": "69a58d00d6f6f383bc7e788a04c60ea8ce128118d68fed6fca36f6e1bfb035f8"
+      },
+      "name": "data/n2/h100/binary.sha256"
+    },
+    {
+      "digest": {
+        "sha256": "247721711953b7d7c7ed61e237cef5d6b21e365b8fb32ca67a847fa7640de947"
+      },
+      "name": "data/n2/h100/build.log"
+    },
+    {
+      "digest": {
+        "sha256": "62662d3a27389888eafa72b848ee9be6e5103c631f413db6ca2a79664c653ac8"
+      },
+      "name": "data/n2/h100/env.txt"
+    },
+    {
+      "digest": {
+        "sha256": "cf79808292b61be51c85351a83c16e525cae17521e7fa30f4c869911f2b9191d"
+      },
+      "name": "data/n2/h100/n110-1.log"
+    },
+    {
+      "digest": {
+        "sha256": "7324fbd63badd4076e8e07688ac34caf29a8ab9eca91253bb2d04d6435b2af34"
+      },
+      "name": "data/n2/h100/n110-2.log"
+    },
+    {
+      "digest": {
+        "sha256": "95dbddac9db0262061fdd0f64157dfda6264296324a0407763b4612ee38df8e5"
+      },
+      "name": "data/n2/h100/pinned100-1.log"
+    },
+    {
+      "digest": {
+        "sha256": "931e5445dac1a021003b6d1102c53870d3e7ca9dcee60c550ab37d3ea9ceeba8"
+      },
+      "name": "data/n2/h100/pinned100-2.log"
+    },
+    {
+      "digest": {
+        "sha256": "785d6e7ca92e0f549521e6ddb21b6fae2e273f187df7dc1badd1509e33f89a9b"
+      },
+      "name": "data/n2/h100/pinned100-3.log"
+    },
+    {
+      "digest": {
+        "sha256": "1745f2c002a3f1db52645bccc9b2ef4dd5b101f8b193f4f11b7d72c5a9c682d0"
+      },
+      "name": "data/n2/h100/rsa100-0.log"
+    },
+    {
+      "digest": {
+        "sha256": "4d9675051275fe280d88e803bfdff3ee83edfd8caea783f015f6db812a0858d9"
+      },
+      "name": "data/n2/h100/rsa100-1.log"
+    },
+    {
+      "digest": {
+        "sha256": "8fb4a9738b3eea279ae9dc6a336a7ba1cb4200a66178fb85693cb2f9afbf3736"
+      },
+      "name": "data/n2/h100/rsa100-2.log"
+    },
+    {
+      "digest": {
+        "sha256": "b3917cb3e82c70d498df6e50125e68a0696da899810a1a0b8431c6d93b385a5b"
+      },
+      "name": "data/n2/h100/rsa100-3.log"
+    },
+    {
+      "digest": {
+        "sha256": "d0370971cbb81649c4c71f491b183dc87a145389cf615e121460ffbf50459ea0"
+      },
+      "name": "data/n2/h100/runs.tsv"
     },
     {
       "digest": {
@@ -481,7 +649,7 @@
     },
     {
       "digest": {
-        "sha256": "160f40e29685dbfa99bf55ee4f4b57251e1cb8acee56f9b6d54ad115b90a329d"
+        "sha256": "3f7be94c83db18767e5c45127a94683a0d30c9efc4974e00a35d8821c5e3c7e4"
       },
       "name": "make_provenance.py"
     },
@@ -589,6 +757,18 @@
     },
     {
       "digest": {
+        "sha256": "63a155c52f9d72ff3f3d947415a1d0c1846dc740408322bf06e6ec35ecf26b59"
+      },
+      "name": "scripts/n2_pinned_b200.sh"
+    },
+    {
+      "digest": {
+        "sha256": "11a8f01a3e5c8ff09a83554559558d310cdea217d97fa11b29d869cabe384634"
+      },
+      "name": "scripts/n2_pod.sh"
+    },
+    {
+      "digest": {
         "sha256": "171cf65afce38ccab157fc30e5d09dccaac426faa1b3400f898978582928d428"
       },
       "name": "scripts/run_en3.py"
@@ -601,7 +781,7 @@
     },
     {
       "digest": {
-        "sha256": "2b0b51700d22075ac94441e5756d02be7c84b428c000374ad226f7610851e89c"
+        "sha256": "d9c569465d861a0dad8de4b69c8746b1cb4a2b36665ecb0a9615af85504d0a34"
       },
       "name": "scripts/run_n2.py"
     },
@@ -817,7 +997,7 @@
     },
     {
       "digest": {
-        "sha256": "19b3dafeafa21b684074f97af9367462b8873383b7935d90d8d61b7e7e02c754"
+        "sha256": "85c1998ab1df14b511d0712708ae6b2ffde0f84c74727c8499ffe80add7a235d"
       },
       "name": "tests/test_run_n2.py"
     },

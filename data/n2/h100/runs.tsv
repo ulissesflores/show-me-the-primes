@@ -1,0 +1,11 @@
+instance	k	exit	wall_s
+rsa100	0	0	113.396
+rsa100	1	0	112.559
+rsa100	2	0	113.531
+rsa100	3	0	112.133
+pinned100	1	0	37.469
+pinned100	2	0	37.244
+pinned100	3	0	37.569
+n110	1	0	967.709
+n110	2	0	973.51
+n110	3	not_run_budget	

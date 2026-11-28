@@ -1,0 +1,77 @@
+[20:08:06.642] [CUDA-MPQS] === CUDA-MPQS Start ===
+[20:08:06.642] [CUDA-MPQS] Target:
+               20518364309900667900026742159582169691482344886826777026598641567149486750581974873794698570492732483537445997
+[20:08:07.568] [Init] [Orchestrator] === MPQS Orchestrator Initialized ===
+[20:08:07.568] [Init] [Orchestrator] Target N: 20518364309900667900026742159582169691482344886826777026598641567149486750581974873794698570492732483537445997
+[20:08:07.568] [Init] [Orchestrator] Device:   GPU 0
+[20:08:07.568] [Init] [Orchestrator] cuda-mpqs 1.0.8 (lingen 1.0.2)
+[20:08:07.568] [Stage 500: Tuning] [Tuning] Parameter Tuning & Pre-computation
+[20:08:07.568] [Stage 500: Tuning] [Tuning] Selected F=4000000, M=262144
+[20:08:07.568] [Stage 500: Tuning] [Tuning] Generating Factor Base...
+[20:08:07.731] [Stage 500: Tuning] [Tuning] Factor Base Size: 141571
+[20:08:07.731] [Stage 500: Tuning] [Tuning] Initializing Polynomial Selection...
+[20:08:07.731] [Stage 500: Tuning] [Tuning] [InitAF] Target Relations: 148713
+[20:08:07.731] [Stage 550] [Autotune] Starting autotune procedure
+[20:08:07.733] [Stage 550] [Sieve] Sieve accumulator: log2_a=164 ilog2_M=18 APV_max=198 margin=4 mode=0 => use_wide=0
+[20:08:07.735] [Stage 550] [Sieve] VALIDATION ERROR: NARROW interval coverage must equal 2M. numIntervals(8) * sievingBlockSize(131072) = 1048576 >
+                                   2M(524288). Sieving past [-M,M) is fast per position and barren in relations. Required: numIntervals = 4 (--params field
+                                   2).
+[20:08:07.736] [Stage 550] [Sieve] ============================================================
+[20:08:07.736] [Stage 550] [Sieve] initConfig:
+[20:08:07.736] [Stage 550] [Sieve] threads: 512
+[20:08:07.736] [Stage 550] [Sieve] blocks: 512
+[20:08:07.736] [Stage 550] [Sieve] batch size: 0
+[20:08:07.736] [Stage 550] [Sieve] ============================================================
+[20:08:07.736] [Stage 550] [Sieve] generalSievingConfig:
+[20:08:07.736] [Stage 550] [Sieve] sievingBlockSize: 131072
+[20:08:07.736] [Stage 550] [Sieve] globalBucketSize: 65536
+[20:08:07.736] [Stage 550] [Sieve] polys sieved per call: 512
+[20:08:07.736] [Stage 550] [Sieve] sievingBlocks sieved per call: 8
+[20:08:07.736] [Stage 550] [Sieve] bigPrimeStart: 4096
+[20:08:07.736] [Stage 550] [Sieve] midPrimeStart: 96
+[20:08:07.736] [Stage 550] [Sieve] maxRelationsPerBlock: 64
+[20:08:07.736] [Stage 550] [Sieve] ============================================================
+[20:08:07.736] [Stage 550] [Sieve] globalMetaSieveConfig:
+[20:08:07.736] [Stage 550] [Sieve] threads: 1024
+[20:08:07.736] [Stage 550] [Sieve] blocks: 128
+[20:08:07.736] [Stage 550] [Sieve] num activeblocks: 8
+[20:08:07.736] [Stage 550] [Sieve] shared memory required: 8320 bytes
+[20:08:07.736] [Stage 550] [Sieve] ============================================================
+[20:08:07.736] [Stage 550] [Sieve] sieveAndScanConfig:
+[20:08:07.736] [Stage 550] [Sieve] threads: 1024
+[20:08:07.736] [Stage 550] [Sieve] blocks: 256
+[20:08:07.736] [Stage 550] [Sieve] shared memory required: 180224 bytes
+[20:08:07.736] [Stage 550] [Sieve] ============================================================
+[20:08:07.736] [Stage 550] [Sieve] [Autotune] Seed config evaluation failed!
+[20:08:07.740] [Stage 550] [Sieve] Stage 1: (512,8,4,8,128,1024,256,1024) = 0 us (0 configs)
+[20:08:07.740] [Stage 550] [Sieve] Sieve accumulator: log2_a=164 ilog2_M=18 APV_max=198 margin=4 mode=0 => use_wide=0
+[20:08:07.742] [Stage 550] [Sieve] VALIDATION ERROR: NARROW interval coverage must equal 2M. numIntervals(8) * sievingBlockSize(131072) = 1048576 >
+                                   2M(524288). Sieving past [-M,M) is fast per position and barren in relations. Required: numIntervals = 4 (--params field
+                                   2).
+[20:08:07.742] [Stage 550] [Sieve] ============================================================
+[20:08:07.742] [Stage 550] [Sieve] initConfig:
+[20:08:07.742] [Stage 550] [Sieve] threads: 512
+[20:08:07.742] [Stage 550] [Sieve] blocks: 512
+[20:08:07.742] [Stage 550] [Sieve] batch size: 0
+[20:08:07.742] [Stage 550] [Sieve] ============================================================
+[20:08:07.742] [Stage 550] [Sieve] generalSievingConfig:
+[20:08:07.742] [Stage 550] [Sieve] sievingBlockSize: 131072
+[20:08:07.742] [Stage 550] [Sieve] globalBucketSize: 65536
+[20:08:07.742] [Stage 550] [Sieve] polys sieved per call: 512
+[20:08:07.742] [Stage 550] [Sieve] sievingBlocks sieved per call: 8
+[20:08:07.742] [Stage 550] [Sieve] bigPrimeStart: 4096
+[20:08:07.742] [Stage 550] [Sieve] midPrimeStart: 96
+[20:08:07.742] [Stage 550] [Sieve] maxRelationsPerBlock: 64
+[20:08:07.742] [Stage 550] [Sieve] ============================================================
+[20:08:07.742] [Stage 550] [Sieve] globalMetaSieveConfig:
+[20:08:07.742] [Stage 550] [Sieve] threads: 1024
+[20:08:07.742] [Stage 550] [Sieve] blocks: 128
+[20:08:07.742] [Stage 550] [Sieve] num activeblocks: 8
+[20:08:07.742] [Stage 550] [Sieve] shared memory required: 8320 bytes
+[20:08:07.742] [Stage 550] [Sieve] ============================================================
+[20:08:07.742] [Stage 550] [Sieve] sieveAndScanConfig:
+[20:08:07.742] [Stage 550] [Sieve] threads: 1024
+[20:08:07.742] [Stage 550] [Sieve] blocks: 256
+[20:08:07.742] [Stage 550] [Sieve] shared memory required: 180224 bytes
+[20:08:07.742] [Stage 550] [Sieve] ============================================================
+[20:08:07.742] [Stage 550] [Sieve] [Autotune] Seed config evaluation failed!

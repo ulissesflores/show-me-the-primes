@@ -92,3 +92,35 @@ def test_analyse_ratios_warmup_and_censoring(tmp_path: Path) -> None:
     assert doc["verdicts"]["rsa100"]["total_ratio_in_band"] is True
     assert doc["verdicts"]["rsa100"]["la_ratio_above_sieve_ratio"] is False
     assert doc["h100_pinned_check"]["within_15pct_of_29_18"] is None
+
+
+def _pinned(d: Path, scale: float, marker: bool = False) -> None:
+    """Append three pinned RSA-100 runs to a fake pod directory (optional end marker line)."""
+    d.mkdir(parents=True, exist_ok=True)
+    tsv = d / "runs.tsv"
+    rows = (
+        tsv.read_text(encoding="utf-8").splitlines()
+        if tsv.exists()
+        else ["instance\tk\texit\twall_s"]
+    )
+    for k in (1, 2, 3):
+        (d / f"pinned100-{k}.log").write_text(
+            _log(10 * scale, 2 * scale, 14 * scale), encoding="utf-8"
+        )
+        rows.append(f"pinned100\t{k}\t0\t1.0")
+    tsv.write_text("\n".join(rows + (["PINNED DONE"] if marker else [])) + "\n", encoding="utf-8")
+
+
+def test_analyse_exploratory_pinned_ratio_is_separate(tmp_path: Path) -> None:
+    """The B200 pinned runs give a separate, labelled ratio; the marker line is skipped."""
+    inst = tmp_path / "inst.json"
+    inst.write_text(json.dumps({"instances": {"rsa100": str(P * Q)}}), encoding="utf-8")
+    _pod(tmp_path / "raw", "b200", 1.0)
+    _pod(tmp_path / "raw", "h100", 2.0)
+    _pinned(tmp_path / "raw" / "h100", 1.5)
+    _pinned(tmp_path / "raw" / "b200-pinned", 1.0, marker=True)
+    doc = run_n2.analyse(inst, tmp_path / "raw", tmp_path / "out.json")
+    ex = doc["exploratory_not_registered"]
+    assert ex["b200_pinned"]["pinned100"]["accepted"] == 3
+    assert abs(ex["pinned100_h100_over_b200"]["Total"] - 1.5) < 1e-9
+    assert abs(doc["h100_over_b200"]["rsa100"]["Total"] - 2.0) < 1e-2  # registered ratio untouched

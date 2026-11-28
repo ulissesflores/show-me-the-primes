@@ -1,0 +1,345 @@
+-- The CXX compiler identification is GNU 13.3.0
+-- The CUDA compiler identification is NVIDIA 13.2.86
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Detecting CUDA compiler ABI info
+-- Detecting CUDA compiler ABI info - done
+-- Check for working CUDA compiler: /usr/local/cuda/bin/nvcc - skipped
+-- Detecting CUDA compile features
+-- Detecting CUDA compile features - done
+-- Found CUDAToolkit: /usr/local/cuda/targets/x86_64-linux/include (found version "13.2.86") 
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Found OpenMP_CXX: -fopenmp (found version "4.5") 
+-- Found OpenMP: TRUE (found version "4.5") found components: CXX 
+-- Configuring for GPU Architecture: 90 -> 90
+-- [Lingen] Building as part of parent project
+-- Configuring done (3.0s)
+-- Generating done (0.1s)
+-- Build files have been written to: /workspace/cuda-mpqs/build
+[  0%] Building CXX object src/common/CMakeFiles/hpc_logger.dir/logger/hpc_logger.cpp.o
+[  0%] Building CXX object tests/CMakeFiles/test_work_pool_cursor.dir/__/src/cluster/work_pool.cpp.o
+[  1%] Building CUDA object tests/CMakeFiles/test_work_pool_cursor.dir/__/tools/sqrt_failure/test_work_pool_cursor.cu.o
+[  2%] Linking CUDA device code CMakeFiles/test_work_pool_cursor.dir/cmake_device_link.o
+[  3%] Linking CXX executable test_work_pool_cursor
+[  3%] Built target test_work_pool_cursor
+[  4%] Linking CUDA device code CMakeFiles/hpc_logger.dir/cmake_device_link.o
+[  5%] Linking CXX static library libhpc_logger.a
+[  5%] Built target hpc_logger
+[  6%] Building CUDA object src/common/CMakeFiles/mpqs_common.dir/mpqs_soa.cu.o
+[  8%] Building CXX object src/linalg/cuda_spmm/CMakeFiles/spmm_core.dir/src/bw_spmm_interface.cpp.o
+[  8%] Building CXX object src/common/CMakeFiles/mpqs_common.dir/sieve_checkpoint.cpp.o
+[  8%] Building CXX object src/common/CMakeFiles/mpqs_common.dir/relation_io.cpp.o
+[  9%] Building CUDA object src/linalg/cuda_spmm/CMakeFiles/spmm_core.dir/src/gpu_autotuner.cu.o
+[ 10%] Building CXX object src/linalg/cuda_spmm/CMakeFiles/spmm_core.dir/src/reordering.cpp.o
+[ 10%] Building CUDA object src/linalg/cuda_spmm/CMakeFiles/spmm_core.dir/src/kernels.cu.o
+[ 10%] Building CUDA object src/linalg/cuda_spmm/CMakeFiles/spmm_core.dir/src/generator.cu.o
+[ 11%] Building CUDA object src/linalg/cuda_spmm/CMakeFiles/spmm_core.dir/src/device_format_convert.cu.o
+[ 12%] Building CXX object src/linalg/cuda_spmm/CMakeFiles/spmm_core.dir/src/spmm_optimized.cpp.o
+[ 12%] Building CXX object src/linalg/cuda_spmm/CMakeFiles/spmm_core.dir/src/preprocessing.cpp.o
+[ 13%] Building CXX object src/linalg/cuda_spmm/CMakeFiles/spmm_core.dir/src/m4rm_host.cpp.o
+[ 14%] Building CUDA object src/linalg/cuda_spmm/CMakeFiles/spmm_core.dir/src/m4rm_kernels.cu.o
+[ 14%] Building CXX object src/linalg/cuda_spmm/CMakeFiles/spmm_core.dir/src/verification.cpp.o
+[ 14%] Building CXX object src/linalg/cuda_spmm/CMakeFiles/spmm_core.dir/src/autotuner.cpp.o
+[ 15%] Building CUDA object src/linalg/cuda_spmm/CMakeFiles/spmm_core.dir/src/device_csr.cu.o
+[ 16%] Building CXX object src/linalg/cuda_spmm/CMakeFiles/spmm_core.dir/src/benchmarksuite.cpp.o
+/workspace/cuda-mpqs/src/linalg/cuda_spmm/src/spmm_optimized.cpp: In member function ‘void OptimizedSpMM::execute_with_config(void*, const void*, const LaunchConfig&, cudaStream_t)’:
+/workspace/cuda-mpqs/src/linalg/cuda_spmm/src/spmm_optimized.cpp:182:62: warning: unused parameter ‘lc’ [-Wunused-parameter]
+  182 |                                          const LaunchConfig& lc,
+      |                                          ~~~~~~~~~~~~~~~~~~~~^~
+/workspace/cuda-mpqs/src/linalg/cuda_spmm/src/autotuner.cpp: In static member function ‘static std::vector<SpMMAutoTuner::AtomicBlock> SpMMAutoTuner::create_atomic_blocks(const HostMatrix&, int, const std::vector<KernelConfig>&)’:
+/workspace/cuda-mpqs/src/linalg/cuda_spmm/src/autotuner.cpp:109:9: warning: unused parameter ‘global_vec_width’ [-Wunused-parameter]
+  109 |     int global_vec_width,
+      |     ~~~~^~~~~~~~~~~~~~~~
+/workspace/cuda-mpqs/src/linalg/cuda_spmm/src/bw_spmm_interface.cpp: In member function ‘void BlockWiedemannSpMM::load_A_to_device(int)’:
+/workspace/cuda-mpqs/src/linalg/cuda_spmm/src/bw_spmm_interface.cpp:184:47: warning: unused parameter ‘bit_width’ [-Wunused-parameter]
+  184 | void BlockWiedemannSpMM::load_A_to_device(int bit_width) {
+      |                                           ~~~~^~~~~~~~~
+/workspace/cuda-mpqs/src/linalg/cuda_spmm/src/bw_spmm_interface.cpp: In member function ‘void BlockWiedemannSpMM::load_AT_to_device(int)’:
+/workspace/cuda-mpqs/src/linalg/cuda_spmm/src/bw_spmm_interface.cpp:203:48: warning: unused parameter ‘bit_width’ [-Wunused-parameter]
+  203 | void BlockWiedemannSpMM::load_AT_to_device(int bit_width) {
+      |                                            ~~~~^~~~~~~~~
+/workspace/cuda-mpqs/src/linalg/cuda_spmm/src/generator.cu:42: warning: ignoring ‘#pragma omp parallel’ [-Wunknown-pragmas]
+   42 |     #pragma omp parallel for
+      | 
+/workspace/cuda-mpqs/src/linalg/cuda_spmm/src/generator.cu:57: warning: ignoring ‘#pragma omp parallel’ [-Wunknown-pragmas]
+   57 |     #pragma omp parallel for schedule(dynamic, 128)
+      | 
+/workspace/cuda-mpqs/src/linalg/cuda_spmm/src/generator.cu:241: warning: ignoring ‘#pragma omp parallel’ [-Wunknown-pragmas]
+  241 |     #pragma omp parallel for
+      | 
+/workspace/cuda-mpqs/src/linalg/cuda_spmm/src/generator.cu:265: warning: ignoring ‘#pragma omp parallel’ [-Wunknown-pragmas]
+  265 |     #pragma omp parallel
+      | 
+/workspace/cuda-mpqs/src/linalg/cuda_spmm/src/generator.cu:269: warning: ignoring ‘#pragma omp for’ [-Wunknown-pragmas]
+  269 |         #pragma omp for schedule(dynamic, 128)
+      | 
+/workspace/cuda-mpqs/src/linalg/cuda_spmm/src/generator.cu:356: warning: ignoring ‘#pragma omp parallel’ [-Wunknown-pragmas]
+  356 |     #pragma omp parallel
+      | 
+/workspace/cuda-mpqs/src/linalg/cuda_spmm/src/generator.cu:364: warning: ignoring ‘#pragma omp for’ [-Wunknown-pragmas]
+  364 |         #pragma omp for schedule(static)
+      | 
+[ 17%] Linking CUDA device code CMakeFiles/mpqs_common.dir/cmake_device_link.o
+[ 17%] Linking CXX static library libmpqs_common.a
+[ 17%] Built target mpqs_common
+[ 17%] Building CUDA object tests/CMakeFiles/test_cluster_resume.dir/__/tools/sqrt_failure/test_cluster_resume.cu.o
+[ 18%] Building CUDA object src/sqrt/CMakeFiles/mpqs_sqrt.dir/sqrt_step.cu.o
+[ 18%] Building CUDA object src/sieve/CMakeFiles/mpqs_sieve.dir/kernel.cu.o
+[ 19%] Building CXX object src/sieve/CMakeFiles/mpqs_sieve.dir/device_sieving_controller.cpp.o
+[ 19%] Building CUDA object src/sieve/CMakeFiles/mpqs_sieve.dir/prime_algorithms.cu.o
+[ 19%] Building CUDA object tests/CMakeFiles/test_graph_capture_scope.dir/__/tools/sqrt_failure/test_graph_capture_scope.cu.o
+[ 20%] Building CUDA object src/sieve/CMakeFiles/mpqs_sieve.dir/debug_dump.cu.o
+[ 22%] Building CUDA object tests/CMakeFiles/relation_validator.dir/__/tools/sqrt_failure/relation_validator.cu.o
+[ 22%] Building CUDA object tests/CMakeFiles/test_checkpoint_io.dir/__/tools/sqrt_failure/test_checkpoint_io.cu.o
+In file included from /workspace/cuda-mpqs/src/sieve/device_sieving_controller.cpp:19:
+/workspace/cuda-mpqs/src/sieve/dynamicMask.cuh: In function ‘mpqs::sieve::maskData mpqs::sieve::generateMask(uint32_t*, devicePointers&)’:
+/workspace/cuda-mpqs/src/sieve/dynamicMask.cuh:32:22: warning: comparison of integer expressions of different signedness: ‘int’ and ‘uint32_t’ {aka ‘unsigned int’} [-Wsign-compare]
+   32 |     for(int i = 0; i < smallPrimesUsed; i++){
+      |                    ~~^~~~~~~~~~~~~~~~~
+/workspace/cuda-mpqs/src/sieve/dynamicMask.cuh:47:22: warning: comparison of integer expressions of different signedness: ‘int’ and ‘uint32_t’ {aka ‘unsigned int’} [-Wsign-compare]
+   47 |     for(int i = 0; i < smallPrimesUsed; i++){
+      |                    ~~^~~~~~~~~~~~~~~~~
+/workspace/cuda-mpqs/src/sieve/dynamicMask.cuh: In function ‘void mpqs::sieve::findMaskOffsets(int32_t, int32_t*, int32_t*, int32_t*, uint32_t&, uint32_t&, uint32_t, uint32_t, uint32_t*)’:
+/workspace/cuda-mpqs/src/sieve/dynamicMask.cuh:65:22: warning: comparison of integer expressions of different signedness: ‘int’ and ‘uint32_t’ {aka ‘unsigned int’} [-Wsign-compare]
+   65 |     for(int i = 0; i < smallPrimesUsed; i++){
+      |                    ~~^~~~~~~~~~~~~~~~~
+/workspace/cuda-mpqs/src/sieve/dynamicMask.cuh:82:22: warning: comparison of integer expressions of different signedness: ‘int’ and ‘uint32_t’ {aka ‘unsigned int’} [-Wsign-compare]
+   82 |     for(int i = 0; i < smallPrimesUsed; i++){
+      |                    ~~^~~~~~~~~~~~~~~~~
+[ 23%] Linking CUDA device code CMakeFiles/test_graph_capture_scope.dir/cmake_device_link.o
+[ 24%] Linking CXX executable test_graph_capture_scope
+[ 24%] Built target test_graph_capture_scope
+/workspace/cuda-mpqs/src/sqrt/sqrt_step.cu(47): warning #177-D: variable "mpqs::sqrt::SQRT_EXP_THREADS" was declared but never referenced
+  constexpr uint32_t SQRT_EXP_THREADS = 256;
+                     ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/workspace/cuda-mpqs/src/sqrt/sqrt_step.cu(48): warning #177-D: variable "mpqs::sqrt::SQRT_CSR_BLOCK" was declared but never referenced
+  constexpr uint32_t SQRT_CSR_BLOCK = 256;
+                     ^
+
+[ 24%] Linking CUDA device code CMakeFiles/test_checkpoint_io.dir/cmake_device_link.o
+[ 25%] Linking CXX executable test_checkpoint_io
+[ 26%] Linking CUDA device code CMakeFiles/test_cluster_resume.dir/cmake_device_link.o
+[ 26%] Built target test_checkpoint_io
+[ 27%] Linking CXX executable test_cluster_resume
+[ 27%] Built target test_cluster_resume
+[ 28%] Linking CUDA device code CMakeFiles/spmm_core.dir/cmake_device_link.o
+[ 28%] Linking CXX static library libspmm_core.a
+[ 28%] Built target spmm_core
+[ 28%] Building CUDA object src/linalg/CMakeFiles/lingen_ops.dir/src/lingen/stage1/krylov_kernels.cu.o
+[ 29%] Building CUDA object src/linalg/CMakeFiles/lingen_ops.dir/src/lingen/operations/bw_operator.cu.o
+[ 30%] Building CUDA object src/linalg/CMakeFiles/lingen_ops.dir/src/lingen/stage2/basecase_ops.cu.o
+[ 30%] Building CUDA object src/linalg/CMakeFiles/lingen_ops.dir/src/lingen/operations/matmul_gf2.cu.o
+[ 30%] Building CUDA object src/linalg/CMakeFiles/lingen_ops.dir/src/lingen/operations/poly_mat_vec.cu.o
+[ 32%] Building CUDA object src/linalg/CMakeFiles/lingen_ops.dir/src/lingen/stage1/krylov_generator.cu.o
+[ 32%] Building CUDA object src/linalg/CMakeFiles/lingen_ops.dir/src/lingen/stage3/solution_reconstructor.cu.o
+[ 33%] Building CUDA object src/linalg/CMakeFiles/lingen_ops.dir/src/lingen/stage2/basecase_solver_reference.cu.o
+[ 33%] Building CUDA object src/linalg/CMakeFiles/lingen_ops.dir/src/lingen/stage2/init_basis.cu.o
+[ 33%] Building CXX object src/linalg/CMakeFiles/lingen_ops.dir/src/lingen/bw_version.cpp.o
+[ 34%] Building CUDA object src/linalg/CMakeFiles/lingen_ops.dir/src/lingen/stage2/basecase_solver.cu.o
+[ 35%] Building CUDA object src/linalg/CMakeFiles/lingen_ops.dir/src/lingen/bw_solver.cu.o
+/workspace/cuda-mpqs/src/sieve/dynamicMask.cuh: In function ‘mpqs::sieve::maskData mpqs::sieve::generateMask(uint32_t*, devicePointers&)’:
+/workspace/cuda-mpqs/src/sieve/dynamicMask.cuh:32:19: warning: comparison of integer expressions of different signedness: ‘int’ and ‘uint32_t’ {aka ‘unsigned int’} [-Wsign-compare]
+   32 |     for(int i = 0; i < smallPrimesUsed; i++){
+      |                 ~~^~~~~~~~~~~~~~~~~
+/workspace/cuda-mpqs/src/sieve/dynamicMask.cuh:47:19: warning: comparison of integer expressions of different signedness: ‘int’ and ‘uint32_t’ {aka ‘unsigned int’} [-Wsign-compare]
+   47 |     for(int i = 0; i < smallPrimesUsed; i++){
+      |                 ~~^~~~~~~~~~~~~~~~~
+[ 36%] Linking CUDA device code CMakeFiles/mpqs_sieve.dir/cmake_device_link.o
+[ 36%] Linking CXX static library libmpqs_sieve.a
+[ 36%] Built target mpqs_sieve
+[ 36%] Building CUDA object src/postprocessing/CMakeFiles/mpqs_postproc.dir/postprocessing.cu.o
+[ 36%] Building CXX object src/autotune/CMakeFiles/mpqs_autotune.dir/auto_apply.cpp.o
+[ 37%] Building CUDA object src/cluster/CMakeFiles/cudampqs_cluster.dir/cpu_lp.cu.o
+[ 38%] Building CUDA object src/matrix/CMakeFiles/mpqs_matrix.dir/matrix_constructor.cu.o
+[ 39%] Building CXX object src/cluster/CMakeFiles/cudampqs_cluster.dir/tcp_backend.cpp.o
+[ 43%] Building CUDA object tests/CMakeFiles/test_sieve_geometry_overrides.dir/__/tools/sieve/test_sieve_geometry_overrides.cu.o
+[ 41%] Building CXX object src/cluster/CMakeFiles/cudampqs_cluster.dir/work_pool.cpp.o
+[ 43%] Building CXX object src/autotune/CMakeFiles/mpqs_autotune.dir/autotune.cpp.o
+[ 39%] Building CXX object src/autotune/CMakeFiles/mpqs_autotune.dir/autotune_history.cpp.o
+[ 43%] Building CXX object src/cluster/CMakeFiles/cudampqs_cluster.dir/tcp_transport.cpp.o
+[ 43%] Building CXX object src/cluster/CMakeFiles/cudampqs_cluster.dir/chunk_scheduler.cpp.o
+[ 43%] Building CXX object src/autotune/CMakeFiles/mpqs_autotune.dir/autotune_projection.cpp.o
+[ 44%] Building CUDA object tests/CMakeFiles/test_wide_num_polys_clamp.dir/__/tools/autotune/test_wide_num_polys_clamp.cu.o
+[ 45%] Building CXX object src/cluster/CMakeFiles/cudampqs_cluster.dir/serialization.cpp.o
+[ 47%] Building CXX object src/autotune/CMakeFiles/mpqs_autotune.dir/kernel_param_optimizer.cpp.o
+[ 47%] Building CXX object src/autotune/CMakeFiles/mpqs_autotune.dir/kernel_launch_validator.cpp.o
+[ 47%] Building CXX object src/autotune/CMakeFiles/mpqs_autotune.dir/runtime_estimator.cpp.o
+[ 50%] Building CUDA object src/matrix/CMakeFiles/mpqs_matrix.dir/gpu_gf2_extract.cu.o
+[ 50%] Building CUDA object src/matrix/CMakeFiles/mpqs_matrix.dir/gpu_product_char_packed.cu.o
+[ 50%] Building CUDA object src/matrix/CMakeFiles/mpqs_matrix.dir/gpu_batch_merge.cu.o
+[ 51%] Building CXX object src/cluster/CMakeFiles/cudampqs_cluster.dir/async_network_data_tap.cpp.o
+[ 51%] Building CUDA object src/matrix/CMakeFiles/mpqs_matrix.dir/gpu_singleton_packed.cu.o
+[ 51%] Building CUDA object src/matrix/CMakeFiles/mpqs_matrix.dir/gpu_singleton.cu.o
+[ 52%] Building CXX object src/autotune/CMakeFiles/mpqs_autotune.dir/benign_history.cpp.o
+[ 53%] Building CUDA object src/matrix/CMakeFiles/mpqs_matrix.dir/gpu_compact_packed.cu.o
+[ 53%] Building CUDA object src/matrix/CMakeFiles/mpqs_matrix.dir/gpu_char_cols.cu.o
+[ 55%] Building CUDA object src/matrix/CMakeFiles/mpqs_matrix.dir/gpu_packed_expanded.cu.o
+[ 55%] Building CUDA object src/matrix/CMakeFiles/mpqs_matrix.dir/device_packed_csr.cu.o
+[ 55%] Building CXX object src/autotune/CMakeFiles/mpqs_autotune.dir/cost_models.cpp.o
+[ 55%] Building CUDA object tests/CMakeFiles/test_nt_primitives_u64.dir/__/tools/sqrt_failure/test_nt_primitives_u64.cu.o
+[ 55%] Building CXX object src/matrix/CMakeFiles/mpqs_matrix.dir/expanded_matrix.cpp.o
+[ 56%] Building CXX object src/matrix/CMakeFiles/mpqs_matrix.dir/character_columns.cpp.o
+[ 56%] Building CXX object src/autotune/CMakeFiles/mpqs_autotune.dir/sieve_optimizer.cpp.o
+[ 57%] Building CXX object src/matrix/CMakeFiles/mpqs_matrix.dir/merge_filter.cpp.o
+[ 58%] Building CXX object src/matrix/CMakeFiles/mpqs_matrix.dir/matrix_truncation.cpp.o
+[ 59%] Building CXX object src/matrix/CMakeFiles/mpqs_matrix.dir/merge_tree.cpp.o
+[ 59%] Building CXX object src/matrix/CMakeFiles/mpqs_matrix.dir/preprocess.cpp.o
+[ 60%] Linking CUDA device code CMakeFiles/relation_validator.dir/cmake_device_link.o
+[ 60%] Linking CXX executable relation_validator
+[ 60%] Built target relation_validator
+[ 60%] Linking CUDA device code CMakeFiles/test_wide_num_polys_clamp.dir/cmake_device_link.o
+/workspace/cuda-mpqs/src/linalg/src/lingen/stage3/solution_reconstructor.cu: In member function ‘bool lingen::stage3::SolutionReconstructor::FindNextBatch(std::vector<long unsigned int>&, cudaStream_t)’:
+/workspace/cuda-mpqs/src/linalg/src/lingen/stage3/solution_reconstructor.cu:541:19: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<lingen::stage3::SolutionReconstructor::Candidate>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+  541 |                 for (int i = 0; i < batch.candidates.size(); ++i) {
+      |                 ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~
+[ 61%] Linking CXX executable test_wide_num_polys_clamp
+[ 61%] Linking CUDA device code CMakeFiles/test_sieve_geometry_overrides.dir/cmake_device_link.o
+[ 61%] Built target test_wide_num_polys_clamp
+[ 62%] Linking CXX executable test_sieve_geometry_overrides
+[ 62%] Built target test_sieve_geometry_overrides
+[ 63%] Linking CUDA device code CMakeFiles/test_nt_primitives_u64.dir/cmake_device_link.o
+[ 63%] Linking CXX executable test_nt_primitives_u64
+[ 63%] Built target test_nt_primitives_u64
+[ 64%] Linking CUDA device code CMakeFiles/mpqs_autotune.dir/cmake_device_link.o
+[ 64%] Linking CXX static library libmpqs_autotune.a
+[ 65%] Linking CUDA device code CMakeFiles/cudampqs_cluster.dir/cmake_device_link.o
+[ 65%] Built target mpqs_autotune
+[ 66%] Building CUDA object tests/CMakeFiles/test_oom_guard.dir/__/tools/autotune/test_oom_guard.cu.o
+[ 67%] Building CUDA object tests/CMakeFiles/test_admissible_geometry.dir/__/tools/autotune/test_admissible_geometry.cu.o
+[ 68%] Linking CXX static library libcudampqs_cluster.a
+[ 68%] Built target cudampqs_cluster
+[ 69%] Building CUDA object tests/CMakeFiles/test_work_assign_hash.dir/__/tools/sqrt_failure/test_work_assign_hash.cu.o
+[ 70%] Linking CUDA device code CMakeFiles/test_admissible_geometry.dir/cmake_device_link.o
+[ 70%] Linking CXX executable test_admissible_geometry
+[ 70%] Built target test_admissible_geometry
+[ 71%] Linking CUDA device code CMakeFiles/test_oom_guard.dir/cmake_device_link.o
+[ 71%] Linking CXX executable test_oom_guard
+[ 71%] Built target test_oom_guard
+/workspace/cuda-mpqs/src/matrix/gpu_gf2_extract.cu(117): warning #177-D: variable "h_col_weight" was declared but never referenced
+      const auto& h_col_weight = merge_result.h_col_weight;
+                  ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+[ 71%] Linking CUDA device code CMakeFiles/test_work_assign_hash.dir/cmake_device_link.o
+[ 72%] Linking CXX executable test_work_assign_hash
+[ 72%] Built target test_work_assign_hash
+In file included from tmpxft_000007dd_00000000-6_gpu_singleton_packed.cudafe1.stub.c:1:
+/tmp/tmpxft_000007dd_00000000-6_gpu_singleton_packed.cudafe1.stub.c:24:1156: warning: ‘using thrust::_V_300200_SM_900::plus = struct cuda::std::__4::plus<unsigned int>’ is deprecated: Use cuda::std::plus instead [-Wdeprecated-declarations]
+   24 | typedef cub::_V_300200_SM_900::detail::scan::policy_hub<unsigned int, unsigned int, unsigned int, unsigned long,  ::cuda::std::__4::plus<unsigned int> > ::MaxPolicy _ZN3cub16_V_300200_SM_9006detail4scan10policy_hubIjjjmN4cuda3std3__44plusIjEEE9MaxPolicyE;
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    ^                 
+/usr/local/cuda-13.2/targets/x86_64-linux/include/cccl/thrust/functional.h:65:33: note: declared here
+   65 | template <class T = void>
+      |                                 ^   
+/tmp/tmpxft_000007dd_00000000-6_gpu_singleton_packed.cudafe1.stub.c:30:1159: warning: ‘using thrust::_V_300200_SM_900::plus = struct cuda::std::__4::plus<unsigned int>’ is deprecated: Use cuda::std::plus instead [-Wdeprecated-declarations]
+   30 | typedef cub::_V_300200_SM_900::detail::scan::policy_hub<unsigned int, unsigned int, unsigned int, unsigned int,  ::cuda::std::__4::plus<void> > ::MaxPolicy _ZN3cub16_V_300200_SM_9006detail4scan10policy_hubIjjjjN4cuda3std3__44plusIvEEE9MaxPolicyE;
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       ^                 
+/usr/local/cuda-13.2/targets/x86_64-linux/include/cccl/thrust/functional.h:65:33: note: declared here
+   65 | template <class T = void>
+      |                                 ^   
+/tmp/tmpxft_000007dd_00000000-6_gpu_singleton_packed.cudafe1.stub.c:36:1144: warning: ‘using thrust::_V_300200_SM_900::plus = struct cuda::std::__4::plus<unsigned int>’ is deprecated: Use cuda::std::plus instead [-Wdeprecated-declarations]
+   36 | extern __attribute__((visibility("hidden"))) void __device_stub__ZN4mpqs6matrix28singleton_pass_packed_kernelEPKjS2_PhPjS4_j(const uint32_t *__restrict__, const _ZN4mpqs6matrix11PackedEntryE *__restrict__, uint8_t *__restrict__, uint32_t *__restrict__, uint32_t *, uint32_t);
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        ^                 
+/usr/local/cuda-13.2/targets/x86_64-linux/include/cccl/thrust/functional.h:65:33: note: declared here
+   65 | template <class T = void>
+      |                                 ^   
+/tmp/tmpxft_000007dd_00000000-6_gpu_singleton_packed.cudafe1.stub.c:42:1147: warning: ‘using thrust::_V_300200_SM_900::plus = struct cuda::std::__4::plus<unsigned int>’ is deprecated: Use cuda::std::plus instead [-Wdeprecated-declarations]
+   42 | static void __device_stub__ZN3cub16_V_300200_SM_9006detail9transform16transform_kernelINS2_10policy_hubILb1ELb1EN4cuda3std3__45tupleIJN6thrust16_V_300200_SM_90010device_ptrIjEEEEESC_E10policy1000ElNS2_21always_true_predicateEN4mpqs6matrix19PackedRowNNZFunctorEPjJSK_EEEvT0_ibT1_T2_T3_DpNS2_10kernel_argIT4_EE(int64_t, int, bool,  _ZN3cub16_V_300200_SM_9006detail9transform21always_true_predicateE&,  _ZN4mpqs6matrix19PackedRowNNZFunctorE&, _ZN6thrust16_V_300200_SM_90032try_unwrap_contiguous_iterator_tINS0_10device_ptrIjEEEE,  _ZN3cub16_V_300200_SM_9006detail9transform10kernel_argIPjEE&);
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ^                 
+/usr/local/cuda-13.2/targets/x86_64-linux/include/cccl/thrust/functional.h:65:33: note: declared here
+   65 | template <class T = void>
+      |                                 ^   
+In file included from tmpxft_000007e6_00000000-6_gpu_singleton.cudafe1.stub.c:1:
+/tmp/tmpxft_000007e6_00000000-6_gpu_singleton.cudafe1.stub.c:24:1144: warning: ‘using thrust::_V_300200_SM_900::plus = struct cuda::std::__4::plus<unsigned int>’ is deprecated: Use cuda::std::plus instead [-Wdeprecated-declarations]
+   24 | typedef unsigned _ZN3cub16_V_300200_SM_9006detail10InputValueIjPjE10value_typeE;
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        ^                 
+/usr/local/cuda-13.2/targets/x86_64-linux/include/cccl/thrust/functional.h:65:33: note: declared here
+   65 | template <class T = void>
+      |                                 ^   
+/tmp/tmpxft_000007e6_00000000-6_gpu_singleton.cudafe1.stub.c:30:1147: warning: ‘using thrust::_V_300200_SM_900::plus = struct cuda::std::__4::plus<unsigned int>’ is deprecated: Use cuda::std::plus instead [-Wdeprecated-declarations]
+   30 | typedef cub::_V_300200_SM_900::detail::scan::DeviceScanKernelSource< ::cub::_V_300200_SM_900::detail::scan::policy_hub<unsigned int, unsigned int, unsigned int, unsigned int,  ::cuda::std::__4::plus<void> > ::Policy1000,  ::thrust::_V_300200_SM_900::device_ptr<unsigned int> ,  ::thrust::_V_300200_SM_900::device_ptr<unsigned int> ,  ::cuda::std::__4::plus<void> ,  ::cub::_V_300200_SM_900::detail::InputValue<unsigned int, unsigned int *> , unsigned int, unsigned int, ( ::cub::_V_300200_SM_900::ForceInclusive)1> ::ScanTileStateT _ZN3cub16_V_300200_SM_9006detail4scan22DeviceScanKernelSourceINS2_10policy_hubIjjjjN4cuda3std3__44plusIvEEE10Policy1000EN6thrust16_V_300200_SM_90010device_ptrIjEESF_S9_NS1_10InputValueIjPjEEjjLNS0_14ForceInclusiveE1EE14ScanTileStateTE;
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ^                 
+/usr/local/cuda-13.2/targets/x86_64-linux/include/cccl/thrust/functional.h:65:33: note: declared here
+   65 | template <class T = void>
+      |                                 ^   
+/tmp/tmpxft_000007e6_00000000-6_gpu_singleton.cudafe1.stub.c:36:1132: warning: ‘using thrust::_V_300200_SM_900::plus = struct cuda::std::__4::plus<unsigned int>’ is deprecated: Use cuda::std::plus instead [-Wdeprecated-declarations]
+   36 | extern __attribute__((visibility("hidden"))) void __device_stub__ZN4mpqs6matrix20build_col_map_kernelEPKjS2_Pjj(const uint32_t *__restrict__, const uint32_t *__restrict__, uint32_t *__restrict__, uint32_t);
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            ^                 
+/usr/local/cuda-13.2/targets/x86_64-linux/include/cccl/thrust/functional.h:65:33: note: declared here
+   65 | template <class T = void>
+      |                                 ^   
+/tmp/tmpxft_000007e6_00000000-6_gpu_singleton.cudafe1.stub.c:42:1135: warning: ‘using thrust::_V_300200_SM_900::plus = struct cuda::std::__4::plus<unsigned int>’ is deprecated: Use cuda::std::plus instead [-Wdeprecated-declarations]
+   42 | static void __device_stub__ZN3cub16_V_300200_SM_9006detail4scan16DeviceScanKernelINS2_10policy_hubIjjjmN4cuda3std3__44plusIjEEE10Policy1000EN6thrust16_V_300200_SM_90018transform_iteratorIN4mpqs6matrix13AliveToUint32ENSD_10device_ptrIhEEjjEENSI_IjEENS0_13ScanTileStateIjLb1EEES9_NS1_10InputValueIjPjEEmjLb0EjEEvT0_T1_T2_iT3_T4_T5_( _ZN6thrust16_V_300200_SM_90018transform_iteratorIN4mpqs6matrix13AliveToUint32ENS0_10device_ptrIhEEjjEE&,  _ZN6thrust16_V_300200_SM_90010device_ptrIjEE&, _ZN3cub16_V_300200_SM_9006detail4scan22DeviceScanKernelSourceINS2_10policy_hubIjjjmN4cuda3std3__44plusIjEEE10Policy1000EN6thrust16_V_300200_SM_90018transform_iteratorIN4mpqs6matrix13AliveToUint32ENSD_10device_ptrIhEEjjEENSI_IjEES9_NS1_10InputValueIjPjEEmjLNS0_14ForceInclusiveE1EE14ScanTileStateTE&, int, _ZN6thrust16_V_300200_SM_9004plusIjEE&,  _ZN3cub16_V_300200_SM_9006detail10InputValueIjPjEE&, uint64_t);
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               ^                 
+/usr/local/cuda-13.2/targets/x86_64-linux/include/cccl/thrust/functional.h:65:33: note: declared here
+   65 | template <class T = void>
+      |                                 ^   
+[ 73%] Linking CUDA device code CMakeFiles/mpqs_matrix.dir/cmake_device_link.o
+[ 74%] Linking CXX static library libmpqs_matrix.a
+[ 74%] Built target mpqs_matrix
+[ 75%] Building CUDA object tests/CMakeFiles/test_branch_char_bit.dir/__/tools/sqrt_failure/test_branch_char_bit.cu.o
+[ 76%] Building CUDA object tests/CMakeFiles/test_char_bits_persist.dir/__/tools/sqrt_failure/test_char_bits_persist.cu.o
+[ 77%] Building CUDA object tests/CMakeFiles/test_packed_char_gather.dir/__/tools/sqrt_failure/test_packed_char_gather.cu.o
+[ 78%] Building CUDA object tests/CMakeFiles/test_aux_prime_selection.dir/__/tools/sqrt_failure/test_aux_prime_selection.cu.o
+[ 79%] Building CUDA object tests/CMakeFiles/test_char_xor_propagation.dir/__/tools/sqrt_failure/test_char_xor_propagation.cu.o
+[ 80%] Building CUDA object tests/CMakeFiles/test_packed_char_device_parity.dir/__/tools/sqrt_failure/test_packed_char_device_parity.cu.o
+/workspace/cuda-mpqs/src/postprocessing/postprocessing.cu: In destructor ‘mpqs::postprocessing::DevicePostProcessingController::~DevicePostProcessingController()’:
+/workspace/cuda-mpqs/src/postprocessing/postprocessing.cu:717:280: warning: ‘throw’ will always call ‘terminate’ [-Wterminate]
+  717 |     CUDA_CHECK(cudaStreamDestroy(proc_stream)); // Careful: Large Prime may run on the same stream!
+      |                                                                                                                                                                                                                                                                                        ^                                                                                          
+/workspace/cuda-mpqs/src/postprocessing/postprocessing.cu:717:280: note: in C++11 destructors default to ‘noexcept’
+[ 80%] Linking CUDA device code CMakeFiles/test_branch_char_bit.dir/cmake_device_link.o
+[ 81%] Linking CUDA device code CMakeFiles/test_aux_prime_selection.dir/cmake_device_link.o
+[ 82%] Linking CXX executable test_branch_char_bit
+[ 82%] Linking CXX executable test_aux_prime_selection
+[ 83%] Linking CUDA device code CMakeFiles/test_packed_char_device_parity.dir/cmake_device_link.o
+[ 83%] Built target test_branch_char_bit
+[ 83%] Built target test_aux_prime_selection
+[ 83%] Linking CXX executable test_packed_char_device_parity
+[ 84%] Linking CUDA device code CMakeFiles/test_packed_char_gather.dir/cmake_device_link.o
+[ 84%] Linking CXX executable test_packed_char_gather
+[ 84%] Built target test_packed_char_device_parity
+[ 84%] Linking CUDA device code CMakeFiles/test_char_xor_propagation.dir/cmake_device_link.o
+[ 84%] Linking CUDA device code CMakeFiles/test_char_bits_persist.dir/cmake_device_link.o
+[ 84%] Built target test_packed_char_gather
+[ 85%] Linking CXX executable test_char_xor_propagation
+[ 86%] Linking CXX executable test_char_bits_persist
+[ 86%] Built target test_char_xor_propagation
+[ 86%] Built target test_char_bits_persist
+[ 87%] Linking CUDA device code CMakeFiles/mpqs_postproc.dir/cmake_device_link.o
+[ 88%] Linking CXX static library libmpqs_postproc.a
+[ 88%] Built target mpqs_postproc
+[ 89%] Building CUDA object src/largeprimes/CMakeFiles/mpqs_largeprimes.dir/largeprime.cu.o
+[ 90%] Linking CUDA device code CMakeFiles/mpqs_largeprimes.dir/cmake_device_link.o
+[ 90%] Linking CXX static library libmpqs_largeprimes.a
+[ 90%] Built target mpqs_largeprimes
+[ 91%] Linking CUDA device code CMakeFiles/mpqs_sqrt.dir/cmake_device_link.o
+[ 91%] Linking CXX static library libmpqs_sqrt.a
+[ 91%] Built target mpqs_sqrt
+[ 92%] Linking CUDA device code CMakeFiles/lingen_ops.dir/cmake_device_link.o
+[ 93%] Linking CXX static library liblingen_ops.a
+[ 93%] Built target lingen_ops
+[ 93%] Building CUDA object tests/CMakeFiles/test_init_basis_gpu.dir/__/src/linalg/tests/test_init_basis_gpu.cu.o
+[ 93%] Building CXX object src/orchestrator/CMakeFiles/mpqs_orchestrator.dir/orchestrator.cpp.o
+[ 94%] Linking CUDA device code CMakeFiles/test_init_basis_gpu.dir/cmake_device_link.o
+[ 95%] Linking CXX executable test_init_basis_gpu
+[ 95%] Built target test_init_basis_gpu
+/workspace/cuda-mpqs/src/orchestrator/orchestrator.cpp: In member function ‘void mpqs::MPQSOrchestrator::Run()’:
+/workspace/cuda-mpqs/src/orchestrator/orchestrator.cpp:348:33: warning: ‘char* __builtin_strncpy(char*, const char*, long unsigned int)’ output may be truncated copying 63 bytes from a string of length 255 [-Wstringop-truncation]
+  348 |                     std::strncpy(hello.gpu_name, prop.name, sizeof(hello.gpu_name) - 1);
+      |                                 ^
+[ 96%] Linking CUDA device code CMakeFiles/mpqs_orchestrator.dir/cmake_device_link.o
+[ 97%] Linking CXX static library libmpqs_orchestrator.a
+[ 97%] Built target mpqs_orchestrator
+[ 98%] Building CXX object tests/CMakeFiles/cuda-mpqs.dir/cuda-mpqs.cpp.o
+[ 98%] Linking CUDA device code CMakeFiles/cuda-mpqs.dir/cmake_device_link.o
+[100%] Linking CXX executable cuda-mpqs
+[100%] Built target cuda-mpqs

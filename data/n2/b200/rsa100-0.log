@@ -1,0 +1,142 @@
+[19:42:07.764] [CUDA-MPQS] === CUDA-MPQS Start ===
+[19:42:07.764] [CUDA-MPQS] Target: 1522605027922533360535618378132637429718068114961380688657908494580122963258952897654000350692006139
+[19:42:08.763] [Init] [Orchestrator] === MPQS Orchestrator Initialized ===
+[19:42:08.763] [Init] [Orchestrator] Target N: 1522605027922533360535618378132637429718068114961380688657908494580122963258952897654000350692006139
+[19:42:08.763] [Init] [Orchestrator] Device:   GPU 0
+[19:42:08.763] [Init] [Orchestrator] cuda-mpqs 1.0.8 (lingen 1.0.2)
+[19:42:08.763] [Stage 500: Tuning] [Tuning] Parameter Tuning & Pre-computation
+[19:42:08.763] [Stage 500: Tuning] [Tuning] Selected F=3000000, M=262144
+[19:42:08.763] [Stage 500: Tuning] [Tuning] Generating Factor Base...
+[19:42:08.885] [Stage 500: Tuning] [Tuning] Factor Base Size: 108613
+[19:42:08.885] [Stage 500: Tuning] [Tuning] Initializing Polynomial Selection...
+[19:42:08.885] [Stage 500: Tuning] [Tuning] [InitAF] Target Relations: 114107
+[19:42:08.885] [Stage 550] [Autotune] Starting autotune procedure
+[19:42:08.887] [Stage 550] [Sieve] Sieve accumulator: log2_a=147 ilog2_M=18 APV_max=181 margin=4 mode=0 => use_wide=0
+[19:42:08.889] [Stage 550] [Sieve] VALIDATION ERROR: NARROW interval coverage must equal 2M. numIntervals(8) * sievingBlockSize(131072) = 1048576 >
+                                   2M(524288). Sieving past [-M,M) is fast per position and barren in relations. Required: numIntervals = 4 (--params field
+                                   2).
+[19:42:08.889] [Stage 550] [Sieve] ============================================================
+[19:42:08.889] [Stage 550] [Sieve] initConfig:
+[19:42:08.889] [Stage 550] [Sieve] threads: 512
+[19:42:08.889] [Stage 550] [Sieve] blocks: 512
+[19:42:08.889] [Stage 550] [Sieve] batch size: 0
+[19:42:08.889] [Stage 550] [Sieve] ============================================================
+[19:42:08.889] [Stage 550] [Sieve] generalSievingConfig:
+[19:42:08.889] [Stage 550] [Sieve] sievingBlockSize: 131072
+[19:42:08.889] [Stage 550] [Sieve] globalBucketSize: 65536
+[19:42:08.889] [Stage 550] [Sieve] polys sieved per call: 512
+[19:42:08.890] [Stage 550] [Sieve] sievingBlocks sieved per call: 8
+[19:42:08.890] [Stage 550] [Sieve] bigPrimeStart: 4096
+[19:42:08.890] [Stage 550] [Sieve] midPrimeStart: 96
+[19:42:08.890] [Stage 550] [Sieve] maxRelationsPerBlock: 64
+[19:42:08.890] [Stage 550] [Sieve] ============================================================
+[19:42:08.890] [Stage 550] [Sieve] globalMetaSieveConfig:
+[19:42:08.890] [Stage 550] [Sieve] threads: 1024
+[19:42:08.890] [Stage 550] [Sieve] blocks: 128
+[19:42:08.890] [Stage 550] [Sieve] num activeblocks: 8
+[19:42:08.890] [Stage 550] [Sieve] shared memory required: 8320 bytes
+[19:42:08.890] [Stage 550] [Sieve] ============================================================
+[19:42:08.890] [Stage 550] [Sieve] sieveAndScanConfig:
+[19:42:08.890] [Stage 550] [Sieve] threads: 1024
+[19:42:08.890] [Stage 550] [Sieve] blocks: 256
+[19:42:08.890] [Stage 550] [Sieve] shared memory required: 180224 bytes
+[19:42:08.890] [Stage 550] [Sieve] ============================================================
+[19:42:08.890] [Stage 550] [Sieve] [Autotune] Seed config evaluation failed!
+[19:42:08.892] [Stage 550] [Sieve] Stage 1: (512,8,4,8,128,1024,256,1024) = 0 us (0 configs)
+[19:42:08.892] [Stage 550] [Sieve] Sieve accumulator: log2_a=147 ilog2_M=18 APV_max=181 margin=4 mode=0 => use_wide=0
+[19:42:08.893] [Stage 550] [Sieve] VALIDATION ERROR: NARROW interval coverage must equal 2M. numIntervals(8) * sievingBlockSize(131072) = 1048576 >
+                                   2M(524288). Sieving past [-M,M) is fast per position and barren in relations. Required: numIntervals = 4 (--params field
+                                   2).
+[19:42:08.894] [Stage 550] [Sieve] ============================================================
+[19:42:08.894] [Stage 550] [Sieve] initConfig:
+[19:42:08.894] [Stage 550] [Sieve] threads: 512
+[19:42:08.894] [Stage 550] [Sieve] blocks: 512
+[19:42:08.894] [Stage 550] [Sieve] batch size: 0
+[19:42:08.894] [Stage 550] [Sieve] ============================================================
+[19:42:08.894] [Stage 550] [Sieve] generalSievingConfig:
+[19:42:08.894] [Stage 550] [Sieve] sievingBlockSize: 131072
+[19:42:08.894] [Stage 550] [Sieve] globalBucketSize: 65536
+[19:42:08.894] [Stage 550] [Sieve] polys sieved per call: 512
+[19:42:08.894] [Stage 550] [Sieve] sievingBlocks sieved per call: 8
+[19:42:08.894] [Stage 550] [Sieve] bigPrimeStart: 4096
+[19:42:08.894] [Stage 550] [Sieve] midPrimeStart: 96
+[19:42:08.894] [Stage 550] [Sieve] maxRelationsPerBlock: 64
+[19:42:08.894] [Stage 550] [Sieve] ============================================================
+[19:42:08.894] [Stage 550] [Sieve] globalMetaSieveConfig:
+[19:42:08.894] [Stage 550] [Sieve] threads: 1024
+[19:42:08.894] [Stage 550] [Sieve] blocks: 128
+[19:42:08.894] [Stage 550] [Sieve] num activeblocks: 8
+[19:42:08.894] [Stage 550] [Sieve] shared memory required: 8320 bytes
+[19:42:08.894] [Stage 550] [Sieve] ============================================================
+[19:42:08.894] [Stage 550] [Sieve] sieveAndScanConfig:
+[19:42:08.894] [Stage 550] [Sieve] threads: 1024
+[19:42:08.894] [Stage 550] [Sieve] blocks: 256
+[19:42:08.894] [Stage 550] [Sieve] shared memory required: 180224 bytes
+[19:42:08.894] [Stage 550] [Sieve] ============================================================
+[19:42:08.894] [Stage 550] [Sieve] [Autotune] Seed config evaluation failed!
+[19:42:08.897] [Stage 550] [Sieve] Stage 1: (512,8,4,8,128,1024,256,1024) = 0 us (0 configs)
+[19:42:08.897] [Stage 550] [Sieve] Complete: 2 iterations, 0.0115494s elapsed (MAX_ITER)
+[19:42:08.897] [Stage 1000: Sieve] [Sieve] [InitAF] Sieve
+[19:42:08.897] [Stage 1000: Sieve] [Sieve] [InitAF] Sieve accumulator: log2_a=147 ilog2_M=18 APV_max=181 margin=4 mode=0 => use_wide=0
+[19:42:08.903] [Stage 1500: Sieve] [LargePrime] [Config] Init complete. Target: 114107
+[19:42:44.471] [Stage 1500: Sieve] [LargePrime] LP hash table: 1 slab row overflows (cumulative: 1) — large primes silently lost. Consider --lp1_hash_bits 19 or
+                                                --lp1_max_witnesses 4M
+[19:43:42.328] [Stage 1500: Sieve] [LargePrime] Loop finished. Flushing pipelines...
+[19:43:42.330] [Stage 1500: Sieve] [LargePrime] Dedup: 114166 -> 112533 (1633 duplicates removed)
+[19:43:42.478] [Stage 1500: Sieve] [LargePrime] moveWitnessesToHost: downloaded 1291727 witnesses.
+[19:43:42.478] [Stage 1500: Sieve] [LargePrime] Downloaded 1291727 LP witness partials for expanded matrix.
+[19:43:42.483] [Stage 1500: Sieve] [LargePrime] LP fraction: 54.3% (61140/112533 LP-combined). Matrix mode: LEGACY (auto).
+[19:43:42.483] [Stage 4000: Matrix] [Orchestrator] Matrix Construction
+[19:43:42.483] [Stage 4000: Matrix] [Orchestrator] Constructing Matrix from SoA...
+[19:43:42.494] [Stage 4000: Matrix] [Matrix] Matrix Layout: 112,533 rows x 108,615 cols, 3,530,461 NNZ (0.029% density, avg 31.4 per row)
+[19:43:42.496] [Stage 4000: Matrix] [Matrix] Appended 0 character columns (--char_mode none, scientific control). Matrix: 112533 x 108615.
+[19:43:42.508] [Stage 4000: Matrix] [Matrix] Construction Completed in 25.53ms
+[19:43:42.509] [Stage 5000: LinAlg] [Orchestrator] Linear Algebra (Block Wiedemann)
+[19:43:42.517] [Stage 5010: LinAlg] [LinAlg] === block-wiedemann 1.0.2 (git unknown, CUDA 13.2, SM 100) ===
+[19:43:44.336] [Stage 5750: LinAlg] [LinAlg] [BwSpmmInterface] Matrix A Verification PASSED.
+[19:43:44.620] [Stage 5750: LinAlg] [LinAlg] [BwSpmmInterface] Matrix AT Verification PASSED.
+[19:43:44.622] [Stage 6000: LinAlg] [LinAlg] [BWStage 1] === Krylov Sequence Generation ===
+[19:43:45.040] [Stage 7000: LinAlg] [LinAlg] [BWStage 2] === Linear Generator Computation ===
+[19:43:46.470] [Stage 7020: LinAlg] [LinAlg] [Basecase] Solver finished. Final Degree=1006
+[19:43:46.738] [Stage 8000: LinAlg] [LinAlg] [BWStage 3] === Solution Reconstruction ===
+[19:44:07.006] [Stage 8020: LinAlg] [LinAlg] [BWSolver] Reconstruction Complete.
+[19:44:07.006] [Stage 8020: LinAlg] [LinAlg] [BWSolver] Total Solutions Found: 230
+[19:44:07.006] [Stage 8800: LinAlg] [Orchestrator] Kernel Solutions Found: 230
+[19:44:07.006] [Stage 8800: LinAlg] [Orchestrator] Block Wiedemann execution completed in 24s 497.34ms
+[19:44:07.015] [Stage 9000: Sqrt] [Orchestrator] Square Root
+[19:44:07.015] [Stage 9000: Sqrt] [Orchestrator] Using GPU batched path.
+[19:44:07.200] [Stage 9000: Sqrt] [Orchestrator] LP correction gate: used_expanded_matrix_=0 precomputed_lp_y_.size()=0
+[19:44:07.241] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine] Refined factor: 37975227936943673922808872755445627854565536638199 (cofactor:
+                                                      40094690950920881030683735292761468389214899724061)
+[19:44:07.242] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine] Found Factors:
+[19:44:07.242] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine]  F1 = 37975227936943673922808872755445627854565536638199
+[19:44:07.242] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine]  F2 = 40094690950920881030683735292761468389214899724061
+[19:44:07.242] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine] Sqrt step completed in 226.34ms
+[19:44:07.242] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine] Pipeline Finished in 1m 58s 478.38ms
+[19:44:07.242] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine] 
+[19:44:07.242] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine] ================================================================
+[19:44:07.242] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine]   Pipeline Timing Summary
+[19:44:07.242] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine] ================================================================
+[19:44:07.242] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine]   Tuning:              0.12 s
+[19:44:07.242] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine]   Autotune:            0.01 s
+[19:44:07.242] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine]   Sieve:              93.59 s    (112,533 relations; LP: 61,140)
+[19:44:07.242] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine]   Matrix:              0.03 s    (112,533 x 108,615; 0.029% density)
+[19:44:07.242] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine]   Linear Algebra:     24.51 s
+[19:44:07.242] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine]   Sqrt:                0.23 s
+[19:44:07.242] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine] ----------------------------------------------------------------
+[19:44:07.242] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine]   Core (S+LA+Sq):    118.32 s
+[19:44:07.242] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine]   Total:             118.48 s
+[19:44:07.242] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine]   Factors:         3797522793...199 x 4009469095...061
+[19:44:07.242] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine] ================================================================
+[19:44:07.242] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine] Factors found:
+[19:44:07.242] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine]  37975227936943673922808872755445627854565536638199
+[19:44:07.242] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine]  40094690950920881030683735292761468389214899724061
+[19:44:07.242] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine] [CUDA-MPQS] Verifying Product...
+[19:44:07.242] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine] [CUDA-MPQS]   Factor: 37975227936943673922808872755445627854565536638199
+[19:44:07.242] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine] [CUDA-MPQS]   Factor: 40094690950920881030683735292761468389214899724061
+[19:44:07.242] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine] [CUDA-MPQS]   Calculated Product:
+                                                      1522605027922533360535618378132637429718068114961380688657908494580122963258952897654000350692006139
+[19:44:07.242] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine] [CUDA-MPQS]   Target N:          
+                                                      1522605027922533360535618378132637429718068114961380688657908494580122963258952897654000350692006139
+[19:44:07.242] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine] [CUDA-MPQS] SUCCESS: Factorization Verified.
+[19:44:07.242] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine] === MPQS Orchestrator Shutting Down ===

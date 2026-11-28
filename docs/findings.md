@@ -249,3 +249,54 @@ These additions change no published number; they add ways to check the existing 
 - **Verifying versus producing, measured** (informational, outside the seal, in
   `benchmarks/results/`): see `benchmarks/README.md`.
 
+
+## N2. One GPU code on an NVIDIA B200 and an H100 SXM (amendment A3)
+
+CUDA-MPQS v1.0.8 (quadratic sieve, not GNFS) run with the registered command on two RunPod
+on-demand pods, 2026-11-28: B200 (sm_100, host AMD EPYC 9554) and H100 SXM 80 GB HBM3 (sm_90,
+host Intel Xeon 6972P), same image, driver 595.112.07, CUDA 13.2. Raw logs, `env.txt`, the
+binary's sha256 and `runs.tsv` per GPU are in `data/n2/<gpu>/`; statistics in
+`data/n2-analysis.json` (`scripts/run_n2.py analyse`). The ratio converts no anchor and
+`GPU_CONVERSIONS` stays empty.
+
+| Instance | GPU | Accepted / censored | Sieve (s) | Linear algebra (s) | Total (s) |
+|---|---|---|---|---|---|
+| RSA-100 | B200 | 3 / 0 | 94.26 | 23.49 | 118.49 |
+| RSA-100 | H100 | 3 / 0 | 85.39 | 25.97 | 111.92 |
+| 110 digits | B200 | 1 / 2 | 1052.42 | 25.19 | 1078.19 |
+| 110 digits | H100 | 2 / 1 | 942.59 | 26.58 | 969.95 |
+
+Medians per phase. H100 / B200 ratios: Total 0.94 (RSA-100) and 0.90 (110 digits); Sieve 0.91
+and 0.90; Linear Algebra 1.11 and 1.06.
+
+Registered verdicts, as they came out:
+
+- **Total ratio in [1.1, 2.5]: refuted on both sizes.** With this command the H100 was 6% and
+  10% faster than the B200.
+- **Linear Algebra ratio larger than the Sieve ratio: holds on both sizes** (1.11 > 0.91; 1.06 >
+  0.90).
+- **Environment check: failed.** The authors' pinned H100 command took a median of 36.75 s here
+  against 29.18 s in their README (26% away, the limit was 15%), so this H100 pod is flagged as
+  not like theirs; the comparison is still reported, as registered.
+
+What explains the inversion, observed in the logs and not a guess: on both GPUs the registered
+autotune finds no valid kernel configuration (`VALIDATION ERROR: NARROW interval coverage must
+equal 2M. numIntervals(8) * sievingBlockSize(131072) = 1048576 > 2M(524288)`; the block size
+follows the 227 KB of shared memory, the same on both) and falls back to a default. The
+registered result therefore measures this program's fallback path, not either GPU at its best.
+
+Deviations, declared:
+
+- **B200, 110 digits:** run k2 was stopped by the operator at the registered 40-minute cap of
+  the B200 pod and k3 was not run (`runs.tsv`: `killed_operator_ceiling`, `not_run_ceiling`);
+  both count as censored, so the B200 median for 110 digits is a single run.
+- **H100, 110 digits:** k3 was skipped by the script's own time budget (`not_run_budget`).
+- **Exploratory, not registered:** because of the autotune fallback, the authors' pinned
+  RSA-100 command (the H100 environment check) was also run three times on the B200
+  (`data/n2/b200-pinned/`, `scripts/n2_pinned_b200.sh`). Medians: B200
+  32.17 s, H100 36.75 s, so H100 / B200 = 1.14 in Total (Sieve 1.21, Linear Algebra 1.07). Those
+  parameters were tuned by the authors for an H100, so this ratio is not the B200 at its best
+  either. It is reported under `exploratory_not_registered` in `data/n2-analysis.json` and is
+  not used for any verdict.
+
+Spend: US$ 8.14 of the US$ 12 authorised (test A40, B200, H100); every pod terminated.

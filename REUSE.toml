@@ -11,6 +11,7 @@ version = 1
 path = [
   "data/*.json",
   "data/certificates/**",
+  "data/n2/**",
   "data/preregistration.sha256",
   "data/preregistration.sha256.*",
   "PREREGISTRATION.md",

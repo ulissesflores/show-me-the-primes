@@ -1,0 +1,81 @@
+[20:08:55.266] [CUDA-MPQS] === CUDA-MPQS Start ===
+[20:08:55.266] [CUDA-MPQS] Target: 1522605027922533360535618378132637429718068114961380688657908494580122963258952897654000350692006139
+[20:08:56.281] [Init] [Orchestrator] === MPQS Orchestrator Initialized ===
+[20:08:56.281] [Init] [Orchestrator] Target N: 1522605027922533360535618378132637429718068114961380688657908494580122963258952897654000350692006139
+[20:08:56.281] [Init] [Orchestrator] Device:   GPU 0
+[20:08:56.281] [Init] [Orchestrator] cuda-mpqs 1.0.8 (lingen 1.0.2)
+[20:08:56.281] [Stage 500: Tuning] [Tuning] Parameter Tuning & Pre-computation
+[20:08:56.281] [Stage 500: Tuning] [Tuning] Selected F=5500000, M=524288
+[20:08:56.281] [Stage 500: Tuning] [Tuning] Generating Factor Base...
+[20:08:56.505] [Stage 500: Tuning] [Tuning] Factor Base Size: 190997
+[20:08:56.505] [Stage 500: Tuning] [Tuning] Initializing Polynomial Selection...
+[20:08:56.506] [Stage 500: Tuning] [Tuning] [InitAF] Forced shc_dim=12 a=105054269488995914725124719289486835427087613 (147 bits)
+                                                     a_target=105254024371075353241164262718487439224757684 (147 bits) a/a_target_bit_delta=0 (a<target) lowest_a_prime=4483
+                                                     highest_a_prime=4903 a_factor_indices=[306..328 step2]
+[20:08:56.506] [Stage 500: Tuning] [Tuning] [InitAF] Target Relations: 200610
+[20:08:56.506] [Stage 500: Tuning] [Tuning] [InitAF] [AutoApply] Benign history match: F=0 M=0 L=0
+[20:08:56.506] [Stage 1000: Sieve] [Sieve] [InitAF] Sieve
+[20:08:56.508] [Stage 1000: Sieve] [Sieve] [InitAF] Sieve accumulator: log2_a=146 ilog2_M=19 APV_max=182 margin=4 mode=0 => use_wide=0
+[20:08:56.516] [Stage 1500: Sieve] [LargePrime] [Config] Init complete. Target: 200610
+[20:08:56.516] [Stage 1500: Sieve] [LargePrime] [Config] Entering Non-Blocking Batch Sieving State Machine (BatchSize=8)
+[20:08:56.632] [Stage 1500: Sieve] [LargePrime] [Graph] Partial staging buffer at 87.7% (14374/16384). Consider --partial_buf_size 32768
+[20:09:12.885] [Stage 1500: Sieve] [LargePrime] LP hash table: 1 slab row overflows (cumulative: 1) — large primes silently lost. Consider --lp1_hash_bits 21 or
+                                                --lp1_max_witnesses 16M
+[20:09:13.182] [Stage 1500: Sieve] [LargePrime] Loop finished. Flushing pipelines...
+[20:09:13.186] [Stage 1500: Sieve] [LargePrime] Dedup: 205993 -> 203338 (2655 duplicates removed)
+[20:09:13.416] [Stage 1500: Sieve] [LargePrime] moveWitnessesToHost: downloaded 1950621 witnesses.
+[20:09:13.416] [Stage 1500: Sieve] [LargePrime] Downloaded 1950621 LP witness partials for expanded matrix.
+[20:09:13.425] [Stage 1500: Sieve] [LargePrime] LP fraction: 50.9% (103524/203338 LP-combined). Matrix mode: LEGACY (forced).
+[20:09:13.425] [Stage 4000: Matrix] [Orchestrator] Matrix Construction
+[20:09:13.425] [Stage 4000: Matrix] [Orchestrator] Constructing Matrix from SoA...
+[20:09:13.441] [Stage 4000: Matrix] [Matrix] Matrix Layout: 203,338 rows x 190,999 cols, 6,076,661 NNZ (0.016% density, avg 29.9 per row)
+[20:09:13.445] [Stage 4000: Matrix] [Matrix] Appended 0 character columns (--char_mode none, scientific control). Matrix: 203338 x 190999.
+[20:09:13.466] [Stage 4000: Matrix] [Matrix] Construction Completed in 40.83ms
+[20:09:13.467] [Stage 5000: LinAlg] [Orchestrator] Linear Algebra (Block Wiedemann)
+[20:09:13.481] [Stage 5010: LinAlg] [LinAlg] === block-wiedemann 1.0.2 (git unknown, CUDA 13.2, SM 100) ===
+[20:09:16.192] [Stage 5750: LinAlg] [LinAlg] [BwSpmmInterface] Matrix A Verification PASSED.
+[20:09:16.597] [Stage 5750: LinAlg] [LinAlg] [BwSpmmInterface] Matrix AT Verification PASSED.
+[20:09:16.599] [Stage 6000: LinAlg] [LinAlg] [BWStage 1] === Krylov Sequence Generation ===
+[20:09:17.409] [Stage 7000: LinAlg] [LinAlg] [BWStage 2] === Linear Generator Computation ===
+[20:09:20.857] [Stage 7020: LinAlg] [LinAlg] [Basecase] Solver finished. Final Degree=1716
+[20:09:21.330] [Stage 8000: LinAlg] [LinAlg] [BWStage 3] === Solution Reconstruction ===
+[20:09:29.594] [Stage 8020: LinAlg] [LinAlg] [BWSolver] Reconstruction Complete.
+[20:09:29.594] [Stage 8020: LinAlg] [LinAlg] [BWSolver] Total Solutions Found: 64
+[20:09:29.594] [Stage 8800: LinAlg] [Orchestrator] Kernel Solutions Found: 64
+[20:09:29.594] [Stage 8800: LinAlg] [Orchestrator] Block Wiedemann execution completed in 16s 127.27ms
+[20:09:29.703] [Stage 9000: Sqrt] [Orchestrator] Square Root
+[20:09:29.703] [Stage 9000: Sqrt] [Orchestrator] Using GPU batched path.
+[20:09:29.891] [Stage 9000: Sqrt] [Orchestrator] LP correction gate: used_expanded_matrix_=0 precomputed_lp_y_.size()=0
+[20:09:29.921] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine] Refined factor: 37975227936943673922808872755445627854565536638199 (cofactor:
+                                                      40094690950920881030683735292761468389214899724061)
+[20:09:29.921] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine] Found Factors:
+[20:09:29.921] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine]  F1 = 37975227936943673922808872755445627854565536638199
+[20:09:29.921] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine]  F2 = 40094690950920881030683735292761468389214899724061
+[20:09:29.921] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine] Sqrt step completed in 218.50ms
+[20:09:29.921] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine] Pipeline Finished in 33s 639.95ms
+[20:09:29.921] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine] 
+[20:09:29.921] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine] ================================================================
+[20:09:29.921] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine]   Pipeline Timing Summary
+[20:09:29.921] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine] ================================================================
+[20:09:29.921] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine]   Tuning:              0.22 s
+[20:09:29.921] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine]   Sieve:              16.92 s    (203,338 relations; LP: 103,524)
+[20:09:29.921] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine]   Matrix:              0.04 s    (203,338 x 190,999; 0.016% density)
+[20:09:29.921] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine]   Linear Algebra:     16.24 s
+[20:09:29.921] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine]   Sqrt:                0.22 s
+[20:09:29.921] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine] ----------------------------------------------------------------
+[20:09:29.921] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine]   Core (S+LA+Sq):     33.37 s
+[20:09:29.921] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine]   Total:              33.64 s
+[20:09:29.921] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine]   Factors:         3797522793...199 x 4009469095...061
+[20:09:29.921] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine] ================================================================
+[20:09:29.921] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine] Factors found:
+[20:09:29.921] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine]  37975227936943673922808872755445627854565536638199
+[20:09:29.921] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine]  40094690950920881030683735292761468389214899724061
+[20:09:29.921] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine] [CUDA-MPQS] Verifying Product...
+[20:09:29.921] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine] [CUDA-MPQS]   Factor: 37975227936943673922808872755445627854565536638199
+[20:09:29.921] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine] [CUDA-MPQS]   Factor: 40094690950920881030683735292761468389214899724061
+[20:09:29.921] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine] [CUDA-MPQS]   Calculated Product:
+                                                      1522605027922533360535618378132637429718068114961380688657908494580122963258952897654000350692006139
+[20:09:29.921] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine] [CUDA-MPQS]   Target N:          
+                                                      1522605027922533360535618378132637429718068114961380688657908494580122963258952897654000350692006139
+[20:09:29.921] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine] [CUDA-MPQS] SUCCESS: Factorization Verified.
+[20:09:29.921] [Stage 9000: Sqrt] [Sqrt] [GPU-Refine] === MPQS Orchestrator Shutting Down ===
