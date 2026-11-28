@@ -1790,5 +1790,37 @@
     "reason": null,
     "open_question": "Not the market floor: aggregators list Vast.ai at ~US$1.73-1.79/h (not captured); use as one point of a price band. ; Wayback save pending (new source 2026-11-27); retry before the seal",
     "reported_by": null
+  },
+  {
+    "id": "rsa-challenge-list-1994-ontko",
+    "fact": "RSA Factoring Challenge numbers: source 3, the 'RSA List' dated 1994-05-19 as auto-mailed by the RSA challenge administrator on 1997-10-12 and posted verbatim by the recipient",
+    "value": "URL+sha only",
+    "quote": "Here is the RSA List for the RSA Factoring Challenge",
+    "url": "https://www.ontko.com/pub/rayo/primes/rsa_fact.html",
+    "class": "primary",
+    "accessed": "2026-11-27",
+    "status": "archived",
+    "wayback_url": "https://web.archive.org/web/20101111111314/http://www.ontko.com:80/pub/rayo/primes/rsa_fact.html",
+    "sha256": "b95abde40f0995490ceef092c47b6ad472e306f5a3eb04fd018991ce0352a2dc",
+    "capture": "ontko-rsa-list-1994.html",
+    "reason": null,
+    "open_question": "Primary document (RSA's own list) in a third-party copy; holds the 45 digit-named challenge numbers (RSA-100..RSA-500 and RSA-617), not the 2001 bit-named ones nor RSA-129. RSA Laboratories never put this list on its website (it was sent by e-mail on request).",
+    "reported_by": null
+  },
+  {
+    "id": "rsa-129-mit-input-1993",
+    "fact": "RSA-129: source 2, input file of the 1993-1994 distributed factoring project at MIT (file dated 1993-08-20)",
+    "value": "URL+sha only",
+    "quote": "114381625757888867669235779976146612010218296721242362562561842935706935245733897830597123563958705058989075147599290026879543541",
+    "url": "https://stuff.mit.edu/afs/sipb/project/factoring/rsa129/input129",
+    "class": "primary",
+    "accessed": "2026-11-27",
+    "status": "archived",
+    "wayback_url": "https://web.archive.org/web/20240715202116/https://stuff.mit.edu/afs/sipb/project/factoring/rsa129/input129",
+    "sha256": "e2c21198c18a6422a1f0359879c64240641b798c210609eba4b2ee6a3de9c0cc",
+    "capture": "mit-rsa129-input129.txt",
+    "reason": null,
+    "open_question": "Last-Modified 1993-08-20 per the live server; the Wayback capture is from 2024.",
+    "reported_by": null
   }
 ]

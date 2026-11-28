@@ -6,7 +6,9 @@
     "rsa-challenge-numbers-rsalabs-wayback": "74abb66d38161e01f3db90ef6f7c396bf94ba048e55629f1bfae0004637936a1",
     "rsa-challenge-prizes-wikipedia": "4e1af3121aef044f320741b8f85654705de971d1a97e5a3d617d416c98475cde",
     "rsa-896-weis-factors": "8557cd7d88601329b651e033f94fab648bc3838ce3cc042062d17de76b4bd0a6",
-    "rsa-270-factors-factordb": "bd0e9c46562ada477593d873d8b4fe26856a854cc996a9b54ffe18e96da2617b"
+    "rsa-270-factors-factordb": "bd0e9c46562ada477593d873d8b4fe26856a854cc996a9b54ffe18e96da2617b",
+    "rsa-challenge-list-1994-ontko": "b95abde40f0995490ceef092c47b6ad472e306f5a3eb04fd018991ce0352a2dc",
+    "rsa-129-mit-input-1993": "e2c21198c18a6422a1f0359879c64240641b798c210609eba4b2ee6a3de9c0cc"
   },
   "challenges": [
     {
@@ -23,9 +25,10 @@
       "p": "37975227936943673922808872755445627854565536638199",
       "q": "40094690950920881030683735292761468389214899724061",
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -47,9 +50,10 @@
       "p": "5846418214406154678836553182979162384198610505601062333",
       "q": "6122421090493547576937037317561418841225758554253106999",
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -71,9 +75,10 @@
       "p": "327414555693498015751146303749141488063642403240171463406883",
       "q": "693342667110830181197325401899700641361965863127336680673013",
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -95,9 +100,10 @@
       "p": "3490529510847650949147849619903898133417764638493387843990820577",
       "q": "32769132993266709549961988190834461413177642967992942539798288533",
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-129-mit-input-1993"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -119,9 +125,10 @@
       "p": "39685999459597454290161126162883786067576449112810064832555157243",
       "q": "45534498646735972188403686897274408864356301263205069600999044599",
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -143,9 +150,10 @@
       "p": "3398717423028438554530123627613875835633986495969597423490929302771479",
       "q": "6264200187401285096151654948264442219302037178623509019111660653946049",
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -167,9 +175,10 @@
       "p": "348009867102283695483970451047593424831012817350385456889559637548278410717",
       "q": "445647744903640741533241125787086176005442536297766153493419724532460296199",
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -191,9 +200,10 @@
       "p": "102639592829741105772054196573991675900716567808038066803341933521790711307779",
       "q": "106603488380168454820927220360012878679207958575989291522270608237193062808643",
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -215,9 +225,10 @@
       "p": "45427892858481394071686190649738831656137145778469793250959984709250004157335359",
       "q": "47388090603832016196633832303788951973268922921040957944741354648812028493909367",
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -239,9 +250,10 @@
       "p": "3586420730428501486799804587268520423291459681059978161140231860633948450858040593963",
       "q": "7267029064107019078863797763923946264136137803856996670313708936002281582249587494493",
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -288,9 +300,10 @@
       "p": "400780082329750877952581339104100572526829317815807176564882178998497572771950624613470377",
       "q": "476939688738611836995535477357070857939902076027788232031989775824606225595773435668861833",
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -312,9 +325,10 @@
       "p": "31711952576901527094851712897404759298051473160294503277847619278327936427981256542415724309619",
       "q": "60152600204445616415876416855266761832435433594718110725997638280836157040460481625355619404899",
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -361,9 +375,10 @@
       "p": "3532461934402770121272604978198464368671197400197625023649303468776121253679423200058547956528088349",
       "q": "7925869954478333033347085841480059687737975857364219960734330341455767872818152135381409304740185467",
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -385,9 +400,10 @@
       "p": "435958568325940791799951965387214406385470910265220196318705482144524085345275999740244625255428455944579",
       "q": "562545761726884103756277007304447481743876944007510545104946851094548396577479473472146228550799322939273",
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -434,9 +450,10 @@
       "p": "32929074394863498120493015492129352919164551965362339524626860511692903493094652463337824866390738191765712603",
       "q": "68636564122675662743823714992884378001308422399791648446212449933215410614414642667938213644208420192054999687",
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -458,9 +475,10 @@
       "p": "3968132623150957588532394439049887341769533966621957829426966084093049516953598120833228447171744337427374763106901",
       "q": "4528450358010492026612439739120166758911246047493700040073956759261590397250033699357694507193523000343088601688589",
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -482,9 +500,10 @@
       "p": "29669093332083606603617799242426306347429462625218523944018571574194370194723262390744910112571804274494074452751891",
       "q": "34038161751975634380066094984915214205471217607347231727351634132760507061748526506443144325148088881115083863017669",
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -531,9 +550,10 @@
       "p": "244624208838318150567813139024002896653802092578931401452041221336558477095178155258218897735030590669041302045908071447",
       "q": "509435952285839914555051023580843714132648382024111473186660296521821206469746700620316443478873837606252372049619334517",
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -555,9 +575,10 @@
       "p": "33372027594978156556226010605355114227940760344767554666784520987023841729210037080257448673296881877565718986258036932062711",
       "q": "64135289477071580278790190170577389084825014742943447208116859632024532344630238623598752668347708737661925585694639798853367",
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -579,9 +600,10 @@
       "p": "4397328654844826923795068102505872571721883526553349659561256924505973939597593482272505698004801207988043088656411102133523080581",
       "q": "5028695206842569864686141618253083416610081090075366674776775706538324961364412200138116378509733307971876652984898985905923678379",
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -603,9 +625,10 @@
       "p": "359353359560835771039202980394651186700927320732604439802133630990767075387516847337701049401067297464438120309866365659527898117552867",
       "q": "648688885584062714205875898360241359422565268898405718778199675963737815765312999868204516506259289963694375931123641015125668887749021",
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -654,9 +677,10 @@
       "p": null,
       "q": null,
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -676,9 +700,10 @@
       "p": null,
       "q": null,
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -698,9 +723,10 @@
       "p": null,
       "q": null,
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -720,9 +746,10 @@
       "p": null,
       "q": null,
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -765,9 +792,10 @@
       "p": null,
       "q": null,
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -787,9 +815,10 @@
       "p": null,
       "q": null,
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -809,9 +838,10 @@
       "p": null,
       "q": null,
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -831,9 +861,10 @@
       "p": null,
       "q": null,
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -853,9 +884,10 @@
       "p": null,
       "q": null,
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -875,9 +907,10 @@
       "p": null,
       "q": null,
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -897,9 +930,10 @@
       "p": null,
       "q": null,
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -919,9 +953,10 @@
       "p": null,
       "q": null,
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -941,9 +976,10 @@
       "p": null,
       "q": null,
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -963,9 +999,10 @@
       "p": null,
       "q": null,
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -985,9 +1022,10 @@
       "p": null,
       "q": null,
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -1007,9 +1045,10 @@
       "p": null,
       "q": null,
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -1029,9 +1068,10 @@
       "p": null,
       "q": null,
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -1051,9 +1091,10 @@
       "p": null,
       "q": null,
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -1073,9 +1114,10 @@
       "p": null,
       "q": null,
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -1095,9 +1137,10 @@
       "p": null,
       "q": null,
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -1140,9 +1183,10 @@
       "p": null,
       "q": null,
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -1162,9 +1206,10 @@
       "p": null,
       "q": null,
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -1184,9 +1229,10 @@
       "p": null,
       "q": null,
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -1206,9 +1252,10 @@
       "p": null,
       "q": null,
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],
@@ -1228,9 +1275,10 @@
       "p": null,
       "q": null,
       "sources": [
-        "rsa-challenge-numbers-wikipedia-numbers"
+        "rsa-challenge-numbers-wikipedia-numbers",
+        "rsa-challenge-list-1994-ontko"
       ],
-      "second_source": false,
+      "second_source": true,
       "metadata_sources": [
         "rsa-challenge-prizes-wikipedia"
       ],

@@ -118,13 +118,13 @@ def test_no_duplicate_n() -> None:
 
 
 def test_sources_are_lock_ids() -> None:
-    """Every source id exists in the source lock and two-source entries list two."""
+    """Every source id exists in the source lock and every N has exactly two sources."""
     for entry in ENTRIES:
         for field in ("sources", "metadata_sources", "factor_sources"):
             assert set(entry[field]) <= LOCK_IDS, (entry["name"], field)
-        assert entry["second_source"] == (len(entry["sources"]) == 2)
-        assert len(entry["sources"]) in (1, 2)
-    assert {e["name"] for e in ENTRIES if e["second_source"]} == {f"RSA-{k}" for k in BIT_NAMED}
+        assert entry["second_source"] == (len(entry["sources"]) >= 2)
+        assert len(entry["sources"]) == 2
+    assert all(e["second_source"] for e in ENTRIES)
     assert set(DOC["capture_sha256"]) <= LOCK_IDS
 
 

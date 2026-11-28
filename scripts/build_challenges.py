@@ -5,9 +5,11 @@
 Purpose
 -------
 Extract the RSA challenge numbers (RSA-100 to RSA-2048 and the other Wikipedia-listed
-RSA numbers) from two independent archived captures: the Wikipedia "RSA numbers" page and
-the RSA Laboratories "challenge numbers" page archived in 2013. Wherever both sources
-contain a number they must agree digit for digit, otherwise the script aborts. Published
+RSA numbers) from the Wikipedia "RSA numbers" page and check every N against a second,
+independent archived document: the RSA Laboratories page archived in 2013 (the eight
+bit-named numbers), the 1994 "RSA List" mailed by RSA's challenge administrator (the 45
+digit-named numbers) and the 1993 input file of the MIT RSA-129 project. Wherever two
+sources contain a number they must agree digit for digit, otherwise the script aborts. Published
 factors are checked (p * q == N and probable primality of p and q) before they are written.
 Digits, bits, factoring date and team come from the Wikipedia "RSA Factoring Challenge"
 table. The file records no computational cost of any record.
@@ -53,12 +55,16 @@ CAPTURES = {
     "rsa-challenge-prizes-wikipedia": "wikipedia-rsa-challenge.html",
     "rsa-896-weis-factors": "saweis-rsa-896.html",
     "rsa-270-factors-factordb": "factordb-rsa270.json",
+    "rsa-challenge-list-1994-ontko": "ontko-rsa-list-1994.html",
+    "rsa-129-mit-input-1993": "mit-rsa129-input129.txt",
 }
 ID_NUMBERS = "rsa-challenge-numbers-wikipedia-numbers"
 ID_LABS = "rsa-challenge-numbers-rsalabs-wayback"
 ID_TABLE = "rsa-challenge-prizes-wikipedia"
 ID_WEIS = "rsa-896-weis-factors"
 ID_FACTORDB = "rsa-270-factors-factordb"
+ID_LIST94 = "rsa-challenge-list-1994-ontko"
+ID_MIT129 = "rsa-129-mit-input-1993"
 BIT_NAMED = {576, 640, 704, 768, 896, 1024, 1536, 2048}
 NAMING_NOTE = (
     "RSA-<k>: k counts decimal digits for RSA-100..RSA-500 and RSA-617, and bits for "
@@ -254,6 +260,45 @@ def parse_labs_page(page: str) -> dict[str, dict[str, Any]]:
     return out
 
 
+def parse_list_1994(page: str) -> dict[str, str]:
+    """Extract every ``RSA-<k> = N`` value from the 1994 RSA List.
+
+    Parameters
+    ----------
+    page : str
+        HTML of the archived copy of the list.
+
+    Returns
+    -------
+    dict
+        N as a decimal string for each name.
+    """
+    text = _text(page)
+    return {
+        f"RSA-{m.group(1)}": _digits(m.group(2))
+        for m in re.finditer(r"RSA-(\d+)\s*=\s*([\d\s\\]+)", text)
+    }
+
+
+def mit_rsa129(raw: str) -> str:
+    """Read RSA-129 from the MIT project input file (the only long number in it).
+
+    Parameters
+    ----------
+    raw : str
+        Text of the input file.
+
+    Returns
+    -------
+    str
+        N as a decimal string.
+    """
+    longs = [line.strip() for line in raw.splitlines() if len(line.strip()) > 100]
+    if len(longs) != 1 or not longs[0].isdigit():
+        _fail("MIT RSA-129 input file does not hold exactly one long decimal number")
+    return longs[0]
+
+
 def weis_factors(page: str, n: int) -> list[str]:
     """Read the ``p =`` and ``q =`` blocks of the blog capture and check their product.
 
@@ -318,6 +363,17 @@ def build(captures: Path, lock_path: Path) -> dict[str, Any]:
     numbers = parse_numbers_page(contents[ID_NUMBERS])
     table = parse_challenge_table(contents[ID_TABLE])
     labs = parse_labs_page(contents[ID_LABS])
+    second = {name: (ID_LABS, lab["n"]) for name, lab in labs.items()}
+    list94 = parse_list_1994(contents[ID_LIST94])
+    if set(list94) & set(labs):
+        _fail("the 1994 list and the 2013 page overlap; expected disjoint sets")
+    second.update({name: (ID_LIST94, n) for name, n in list94.items()})
+    second["RSA-129"] = (ID_MIT129, mit_rsa129(contents[ID_MIT129]))
+    for name, (source_id, n_text) in second.items():
+        if name not in numbers:
+            _fail(f"{name} from {source_id} is not on the Wikipedia numbers page")
+        if n_text != numbers[name]["n"]:
+            _fail(f"{name}: Wikipedia and {source_id} disagree on N")
     if set(numbers) != set(table):
         diff = sorted(set(numbers) ^ set(table))
         _fail(f"numbers page and table disagree on the list of names: {diff}")
@@ -366,7 +422,7 @@ def build(captures: Path, lock_path: Path) -> dict[str, Any]:
             if not (check(fs[0]).probable_prime and check(fs[1]).probable_prime):
                 _fail(f"{name}: a published factor failed the primality check")
             p, q = str(fs[0]), str(fs[1])
-        sources = [ID_NUMBERS] + ([ID_LABS] if name in labs else [])
+        sources = [ID_NUMBERS] + ([second[name][0]] if name in second else [])
         entries.append(
             {
                 "name": name,
@@ -382,7 +438,7 @@ def build(captures: Path, lock_path: Path) -> dict[str, Any]:
                 "p": p,
                 "q": q,
                 "sources": sources,
-                "second_source": len(sources) == 2,
+                "second_source": len(sources) >= 2,
                 "metadata_sources": [ID_TABLE],
                 "factor_sources": factor_sources,
             }
@@ -420,7 +476,7 @@ def main(argv: list[str] | None = None) -> int:
     args.out.write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     entries = document["challenges"]
     both = sum(1 for e in entries if e["second_source"])
-    print(f"wrote {len(entries)} numbers ({both} confirmed by both sources)")
+    print(f"wrote {len(entries)} numbers ({both} confirmed by a second source)")
     return 0
 
 
