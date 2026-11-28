@@ -43,7 +43,7 @@ convention = "numpy"
 
 [tool.mypy]
 strict = true
-files = ["src", "tests"]
+files = ["src", "tests", "make_provenance.py", "run_all.py", "scripts/verify_paper_numbers.py"]
 
 [tool.interrogate]
 fail-under = 100

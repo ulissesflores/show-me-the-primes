@@ -1,0 +1,140 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
+#
+# Continuous integration for Show Me the Primes.
+# Purpose: verify the committed seal, replay the full derivation, lint, re-check the ECPP
+#   certificates with PARI/GP, check licences with REUSE, and (once site/package.json exists)
+#   test, audit and measure the website.
+# Inputs: the repository at the pushed commit. Outputs: pass or fail per job; the log is the
+#   public record of the run.
+# Author: Carlos Ulisses Flores (ORCID 0000-0002-6034-7765)
+# Repository: https://github.com/ulissesflores/show-me-the-primes
+# Every action is pinned by full commit SHA; the tag is in the trailing comment.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    # Integrity of the committed seal, then the full replication, on three Python versions.
+    name: verify (python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install PARI/GP (the certificate test fails in CI without it)
+        run: sudo apt-get update && sudo apt-get install -y pari-gp
+      - name: Install the pinned environment
+        run: python -m pip install -r requirements.lock
+      - name: Verify the committed seal
+        run: python make_provenance.py --verify
+      - name: Rebuild, test and verify
+        run: python run_all.py
+      - name: Verify the paper-numbers registry
+        run: python scripts/verify_paper_numbers.py
+
+  lint:
+    name: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install the pinned environment
+        run: python -m pip install -r requirements.lock
+      - name: Ruff check
+        run: ruff check .
+      - name: Ruff format check
+        run: ruff format --check .
+      - name: Mypy (strict)
+        run: mypy
+      - name: Docstring coverage (100 percent)
+        run: interrogate -c pyproject.toml src tests scripts make_provenance.py run_all.py
+
+  certificates:
+    # Independent re-check of every ECPP certificate with PARI/GP primecertisvalid.
+    name: certificates (PARI/GP)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install PARI/GP
+        run: sudo apt-get update && sudo apt-get install -y pari-gp
+      - name: Install the pinned environment
+        run: python -m pip install -r requirements.lock
+      - name: Check every certificate (a skipped test is a failure)
+        shell: bash
+        run: |
+          python -m pytest -q -rs tests/test_certificates.py | tee certificates.log
+          ! grep -qi skipped certificates.log
+
+  reuse:
+    name: reuse lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: fsfe/reuse-action@676e2d560c9a403aa252096d99fcab3e1132b0f5 # v6.0.0
+
+  site:
+    # The website is built in a later step of the project. Every step is skipped until
+    # site/package.json exists, so this job passes now and starts checking when the site lands.
+    name: site (parity, audit, Lighthouse)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        if: hashFiles('site/package.json') != ''
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - name: Install from the lockfile
+        if: hashFiles('site/package.json') != ''
+        working-directory: site
+        run: npm ci
+      - name: Vitest (Python/JavaScript verifier parity)
+        if: hashFiles('site/package.json') != ''
+        working-directory: site
+        run: npx vitest run
+      - name: npm audit
+        if: hashFiles('site/package.json') != ''
+        working-directory: site
+        run: npm audit --audit-level=high
+      - name: Build
+        if: hashFiles('site/package.json') != ''
+        working-directory: site
+        run: npm run build
+      - name: Lighthouse (accessibility at least 95)
+        if: hashFiles('site/package.json') != ''
+        uses: treosh/lighthouse-ci-action@3e7e23fb74242897f95c0ba9cabad3d0227b9b18 # v12
+        with:
+          configPath: site/lighthouserc.json
+          uploadArtifacts: false

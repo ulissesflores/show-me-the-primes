@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "description": "Every number printed in the article, with the script that produces it and the sha256 of script and output. Empty until the article exists; see scripts/verify_paper_numbers.py for the entry format.",
+  "numbers": []
+}
