@@ -99,3 +99,45 @@ RSA-270 check of section 1 is unchanged (its outcome stays `untested`).
 - C4 (descriptive): share of linear algebra in total CPU time, per size.
 - Code fixed before the data: `src/twoprimes/ladder_fit.py`, tested on synthetic data with known
   answers by `tests/test_ladder_fit.py`.
+
+### A2 — E-N3: unconventional versus classic factoring, 20 to 76 bits (2026-11-28, before any instance was run)
+
+Added after the A1 ladder finished, so the two never shared the machine. It asks one question:
+do the two "unconventional" families most often proposed for factoring, simulated annealing (the
+software form of the QUBO/Ising formulations) and a genetic algorithm, grow more slowly with the
+size of N than Pollard rho? Nothing in sections 1 to 3 or in A1 changes.
+
+- Inputs: 40 balanced semiprimes, five per size of 20, 28, ..., 76 bits, p and q of half the bits
+  each, drawn with `secrets` (no seed) by `scripts/run_en3.py generate`. Only N is written
+  (`data/en3-instances.json`), together with a random order of the 160 (instance, method) pairs,
+  also drawn with `secrets`; the file is committed before the first run.
+- Methods (code fixed before the data, `src/twoprimes/unconventional.py`, tested by
+  `tests/test_unconventional.py`):
+  - `anneal`: simulated annealing over the free bits of p and q on the energy bitlen(|N - p q|),
+    2000 sweeps per restart, geometric temperature 4.0 to 0.05, restarts until solved.
+  - `genetic`: genetic algorithm over candidate p with fitness N mod p, population 64, 500
+    generations per restart, tournament selection, uniform crossover, bit-flip mutation 0.02.
+  - `rho`: Pollard rho from `twoprimes.lab`, map constant raised when the cycle closes on N.
+  - `qs`: the self-initialising quadratic sieve of SymPy 1.14.0 (`sympy.ntheory.qs`), factor-base
+    bound B = max(200, exp(0.5 sqrt(ln N ln ln N))), sieve interval M = max(10 B, 5000).
+- Software and hardware: CPython 3.13.9 through `uv`, one process, one core; Apple M4 Pro on mains
+  power (the runner waits while on battery); nothing heavy runs in parallel.
+- Measure: `time.perf_counter` seconds per solve. Each pair repeats the solve (fresh seed for the
+  two heuristics) until 0.2 s have accumulated, and the mean is recorded. A single solve that
+  passes 120 s, or ends without a valid factor, censors the pair, which stops there. A solve is accepted only if the two factors
+  multiply to N and both pass Baillie-PSW. Censored pairs are reported, never dropped, never re-run.
+- Fit, per method: log2 T = a + k bits by least squares, 95% interval for k from Student t.
+  Excluded from the fit: censored pairs; every pair of a size where 3 or more of the 5 are
+  censored; means below 1e-4 s (dominated by call overhead). A method is fitted only if at least
+  3 sizes remain; otherwise its fit is reported as absent.
+- Verdicts, for `anneal` and for `genetic`, with the expectation stated so it can fail:
+  - `scales_better_than_rho`: true if the upper end of the method's 95% interval for k is below
+    rho's k. Expected: false for both.
+  - `solves_fewer_sizes_than_rho`: true if the largest size with no censored pair is smaller for
+    the method than for rho. Expected: true for both.
+  - Reported without a verdict: rho's k (the textbook reference is 0.25, from T ~ N^(1/4)), the
+    k of `qs`, censored counts per size and the largest size fully solved, for every method.
+- Scope, said before the data: this is pure Python on one core, so only the slopes k are
+  comparable between methods; the constants a are not, and no number here says anything about
+  RSA-2048 or about quantum annealers. Statistics written by `scripts/run_en3.py analyse` to
+  `data/en3-analysis.json`.

@@ -10,7 +10,7 @@
       "resolvedDependencies": [
         {
           "digest": {
-            "sha256": "7fada7ce1af17a119196d8a68f1aa157e6715f63acddfcb58642d27a1bbf5793"
+            "sha256": "c20d17464864792806fe85d9aef1ff66b36f70e49fe7fb781c5308d3583214f2"
           },
           "uri": "uv.lock"
         }
@@ -23,7 +23,7 @@
       "byproducts": [
         {
           "digest": {
-            "sha256": "b79a107c1c364034aba6bf35e0ea51309c53075e54ce09e5622e672e9b9cba9c"
+            "sha256": "478a8f81239a83b22d4f175bec0be8c66d9321fb52d1d23e73b805a4536bbd72"
           },
           "name": "chain_hash"
         }
@@ -37,7 +37,7 @@
   "subject": [
     {
       "digest": {
-        "sha256": "542e2d97b15fd16c4963500ec2b5841f1ecb82e804c330a587350e5f8bf4f2f2"
+        "sha256": "b37f8b6b62ae89b96ac51fc4b68cacd45c8a1eafd30f5d5d3077927281a6a125"
       },
       "name": "PREREGISTRATION.md"
     },
@@ -565,6 +565,12 @@
     },
     {
       "digest": {
+        "sha256": "171cf65afce38ccab157fc30e5d09dccaac426faa1b3400f898978582928d428"
+      },
+      "name": "scripts/run_en3.py"
+    },
+    {
+      "digest": {
         "sha256": "26f5cbd3ae995359b4f1c399adb58bad2580ebfc6f79726a2dea79f1d274dbc3"
       },
       "name": "scripts/run_measure_ladder.py"
@@ -634,6 +640,12 @@
         "sha256": "b714c617f9fda389a23000b2d2138738a6913f88b42034feb9dce39f8453404a"
       },
       "name": "src/twoprimes/scale.py"
+    },
+    {
+      "digest": {
+        "sha256": "e080398f6a8652333627bc0985cde9ede3236303eb388a16c319f8de450332c9"
+      },
+      "name": "src/twoprimes/unconventional.py"
     },
     {
       "digest": {
@@ -784,6 +796,12 @@
         "sha256": "2ea49cb2de59976e3d3244b3efa0b573f81502beef6973830b8966adb161c32c"
       },
       "name": "tests/test_sources_lock.py"
+    },
+    {
+      "digest": {
+        "sha256": "b7a1523bac90bc2aacf1a094bd6f187a00ee4807db9f42c4c1d283215d2162f3"
+      },
+      "name": "tests/test_unconventional.py"
     },
     {
       "digest": {

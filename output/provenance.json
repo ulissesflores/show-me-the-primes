@@ -1,6 +1,6 @@
 {
   "artifact": "show-me-the-primes",
-  "chain_hash": "b79a107c1c364034aba6bf35e0ea51309c53075e54ce09e5622e672e9b9cba9c",
+  "chain_hash": "478a8f81239a83b22d4f175bec0be8c66d9321fb52d1d23e73b805a4536bbd72",
   "informational": {
     "figures_sha256": {
       "output/figures/fig-cost-bands.png": "92a04de574222256112e5b8f85f261f9e74c25af9ae9228ef7de86a49e9337af",
@@ -8,11 +8,11 @@
       "output/figures/fig-crossover.png": "a672d80e690e6ec921f1226c4657aa998745c28123cdc8c928c85a0cb97a0864",
       "output/figures/fig-crossover.svg": "dab25521119815045ba3e1b0cc386ca8b61b9b624987da6e864ffccac5f01dec"
     },
-    "git_commit": "b9abf45d02e4462485a13e6753d1ad990f55e6a5",
+    "git_commit": "8fc7e4f313990bbd6b8df5042ec29764af364453",
     "lock_and_proof_files_sha256": {
       "data/preregistration.sha256.ots": "42a621a28ed0c95014c1c6d76815d32ecbec90b437b20fc23900f6a5e650fc0f",
       "requirements.lock": "ce0083405e84207cd9085cab0703dbf9943ad889696129dac0026ea342b58841",
-      "uv.lock": "7fada7ce1af17a119196d8a68f1aa157e6715f63acddfcb58642d27a1bbf5793"
+      "uv.lock": "c20d17464864792806fe85d9aef1ff66b36f70e49fe7fb781c5308d3583214f2"
     },
     "note": "Recorded, not hashed: these values vary by machine or toolchain, or are upgraded after the seal, so folding them into chain_hash would break the guarantee.",
     "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
@@ -32,6 +32,7 @@
       "scripts/generate_measure_ladder.py": "ab5692c250ae880a56efd89ba3884a8ab57f11435d282137c559377e63fc15cd",
       "scripts/generate_nums_series.py": "0d9a97722ff5782a411fd1cc7fe67990b7e215c61dad2635f5a901010c159a92",
       "scripts/make_figures.py": "43331363dc336167383672824572499a4433e4c5927a45fd2c9aa20ae1a2f9e1",
+      "scripts/run_en3.py": "171cf65afce38ccab157fc30e5d09dccaac426faa1b3400f898978582928d428",
       "scripts/run_measure_ladder.py": "26f5cbd3ae995359b4f1c399adb58bad2580ebfc6f79726a2dea79f1d274dbc3",
       "scripts/verify_paper_numbers.py": "4947bb3b6b14b29c9dc09563308283a5394b2aeb5bed746873497995df19ee34",
       "src/twoprimes/__init__.py": "e2fd0fcd6b8372c67b59bf4a969d67a60b179df3200e576dc6cae581bd6c6020",
@@ -44,10 +45,11 @@
       "src/twoprimes/primality.py": "bd85dfd7b1d765a3b451624591878149b8533f097873a632d94f673b1c630079",
       "src/twoprimes/quantum.py": "023338f1a95812264b27feaa740c4d821bf35514cf75f96af512c307c6f9bb6c",
       "src/twoprimes/scale.py": "b714c617f9fda389a23000b2d2138738a6913f88b42034feb9dce39f8453404a",
+      "src/twoprimes/unconventional.py": "e080398f6a8652333627bc0985cde9ede3236303eb388a16c319f8de450332c9",
       "src/twoprimes/verify.py": "d47b6853fe493f814c6f9abfe8235146a9066cbf264b8ae4268fd510a755ff78"
     },
     "data": {
-      "PREREGISTRATION.md": "542e2d97b15fd16c4963500ec2b5841f1ecb82e804c330a587350e5f8bf4f2f2",
+      "PREREGISTRATION.md": "b37f8b6b62ae89b96ac51fc4b68cacd45c8a1eafd30f5d5d3077927281a6a125",
       "data/certificates/RSA-100-p.gp": "858fd86fb1caccc81e2380f965d520b95fb83c8ee69e8ae2259245c52a49d95e",
       "data/certificates/RSA-100-q.gp": "0524a7be97f90dfd7a9078c6cc0420291ad1ae9828c13ca44fe257a0198ce88c",
       "data/certificates/RSA-110-p.gp": "fdabcdc1ff1e3f4afa96f10aac917e5ab7f72c90b22a63a74a7b3c7e87f37af6",
@@ -151,6 +153,7 @@
       "tests/test_results_guard.py": "741ca1284c8c2dc7169460516da190b93426f3d4bec4877b7eca7a97053af426",
       "tests/test_scale.py": "fc1b2c216feb5ab4e56c596177560a870d2e504494c09890a91be6072b666af8",
       "tests/test_sources_lock.py": "2ea49cb2de59976e3d3244b3efa0b573f81502beef6973830b8966adb161c32c",
+      "tests/test_unconventional.py": "b7a1523bac90bc2aacf1a094bd6f187a00ee4807db9f42c4c1d283215d2162f3",
       "tests/test_verify.py": "445a415d6ae50a9008b73577df758e18ca746e9e93049d25158877d10daefc84"
     }
   }
