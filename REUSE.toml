@@ -46,7 +46,9 @@ path = [
   "requirements.txt",
   "requirements.lock",
   ".gitignore",
-  "site/.gitkeep",
+  "site/package.json",
+  "site/package-lock.json",
+  "site/tsconfig.json",
   "colab/**",
 ]
 precedence = "closest"

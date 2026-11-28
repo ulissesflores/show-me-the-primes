@@ -3,8 +3,8 @@
 #
 # Continuous integration for Show Me the Primes.
 # Purpose: verify the committed seal, replay the full derivation, lint, re-check the ECPP
-#   certificates with PARI/GP, check licences with REUSE, and (once site/package.json exists)
-#   test, audit and measure the website.
+#   certificates with PARI/GP, check licences with REUSE, and test, audit and measure
+#   the website.
 # Inputs: the repository at the pushed commit. Outputs: pass or fail per job; the log is the
 #   public record of the run.
 # Author: Carlos Ulisses Flores (ORCID 0000-0002-6034-7765)
@@ -103,38 +103,31 @@ jobs:
       - uses: fsfe/reuse-action@676e2d560c9a403aa252096d99fcab3e1132b0f5 # v6.0.0
 
   site:
-    # The website is built in a later step of the project. Every step is skipped until
-    # site/package.json exists, so this job passes now and starts checking when the site lands.
-    name: site (parity, audit, Lighthouse)
+    # Website gates (ADR-0006): verifier parity with Python, type check, dependency audit,
+    # build, then the browser audit (Lighthouse accessibility >= 95, axe-core 0 violations,
+    # CSP 0 violations, keyboard reachability, number parity) on the runner's Google Chrome.
+    name: site (parity, audit, Lighthouse, axe)
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Set up Node
-        if: hashFiles('site/package.json') != ''
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: "22"
-      - name: Install from the lockfile
-        if: hashFiles('site/package.json') != ''
-        working-directory: site
-        run: npm ci
-      - name: Vitest (Python/JavaScript verifier parity)
-        if: hashFiles('site/package.json') != ''
-        working-directory: site
+          node-version: "24"
+      - name: Install from the lockfile (no install scripts, no browser download)
+        run: npm ci --ignore-scripts
+      - name: Vitest (Python/JavaScript verifier parity, number binding, hygiene)
         run: npx vitest run
       - name: npm audit
-        if: hashFiles('site/package.json') != ''
-        working-directory: site
         run: npm audit --audit-level=high
-      - name: Build
-        if: hashFiles('site/package.json') != ''
-        working-directory: site
+      - name: Type check and build
         run: npm run build
-      - name: Lighthouse (accessibility at least 95)
-        if: hashFiles('site/package.json') != ''
-        uses: treosh/lighthouse-ci-action@3e7e23fb74242897f95c0ba9cabad3d0227b9b18 # v12
-        with:
-          configPath: site/lighthouserc.json
-          uploadArtifacts: false
+      - name: Browser audit (Lighthouse, axe-core, CSP, keyboard, parity)
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: node scripts/audit.mjs --out audit-report

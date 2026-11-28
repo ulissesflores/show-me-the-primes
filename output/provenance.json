@@ -1,6 +1,6 @@
 {
   "artifact": "show-me-the-primes",
-  "chain_hash": "183ced7f2f3006658b25f0ab8a2fad0cc016659515ae53de07d860a53e64d058",
+  "chain_hash": "b7bfaff02927bf02e095641652b693503bb98650db94f901bd765b2e0a283f18",
   "informational": {
     "figures_sha256": {
       "output/figures/fig-cost-bands.png": "92a04de574222256112e5b8f85f261f9e74c25af9ae9228ef7de86a49e9337af",
@@ -8,7 +8,7 @@
       "output/figures/fig-crossover.png": "a672d80e690e6ec921f1226c4657aa998745c28123cdc8c928c85a0cb97a0864",
       "output/figures/fig-crossover.svg": "dab25521119815045ba3e1b0cc386ca8b61b9b624987da6e864ffccac5f01dec"
     },
-    "git_commit": "e4b50450db66e3af852f4369fae6309b3a94a20a",
+    "git_commit": "596e51b223ee7d42e5e42947ea17973fc688a792",
     "lock_and_proof_files_sha256": {
       "data/preregistration.sha256.ots": "42a621a28ed0c95014c1c6d76815d32ecbec90b437b20fc23900f6a5e650fc0f",
       "requirements.lock": "ce0083405e84207cd9085cab0703dbf9943ad889696129dac0026ea342b58841",
@@ -171,7 +171,7 @@
       "tests/test_crossover.py": "991677a3e870f439dddd434e570986c5d8a6d41972f1d354562f8084ae8ce526",
       "tests/test_ecpp_verify.py": "e66959b5e4738e4fc2fbb1a11b1172cd3aa9047979a2b4b2d76e738bc4a670d1",
       "tests/test_generate_measure_ladder.py": "0acd2effb13bea009d58c5c67f62f0d7496e508905b280d1d41da702a84da81f",
-      "tests/test_hygiene.py": "0469ece77b7a58986289538450fd4a37b4c44add0bc63e11bdc4b9edad1f90c5",
+      "tests/test_hygiene.py": "dd6a60a11867a67b5889726c07f9b1feb9d42ed8b62cc29110dd4bcb88e2bc15",
       "tests/test_lab.py": "d4816a0a19b6fb0469aaac8cd441dfeacf9e14c1df44449b442d91857ccdd4fa",
       "tests/test_lab_audit.py": "6a82acf4f004354c13be8e053866986e8f18ba99e5e2744c323f5e0167fddb3f",
       "tests/test_ladder.py": "e00c6e8988e11f2c3fdb18858f12df82a9017dd2a6b6f32af0290e14c98c5da2",

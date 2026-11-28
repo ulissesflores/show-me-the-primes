@@ -32,8 +32,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SKIP_DIRS = {".venv", ".git", "node_modules", ".mypy_cache", ".ruff_cache", ".pytest_cache"}
-SKIP_DIRS |= {".hypothesis", "__pycache__"}
-CODE_SUFFIXES = {".py", ".ts", ".js", ".yml", ".yaml"}
+SKIP_DIRS |= {".hypothesis", "__pycache__", "dist"}  # dist: the site's ignored build output
+CODE_SUFFIXES = {".py", ".ts", ".js", ".mjs", ".yml", ".yaml"}
 SPDX_TAG = "SPDX-License-" + "Identifier"
 
 # Patterns are assembled from pieces so that this file does not match itself.
