@@ -33,7 +33,7 @@ export function onKey(doc: Document, apply: (bits: number) => void): void {
 
 /** The seal: the chain hash of the frozen repository; its slip opens to the provenance file. */
 function seal(doc: Document): HTMLElement {
-  return h(doc, "div", { class: "seal pill" }, h(doc, "span", { class: "seal-k" }, "Sealed"), cite(doc, "provenance", "chain_hash", "hash"));
+  return h(doc, "div", { class: "seal pill" }, h(doc, "span", { class: "seal-k" }, "Selado"), cite(doc, "provenance", "chain_hash", "hash"));
 }
 
 /** Brand mark: two blocks, one record (blue) and one projection (amber), the bench's own unit. */
@@ -53,7 +53,7 @@ function selector(doc: Document): HTMLElement {
   onKey(doc, (bits) => {
     if (select.value !== String(bits) && keySizes().some((k) => k.bits === bits)) select.value = String(bits);
   });
-  return h(doc, "div", { class: "key pill" }, h(doc, "label", { for: "key-size" }, "Key size"), select);
+  return h(doc, "div", { class: "key pill" }, h(doc, "label", { for: "key-size" }, "Tamanho da chave"), select);
 }
 
 export interface Clause {
@@ -66,7 +66,7 @@ export interface Clause {
  * sheet (not of the header) for `position: sticky` to hold it while the clauses scroll.
  */
 export function head(doc: Document, clauses: readonly Clause[]): DocumentFragment {
-  const nav = h(doc, "nav", { class: "clauses", "aria-label": "Clauses" });
+  const nav = h(doc, "nav", { class: "clauses", "aria-label": "Seções" });
   const list = h(doc, "ol", {});
   clauses.forEach((c, i) => {
     list.append(h(doc, "li", {}, h(doc, "a", { href: `#${c.id}`, "data-clause": c.id }, `§${i + 1} ${c.short}`)));
@@ -75,7 +75,7 @@ export function head(doc: Document, clauses: readonly Clause[]): DocumentFragmen
   const header = h(doc, "header", { class: "head" },
     h(doc, "div", { class: "running" },
       h(doc, "p", { class: "brand" }, mark(doc), h(doc, "span", {}, "Show Me the Primes")),
-      h(doc, "p", { class: "asof pill" }, h(doc, "span", { class: "asof-k" }, "Data as of"), " ", cite(doc, "results", "claims.as_of", "text")),
+      h(doc, "p", { class: "asof pill" }, h(doc, "span", { class: "asof-k" }, "Dados de"), " ", cite(doc, "results", "claims.as_of", "text")),
       selector(doc),
       seal(doc),
     ),
@@ -117,7 +117,7 @@ export function clause(
   ...body: (Node | null)[]
 ): HTMLElement {
   const box = h(doc, "div", { class: "stmt" },
-    h(doc, "div", {}, h(doc, "span", { class: "lab" }, "Statement of result"), h(doc, "p", { class: "prose" }, ...statement)),
+    h(doc, "div", {}, h(doc, "span", { class: "lab" }, "Resultado em uma frase"), h(doc, "p", { class: "prose" }, ...statement)),
   );
   // The clause number hangs in the left margin on wide screens and sits inline below; it is
   // the same reading-order number as the navigation (§1..§5), not the internal scene id.
@@ -137,7 +137,7 @@ export function layer(doc: Document, summary: string, ...children: (Node | strin
 
 export function foot(doc: Document): HTMLElement {
   return h(doc, "footer", { class: "foot" },
-    h(doc, "p", { class: "mono" }, "Traceability: output/results.json · data/sources.lock.json · data/challenge-ladder.json · output/provenance.json"),
+    h(doc, "p", { class: "mono" }, "Rastreabilidade: output/results.json · data/sources.lock.json · data/challenge-ladder.json · output/provenance.json"),
     h(doc, "p", { class: "lab" }, "Carlos Ulisses Flores · Codex Hash Research"),
   );
 }

@@ -8,27 +8,30 @@
 import { at, type SourceName } from "../data/sources";
 
 const FORMATS = {
-  // Up to 3 significant digits, English grouping; keeps small and large values legible.
-  sig3: new Intl.NumberFormat("en-US", { maximumSignificantDigits: 3 }),
-  int: new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }),
-  sci: new Intl.NumberFormat("en-US", { notation: "scientific", maximumSignificantDigits: 3 }),
-  usd: new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", notation: "compact", maximumSignificantDigits: 3 }),
+  // Up to 3 significant digits, Brazilian grouping (1.050; 13,5); keeps small and large values legible.
+  sig3: new Intl.NumberFormat("pt-BR", { maximumSignificantDigits: 3 }),
+  int: new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 0 }),
+  sci: new Intl.NumberFormat("pt-BR", { notation: "scientific", maximumSignificantDigits: 3 }),
+  usd: new Intl.NumberFormat("pt-BR", { style: "currency", currency: "USD", notation: "compact", maximumSignificantDigits: 3 }),
   // Key sizes inside names ("RSA-2048"): no grouping separator.
-  plain: new Intl.NumberFormat("en-US", { maximumFractionDigits: 0, useGrouping: false }),
+  plain: new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 0, useGrouping: false }),
   // Stored constants shown exactly as stored (1.923 stays 1.923).
-  exact: new Intl.NumberFormat("en-US", { maximumFractionDigits: 20 }),
-  // Very large values in words: 1.05 trillion.
-  words: new Intl.NumberFormat("en-US", { notation: "compact", compactDisplay: "long", maximumSignificantDigits: 3 }),
+  exact: new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 20 }),
+  // Very large values in words: 1,05 trilhão.
+  words: new Intl.NumberFormat("pt-BR", { notation: "compact", compactDisplay: "long", maximumSignificantDigits: 3 }),
 } as const;
 
 /**
- * Dollars in words. Intl's compact notation stops at trillion ("$24,700T"), so the two
- * steps above it are named here; below a quadrillion it is Intl's own long compact form.
+ * Dollars in words, in Brazilian Portuguese ("US$ 21,2 milhões"). Intl's compact notation stops
+ * at trilhões ("24.700 trilhões"), so the two steps above it are named here, singular below 2
+ * as Intl does ("1,05 trilhão"); below a quadrillion it is Intl's own long compact form.
  */
-const BIG = [[1e18, "quintillion"], [1e15, "quadrillion"]] as const;
+const BIG = [[1e18, "quintilhão", "quintilhões"], [1e15, "quatrilhão", "quatrilhões"]] as const;
 function usdWords(v: number): string {
   const unit = BIG.find(([n]) => Math.abs(v) >= n);
-  return unit ? `$${FORMATS.sig3.format(v / unit[0])} ${unit[1]}` : `$${FORMATS.words.format(v)}`;
+  if (!unit) return `US$ ${FORMATS.words.format(v)}`;
+  const k = v / unit[0];
+  return `US$ ${FORMATS.sig3.format(k)} ${Math.abs(k) < 2 ? unit[1] : unit[2]}`;
 }
 
 /** String formats: `text` shows the stored string as is; `hash` shows a digest as `first8…last4`. */

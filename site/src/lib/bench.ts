@@ -193,14 +193,14 @@ export interface Option { readonly factor: number; readonly label: string }
 
 export const OPTIONS: Record<"mid" | "far", readonly Option[]> = {
   mid: [
-    { factor: 2, label: "About twice as much" },
-    { factor: 10, label: "About ten times as much" },
-    { factor: 30, label: "About thirty times as much" },
+    { factor: 2, label: "Cerca de duas vezes mais" },
+    { factor: 10, label: "Cerca de dez vezes mais" },
+    { factor: 30, label: "Cerca de trinta vezes mais" },
   ],
   far: [
-    { factor: 1e3, label: "About a thousand times as much" },
-    { factor: 1e6, label: "About a million times as much" },
-    { factor: 1e9, label: "About a billion times as much" },
+    { factor: 1e3, label: "Cerca de mil vezes mais" },
+    { factor: 1e6, label: "Cerca de um milhão de vezes mais" },
+    { factor: 1e9, label: "Cerca de um bilhão de vezes mais" },
   ],
 };
 

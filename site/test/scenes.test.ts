@@ -57,7 +57,7 @@ describe("certificate page", () => {
   it("each clause opens with a Statement of Result", () => {
     for (const c of CLAUSES) {
       const stmt = root.querySelector(`#${c.id} > .stmt`);
-      expect(stmt?.textContent, c.id).toMatch(/^Statement of result/);
+      expect(stmt?.textContent, c.id).toMatch(/^Resultado em uma frase/);
     }
   });
 });
@@ -97,7 +97,7 @@ describe("every slip says what backs its value", () => {
       if (b.getAttribute("aria-expanded") !== "true") b.click();
       const slip = document.getElementById(b.getAttribute("aria-controls") ?? "")!;
       const labels = [...slip.querySelectorAll(".slip-row > .lab")].map((l) => l.textContent);
-      if (!labels.includes("Fact") && !labels.includes("Derived from")) bare.push(b.querySelector("data")!.dataset["src"]!);
+      if (!labels.includes("Fato") && !labels.includes("De onde vem")) bare.push(b.querySelector("data")!.dataset["src"]!);
       // The slip never sits inside the paragraph that holds the number (it would split the sentence).
       const p = b.closest("p");
       if (p && !b.closest(".head")) expect(p.contains(slip)).toBe(false);
@@ -111,8 +111,8 @@ describe("every slip says what backs its value", () => {
       .find((x) => x.querySelector("data")?.dataset["src"]?.includes("cost_gpu_years.max"))!;
     b.click();
     const slip = document.getElementById(b.getAttribute("aria-controls") ?? "")!;
-    expect(slip.textContent).toContain("Derived from");
-    expect(slip.textContent).toContain("Fact");
+    expect(slip.textContent).toContain("De onde vem");
+    expect(slip.textContent).toContain("Fato");
     b.click();
   });
 
@@ -121,8 +121,8 @@ describe("every slip says what backs its value", () => {
       .find((x) => /scale\.projections\.\d+\.bits$/.test(x.querySelector("data")?.dataset["src"] ?? ""))!;
     b.click();
     const slip = document.getElementById(b.getAttribute("aria-controls") ?? "")!;
-    expect(slip.textContent).toContain("an input");
-    expect(slip.textContent).not.toContain("applied to the calibration anchors");
+    expect(slip.textContent).toContain("uma entrada");
+    expect(slip.textContent).not.toContain("aplicado aos recordes de calibração");
     b.click();
   });
 });
@@ -240,7 +240,7 @@ describe("scene 1 lesson", () => {
         const at = stepNo();
         next.click();
         expect(stepNo()).toBe(at); // blocked: no guess yet
-        expect(q(".go-hint").textContent).toMatch(/Pick a guess/);
+        expect(q(".go-hint").textContent).toMatch(/Escolha um palpite/);
         const opts = [...root.querySelectorAll<HTMLButtonElement>("#scale .opt")];
         expect(opts).toHaveLength(3);
         opts[2]!.click();
@@ -250,7 +250,7 @@ describe("scene 1 lesson", () => {
       next.click();
     }
     seen.push(q(".tag").textContent ?? "");
-    expect(seen).toEqual(["How it works", "The record", "Predict", "The answer", "Predict", "The answer", "Takeaway"]);
+    expect(seen).toEqual(["Como funciona", "O recorde", "Palpite", "A resposta", "Palpite", "A resposta", "Conclusão"]);
     expect(stepNo()).toBe("7 / 7");
     expect(bare()).not.toMatch(/\d/);
     expect(selector()).toBe("2048");

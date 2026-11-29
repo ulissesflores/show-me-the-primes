@@ -9,14 +9,14 @@
  * Statement of Result, the Table of Measured Values (the full text version) and the
  * technical layer. No number is typed: each one is a bound, traceable `cite`.
  */
-import { results } from "../data/sources";
+import { at, results } from "../data/sources";
 import { clause, layer, onKey, selectKey, type Clause } from "../frame";
 import { BLOCK, OPTIONS, clusters, rightOption, steps, type Cluster, type Step } from "../lib/bench";
 import { h, s, type Child } from "../lib/dom";
 import { tableRoles } from "../lib/table";
 import { cite } from "../lib/trace";
 
-export const SCALE: Clause = { id: "scale", short: "Scale" };
+export const SCALE: Clause = { id: "scale", short: "Escala" };
 
 const DECADES = 13; // ruler spans 10^0 .. 10^13 GPU-years; RSA-2048's upper bound is below 10^13
 const RULER_W = 200;
@@ -48,6 +48,15 @@ function bracket(doc: Document, lo: number, hi: number): SVGElement[] {
   ];
 }
 
+/**
+ * Portuguese puts "de" between a number said in words and its noun ("1,05 trilhão de GPU-anos",
+ * "1,17 bilhão de vezes") but not after digits ("900 GPU-anos"). `words` turns to words from a
+ * million up (lib/num.ts), so the value decides.
+ */
+const de = (v: number): string => (Math.abs(v) >= 1e6 ? " de" : "");
+const gpuYears = (v: number): string => `${de(v)} GPU-anos`;
+const times = (v: unknown): string => `${de(Number(v))} vezes mais`;
+
 /** Short source id in the table (anchors.0); every number's slip carries the full path. */
 const srcId = (doc: Document, path: string): HTMLElement => h(doc, "code", {}, path.replace(/^scale\./, ""));
 
@@ -61,12 +70,12 @@ function table(doc: Document): HTMLElement {
     const base = `scale.anchors.${i}`;
     body.append(h(doc, "tr", { "data-bits": String(a.bits) },
       h(doc, "th", { scope: "row" }, mark(doc, true), cite(doc, "results", `${base}.name`, "text", a.source_ids),
-        h(doc, "span", { class: "sr-only" }, " (reported measurement)")),
+        h(doc, "span", { class: "sr-only" }, " (medição relatada)")),
       h(doc, "td", { class: "n" }, cite(doc, "results", `${base}.bits`, "int")),
       h(doc, "td", {}, h(doc, "span", { class: "qty" }, cite(doc, "results", `${base}.reported_total`, "sig3", a.source_ids), " ",
-        cite(doc, "results", `${base}.unit`, "text")), h(doc, "small", {}, a.hardware)),
+        gpu ? "GPU-anos" : "anos-núcleo de CPU"), h(doc, "small", {}, a.hardware)),
       h(doc, "td", { class: "rul" }, gpu ? ruler(doc, point(doc, a.reported_total))
-        : h(doc, "small", { class: "off" }, "CPU core-years: not placed on the GPU ruler")),
+        : h(doc, "small", { class: "off" }, "anos-núcleo de CPU: fora da régua de GPU")),
       h(doc, "td", { class: "src" }, srcId(doc, base)),
     ));
   });
@@ -76,35 +85,35 @@ function table(doc: Document): HTMLElement {
     const big = p.cost_gpu_years.max >= 1e9;
     body.append(h(doc, "tr", { "data-bits": String(p.bits) },
       h(doc, "th", { scope: "row" }, mark(doc, false), "RSA-", cite(doc, "results", `${base}.bits`, "plain"),
-        h(doc, "span", { class: "sr-only" }, " (projection, extrapolation)")),
+        h(doc, "span", { class: "sr-only" }, " (projeção, extrapolação)")),
       h(doc, "td", { class: "n" }, cite(doc, "results", `${base}.bits`, "int")),
-      h(doc, "td", {}, h(doc, "span", { class: "qty" }, cite(doc, "results", `${base}.cost_gpu_years.min`, big ? "words" : "sig3"), " to ",
-        cite(doc, "results", `${base}.cost_gpu_years.max`, big ? "words" : "sig3"), " GPU-years"),
-        h(doc, "small", {}, "extrapolation, not validated")),
+      h(doc, "td", {}, h(doc, "span", { class: "qty" }, cite(doc, "results", `${base}.cost_gpu_years.min`, big ? "words" : "sig3"), " a ",
+        cite(doc, "results", `${base}.cost_gpu_years.max`, big ? "words" : "sig3"), gpuYears(p.cost_gpu_years.max)),
+        h(doc, "small", {}, "extrapolação, não validada")),
       h(doc, "td", { class: "rul" }, ruler(doc, bracket(doc, p.cost_gpu_years.min, p.cost_gpu_years.max))),
       h(doc, "td", { class: "src" }, srcId(doc, base)),
     ));
   });
   const head = h(doc, "thead", {}, h(doc, "tr", {},
-    ...["Item", "Bits", "Reported or projected cost", "GPU-years, log ruler", "Source"].map((t) => h(doc, "th", { scope: "col" }, t))));
-  const cap = h(doc, "div", { class: "cap" }, h(doc, "h2", { class: "cap-title" }, "Every number of the lesson, in one table"),
-    h(doc, "span", { class: "legend" }, h(doc, "span", {}, mark(doc, true), "reported measurement"),
-      h(doc, "span", {}, mark(doc, false), "projection (extrapolation)")));
+    ...["Item", "Bits", "Custo relatado ou projetado", "GPU-anos, régua logarítmica", "Fonte"].map((t) => h(doc, "th", { scope: "col" }, t))));
+  const cap = h(doc, "div", { class: "cap" }, h(doc, "h2", { class: "cap-title" }, "Todos os números da aula, numa tabela só"),
+    h(doc, "span", { class: "legend" }, h(doc, "span", {}, mark(doc, true), "medição relatada"),
+      h(doc, "span", {}, mark(doc, false), "projeção (extrapolação)")));
   return h(doc, "div", { class: "measure card" }, cap,
-    h(doc, "div", { class: "table-wrap", role: "region", "aria-label": "Table of measured values", tabindex: "0" },
-      tableRoles(h(doc, "table", { class: "cert values" }, h(doc, "caption", { class: "sr-only" }, "Table of measured values: records and projections"), head, body))),
-    h(doc, "p", { class: "ruler-note" }, "Ruler: GPU-years on a log scale, one tick per factor of ten. ",
-      "A dot is a single reported value; a bracket is the stated range, drawn at its real width even when that is a hairline."));
+    h(doc, "div", { class: "table-wrap", role: "region", "aria-label": "Tabela de valores medidos", tabindex: "0" },
+      tableRoles(h(doc, "table", { class: "cert values" }, h(doc, "caption", { class: "sr-only" }, "Tabela de valores medidos: recordes e projeções"), head, body))),
+    h(doc, "p", { class: "ruler-note" }, "Régua: GPU-anos em escala logarítmica, um traço a cada fator de dez. ",
+      "Um ponto é um valor relatado; um colchete é a faixa declarada, desenhada na largura real mesmo quando vira um fio."));
 }
 
 function technical(doc: Document): HTMLDetailsElement {
   const m = "scale.model";
-  return layer(doc, "Technical layer: how the projections are made, and how to cite them",
-    h(doc, "p", {}, "Model: ", cite(doc, "results", `${m}.formula`, "text"), ", with c = ", cite(doc, "results", `${m}.c`, "exact"), "."),
-    h(doc, "p", {}, "Status: ", cite(doc, "results", `${m}.extrapolation`, "text"), "."),
-    h(doc, "p", {}, "GPU models: ", cite(doc, "results", `${m}.note_gpu_models`, "text"), "."),
-    h(doc, "p", {}, "CPU class: ", cite(doc, "results", `${m}.cpu_extrapolation`, "text"), "."),
-    h(doc, "p", {}, "Cite as: Show Me the Primes, output/results.json, key scale; the seal in the header identifies the frozen version."),
+  return layer(doc, "Camada técnica: como as projeções são feitas e como citá-las",
+    h(doc, "p", {}, "Modelo: ", cite(doc, "results", `${m}.formula`, "text"), ", com c = ", cite(doc, "results", `${m}.c`, "exact"), "."),
+    h(doc, "p", {}, "Situação: ", cite(doc, "results", `${m}.extrapolation`, "text"), "."),
+    h(doc, "p", {}, "Modelos de GPU: ", cite(doc, "results", `${m}.note_gpu_models`, "text"), "."),
+    h(doc, "p", {}, "Classe de CPU: ", cite(doc, "results", `${m}.cpu_extrapolation`, "text"), "."),
+    h(doc, "p", {}, "Como citar: Show Me the Primes, output/results.json, chave scale; o selo no cabeçalho identifica a versão congelada."),
   );
 }
 
@@ -120,21 +129,21 @@ function keyName(doc: Document, bits: number): Child[] {
   return ["RSA-", cite(doc, "results", `scale.projections.${projAt(bits)}.bits`, "plain")];
 }
 
-const TAGS: Record<Step["kind"], string> = { how: "How it works", record: "The record", predict: "Predict", reveal: "The answer", takeaway: "Takeaway" };
-const NEXT: Record<Step["kind"], string> = { how: "the record", record: "your guess", predict: "the answer", reveal: "your next guess", takeaway: "" };
+const TAGS: Record<Step["kind"], string> = { how: "Como funciona", record: "O recorde", predict: "Palpite", reveal: "A resposta", takeaway: "Conclusão" };
+const NEXT: Record<Step["kind"], string> = { how: "o recorde", record: "seu palpite", predict: "a resposta", reveal: "outro palpite", takeaway: "" };
 
 /** What the bench shows at each step, in words (the canvas itself is hidden from assistive tech). */
 export function benchSay(step: Step): string {
   switch (step.kind) {
-    case "how": return "The bench holds the first GPU record: one block per GPU-year, and the last block is cut. The pink figure is there for scale.";
-    case "record": return "A second, larger pile joins it: the public record.";
+    case "how": return "A bancada mostra o primeiro recorde feito com GPUs: um bloco por GPU-ano, e o último bloco vem cortado. O bonequinho rosa está ali para dar a escala.";
+    case "record": return "Chega uma segunda pilha, maior: o recorde público.";
     case "predict": return step.guess === "mid"
-      ? "The place for the next pile stays empty until you guess."
-      : "The whole bench is in view. Guess before the camera moves.";
+      ? "O lugar da próxima pilha fica vazio até você dar o palpite."
+      : "A bancada inteira está à vista. Dê o palpite antes de a câmera se mexer.";
     case "reveal": return step.frame === "far"
-      ? "The camera steps back until the square on the floor fits: solid line for the low end of the range, dashed for the high end. The whole bench is the ringed speck, smaller than one pixel; nothing is enlarged."
-      : "The camera steps back. The new pile is solid up to the low end of the projected range and pale up to the high end.";
-    case "takeaway": return "The square on the floor is the work for the key in use today; the ringed speck is everything drawn before it.";
+      ? "A câmera recua até caber o quadrado no chão: linha cheia para a ponta baixa da faixa, tracejada para a ponta alta. A bancada inteira virou o pontinho dentro do anel, menor que um pixel; nada foi ampliado."
+      : "A câmera recua. A pilha nova é cheia até a ponta baixa da faixa projetada e clara até a ponta alta.";
+    case "takeaway": return "O quadrado no chão é o trabalho para a chave usada hoje; o pontinho no anel é tudo o que foi desenhado antes.";
   }
 }
 
@@ -152,72 +161,72 @@ function stepCopy(doc: Document, step: Step, guesses: Guesses): { title: Child[]
   const verdict = (which: "mid" | "far"): HTMLElement => {
     const g = guesses[which];
     const right = rightOption(which);
-    if (g === undefined) return h(doc, "p", { class: "verdict skipped" }, "You skipped the guess. The answer is below.");
+    if (g === undefined) return h(doc, "p", { class: "verdict skipped" }, "Você pulou o palpite. A resposta está abaixo.");
     const ok = g === right;
     return h(doc, "p", { class: ok ? "verdict ok" : "verdict miss" },
-      h(doc, "strong", {}, ok ? "Right. " : "Not quite. "),
-      `You guessed “${OPTIONS[which][g]?.label.toLowerCase()}”; the model says “${OPTIONS[which][right]?.label.toLowerCase()}”.`);
+      h(doc, "strong", {}, ok ? "Acertou. " : "Quase. "),
+      `Você chutou “${OPTIONS[which][g]?.label.toLowerCase()}”; o modelo diz “${OPTIONS[which][right]?.label.toLowerCase()}”.`);
   };
   switch (step.kind) {
     case "how":
       return {
-        title: ["One block is one GPU-year"],
+        title: ["Um bloco é um GPU-ano"],
         body: [
-          P("Breaking an RSA key is one huge, fixed pile of arithmetic. We measure the pile in GPU-years: one graphics processor working for a whole year. On this bench, each block is one of them."),
-          P(...keyName(doc, sc.anchors[first]!.bits), ", a key of ", cite(doc, "results", `scale.anchors.${first}.bits`, "int"), " bits, took about ",
-            cite(doc, "results", `scale.anchors.${first}.reported_total`, "sig3", ids(first)), " GPU-years. The last block is cut, because the total is not a whole year."),
+          P("Quebrar uma chave RSA é uma pilha enorme e fixa de contas. Medimos essa pilha em GPU-anos: uma placa de vídeo (GPU) trabalhando um ano inteiro. Nesta bancada, cada bloco é um GPU-ano."),
+          P(...keyName(doc, sc.anchors[first]!.bits), ", uma chave de ", cite(doc, "results", `scale.anchors.${first}.bits`, "int"), " bits, levou cerca de ",
+            cite(doc, "results", `scale.anchors.${first}.reported_total`, "sig3", ids(first)), " GPU-anos. O último bloco vem cortado porque o total não fecha um ano inteiro."),
         ],
       };
     case "record":
       return {
-        title: ["The largest key broken in public"],
+        title: ["A maior chave já quebrada em público"],
         body: [
-          P(...keyName(doc, sc.anchors[rec]!.bits), ", ", cite(doc, "results", `scale.anchors.${rec}.bits`, "int"), " bits, was factored with about ",
-            cite(doc, "results", `scale.anchors.${rec}.reported_total`, "sig3", ids(rec)), " GPU-years of work, as reported by the team that did it."),
-          P("Many GPUs for one year or one GPU for many years: the bench counts the same work either way."),
+          P(...keyName(doc, sc.anchors[rec]!.bits), ", de ", cite(doc, "results", `scale.anchors.${rec}.bits`, "int"), " bits, foi fatorado com cerca de ",
+            cite(doc, "results", `scale.anchors.${rec}.reported_total`, "sig3", ids(rec)), " GPU-anos de trabalho, segundo a equipe que fez."),
+          P("Muitas GPUs por um ano ou uma GPU por muitos anos: a bancada conta o mesmo trabalho dos dois jeitos."),
         ],
       };
     case "predict":
       return step.guess === "mid"
         ? {
-          title: ["RSA-", cite(doc, "results", `scale.projections.${mid}.bits`, "plain"), " is only ", cite(doc, "derived", "scale.bits_record_to_mid", "int"),
-            " bits longer than the record. How much more work?"],
-          body: [P("Guess first; then the bench shows what the model projects. Being wrong is part of the lesson.")],
+          title: ["RSA-", cite(doc, "results", `scale.projections.${mid}.bits`, "plain"), " tem só ", cite(doc, "derived", "scale.bits_record_to_mid", "int"),
+            " bits a mais que o recorde. Quanto trabalho a mais?"],
+          body: [P("Chute primeiro; depois a bancada mostra o que o modelo projeta. Errar faz parte da aula.")],
         }
         : {
-          title: ["RSA-", cite(doc, "results", `scale.projections.${far}.bits`, "plain"), ", the size in use today, is ", cite(doc, "derived", "scale.bits_mid_to_far", "int"),
-            " bits longer again. How much more work than RSA-", cite(doc, "results", `scale.projections.${mid}.bits`, "plain"), "?"],
-          body: [P("The first jump was small in bits and large in work. Guess how the second one grows.")],
+          title: ["RSA-", cite(doc, "results", `scale.projections.${far}.bits`, "plain"), ", o tamanho usado hoje, tem mais ", cite(doc, "derived", "scale.bits_mid_to_far", "int"),
+            " bits. Quanto trabalho a mais que o RSA-", cite(doc, "results", `scale.projections.${mid}.bits`, "plain"), "?"],
+          body: [P("O primeiro salto foi pequeno em bits e grande em trabalho. Chute quanto cresce o segundo.")],
         };
     case "reveal":
       return step.guess === "mid"
         ? {
-          title: ["About ", cite(doc, "derived", "scale.mid_over_record.min", "sig3"), " to ", cite(doc, "derived", "scale.mid_over_record.max", "sig3"), " times as much"],
+          title: ["Cerca de ", cite(doc, "derived", "scale.mid_over_record.min", "sig3"), " a ", cite(doc, "derived", "scale.mid_over_record.max", "sig3"), times(at("derived", "scale.mid_over_record.max"))],
           body: [
             verdict("mid"),
-            P("The model projects ", cite(doc, "results", `scale.projections.${mid}.cost_gpu_years.min`, "sig3"), " to ",
-              cite(doc, "results", `scale.projections.${mid}.cost_gpu_years.max`, "sig3"), " GPU-years for RSA-", cite(doc, "results", `scale.projections.${mid}.bits`, "plain"),
-              ": solid blocks up to the low end of its stated range, pale ones for the rest of it."),
+            P("O modelo projeta ", cite(doc, "results", `scale.projections.${mid}.cost_gpu_years.min`, "sig3"), " a ",
+              cite(doc, "results", `scale.projections.${mid}.cost_gpu_years.max`, "sig3"), gpuYears(sc.projections[mid]!.cost_gpu_years.max), " para o RSA-", cite(doc, "results", `scale.projections.${mid}.bits`, "plain"),
+              ": blocos cheios até a ponta baixa da faixa declarada e claros no resto dela."),
           ],
         }
         : {
-          title: ["About ", cite(doc, "derived", "scale.far_over_mid", "words"), " times as much"],
+          title: ["Cerca de ", cite(doc, "derived", "scale.far_over_mid", "words"), times(at("derived", "scale.far_over_mid"))],
           body: [
             verdict("far"),
-            P(cite(doc, "results", `scale.projections.${far}.cost_gpu_years.min`, "words"), " to ", cite(doc, "results", `scale.projections.${far}.cost_gpu_years.max`, "words"),
-              " GPU-years. No bench holds that: laid out in one layer at the same scale, the blocks would cover the square on the floor."),
-            P("Zoomed out until that square fits, the whole bench of the first steps is smaller than one pixel. The ring marks where it is; nothing is enlarged."),
+            P(cite(doc, "results", `scale.projections.${far}.cost_gpu_years.min`, "words"), " a ", cite(doc, "results", `scale.projections.${far}.cost_gpu_years.max`, "words"),
+              gpuYears(sc.projections[far]!.cost_gpu_years.max), ". Nenhuma bancada comporta isso: numa camada só, na mesma escala, os blocos cobririam o quadrado no chão."),
+            P("Com a câmera longe o bastante para caber esse quadrado, a bancada inteira dos primeiros passos fica menor que um pixel. O anel marca onde ela está; nada foi ampliado."),
           ],
         };
     case "takeaway":
       return {
-        title: ["Has RSA been broken? Not RSA-", cite(doc, "results", `scale.projections.${far}.bits`, "plain"), "."],
+        title: ["O RSA foi quebrado? O RSA-", cite(doc, "results", `scale.projections.${far}.bits`, "plain"), ", não."],
         body: [
-          P("The largest RSA number factored in public is ", ...keyName(doc, sc.anchors[rec]!.bits), ", at about ",
-            cite(doc, "results", `scale.anchors.${rec}.reported_total`, "sig3", ids(rec)), " GPU-years. The key in use today is projected at about ",
-            cite(doc, "derived", "scale.far_over_mid", "words"), " times the work of RSA-", cite(doc, "results", `scale.projections.${mid}.bits`, "plain"), "."),
-          P("Smaller keys are another story, and so is data recorded today to be decrypted later. ",
-            h(doc, "a", { href: "#todo" }, "What is really at risk, and what to do"), "."),
+          P("O maior número RSA fatorado em público é o ", ...keyName(doc, sc.anchors[rec]!.bits), ", com cerca de ",
+            cite(doc, "results", `scale.anchors.${rec}.reported_total`, "sig3", ids(rec)), " GPU-anos. A chave usada hoje está projetada em cerca de ",
+            cite(doc, "derived", "scale.far_over_mid", "words"), times(at("derived", "scale.far_over_mid")).replace(" mais", ""), " o trabalho do RSA-", cite(doc, "results", `scale.projections.${mid}.bits`, "plain"), "."),
+          P("Chaves menores são outra história, e dados gravados hoje para serem decifrados depois também. ",
+            h(doc, "a", { href: "#todo" }, "O que está em risco de verdade e o que fazer"), "."),
         ],
       };
   }
@@ -227,25 +236,25 @@ function stepCopy(doc: Document, step: Step, guesses: Guesses): { title: Child[]
 function chips(doc: Document, step: Step): HTMLElement {
   const chip = (label: string, hot: boolean, ...value: Child[]): HTMLElement =>
     h(doc, "li", { class: hot ? "chip hot" : "chip" }, h(doc, "span", { class: "chip-k" }, label), h(doc, "span", { class: "chip-v" }, ...value));
-  const list = h(doc, "ul", { class: "chips", "aria-label": "About this key" });
+  const list = h(doc, "ul", { class: "chips", "aria-label": "Sobre esta chave" });
   const a = anchorAt(step.bits);
-  list.append(chip("Key", false, ...keyName(doc, step.bits)));
+  list.append(chip("Chave", false, ...keyName(doc, step.bits)));
   if (a >= 0) {
     const ids = results.scale.anchors[a]?.source_ids ?? [];
-    list.append(chip("GPU-years", true, cite(doc, "results", `scale.anchors.${a}.reported_total`, "sig3", ids)), chip("Status", false, "factored, reported"));
+    list.append(chip("GPU-anos", true, cite(doc, "results", `scale.anchors.${a}.reported_total`, "sig3", ids)), chip("Situação", false, "fatorada, relatada"));
     return list;
   }
   const p = projAt(step.bits);
   const big = (results.scale.projections[p]?.cost_gpu_years.max ?? 0) >= 1e9;
   if (step.kind === "predict") {
-    list.append(chip("GPU-years", true, "your guess first"), chip("Status", false, "projection"));
+    list.append(chip("GPU-anos", true, "seu palpite primeiro"), chip("Situação", false, "projeção"));
     return list;
   }
   const base = `scale.projections.${p}`;
   list.append(
-    chip("GPU-years", true, cite(doc, "results", `${base}.cost_gpu_years.min`, big ? "words" : "sig3"), " to ", cite(doc, "results", `${base}.cost_gpu_years.max`, big ? "words" : "sig3")),
-    chip("Cost", false, cite(doc, "results", `${base}.cost_usd.min`, "usdWords"), " to ", cite(doc, "results", `${base}.cost_usd.max`, "usdWords")),
-    chip("Status", false, "projection, not validated"),
+    chip("GPU-anos", true, cite(doc, "results", `${base}.cost_gpu_years.min`, big ? "words" : "sig3"), " a ", cite(doc, "results", `${base}.cost_gpu_years.max`, big ? "words" : "sig3")),
+    chip("Custo", false, cite(doc, "results", `${base}.cost_usd.min`, "usdWords"), " a ", cite(doc, "results", `${base}.cost_usd.max`, "usdWords")),
+    chip("Situação", false, "projeção, não validada"),
   );
   return list;
 }
@@ -366,9 +375,9 @@ function lesson(doc: Document): { track: HTMLElement; body: HTMLElement; keys: H
   const guesses: Guesses = {};
   let at = 0;
 
-  const track = h(doc, "ol", { class: "track", "aria-label": "Lesson steps" });
+  const track = h(doc, "ol", { class: "track", "aria-label": "Passos da aula" });
   const dots = list.map((st, i) => {
-    const b = h(doc, "button", { type: "button", class: "dot", "data-step": String(i), "aria-label": `Step ${i + 1} of ${list.length}: ${TAGS[st.kind]}` },
+    const b = h(doc, "button", { type: "button", class: "dot", "data-step": String(i), "aria-label": `Passo ${i + 1} de ${list.length}: ${TAGS[st.kind]}` },
       h(doc, "span", { "aria-hidden": "true" }, String(i + 1)));
     b.addEventListener("click", () => go(i, true));
     track.append(h(doc, "li", {}, b));
@@ -380,12 +389,12 @@ function lesson(doc: Document): { track: HTMLElement; body: HTMLElement; keys: H
   const title = h(doc, "h2", { class: "step-title", id: "scale-step-title", tabindex: "-1" });
   const copy = h(doc, "div", { class: "step-copy" });
   const options = h(doc, "div", { class: "options", role: "group", "aria-labelledby": "scale-step-title" });
-  const back = h(doc, "button", { type: "button", class: "btn back", "aria-label": "Previous step" }, arrow(doc, "left"));
+  const back = h(doc, "button", { type: "button", class: "btn back", "aria-label": "Passo anterior" }, arrow(doc, "left"));
   const nextLabel = h(doc, "span", { class: "next-sub" });
-  const next = h(doc, "button", { type: "button", class: "btn go" }, h(doc, "span", { class: "go-main" }, "Continue", arrow(doc, "right")), nextLabel);
+  const next = h(doc, "button", { type: "button", class: "btn go" }, h(doc, "span", { class: "go-main" }, "Continuar", arrow(doc, "right")), nextLabel);
   const hint = h(doc, "p", { class: "go-hint", "aria-live": "polite" });
   const live = h(doc, "div", { class: "step-live", "aria-live": "polite" }, title, copy);
-  const panel = h(doc, "div", { class: "panel card", role: "region", "aria-label": "Lesson step" },
+  const panel = h(doc, "div", { class: "panel card", role: "region", "aria-label": "Passo da aula" },
     h(doc, "div", { class: "panel-top" }, tag, count), live, options, h(doc, "div", { class: "nav" }, back, next), hint);
   const st = stage(doc, all);
 
@@ -421,11 +430,11 @@ function lesson(doc: Document): { track: HTMLElement; body: HTMLElement; keys: H
     back.disabled = at === 0;
     const last = at === list.length - 1;
     next.hidden = last;
-    nextLabel.textContent = last ? "" : `Next: ${NEXT[step.kind] || "the takeaway"}`;
-    if (step.kind === "reveal" && step.frame === "far") nextLabel.textContent = "Next: the takeaway";
+    nextLabel.textContent = last ? "" : `Próximo: ${NEXT[step.kind] || "a conclusão"}`;
+    if (step.kind === "reveal" && step.frame === "far") nextLabel.textContent = "Próximo: a conclusão";
     const blocked = needsGuess(at);
     next.setAttribute("aria-disabled", String(blocked));
-    hint.textContent = blocked ? "Pick a guess first (keys one to three), then continue." : "";
+    hint.textContent = blocked ? "Escolha um palpite primeiro (teclas um a três) e depois continue." : "";
   };
 
   const go = (i: number, animate: boolean): void => {
@@ -446,7 +455,7 @@ function lesson(doc: Document): { track: HTMLElement; body: HTMLElement; keys: H
   back.addEventListener("click", () => go(at - 1, true));
   next.addEventListener("click", () => {
     if (needsGuess(at)) {
-      hint.textContent = "Pick a guess first (keys one to three), then continue.";
+      hint.textContent = "Escolha um palpite primeiro (teclas um a três) e depois continue.";
       return;
     }
     go(at + 1, true);
@@ -481,9 +490,9 @@ function lesson(doc: Document): { track: HTMLElement; body: HTMLElement; keys: H
   st.show(list[0]!, false);
 
   const keys = h(doc, "p", { class: "keys" },
-    h(doc, "span", {}, h(doc, "kbd", {}, "←"), h(doc, "kbd", {}, "→"), " step"),
-    h(doc, "span", {}, h(doc, "kbd", {}, "1"), h(doc, "kbd", {}, "2"), h(doc, "kbd", {}, "3"), " pick a guess"),
-    h(doc, "span", {}, "Every number opens to show its source."));
+    h(doc, "span", {}, h(doc, "kbd", {}, "←"), h(doc, "kbd", {}, "→"), " passo"),
+    h(doc, "span", {}, h(doc, "kbd", {}, "1"), h(doc, "kbd", {}, "2"), h(doc, "kbd", {}, "3"), " escolher palpite"),
+    h(doc, "span", {}, "Clique em qualquer número para ver a fonte."));
   return { track, body, keys };
 }
 
@@ -492,14 +501,14 @@ export function scaleScene(doc: Document): HTMLElement {
   const top = anchors.reduce((best, a, i) => (a.bits > (anchors[best]?.bits ?? 0) ? i : best), 0);
   const far = results.scale.projections.findIndex((p) => p.bits === Math.max(...results.scale.projections.map((q) => q.bits)));
   const statement = [
-    "Not RSA-", cite(doc, "results", `scale.projections.${far}.bits`, "plain"), ". The largest RSA number factored in public is ",
+    "O RSA-", cite(doc, "results", `scale.projections.${far}.bits`, "plain"), ", não. O maior número RSA fatorado em público é o ",
     cite(doc, "results", `scale.anchors.${top}.name`, "text"), " (", cite(doc, "results", `scale.anchors.${top}.bits`, "int"),
-    " bits), reported at about ", cite(doc, "results", `scale.anchors.${top}.reported_total`, "sig3", anchors[top]?.source_ids ?? []),
-    " GPU-years.",
+    " bits), relatado com cerca de ", cite(doc, "results", `scale.anchors.${top}.reported_total`, "sig3", anchors[top]?.source_ids ?? []),
+    " GPU-anos.",
   ];
   const l = lesson(doc);
   const measure = table(doc);
-  const section = clause(doc, 1, SCALE, "Has RSA been broken?", statement, l.track, l.body, l.keys, measure, technical(doc));
+  const section = clause(doc, 1, SCALE, "O RSA foi quebrado?", statement, l.track, l.body, l.keys, measure, technical(doc));
   section.classList.add("lesson-clause");
   // The lesson comes first; the Statement of Result (the sentence to cite) follows it, above the table.
   const stmt = section.querySelector(":scope > .stmt");

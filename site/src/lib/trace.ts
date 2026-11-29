@@ -46,25 +46,25 @@ function nearestIds(source: SourceName, path: string): string[] {
 export function backing(source: SourceName, path: string, facts: readonly string[] = []): Backing {
   if (source === "lock") return { facts: [path.split(".")[0] ?? ""], derived: null };
   if (source === "ladder") {
-    return { facts: [], derived: "generated once by scripts/generate_ladder.py from the operating system's secure random source, then frozen; not a sourced fact" };
+    return { facts: [], derived: "gerado uma única vez por scripts/generate_ladder.py com a fonte aleatória segura do sistema operacional e então congelado; não é um fato com fonte" };
   }
   if (source === "derived") return { facts: ANCHOR_FACTS(), derived: derivedFrom(path) };
-  if (source === "provenance") return { facts: [], derived: "computed by run_all.py over the sealed files listed in SHA256SUMS" };
+  if (source === "provenance") return { facts: [], derived: "calculado por run_all.py sobre os arquivos selados listados em SHA256SUMS" };
   const own = facts.length > 0 ? [...facts] : nearestIds(source, path);
   if (source === "results" && /^scale\.projections\.\d+\.bits$/.test(path)) {
-    return { facts: [], derived: "the key size this projection is made for: an input of src/twoprimes/scale.py, not a result" };
+    return { facts: [], derived: "o tamanho de chave para o qual esta projeção é feita: uma entrada de src/twoprimes/scale.py, não um resultado" };
   }
   if (source === "results" && path.startsWith("scale.projections.")) {
-    return { facts: own.length > 0 ? own : ANCHOR_FACTS(), derived: "computed by src/twoprimes/scale.py: the model under scale.model applied to the calibration anchors" };
+    return { facts: own.length > 0 ? own : ANCHOR_FACTS(), derived: "calculado por src/twoprimes/scale.py: o modelo em scale.model aplicado aos recordes de calibração" };
   }
   if (source === "results" && path.startsWith("scale.model.")) {
-    return { facts: ANCHOR_FACTS(), derived: "the model of src/twoprimes/scale.py, fitted to the calibration anchors" };
+    return { facts: ANCHOR_FACTS(), derived: "o modelo de src/twoprimes/scale.py, ajustado aos recordes de calibração" };
   }
   if (own.length > 0) return { facts: own, derived: null };
   if (source === "results" && path.startsWith("claims.")) {
-    return { facts: [], derived: "counted by src/twoprimes/claims.py over the register in data/claims.json" };
+    return { facts: [], derived: "contado por src/twoprimes/claims.py sobre o registro em data/claims.json" };
   }
-  return { facts: [], derived: `read from ${SOURCE_FILES[source]}` };
+  return { facts: [], derived: `lido de ${SOURCE_FILES[source]}` };
 }
 
 /** Where the slip goes: in the cell, at the end of a list item, or after the paragraph. */
@@ -121,13 +121,13 @@ function fillSlip(doc: Document, slip: HTMLElement, source: SourceName, path: st
   const row = (label: string, ...value: (Node | string)[]): HTMLSpanElement =>
     h(doc, "span", { class: "slip-row" }, h(doc, "span", { class: "lab" }, label), ...value);
   slip.append(
-    row("Source", h(doc, "code", {}, `${SOURCE_FILES[source]} → ${path}`)),
-    row("Stored value", h(doc, "code", {}, JSON.stringify(at(source, path)))),
+    row("Arquivo", h(doc, "code", {}, `${SOURCE_FILES[source]} → ${path}`)),
+    row("Valor guardado", h(doc, "code", {}, JSON.stringify(at(source, path)))),
   );
-  if (b.derived) slip.append(row("Derived from", b.derived));
+  if (b.derived) slip.append(row("De onde vem", b.derived));
   for (const id of b.facts) {
     const f = fact(id);
-    const link = h(doc, "a", { href: f.url, rel: "noreferrer noopener external" }, "source page");
-    slip.append(row("Fact", h(doc, "code", {}, id), ` · captured ${f.accessed} · `, link));
+    const link = h(doc, "a", { href: f.url, rel: "noreferrer noopener external" }, "página da fonte");
+    slip.append(row("Fato", h(doc, "code", {}, id), ` · capturado em ${f.accessed} · `, link));
   }
 }

@@ -12,7 +12,7 @@ import { tableRoles } from "../lib/table";
 import { cite } from "../lib/trace";
 import { LOAD_EVENT, VERIFY } from "./verify";
 
-export const CHALLENGES: Clause = { id: "challenges", short: "Challenges" };
+export const CHALLENGES: Clause = { id: "challenges", short: "Desafios" };
 
 export function challengesScene(doc: Document): HTMLElement {
   const last = ladder.rungs.length - 1;

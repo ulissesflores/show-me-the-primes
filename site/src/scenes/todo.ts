@@ -10,7 +10,7 @@ import { clause, layer, type Clause } from "../frame";
 import { h } from "../lib/dom";
 import { cite } from "../lib/trace";
 
-export const TODO: Clause = { id: "todo", short: "What to do" };
+export const TODO: Clause = { id: "todo", short: "O que fazer" };
 
 /** Deadlines in date order, with the body that published each one. */
 export const DEADLINES: readonly { id: string; issuer: string }[] = [

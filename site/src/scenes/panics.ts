@@ -11,7 +11,7 @@ import { h, s } from "../lib/dom";
 import { tableRoles } from "../lib/table";
 import { cite } from "../lib/trace";
 
-export const PANICS: Clause = { id: "panics", short: "Panics" };
+export const PANICS: Clause = { id: "panics", short: "Pânicos" };
 
 type Verdict = (typeof results.claims.verdicts)[number];
 

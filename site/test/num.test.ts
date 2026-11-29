@@ -26,9 +26,9 @@ describe("number binding", () => {
   });
 
   it("names dollars above a trillion in words, where Intl's compact form stops", () => {
-    expect(format(2.47176e16, "usdWords")).toBe("$24.7 quadrillion");
-    expect(format(4.70217e16, "usdWords")).toBe("$47 quadrillion");
-    expect(format(2.12166e7, "usdWords")).toBe("$21.2 million");
+    expect(format(2.47176e16, "usdWords")).toBe("US$ 24,7 quatrilhões");
+    expect(format(4.70217e16, "usdWords")).toBe("US$ 47 quatrilhões");
+    expect(format(2.12166e7, "usdWords")).toBe("US$ 21,2 milhões");
   });
 
   it("refuses non-numeric values", () => {

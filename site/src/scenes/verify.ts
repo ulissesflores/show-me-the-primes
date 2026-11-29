@@ -11,7 +11,7 @@ import { clause, keySizes, layer, onKey, selectKey, type Clause } from "../frame
 import { h, s } from "../lib/dom";
 import { verifyInWorker, type ClientReply } from "../lib/verify-client";
 
-export const VERIFY: Clause = { id: "verify", short: "Verify" };
+export const VERIFY: Clause = { id: "verify", short: "Verificar" };
 export const LOAD_EVENT = "smtp:load";
 
 type Factored = { name: string; bits: number; n: string; p: string };

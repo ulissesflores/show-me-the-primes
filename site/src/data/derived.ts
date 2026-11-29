@@ -46,11 +46,11 @@ export const derived = {
 export function derivedFrom(path: string): string {
   const s = "site/src/data/derived.ts";
   if (path.startsWith("scale.mid_over_record")) {
-    return `computed by ${s}: the RSA-1024 projection (output/results.json, scale.projections) divided by the reported total of the largest GPU record (scale.anchors)`;
+    return `calculado por ${s}: a projeção do RSA-1024 (output/results.json, scale.projections) dividida pelo total relatado do maior recorde em GPU (scale.anchors)`;
   }
   if (path.startsWith("scale.far_over_mid")) {
-    return `computed by ${s}: the RSA-2048 projection divided by the RSA-1024 projection, low end by low end; both come from the same model and anchors, so the high ends give the same ratio`;
+    return `calculado por ${s}: a projeção do RSA-2048 dividida pela do RSA-1024, ponta baixa por ponta baixa; as duas vêm do mesmo modelo e dos mesmos recordes, então as pontas altas dão a mesma razão`;
   }
-  if (path.startsWith("scale.bits_")) return `computed by ${s}: the difference of two key sizes in output/results.json, scale`;
-  return `computed by ${s} from output/results.json, scale`;
+  if (path.startsWith("scale.bits_")) return `calculado por ${s}: a diferença entre dois tamanhos de chave em output/results.json, scale`;
+  return `calculado por ${s} a partir de output/results.json, scale`;
 }
