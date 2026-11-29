@@ -154,7 +154,7 @@ try {
   report.gates.axe = { violations: axe.violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length })) };
 
   // Identify each focusable by its position in document order: identical buttons (one
-  // "Load into the verifier" per rung) must still count as distinct stops.
+  // "Carregar no verificador" per rung) must still count as distinct stops.
   const FOCUSABLE = "a[href], button, input, textarea, select, summary, [tabindex]:not([tabindex='-1'])";
   // Counted on every step, not once: controls that appear later (the lesson's stage once
   // three.js starts, as the walk scrolls near it) would make a count taken up front stale.

@@ -40,7 +40,7 @@ describe("verifyInWorker", () => {
     const log: string[] = [];
     const giant = "7".repeat(MAX_DIGITS + 1);
     const reply = await verifyInWorker(giant, "3", 50, () => silentWorker(log));
-    expect(reply).toEqual({ status: "invalid", message: `N has more than ${MAX_DIGITS} digits` });
+    expect(reply).toEqual({ status: "invalid", message: `N tem mais de ${MAX_DIGITS} dígitos` });
     expect(log).toEqual([]);
   });
 

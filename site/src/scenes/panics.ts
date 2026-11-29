@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
 /**
- * Scene 5, Panics: the dated register of claims (output/results.json, key claims). Each
+ * Scene 3, Panics (Pânicos): the dated register of claims (output/results.json, key claims). Each
  * verdict has its own printed mark, a distinct shape, so an attack that works and a rumor
  * never share a mark and colour carries no meaning on its own.
  */
@@ -23,6 +23,22 @@ const SHAPES: Record<string, (doc: Document) => SVGElement> = {
   rumor: (doc) => s(doc, "path", { d: "M8 1.5 L14.5 8 L8 14.5 L1.5 8 Z", class: "open dashed" }),
 };
 
+/** Portuguese names of the verdicts; the data keys stay in English (SHAPES and counts are indexed by them). */
+const NAMES_PT: Record<string, string> = {
+  verified: "verificado",
+  "real, not factoring": "real, mas não é fatoração",
+  "credible, unverified": "crível, não verificado",
+  "asymptotic only": "só assintótico",
+  rumor: "boato",
+};
+
+/** The name shown for a verdict; an unknown verdict is a data error and throws. */
+export function verdictName(verdict: string): string {
+  const name = NAMES_PT[verdict];
+  if (!name) throw new Error(`no name for verdict: ${verdict}`);
+  return name;
+}
+
 /** The printed mark of a verdict; an unknown verdict is a data error and throws. */
 export function verdictMark(doc: Document, verdict: string): SVGElement {
   const shape = SHAPES[verdict];
@@ -33,7 +49,7 @@ export function verdictMark(doc: Document, verdict: string): SVGElement {
 function legend(doc: Document): HTMLElement {
   const list = h(doc, "ul", { class: "vlegend" });
   for (const v of results.claims.verdicts as Verdict[]) {
-    list.append(h(doc, "li", {}, verdictMark(doc, v), h(doc, "span", {}, v), " ", cite(doc, "results", `claims.counts.${v}`, "int")));
+    list.append(h(doc, "li", {}, verdictMark(doc, v), h(doc, "span", {}, verdictName(v)), " ", cite(doc, "results", `claims.counts.${v}`, "int")));
   }
   return list;
 }
@@ -44,30 +60,30 @@ function register(doc: Document): HTMLElement {
     const base = `claims.claims.${i}`;
     body.append(h(doc, "tr", {},
       h(doc, "td", { class: "n" }, cite(doc, "results", `${base}.date`, "text")),
-      h(doc, "th", { scope: "row" }, h(doc, "span", { class: "claim" }, c.claim), h(doc, "small", {}, c.claimed_by)),
-      h(doc, "td", { class: "verdict" }, verdictMark(doc, c.verdict), h(doc, "span", {}, c.verdict)),
-      h(doc, "td", {}, h(doc, "small", { class: "basis" }, c.verdict_basis), c.outcome ? h(doc, "small", { class: "basis" }, `Outcome: ${c.outcome}`) : null),
+      h(doc, "th", { scope: "row" }, h(doc, "span", { class: "claim", lang: "en" }, c.claim), h(doc, "small", { lang: "en" }, c.claimed_by)),
+      h(doc, "td", { class: "vcell" }, verdictMark(doc, c.verdict), h(doc, "span", {}, verdictName(c.verdict))),
+      h(doc, "td", {}, h(doc, "small", { class: "basis", lang: "en" }, c.verdict_basis), c.outcome ? h(doc, "small", { class: "basis" }, "Desfecho: ", h(doc, "span", { lang: "en" }, c.outcome)) : null),
     ));
   });
-  const head = h(doc, "thead", {}, h(doc, "tr", {}, ...["Date", "Claim", "Verdict", "Basis"].map((t) => h(doc, "th", { scope: "col" }, t))));
-  return h(doc, "div", { class: "table-wrap", role: "region", "aria-label": "Register of claims", tabindex: "0" },
-    tableRoles(h(doc, "table", { class: "cert register" }, h(doc, "caption", { class: "sr-only" }, "Register of claims, in date order"), head, body)));
+  const head = h(doc, "thead", {}, h(doc, "tr", {}, ...["Data", "Afirmação", "Veredito", "Base"].map((t) => h(doc, "th", { scope: "col" }, t))));
+  return h(doc, "div", { class: "table-wrap", role: "region", "aria-label": "Registro de afirmações", tabindex: "0" },
+    tableRoles(h(doc, "table", { class: "cert register" }, h(doc, "caption", { class: "sr-only" }, "Registro de afirmações, em ordem de data"), head, body)));
 }
 
 export function panicsScene(doc: Document): HTMLElement {
   const statement = [
-    "Of the ", cite(doc, "results", "claims.claims.length", "int"), " claims on this register, ",
-    cite(doc, "results", "claims.counts.verified", "int"), " were settled by published primes that anyone can check, and ",
-    cite(doc, "results", "claims.counts.rumor", "int"), " were rumors with nothing posted at all.",
+    "Das ", cite(doc, "results", "claims.claims.length", "int"), " afirmações deste registro, ",
+    cite(doc, "results", "claims.counts.verified", "int"), " foram resolvidas por primos publicados que qualquer pessoa pode conferir, e ",
+    cite(doc, "results", "claims.counts.rumor", "int"), " eram boatos sem nada publicado.",
   ];
-  return clause(doc, 3, PANICS, "Which panics were real", statement,
+  return clause(doc, 3, PANICS, "Quais pânicos eram reais", statement,
     h(doc, "p", { class: "prose lede" },
-      "A claim earns its mark from what it posted, not from who made it or how far it spread. ",
-      "An attack that works, a result that only holds in the limit, and a rumor never share a mark."),
+      "Uma afirmação ganha a marca pelo que publicou, não por quem a fez nem por quanto se espalhou. ",
+      "Um ataque que funciona, um resultado que só vale no limite e um boato nunca dividem a mesma marca."),
     legend(doc),
     register(doc),
-    layer(doc, "Technical layer: what each verdict means",
-      h(doc, "p", {}, "Verified: the factors were published and multiply back to the number. Real, not factoring: a working attack on something other than factoring itself. Credible, unverified: a serious source, no checkable artifact yet. Asymptotic only: a statement about growth rates that gives no cost at real key sizes. Rumor: nothing was posted."),
-      h(doc, "p", {}, "Register as of ", cite(doc, "results", "claims.as_of", "text"), "; each row lists its sources in output/results.json under the key claims.")),
+    layer(doc, "Camada técnica: o que cada veredito quer dizer",
+      h(doc, "p", {}, "Verificado: os fatores foram publicados e, multiplicados, dão o número. Real, mas não é fatoração: um ataque que funciona contra outra coisa, não contra a fatoração em si. Crível, não verificado: uma fonte séria, mas ainda sem nada que se possa conferir. Só assintótico: uma afirmação sobre como o custo cresce, que não dá custo nenhum em tamanhos reais de chave. Boato: nada foi publicado."),
+      h(doc, "p", {}, "Registro com dados de ", cite(doc, "results", "claims.as_of", "text"), "; cada linha lista suas fontes em output/results.json, na chave claims.")),
   );
 }

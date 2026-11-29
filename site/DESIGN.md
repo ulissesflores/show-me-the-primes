@@ -108,7 +108,6 @@ rounded:
   nib: "3px"
   key: "6px"
   tab: "8px"
-  quote: "10px"
   chip: "12px"
   option: "14px"
   button: "16px"
@@ -349,7 +348,7 @@ Depth is a solid ink drop straight down, no blur, no spread: the world is neobru
 
 ## Shapes
 
-Rounded, toy-like forms, every one outlined in 2px ink (1.5px for the key select and table row rules, 2.5px for the far-frame ring). Radii grow with the size of the object: a 3px nib on a bound number's hover wash, 6px on keys and the focus ring, 8px on pins and option keys, 12px on chips, slips and fields, 14px on options and verdict boxes, 16px on buttons and the technical layer, 18px on the Statement and result boxes, 22px on cards, and full pills for navigation, the Statement label and head controls. Circles (`50%`) are marks: track dots, table marks, the ring. The 10px radius exists only on the scene 4 quote and is legacy from the alias period.
+Rounded, toy-like forms, every one outlined in 2px ink (1.5px for the key select and table row rules, 2.5px for the far-frame ring). Radii grow with the size of the object: a 3px nib on a bound number's hover wash, 6px on keys and the focus ring, 8px on pins and option keys, 12px on chips, slips and fields, 14px on options and verdict boxes, 16px on buttons and the technical layer, 18px on the Statement and result boxes, 22px on cards, and full pills for navigation, the Statement label and head controls. Circles (`50%`) are marks: track dots, table marks, the ring.
 
 On the bench, a block is a box with an ink outline drawn in the fragment shader from the face uv, about 1.5 CSS px wide and never more than .055 of the face, so a thousand blocks are one draw call and a tiny far block keeps its colour. A cut block keeps its left edge. RSA-2048 is not blocks: it is the outline of the square a single layer of its blocks would cover, in ink, solid for the low end of the range and dashed for the high end, 1.75 CSS px wide at every pixel ratio.
 
@@ -405,8 +404,13 @@ Every bound number is a `button.trace` that inherits its font, with a 2px dotted
 ### Technical layer
 A card-white `details`, 16px, 2px ink, no drop; summary at 800 with a 12px ink chevron that turns 90 degrees (.18s ease-out); hover washes amber.
 
-### Scenes 2 to 5 (alias period)
-Scenes 2 to 5 still name `--stamp`, `--hair`, `--serif` and `--sans`, which now resolve to Record Blue, Soft Rule and Nunito. The verifier: mono fields on paper (12px, 2px ink), a result box (18px, small drop, polite live) with states Empty, Checking, Holds (filled blue disc), Does not hold and Not checked (open ink square), Nothing to check; the stamp lands once (.22s `cubic-bezier(.16, 1, .3, 1)`, from scale 1.35). The register marks verdicts by shape in blue: filled circle verified, filled square real not factoring, open circle credible unverified, open triangle asymptotic only, dashed diamond rumor. The ladder and the register use the shared table restack; the deadlines are a list whose date moves above its quote below 30rem.
+### Scenes 2 to 5 (no aliases)
+Scenes 2 to 5 are in Brazilian Portuguese like scene 1 and use the real tokens only (`--prime`, `--rule`, `--text`); the old aliases `--stamp`, `--hair`, `--serif` and `--sans` are gone. They are not lessons: they keep their plain layout and reuse the existing parts (card, pill, chip, slip, act, field). Their row rules are 1.5px Soft Rule, like the values table, and the scene 4 quote takes the 12px chip radius. Text that comes from the sealed data stays in English and is marked `lang="en"`: the claim, who claimed it, the verdict basis and the outcome (its "Desfecho:" prefix sits outside the English span), the ladder note, the verbatim deadline quotes and, when it is a phrase rather than a date, a deadline's stored value.
+
+- **Verifier (§2):** mono fields on paper (12px, 2px ink), a result box (18px, small drop, polite live) with states Empty, Checking ("Verificando"), Holds (filled blue disc), Does not hold and Not checked (open ink square), Nothing to check; the stamp lands once (.22s `cubic-bezier(.16, 1, .3, 1)`, from scale 1.35). The Python-port libraries keep their English labels (locked by shared test vectors); the scene says them in Portuguese through a label map and shows an unmapped label as it came.
+- **Register (§3):** the data verdict keys stay in English (the marks and the counts are indexed by them) and a map in `scenes/panics.ts` gives the name shown: verificado, real, mas não é fatoração, crível, não verificado, só assintótico, boato. The marks are by shape in blue: filled circle verified, filled square real not factoring, open circle credible unverified, open triangle asymptotic only, dashed diamond rumor. An unknown verdict still throws.
+- **Deadlines (§4):** a list whose date moves above its quote below 30rem. Under each English quote sits one short "Em resumo:" line in Portuguese that restates only what the quote says and carries no digit; the issuer label stays as published. The advice is in three groups: Todos, Desenvolvedores e administradores, Jornalistas.
+- **Ladder (§5):** the shared table restack; "Degrau" is a rung, "escada de desafios" the ladder.
 
 ## Do's and Don'ts
 

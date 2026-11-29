@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
 /**
- * Scene 6, Challenges (static): the frozen ladder from data/challenge-ladder.json. The
+ * Scene 5, Challenges (Desafios; static): the frozen ladder from data/challenge-ladder.json. The
  * factors were never written, so any factor found is a real result; each rung loads into
  * the verifier of scene 2, which labels it as a ladder rung.
  */
@@ -19,7 +19,7 @@ export function challengesScene(doc: Document): HTMLElement {
   const body = h(doc, "tbody", {});
   ladder.rungs.forEach((r, i) => {
     const base = `rungs.${i}`;
-    const load = h(doc, "button", { type: "button", class: "act small" }, "Load into the verifier");
+    const load = h(doc, "button", { type: "button", class: "act small" }, "Carregar no verificador");
     load.addEventListener("click", () => {
       doc.dispatchEvent(new CustomEvent<string>(LOAD_EVENT, { detail: r.n }));
       doc.getElementById(VERIFY.id)?.scrollIntoView({ block: "start" });
@@ -32,21 +32,21 @@ export function challengesScene(doc: Document): HTMLElement {
       h(doc, "td", {}, load),
     ));
   });
-  const head = h(doc, "thead", {}, h(doc, "tr", {}, ...["Rung", "Bits", "N", "sha256 of N"].map((t) => h(doc, "th", { scope: "col" }, t)),
-    h(doc, "th", { scope: "col" }, h(doc, "span", { class: "sr-only" }, "Action"))));
+  const head = h(doc, "thead", {}, h(doc, "tr", {}, ...["Degrau", "Bits", "N", "sha256 de N"].map((t) => h(doc, "th", { scope: "col" }, t)),
+    h(doc, "th", { scope: "col" }, h(doc, "span", { class: "sr-only" }, "Ação"))));
   const statement = [
-    cite(doc, "ladder", "rungs.length", "int"), " numbers from ", cite(doc, "ladder", "rungs.0.bits", "int"), " to ",
+    cite(doc, "ladder", "rungs.length", "int"), " números de ", cite(doc, "ladder", "rungs.0.bits", "int"), " a ",
     cite(doc, "ladder", `rungs.${last}.bits`, "int"),
-    " bits were generated once, and their factors were never written down. Factor one and the verifier above will recognise it.",
+    " bits foram gerados uma única vez, e seus fatores nunca foram escritos em lugar nenhum. Fatore um deles e o verificador acima vai reconhecê-lo.",
   ];
-  return clause(doc, 5, CHALLENGES, "Open challenges", statement,
+  return clause(doc, 5, CHALLENGES, "Desafios em aberto", statement,
     h(doc, "p", { class: "prose lede" },
-      "The small rungs fall to a laptop; the large ones climb toward the records of the first clause. ",
-      "Because nobody holds the answers, a factor posted for any rung is evidence, not a replay."),
-    h(doc, "div", { class: "table-wrap", role: "region", "aria-label": "Challenge ladder", tabindex: "0" },
-      tableRoles(h(doc, "table", { class: "cert ladder" }, h(doc, "caption", { class: "sr-only" }, "Challenge ladder"), head, body))),
-    layer(doc, "Technical layer: how the ladder was made",
-      h(doc, "p", {}, cite(doc, "ladder", "note", "text")),
-      h(doc, "p", {}, "Each N is the product of two primes of equal size drawn from the operating system's secure random source; the sha256 column lets anyone confirm the number was not changed after the freeze.")),
+      "Os degraus pequenos caem diante de um notebook; os grandes sobem em direção aos recordes da primeira seção. ",
+      "Como ninguém tem as respostas, um fator publicado para qualquer degrau é evidência, não uma repetição."),
+    h(doc, "div", { class: "table-wrap", role: "region", "aria-label": "Escada de desafios", tabindex: "0" },
+      tableRoles(h(doc, "table", { class: "cert ladder" }, h(doc, "caption", { class: "sr-only" }, "Escada de desafios"), head, body))),
+    layer(doc, "Camada técnica: como a escada foi feita",
+      h(doc, "p", { lang: "en" }, cite(doc, "ladder", "note", "text")),
+      h(doc, "p", {}, "Cada N é o produto de dois primos do mesmo tamanho, sorteados na fonte aleatória segura do sistema operacional; a coluna sha256 permite a qualquer pessoa confirmar que o número não foi alterado depois do congelamento.")),
   );
 }

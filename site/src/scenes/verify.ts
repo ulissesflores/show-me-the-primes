@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
 /**
- * Scene 2, Verify: the visitor checks a claimed factorization N = p * q in the browser.
+ * Scene 2, Verify (Verificar): the visitor checks a claimed factorization N = p * q in the browser.
  * The work runs in a Web Worker with a time limit (lib/verify-client.ts); the result is
  * printed as a calibration result: holds or does not hold, the label of N, and the
  * primality label of each factor. Examples are loaded from data/challenges.json.
@@ -9,6 +9,8 @@
 import { challenges } from "../data/sources";
 import { clause, keySizes, layer, onKey, selectKey, type Clause } from "../frame";
 import { h, s } from "../lib/dom";
+import { COMPOSITE_LABEL, PROBABLE_PRIME_LABEL } from "../lib/primality";
+import { LABEL_NOT } from "../lib/verify";
 import { verifyInWorker, type ClientReply } from "../lib/verify-client";
 
 export const VERIFY: Clause = { id: "verify", short: "Verificar" };
@@ -25,6 +27,25 @@ export function examples(): Factored[] {
   return out;
 }
 
+/**
+ * lib/verify.ts and lib/primality.ts are a port of the Python verifier, locked by shared test
+ * vectors, so they keep their English labels; the page says them in Portuguese here. A label
+ * that is not mapped is shown as it came.
+ */
+const LABELS_PT = new Map<string, string>([
+  [COMPOSITE_LABEL, "composto (reprovado em uma camada do teste de primalidade)"],
+  [PROBABLE_PRIME_LABEL, "provável primo (BPSW e Miller-Rabin com sessenta e quatro bases)"],
+  [LABEL_NOT, "NÃO é um número do desafio RSA e NÃO é um degrau da escada"],
+]);
+
+/** The printed label, in Portuguese; `RSA-<k>` is already the canonical name. */
+export function labelPt(label: string): string {
+  const known = LABELS_PT.get(label);
+  if (known) return known;
+  const rung = /^Show Me the Primes ladder, rung (\d+)$/.exec(label);
+  return rung ? `escada do Show Me the Primes, degrau ${rung[1]}` : label;
+}
+
 function stamp(doc: Document, ok: boolean): SVGElement {
   // Distinct shapes, not colours: a filled disc when the claim holds, an open square when it does not.
   return s(doc, "svg", { viewBox: "0 0 20 20", width: 20, height: 20, class: "stamp", "aria-hidden": "true" },
@@ -33,19 +54,19 @@ function stamp(doc: Document, ok: boolean): SVGElement {
 
 function report(doc: Document, reply: ClientReply): HTMLElement {
   if (reply.status !== "done") {
-    return h(doc, "div", { class: "result" }, h(doc, "p", { class: "res-head" }, stamp(doc, false), "Not checked"), h(doc, "p", {}, reply.message));
+    return h(doc, "div", { class: "result" }, h(doc, "p", { class: "res-head" }, stamp(doc, false), "Não verificado"), h(doc, "p", {}, reply.message));
   }
   const r = reply.result;
   const rows: HTMLElement[] = [
-    h(doc, "p", { class: "res-head" }, stamp(doc, r.ok), r.ok ? "The claim holds: N = p × q with both factors probable primes" : "The claim does not hold"),
-    h(doc, "p", {}, h(doc, "span", { class: "lab" }, "Label of N"), " ", r.label),
+    h(doc, "p", { class: "res-head" }, stamp(doc, r.ok), r.ok ? "A afirmação vale: N = p × q, com os dois fatores prováveis primos" : "A afirmação não vale"),
+    h(doc, "p", {}, h(doc, "span", { class: "lab" }, "Rótulo de N"), " ", labelPt(r.label)),
   ];
   if (r.q !== null) rows.push(h(doc, "p", {}, h(doc, "span", { class: "lab" }, "q = N / p"), " ", h(doc, "code", { class: "digits" }, r.q)));
   if (r.primality) {
-    rows.push(h(doc, "p", {}, h(doc, "span", { class: "lab" }, "p"), " ", r.primality.p.label));
-    rows.push(h(doc, "p", {}, h(doc, "span", { class: "lab" }, "q"), " ", r.primality.q.label));
+    rows.push(h(doc, "p", {}, h(doc, "span", { class: "lab" }, "p"), " ", labelPt(r.primality.p.label)));
+    rows.push(h(doc, "p", {}, h(doc, "span", { class: "lab" }, "q"), " ", labelPt(r.primality.q.label)));
   } else if (r.q === null) {
-    rows.push(h(doc, "p", {}, "p does not divide N, or p is not between 2 and N."));
+    rows.push(h(doc, "p", {}, "p não divide N, ou p está fora do intervalo de dois até N."));
   }
   return h(doc, "div", { class: "result" }, ...rows);
 }
@@ -55,13 +76,13 @@ export function verifyScene(doc: Document): HTMLElement {
   const pField = h(doc, "textarea", { id: "v-p", name: "p", rows: "2", spellcheck: "false", autocomplete: "off", inputmode: "numeric" });
   const out = h(doc, "div", { class: "out", "aria-live": "polite" });
   const empty = (): void => out.replaceChildren(h(doc, "div", { class: "result empty" },
-    h(doc, "p", { class: "res-head" }, "Nothing checked yet"),
-    h(doc, "p", {}, "Paste N and one claimed factor p, or load an example, then press Verify.")));
+    h(doc, "p", { class: "res-head" }, "Nada verificado ainda"),
+    h(doc, "p", {}, "Cole N e um fator p que alguém afirma ser dele, ou carregue um exemplo, e aperte Verificar.")));
   empty();
-  const submit = h(doc, "button", { type: "submit", class: "act" }, "Verify");
+  const submit = h(doc, "button", { type: "submit", class: "act" }, "Verificar");
   const form = h(doc, "form", { class: "verifier", novalidate: "" },
-    h(doc, "label", { for: "v-n", class: "lab" }, "N, the claimed product (digits only)"), nField,
-    h(doc, "label", { for: "v-p", class: "lab" }, "p, one claimed factor (digits only)"), pField,
+    h(doc, "label", { for: "v-n", class: "lab" }, "N, o produto afirmado (só dígitos)"), nField,
+    h(doc, "label", { for: "v-p", class: "lab" }, "p, um fator afirmado (só dígitos)"), pField,
     h(doc, "div", { class: "row" }, submit),
   );
   // Every run and every reset takes a new ticket; a reply is shown only if its ticket is still
@@ -74,7 +95,7 @@ export function verifyScene(doc: Document): HTMLElement {
   const run = (): void => {
     const mine = ++ticket;
     submit.disabled = true;
-    out.replaceChildren(h(doc, "p", {}, "Checking in a separate thread; it stops by itself if it takes too long."));
+    out.replaceChildren(h(doc, "p", {}, "Verificando em segundo plano; para sozinho se demorar demais."));
     void verifyInWorker(nField.value.trim(), pField.value.trim()).then((reply) => {
       if (mine !== ticket) return;
       out.replaceChildren(report(doc, reply));
@@ -86,7 +107,7 @@ export function verifyScene(doc: Document): HTMLElement {
     run();
   });
 
-  const pick = h(doc, "select", { id: "v-example", name: "example" }, h(doc, "option", { value: "" }, "Choose a factored challenge number"));
+  const pick = h(doc, "select", { id: "v-example", name: "example" }, h(doc, "option", { value: "" }, "Escolha um número de desafio já fatorado"));
   for (const e of examples()) pick.append(h(doc, "option", { value: e.name }, `${e.name} · ${e.bits} bits`));
   const note = h(doc, "p", { class: "hint", "aria-live": "polite" });
   const load = (name: string): void => {
@@ -96,16 +117,19 @@ export function verifyScene(doc: Document): HTMLElement {
     pField.value = e.p;
     run(); // an example is loaded to be checked: show the verdict at once
   };
-  pick.addEventListener("change", () => load(pick.value));
+  pick.addEventListener("change", () => {
+    note.textContent = ""; // a hint about an earlier key or number no longer applies
+    load(pick.value);
+  });
   onKey(doc, (bits) => {
     const same = examples().filter((e) => e.bits === bits);
     const e = same.find((x) => x.name === `RSA-${bits}`) ?? same[0];
     if (e) {
       pick.value = e.name;
       load(e.name);
-      note.textContent = `Loaded ${e.name}, the factored challenge number at the key size chosen in the running head.`;
+      note.textContent = `Carregado: ${e.name}, o número de desafio já fatorado do tamanho de chave escolhido no cabeçalho.`;
     } else {
-      note.textContent = "No challenge number of the chosen key size has been factored, so there is nothing to load. Paste any numbers to test.";
+      note.textContent = "Nenhum número de desafio do tamanho de chave escolhido foi fatorado, então não há nada para carregar. Cole quaisquer números para testar.";
       reset();
       pick.value = "";
       nField.value = "";
@@ -114,11 +138,11 @@ export function verifyScene(doc: Document): HTMLElement {
       const offered = new Set(keySizes().map((k) => k.bits));
       const largest = examples().filter((x) => offered.has(x.bits)).sort((a, b) => b.bits - a.bits)[0];
       const rows: HTMLElement[] = [
-        h(doc, "p", { class: "res-head" }, "Nothing to check at this key size"),
-        h(doc, "p", {}, "No challenge number of the key size chosen in the running head has been factored, so no pair of primes exists to check."),
+        h(doc, "p", { class: "res-head" }, "Nada para verificar neste tamanho de chave"),
+        h(doc, "p", {}, "Nenhum número de desafio do tamanho de chave escolhido no cabeçalho foi fatorado, então não existe par de primos para conferir."),
       ];
       if (largest) {
-        const go = h(doc, "button", { type: "button", class: "act small" }, `Switch to ${largest.name}, the largest factored key`);
+        const go = h(doc, "button", { type: "button", class: "act small" }, `Trocar para ${largest.name}, a maior chave já fatorada`);
         go.addEventListener("click", () => {
           selectKey(doc, largest.bits); // the check that follows replaces this button
           pick.focus(); // so keep the keyboard focus on the control that now shows the example
@@ -134,24 +158,24 @@ export function verifyScene(doc: Document): HTMLElement {
     reset();
     empty();
     pick.value = "";
-    note.textContent = "Ladder number loaded. Its factors are not on record: enter a factor you found.";
+    note.textContent = "Número da escada carregado. Os fatores dele não estão registrados: digite um fator que você encontrou.";
     nField.focus();
   });
 
   const statement = [
-    "Checking a claimed factorization takes your browser a moment. Producing it took the record teams years of computing. ",
-    "That gap is why a claim with two primes can be settled at once, and a claim without them cannot be settled at all.",
+    "Conferir uma fatoração leva só um instante no seu navegador. Descobri-la custou anos de computação às equipes dos recordes. ",
+    "Por causa dessa diferença, uma afirmação com os dois primos se resolve na hora, e uma sem eles não se resolve de jeito nenhum.",
   ];
-  return clause(doc, 2, VERIFY, "Check a claim yourself", statement,
+  return clause(doc, 2, VERIFY, "Confira você mesmo", statement,
     h(doc, "div", { class: "verify-grid" },
       h(doc, "div", {},
-        h(doc, "div", { class: "field-row" }, h(doc, "label", { for: "v-example", class: "lab" }, "Load an example"), pick),
+        h(doc, "div", { class: "field-row" }, h(doc, "label", { for: "v-example", class: "lab" }, "Carregar um exemplo"), pick),
         note,
         form),
-      h(doc, "div", { class: "verify-out" }, h(doc, "p", { class: "lab" }, "Result"), out)),
-    layer(doc, "Technical layer: what the browser runs",
-      h(doc, "p", {}, "The page checks that p divides N, then tests p and N / p with Miller-Rabin over a fixed set of bases and with the Baillie-PSW test. A pass is reported as a probable prime, the honest name for this kind of test."),
-      h(doc, "p", {}, "The code is a line-by-line port of the Python verifier in the repository, and both read the same test vectors from data/test-vectors.json. Nothing you type leaves the page."),
-      h(doc, "p", {}, "The label of N says whether it is a canonical RSA challenge number, a rung of this project's ladder, or neither, so a known number cannot be passed off as a new one.")),
+      h(doc, "div", { class: "verify-out" }, h(doc, "p", { class: "lab" }, "Resultado"), out)),
+    layer(doc, "Camada técnica: o que o navegador executa",
+      h(doc, "p", {}, "A página confere se p divide N e depois testa p e N / p com o teste de Miller-Rabin sobre um conjunto fixo de bases e com o teste de Baillie-PSW. Quem passa é chamado de provável primo, o nome honesto para esse tipo de teste."),
+      h(doc, "p", {}, "O código é uma tradução linha a linha do verificador em Python do repositório, e os dois leem os mesmos vetores de teste em data/test-vectors.json. Nada do que você digita sai da página."),
+      h(doc, "p", {}, "O rótulo de N diz se ele é um número canônico do desafio RSA, um degrau da escada deste projeto ou nenhum dos dois, para que um número conhecido não passe por novo.")),
   );
 }

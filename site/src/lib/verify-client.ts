@@ -34,8 +34,8 @@ export const defaultWorkerFactory = (): WorkerLike =>
 /** Cheap checks done before any worker starts: digits only and the shared size limit. */
 export function precheck(n: string, p: string): string | null {
   for (const [what, text] of [["N", n], ["p", p]] as const) {
-    if (!/^[0-9]+$/.test(text)) return `${what} must contain only the digits 0-9`;
-    if (text.length > MAX_DIGITS) return `${what} has more than ${MAX_DIGITS} digits`;
+    if (!/^[0-9]+$/.test(text)) return `${what} deve ter só dígitos, de zero a nove`;
+    if (text.length > MAX_DIGITS) return `${what} tem mais de ${MAX_DIGITS} dígitos`;
   }
   return null;
 }
@@ -53,8 +53,8 @@ export function verifyInWorker(
     try {
       worker = factory();
     } catch {
-      // No worker (blocked by policy or unsupported): report it instead of hanging on "Checking".
-      resolve({ status: "error", message: "this browser could not start the verifier worker" });
+      // No worker (blocked by policy or unsupported): report it instead of hanging on "Verificando".
+      resolve({ status: "error", message: "Este navegador não conseguiu iniciar o verificador em segundo plano" });
       return;
     }
     const finish = (reply: ClientReply): void => {
@@ -63,11 +63,11 @@ export function verifyInWorker(
       resolve(reply);
     };
     const timer = setTimeout(
-      () => finish({ status: "timeout", message: `no answer within ${timeoutMs / 1000} s; stopped` }),
+      () => finish({ status: "timeout", message: `Sem resposta em ${timeoutMs / 1000} s; interrompido` }),
       timeoutMs,
     );
     worker.onmessage = (event) => finish(event.data);
-    worker.onerror = () => finish({ status: "error", message: "the verifier worker failed" });
+    worker.onerror = () => finish({ status: "error", message: "O verificador em segundo plano falhou" });
     worker.postMessage({ n, p });
   });
 }

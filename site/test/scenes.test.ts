@@ -8,7 +8,8 @@ import { ladder, results } from "../src/data/sources";
 import { keySizes, selectKey } from "../src/frame";
 import { parityErrors } from "../src/lib/num";
 import { CLAUSES, buildPage } from "../src/page";
-import { verdictMark } from "../src/scenes/panics";
+import { verdictMark, verdictName } from "../src/scenes/panics";
+import { labelPt } from "../src/scenes/verify";
 import { DEADLINES } from "../src/scenes/todo";
 
 let root: HTMLElement;
@@ -166,15 +167,15 @@ describe("key-size selector", () => {
 
   it("says there is nothing to load when no number of that size was factored", () => {
     selectKey(document, 2048);
-    expect(root.querySelector("#verify .hint")?.textContent).toMatch(/nothing to load/);
+    expect(root.querySelector("#verify .hint")?.textContent).toMatch(/não há nada para carregar/);
     const out = root.querySelector("#verify .out")!;
-    expect(out.textContent).toMatch(/Nothing to check at this key size/);
+    expect(out.textContent).toMatch(/Nada para verificar neste tamanho de chave/);
   });
 
   it("offers a switch to the largest factored key, which reaches the selector and the table", () => {
     selectKey(document, 2048);
     const go = root.querySelector<HTMLButtonElement>("#verify .out button.act")!;
-    expect(go.textContent).toMatch(/largest factored key/);
+    expect(go.textContent).toMatch(/maior chave já fatorada/);
     go.click();
     expect(root.querySelector<HTMLSelectElement>("#key-size")!.value).toBe("896");
     expect(root.querySelector(`#scale tr[data-key="on"]`)?.getAttribute("data-bits")).toBe("896");
@@ -186,7 +187,7 @@ describe("key-size selector", () => {
     selectKey(document, 768); // starts a check
     selectKey(document, 2048); // resets before the check answers
     for (let i = 0; i < 5; i++) await Promise.resolve();
-    expect(root.querySelector("#verify .out")!.textContent).toMatch(/Nothing to check at this key size/);
+    expect(root.querySelector("#verify .out")!.textContent).toMatch(/Nada para verificar neste tamanho de chave/);
   });
 });
 
@@ -209,9 +210,50 @@ describe("challenges and panics", () => {
     expect(() => verdictMark(document, "probably fine")).toThrow(/no mark for verdict/);
   });
 
+  it("names every verdict in Portuguese and still refuses an unknown one", () => {
+    const names = results.claims.verdicts.map((v) => verdictName(v));
+    expect(names).toEqual(["verificado", "real, mas não é fatoração", "crível, não verificado", "só assintótico", "boato"]);
+    expect(() => verdictName("probably fine")).toThrow(/no name for verdict/);
+    const shown = [...root.querySelectorAll("#panics td.vcell span, #panics .vlegend li > span:not(.cite)")].map((el) => el.textContent);
+    for (const v of results.claims.verdicts) expect(shown, v).not.toContain(v);
+  });
+
+  it("keeps sealed English text marked lang=en, with the Outcome prefix outside it", () => {
+    const first = root.querySelector("#panics tbody tr")!;
+    expect(first.querySelector(".claim")?.getAttribute("lang")).toBe("en");
+    expect(first.querySelector("small.basis")?.getAttribute("lang")).toBe("en");
+    const out = [...root.querySelectorAll("#panics small.basis")].find((el) => el.textContent?.startsWith("Desfecho: "))!;
+    expect(out.getAttribute("lang")).toBeNull();
+    expect(out.querySelector("span")?.getAttribute("lang")).toBe("en");
+    expect(root.querySelector("#challenges .layer-body p")?.getAttribute("lang")).toBe("en");
+  });
+
   it("legend counts add up to the number of claims", () => {
     const counts = Object.values(results.claims.counts as Record<string, number>);
     expect(counts.reduce((a, b) => a + b, 0)).toBe(results.claims.claims.length);
+  });
+});
+
+describe("deadlines and verifier labels", () => {
+  it("each deadline keeps its quote in English and adds one Portuguese gist with no digit", () => {
+    const items = [...root.querySelectorAll("#todo .deadlines li")];
+    expect(items).toHaveLength(DEADLINES.length);
+    items.forEach((li, i) => {
+      expect(li.querySelector("blockquote")?.getAttribute("lang")).toBe("en");
+      const gist = li.querySelector(".gist")!;
+      expect(gist.textContent).toMatch(/^Em resumo: /);
+      expect(gist.textContent).toBe(DEADLINES[i]!.gist);
+      expect(gist.textContent).not.toMatch(/\d/);
+    });
+  });
+
+  it("maps the verifier's labels to Portuguese and leaves an unmapped one as it came", () => {
+    expect(labelPt("RSA-768")).toBe("RSA-768");
+    expect(labelPt("Show Me the Primes ladder, rung 3")).toBe("escada do Show Me the Primes, degrau 3");
+    expect(labelPt("probable prime (BPSW + 64-base Miller-Rabin)")).toMatch(/^provável primo/);
+    expect(labelPt("composite (failed a primality layer)")).toMatch(/^composto/);
+    expect(labelPt("NOT an RSA challenge number / NOT a ladder rung")).toMatch(/^NÃO é/);
+    expect(labelPt("something else")).toBe("something else");
   });
 });
 
