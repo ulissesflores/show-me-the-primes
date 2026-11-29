@@ -21,6 +21,16 @@ const FORMATS = {
   words: new Intl.NumberFormat("en-US", { notation: "compact", compactDisplay: "long", maximumSignificantDigits: 3 }),
 } as const;
 
+/**
+ * Dollars in words. Intl's compact notation stops at trillion ("$24,700T"), so the two
+ * steps above it are named here; below a quadrillion it is Intl's own long compact form.
+ */
+const BIG = [[1e18, "quintillion"], [1e15, "quadrillion"]] as const;
+function usdWords(v: number): string {
+  const unit = BIG.find(([n]) => Math.abs(v) >= n);
+  return unit ? `$${FORMATS.sig3.format(v / unit[0])} ${unit[1]}` : `$${FORMATS.words.format(v)}`;
+}
+
 /** String formats: `text` shows the stored string as is; `hash` shows a digest as `first8…last4`. */
 const TEXT_FORMATS = {
   text: (s: string): string => s,
@@ -30,7 +40,7 @@ const TEXT_FORMATS = {
   },
 } as const;
 
-export type Format = keyof typeof FORMATS | keyof typeof TEXT_FORMATS;
+export type Format = keyof typeof FORMATS | keyof typeof TEXT_FORMATS | "usdWords";
 
 /** Format a finite number (or a string, for the string formats); anything else throws. */
 export function format(value: unknown, how: Format): string {
@@ -41,7 +51,7 @@ export function format(value: unknown, how: Format): string {
   if (typeof value !== "number" || !Number.isFinite(value)) {
     throw new TypeError(`not a finite number: ${String(value)}`);
   }
-  return FORMATS[how].format(value);
+  return how === "usdWords" ? usdWords(value) : FORMATS[how].format(value);
 }
 
 /** Create the bound `<data>` element for the value at `source:path`. */

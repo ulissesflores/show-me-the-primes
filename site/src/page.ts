@@ -22,7 +22,7 @@ export function buildPage(doc: Document, win: Window): HTMLElement {
     challengesScene(doc),
     foot(doc),
   );
-  const page = h(doc, "div", { class: "page guil" }, sheet);
+  const page = h(doc, "div", { class: "page" }, sheet);
   queueMicrotask(() => {
     trackClauses(doc, win);
     selectKey(doc, keySizes().at(-1)?.bits ?? 0);

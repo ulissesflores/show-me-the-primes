@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
 /**
- * The certificate frame: running head (issue date, key-size selector, seal with the chain
- * hash), clause navigation, the clause wrapper every scene uses, and the traceability footer.
+ * The page frame: running head (brand, data date, key-size selector, seal with the chain
+ * hash), clause navigation in pills, the clause wrapper every scene uses, and the traceability footer.
  */
 import { results } from "./data/sources";
 import { h, s } from "./lib/dom";
@@ -31,14 +31,16 @@ export function onKey(doc: Document, apply: (bits: number) => void): void {
   doc.addEventListener(KEY_EVENT, (event) => apply((event as CustomEvent<number>).detail));
 }
 
+/** The seal: the chain hash of the frozen repository; its slip opens to the provenance file. */
 function seal(doc: Document): HTMLElement {
-  const ring = s(doc, "svg", { viewBox: "0 0 96 96", width: 120, height: 120, "aria-hidden": "true", class: "seal-ring" },
-    s(doc, "circle", { cx: 48, cy: 48, r: 46 }),
-    s(doc, "circle", { cx: 48, cy: 48, r: 41 }),
-    s(doc, "circle", { cx: 48, cy: 48, r: 36 }),
-  );
-  return h(doc, "div", { class: "seal" }, ring,
-    h(doc, "span", { class: "seal-text" }, h(doc, "span", { class: "lab" }, "Sealed · chain"), cite(doc, "provenance", "chain_hash", "hash")),
+  return h(doc, "div", { class: "seal pill" }, h(doc, "span", { class: "seal-k" }, "Sealed"), cite(doc, "provenance", "chain_hash", "hash"));
+}
+
+/** Brand mark: two blocks, one record (blue) and one projection (amber), the bench's own unit. */
+function mark(doc: Document): SVGElement {
+  return s(doc, "svg", { viewBox: "0 0 32 32", width: 30, height: 30, class: "brand-mark", "aria-hidden": "true" },
+    s(doc, "rect", { x: 3, y: 11, width: 15, height: 15, rx: 3, class: "bm-a" }),
+    s(doc, "rect", { x: 14, y: 5, width: 15, height: 15, rx: 3, class: "bm-b" }),
   );
 }
 
@@ -51,7 +53,7 @@ function selector(doc: Document): HTMLElement {
   onKey(doc, (bits) => {
     if (select.value !== String(bits) && keySizes().some((k) => k.bits === bits)) select.value = String(bits);
   });
-  return h(doc, "div", { class: "key" }, h(doc, "label", { for: "key-size", class: "lab" }, "Key size in every clause"), select);
+  return h(doc, "div", { class: "key pill" }, h(doc, "label", { for: "key-size" }, "Key size"), select);
 }
 
 export interface Clause {
@@ -71,8 +73,9 @@ export function head(doc: Document, clauses: readonly Clause[]): DocumentFragmen
   });
   nav.append(list);
   const header = h(doc, "header", { class: "head" },
-    h(doc, "div", { class: "running guil" },
-      h(doc, "p", { class: "cert-line" }, "Certificate of Measurement · Show Me the Primes · Issued ", cite(doc, "results", "claims.as_of", "text")),
+    h(doc, "div", { class: "running" },
+      h(doc, "p", { class: "brand" }, mark(doc), h(doc, "span", {}, "Show Me the Primes")),
+      h(doc, "p", { class: "asof pill" }, h(doc, "span", { class: "asof-k" }, "Data as of"), " ", cite(doc, "results", "claims.as_of", "text")),
       selector(doc),
       seal(doc),
     ),

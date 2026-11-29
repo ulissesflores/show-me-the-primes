@@ -214,3 +214,76 @@ describe("challenges and panics", () => {
     expect(counts.reduce((a, b) => a + b, 0)).toBe(results.claims.claims.length);
   });
 });
+
+describe("scene 1 lesson", () => {
+  const q = <T extends Element>(sel: string): T => root.querySelector<T>(`#scale ${sel}`)!;
+  const stepNo = (): string => q(".count").textContent ?? "";
+  /** Text of the panel with every bound number taken out: what is left must have no digit. */
+  const bare = (): string => {
+    const panel = q<HTMLElement>(".panel").cloneNode(true) as HTMLElement;
+    panel.querySelectorAll(".cite, .count, .opt-key, .slip").forEach((el) => el.remove());
+    return panel.textContent ?? "";
+  };
+  const selector = (): string => root.querySelector<HTMLSelectElement>("#key-size")!.value;
+
+  it("walks seven steps; each prediction blocks Continue until a guess is picked", () => {
+    const next = q<HTMLButtonElement>(".btn.go");
+    const back = q<HTMLButtonElement>(".btn.back");
+    expect(stepNo()).toBe("1 / 7");
+    expect(back.disabled).toBe(true);
+    const seen: string[] = [];
+    for (let i = 0; i < 12 && !next.hidden; i += 1) {
+      seen.push(q(".tag").textContent ?? "");
+      expect(bare(), `step ${stepNo()}`).not.toMatch(/\d/);
+      if (q<HTMLElement>(".tag").dataset["kind"] === "predict") {
+        expect(next.getAttribute("aria-disabled")).toBe("true");
+        const at = stepNo();
+        next.click();
+        expect(stepNo()).toBe(at); // blocked: no guess yet
+        expect(q(".go-hint").textContent).toMatch(/Pick a guess/);
+        const opts = [...root.querySelectorAll<HTMLButtonElement>("#scale .opt")];
+        expect(opts).toHaveLength(3);
+        opts[2]!.click();
+        expect(root.querySelectorAll<HTMLButtonElement>("#scale .opt")[2]!.getAttribute("aria-pressed")).toBe("true");
+        expect(next.getAttribute("aria-disabled")).toBe("false");
+      }
+      next.click();
+    }
+    seen.push(q(".tag").textContent ?? "");
+    expect(seen).toEqual(["How it works", "The record", "Predict", "The answer", "Predict", "The answer", "Takeaway"]);
+    expect(stepNo()).toBe("7 / 7");
+    expect(bare()).not.toMatch(/\d/);
+    expect(selector()).toBe("2048");
+  });
+
+  it("praises the computed right answer and moves the header selector with the step", () => {
+    const dots = [...root.querySelectorAll<HTMLButtonElement>("#scale .track .dot")];
+    expect(dots).toHaveLength(7);
+    dots[3]!.click();
+    expect(q(".verdict").className).toContain("ok");
+    expect(selector()).toBe("1024");
+    expect(dots[3]!.getAttribute("aria-current")).toBe("step");
+    dots[0]!.click();
+    expect(selector()).not.toBe("1024");
+  });
+
+  it("follows the arrow and number keys inside the lesson", () => {
+    const lesson = q<HTMLElement>(".lesson");
+    const key = (k: string): void => void lesson.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true }));
+    root.querySelectorAll<HTMLButtonElement>("#scale .track .dot")[2]!.click();
+    key("1");
+    expect(root.querySelectorAll<HTMLButtonElement>("#scale .opt")[0]!.getAttribute("aria-pressed")).toBe("true");
+    key("ArrowRight");
+    expect(stepNo()).toBe("4 / 7");
+    expect(q(".verdict").className).toContain("miss");
+    key("ArrowLeft");
+    expect(stepNo()).toBe("3 / 7");
+  });
+
+  it("keeps the stage in text mode without WebGL, with the chips and the caption", () => {
+    expect(q(".stage").getAttribute("data-mode")).toBe("text");
+    expect(root.querySelectorAll("#scale .chips .chip").length).toBeGreaterThanOrEqual(2);
+    expect(q(".stage-say").textContent?.length).toBeGreaterThan(20);
+    expect(q("canvas.bench").getAttribute("aria-hidden")).toBe("true");
+  });
+});

@@ -8,6 +8,7 @@
  * the sentence or list item that holds the number (inside a table cell it stays in the
  * cell), so opening it never splits a sentence.
  */
+import { derivedFrom } from "../data/derived";
 import { SOURCE_FILES, at, fact, results, type SourceName } from "../data/sources";
 import { h } from "./dom";
 import { numberEl, type Format } from "./num";
@@ -47,6 +48,7 @@ export function backing(source: SourceName, path: string, facts: readonly string
   if (source === "ladder") {
     return { facts: [], derived: "generated once by scripts/generate_ladder.py from the operating system's secure random source, then frozen; not a sourced fact" };
   }
+  if (source === "derived") return { facts: ANCHOR_FACTS(), derived: derivedFrom(path) };
   if (source === "provenance") return { facts: [], derived: "computed by run_all.py over the sealed files listed in SHA256SUMS" };
   const own = facts.length > 0 ? [...facts] : nearestIds(source, path);
   if (source === "results" && /^scale\.projections\.\d+\.bits$/.test(path)) {

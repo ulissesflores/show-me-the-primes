@@ -1,249 +1,431 @@
 ---
 name: Show Me the Primes
-description: A certificate of calibration for the cost of breaking RSA; every figure issued with its value, range, traceability and seal.
+description: A lesson on a workbench about the cost of breaking RSA; one block is one GPU-year, and every figure opens to show its source.
 colors:
-  ground: "#f3f5f0"
-  ink: "#14213d"
-  ink-2: "#3b4760"
-  hair: "#9aa7b5"
-  stamp: "#2e4fa3"
-  guil: "#dce5dc"
-  key-tint: "#e6ebf5"
-  selection: "#cdd5e0"
-  field-ground: "#fbfcf9"
-  stamp-band: "rgba(46, 79, 163, .14)"
+  ground: "#f6f1e7"
+  dot: "#e4dccb"
+  card: "#fffdf8"
+  paper: "#ffffff"
+  ink: "#1d1b24"
+  ink-2: "#4f4a5c"
+  ink-3: "#6b6677"
+  rule: "#d8cdb8"
+  prime: "#2f6bff"
+  prime-deep: "#2356e8"
+  prime-soft: "#dfe8ff"
+  coral: "#ff7a59"
+  coral-soft: "#ffd9cc"
+  amber: "#ffb23f"
+  amber-soft: "#ffe7bf"
+  mint: "#bfe9d6"
+  rose: "#ffb8c9"
+  bench: "#f1e6cf"
 typography:
   display:
-    fontFamily: "Source Serif 4 Variable, Source Serif 4, Georgia, serif"
-    fontSize: "clamp(2.5rem, 4.6vw, 4rem)"
-    fontWeight: 600
-    lineHeight: 1.05
-    letterSpacing: "-.015em"
+    fontFamily: "Bricolage Grotesque Variable, Bricolage Grotesque, system-ui, sans-serif"
+    fontSize: "clamp(2.25rem, 4.2vw, 3.5rem)"
+    fontWeight: 800
+    lineHeight: 1.02
+    letterSpacing: "-.02em"
   headline:
-    fontFamily: "Source Serif 4 Variable, Source Serif 4, Georgia, serif"
-    fontSize: "clamp(2rem, 3.6vw, 3.25rem)"
-    fontWeight: 600
-    lineHeight: 1.08
-    letterSpacing: "-.015em"
+    fontFamily: "Bricolage Grotesque Variable, Bricolage Grotesque, system-ui, sans-serif"
+    fontSize: "clamp(1.875rem, 3.2vw, 2.75rem)"
+    fontWeight: 800
+    lineHeight: 1.06
+    letterSpacing: "-.02em"
+  step-title:
+    fontFamily: "Bricolage Grotesque Variable, Bricolage Grotesque, system-ui, sans-serif"
+    fontSize: "clamp(1.5rem, 2.1vw, 1.75rem)"
+    fontWeight: 800
+    lineHeight: 1.15
+    letterSpacing: "-.012em"
+  card-title:
+    fontFamily: "Bricolage Grotesque Variable, Bricolage Grotesque, system-ui, sans-serif"
+    fontSize: "clamp(1.25rem, 1.8vw, 1.5rem)"
+    fontWeight: 800
+    lineHeight: 1.06
+    letterSpacing: "-.02em"
+  brand:
+    fontFamily: "Bricolage Grotesque Variable, Bricolage Grotesque, system-ui, sans-serif"
+    fontSize: "1.375rem"
+    fontWeight: 800
+    lineHeight: 1
+    letterSpacing: "-.01em"
   statement:
-    fontFamily: "Source Serif 4 Variable, Source Serif 4, Georgia, serif"
-    fontSize: "clamp(1.125rem, 1.6vw, 1.25rem)"
-    fontWeight: 600
+    fontFamily: "Nunito Variable, Nunito, system-ui, sans-serif"
+    fontSize: "clamp(1.125rem, 1.6vw, 1.3125rem)"
+    fontWeight: 700
     lineHeight: 1.45
   body:
-    fontFamily: "Source Serif 4 Variable, Source Serif 4, Georgia, serif"
+    fontFamily: "Nunito Variable, Nunito, system-ui, sans-serif"
     fontSize: "1.0625rem"
-    fontWeight: 400
-    lineHeight: 1.6
-  table:
-    fontFamily: "Source Serif 4 Variable, Source Serif 4, Georgia, serif"
-    fontSize: ".9375rem"
-    lineHeight: 1.3
-    fontFeature: "tnum, lnum"
-  label:
-    fontFamily: "Public Sans, system-ui, sans-serif"
-    fontSize: ".72rem"
-    fontWeight: 600
-    lineHeight: 1.3
-    letterSpacing: ".12em"
-    fontFeature: "all-small-caps"
-  ui:
-    fontFamily: "Public Sans, system-ui, sans-serif"
-    fontSize: ".8125rem"
     fontWeight: 500
+    lineHeight: 1.6
+  body-step:
+    fontFamily: "Nunito Variable, Nunito, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 500
+    lineHeight: 1.55
+  small:
+    fontFamily: "Nunito Variable, Nunito, system-ui, sans-serif"
+    fontSize: ".9375rem"
+    fontWeight: 500
+    lineHeight: 1.45
+    fontFeature: "tnum, lnum"
+  ui:
+    fontFamily: "Nunito Variable, Nunito, system-ui, sans-serif"
+    fontSize: ".875rem"
+    fontWeight: 800
+    lineHeight: 1.3
+  ui-sm:
+    fontFamily: "Nunito Variable, Nunito, system-ui, sans-serif"
+    fontSize: ".8125rem"
+    fontWeight: 700
+    lineHeight: 1.3
+  label:
+    fontFamily: "Nunito Variable, Nunito, system-ui, sans-serif"
+    fontSize: ".75rem"
+    fontWeight: 800
+    lineHeight: 1.3
+    letterSpacing: ".02em"
+  label-xs:
+    fontFamily: "Nunito Variable, Nunito, system-ui, sans-serif"
+    fontSize: ".6875rem"
+    fontWeight: 800
+    lineHeight: 1.3
+    letterSpacing: ".02em"
   mono:
     fontFamily: "JetBrains Mono, ui-monospace, monospace"
     fontSize: ".78rem"
     fontWeight: 400
     lineHeight: 1.5
+  mono-sm:
+    fontFamily: "JetBrains Mono, ui-monospace, monospace"
+    fontSize: ".72rem"
+    fontWeight: 400
+    lineHeight: 1.45
 rounded:
-  none: "0"
+  nib: "3px"
+  key: "6px"
+  tab: "8px"
+  quote: "10px"
+  chip: "12px"
+  option: "14px"
+  button: "16px"
+  box: "18px"
+  card: "22px"
+  pill: "999px"
   mark: "50%"
 spacing:
-  sheet-inline: "clamp(1rem, 3vw, 2.75rem)"
-  cell: ".875rem .75rem .875rem 0"
+  sheet-inline: "clamp(1rem, 2.4vw, 1.75rem)"
+  sheet-max: "92rem"
+  panel: "1.375rem"
+  lesson-gap: "1.375rem"
   clause-gap: "2.5rem"
+  dot-grid: "22px"
   measure: "66ch"
 components:
-  button-act:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.ground}"
-    rounded: "{rounded.none}"
-    padding: ".625rem 1.25rem"
-    height: "2.75rem"
-  button-act-hover:
-    backgroundColor: "{colors.ground}"
+  card:
+    backgroundColor: "{colors.card}"
     textColor: "{colors.ink}"
-  button-act-small:
-    textColor: "{colors.ink}"
-    padding: ".375rem .75rem"
-    height: "2.25rem"
-  statement-box:
-    textColor: "{colors.ink}"
-    padding: "4px"
-    width: "44rem"
-  slip:
-    backgroundColor: "{colors.ground}"
+    rounded: "{rounded.card}"
+  pill:
+    backgroundColor: "{colors.card}"
     textColor: "{colors.ink}"
     typography: "{typography.ui}"
-    padding: ".5rem .75rem"
-    width: "34rem"
-  field:
-    backgroundColor: "{colors.field-ground}"
+    rounded: "{rounded.pill}"
+    padding: ".375rem .875rem"
+  nav-link:
     textColor: "{colors.ink}"
-    typography: "{typography.mono}"
-    padding: ".5rem .625rem"
-  seal:
-    textColor: "{colors.stamp}"
-    size: "120px"
+    typography: "{typography.ui}"
+    rounded: "{rounded.pill}"
+    padding: ".3125rem .875rem"
+  nav-link-current:
+    backgroundColor: "{colors.card}"
+    textColor: "{colors.ink}"
+  button-continue:
+    backgroundColor: "{colors.prime-deep}"
+    textColor: "{colors.paper}"
+    rounded: "{rounded.button}"
+    padding: ".625rem 1.125rem"
+    height: "3.5rem"
+  button-continue-blocked:
+    backgroundColor: "{colors.prime-soft}"
+    textColor: "{colors.ink}"
+  button-back:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.button}"
+    width: "3.5rem"
+  option:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.option}"
+    padding: ".75rem .875rem"
+  option-hover:
+    backgroundColor: "{colors.amber-soft}"
+  option-pressed:
+    backgroundColor: "{colors.prime-soft}"
+  option-key:
+    backgroundColor: "{colors.card}"
+    rounded: "{rounded.tab}"
+    size: "1.625rem"
+  track-dot:
+    backgroundColor: "{colors.card}"
+    rounded: "{rounded.mark}"
+    size: "1.5rem"
+  track-dot-now:
+    backgroundColor: "{colors.amber}"
+    size: "2rem"
+  track-dot-done:
+    backgroundColor: "{colors.mint}"
+  chip:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    typography: "{typography.ui}"
+    rounded: "{rounded.chip}"
+    padding: ".3125rem .75rem"
+  chip-hot:
+    backgroundColor: "{colors.mint}"
+  pin:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    typography: "{typography.ui-sm}"
+    rounded: "{rounded.tab}"
+    padding: ".125rem .5rem"
+  pin-ask:
+    backgroundColor: "{colors.amber}"
+  verdict-ok:
+    backgroundColor: "{colors.mint}"
+    rounded: "{rounded.option}"
+    padding: ".625rem .875rem"
+  verdict-miss:
+    backgroundColor: "{colors.amber-soft}"
+    rounded: "{rounded.option}"
+  statement-box:
+    backgroundColor: "{colors.card}"
+    textColor: "{colors.ink}"
+    typography: "{typography.statement}"
+    rounded: "{rounded.box}"
+    padding: "1rem 1.375rem 1.125rem"
+    width: "50rem"
+  slip:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.chip}"
+    padding: ".625rem .875rem"
+    width: "34rem"
+  act:
+    backgroundColor: "{colors.prime-deep}"
+    textColor: "{colors.paper}"
+    rounded: "{rounded.option}"
+    padding: ".625rem 1.25rem"
+    height: "2.75rem"
+  act-hover:
+    backgroundColor: "{colors.ink}"
+  act-small:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    padding: ".375rem .875rem"
+    height: "2.25rem"
+  field:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.chip}"
+    padding: ".5rem .75rem"
   table-row-selected:
-    backgroundColor: "{colors.key-tint}"
+    backgroundColor: "{colors.prime-soft}"
 ---
 
 # Design System: Show Me the Primes
 
 ## Overview
 
-**Creative North Star: "The Certificate of Calibration"**
+**Creative North Star: "The Lesson on the Workbench"**
 
-The page is issued the way a national metrology institute issues a calibration certificate: a running head with the issue date, a seal carrying the identity of the frozen data, numbered clauses, one Statement of Result per clause, and ruled tables of measured values. Each figure is a calibration result with its value, its stated range and its traceability, and opening any figure shows where it came from.
+The page is a lesson laid out on a workbench. A cream ground printed with a fine dot grid (22px pitch) carries white cards drawn with a 2px ink outline and a solid ink drop under them, the way a toy or a printed worksheet has an edge and a weight. Scene 1 is taught in seven steps: a step panel on the left explains, asks the reader to predict and reveals the answer; an isometric bench on the right stacks one block per GPU-year until the scale itself becomes the argument. The grammar was borrowed deliberately from a playful explainer and stays neobrutalist-lite: outlines and solid drops, never blended fills, glass or glows; the only gradient in the world is the hard-stop dot pattern of the ground.
 
-The page is light, dense and printed rather than lit. Security-paper ground, navy ink and grey hairlines carry everything. A fine guilloche pattern lives only in the frame. One stamp-pad blue marks state, never decoration. The system turns away from the dark "hacker" explainer and from the data-journalism page where a number floats without a source.
+Colour is state, not decoration. Blue means a measured record, coral a projection (pale coral for the high end of a stated range), amber means "your turn", mint means right or current, rose is the human figure that stands on the bench for scale. Everything else is ink on cream. The figures stay scientific under the toy surface: every number is bound to the frozen data and opens a traceability slip, and nothing is enlarged to make it visible; a thing smaller than a pixel is marked with a ring and said in words.
 
 **Key Characteristics:**
-- Reading serif for prose and display; small-caps sans for field labels and table heads; mono for paths, digests and digit strings.
-- Ruled certificate tables with tabular figures and a log ruler per row.
-- States are printed marks of distinct shape, never colour alone.
-- Every number is a button that opens its traceability slip.
-- Square corners, no shadows, no red.
+- Cream dotted ground, white cards, 2px ink outlines, solid ink drops (no blur).
+- Rounded, friendly geometry: pill navigation, 22px cards, 14 to 16px buttons and options.
+- Bricolage Grotesque at weight 800 for headings, Nunito for everything read, JetBrains Mono for paths and digits.
+- Colour carries state through one fixed mapping, the same on the bench, the chips, the marks and the ruler.
+- Every number is a dotted-underlined button that opens its source in place.
 
 ## Colors
 
-A cool, low-chroma paper-and-ink palette with a single stamp accent.
+A warm paper-and-ink base with five saturated state colours, each with one job.
 
 ### Primary
-- **Stamp-Pad Blue** (#2e4fa3, `--stamp`): the seal ring and seal text, state marks (`.mk` measured and projected circles, ruler points and range brackets, the dot field, verdict marks in the register, the "holds" disc in the verifier, the current-clause dot in the navigation) and the focus ring. Nothing else.
+- **Record Blue** (`--prime`): measured records. Bench blocks of a reported record, filled table marks, ruler points, the blue square of the brand mark.
+- **Deep Record Blue** (`--prime-deep`): the same blue where it must carry text or a line: the Continue and verifier buttons (white text), links, the focus ring, a pressed option's key, an open traceability button's underline.
+- **Soft Record Blue** (`--prime-soft`): quiet blue fills: the selected key's table row, a pressed option, hover under a bound number, a blocked Continue button.
+
+### Secondary
+- **Projection Coral** (`--coral`): projections. Bench blocks up to the low end of a projected range, the range bracket on the ruler.
+- **Pale Coral** (`--coral-soft`): the rest of a projected range: pale bench blocks up to the high end, the band under a ruler bracket, the open projection mark.
+
+### Tertiary
+- **Your-Turn Amber** (`--amber`): the reader's turn. The current track dot, the "?" pin where the next pile will stand, the amber block of the brand mark.
+- **Amber Wash** (`--amber-soft`): hover on options, small buttons, track dots and the technical layer summary; a missed guess; text selection.
+- **Right Mint** (`--mint`): right or current. The hot chip (the GPU-years of the step), done track dots, a right guess, the "Statement of result" label.
+- **Figure Rose** (`--rose`): the scale figure on the bench.
 
 ### Neutral
-- **Security-Paper Ground** (#f3f5f0, `--ground`): page, sheet, slips, the running head's boxes.
-- **Navy Ink** (#14213d, `--ink`): text, links, table rules, the Statement of Result frames, the primary button fill, the "does not hold" square.
-- **Slate Secondary Ink** (#3b4760, `--ink-2`): secondary text, notes, cell labels, clause numerals (about 8.5:1 on the ground).
-- **Hairline Grey** (#9aa7b5, `--hair`): sheet border, row rules, dotted underline of bound numbers, link underline at rest.
-- **Guilloche Green-Grey** (#dce5dc, `--guil`): the guilloche rings of the frame only (`.guil` on the page margin and running head).
-- **Literals, not custom properties:** selected-key row tint (#e6ebf5), text selection (#cdd5e0), verifier field ground (#fbfcf9), range band under a bracket (`rgba(46, 79, 163, .14)`, the stamp at 14%).
+- **Workbench Cream** (`--ground`): page ground, sticky head and navigation.
+- **Grid Dot** (`--dot`): the 1.3px dots of the ground pattern only.
+- **Card White** (`--card`): cards, pills, the stage caption strip.
+- **Paper White** (`--paper`): surfaces that sit on a card: options, chips, pins, slips, fields, the back button, white text on blue.
+- **Bench Tan** (`--bench`): the bench slab in the three.js stage.
+- **Ink** (`--ink`): text, every outline and drop, block outlines in the shader, the RSA-2048 square.
+- **Secondary Ink** (`--ink-2`): step prose, chip keys, legends, hints, table heads (about 7.6:1 on the ground).
+- **Small-Print Ink** (`--ink-3`): step count, table small print, source ids, keyboard legend, dotted underline of bound numbers (about 4.9:1 on the ground).
+- **Soft Rule** (`--rule`): 1.5px row rules inside tables.
 
 ### Named Rules
-**The Stamp Rule.** `--stamp` is reserved for the seal, state marks and focus. Links, slips, hovers, headings and buttons stay in ink.
+**The One Mapping Rule.** Blue is measured, coral is projected, pale coral is the high end of a range, amber is the reader's turn, mint is right or current, rose is the figure. The bench, the chips, the table marks and the ruler all speak the same mapping; a new surface reuses it, never re-assigns it.
 
-**The No-Red Rule.** No red anywhere: a failed claim is said by shape and words, not by alarm colour.
+**The Shape-and-Words Rule.** A failed claim or a missed guess is said by shape and words, never by an alarm colour: a missed guess is an amber wash with "Not quite.", a claim that does not hold is an open ink square.
 
 ## Typography
 
-**Display and Body Font:** Source Serif 4 Variable (optical sizing on; Georgia fallback)
-**Label Font:** Public Sans, weights 500 and 600 (system-ui fallback)
-**Mono Font:** JetBrains Mono, weights 400 and 600 (ui-monospace fallback); 600 only for the chain hash in the seal
+**Display Font:** Bricolage Grotesque Variable (system-ui fallback), weight 800
+**Body Font:** Nunito Variable (system-ui fallback), weights 500 to 800
+**Mono Font:** JetBrains Mono, weights 400 and 600 (ui-monospace fallback)
 
-**Character:** a scholarly reading serif set like a printed document, with small-caps sans labels that read as the printed field names of a form. All fonts are self-hosted through `src/main.ts`.
+**Character:** a chunky, characterful grotesque for headings over a round, warm text face; together they read as a friendly lesson, while the mono keeps paths and digit strings exact. All three are self-hosted through `@fontsource` imports in `src/main.ts`.
 
 ### Hierarchy
-- **Display** (600, `clamp(2.5rem, 4.6vw, 4rem)`, 1.05, -.015em): the `h1` of clause 1 only.
-- **Headline** (600, `clamp(2rem, 3.6vw, 3.25rem)`, 1.08): `h2` of every other clause; `text-wrap: balance`.
-- **Statement** (600, `clamp(1.125rem, 1.6vw, 1.25rem)`, 1.45): the sentence inside the Statement of Result.
-- **Body** (400, 1.0625rem, 1.6): prose, held to a 66ch measure.
-- **Table** (.9375rem, 1.3, tabular and lining figures): certificate cells; row headers at 600.
-- **Label** (Public Sans 600, .72rem, .12em, all-small-caps): `.lab` field labels, table heads, slip row names; .66rem for restacked cell labels.
-- **UI** (Public Sans 500, .8125rem): clause navigation, the running-head line (600, .03em), slips, hints, legends.
-- **Mono** (JetBrains Mono 400, .78rem): source paths, ids, digests, the ladder digits (.72rem), the verifier fields (.875rem).
+- **Display** (Bricolage 800): the `h1` of clause 1, `text-wrap: balance`.
+- **Headline** (Bricolage 800): the `h2` of every other clause.
+- **Step title** (Bricolage 800): the heading of each lesson step; receives focus on step change.
+- **Card title** (Bricolage 800): the heading of the values table card.
+- **Brand** (Bricolage 800): the name in the running head.
+- **Statement** (Nunito 700): the one citable sentence in the Statement of Result.
+- **Body** (Nunito 500): prose, held to a 66ch measure.
+- **Body step** (Nunito 500, in Secondary Ink): step prose; options use the same size at 800.
+- **Small** (Nunito, tabular and lining figures): table cells, verdict boxes, stage caption, technical layer.
+- **UI** (Nunito 800): pills, navigation links, selectors; chips at 700.
+- **UI small** (Nunito 700 to 800): pins, hints, slips, legends, keyboard legend.
+- **Label** (Nunito 800, .02em): field labels and table heads; Label xs for restacked cell names below 48rem.
+- **Mono** (JetBrains Mono 400): source paths and footer; Mono small for source ids, ladder digits and `kbd`. The verifier fields set mono at the UI size; the seal hash is mono 600 at the label size.
+- The clause number (`§1`) is a pill set at .34em of its heading, so it scales with it rather than taking a ramp step.
 
 ### Named Rules
-**The Field-Label Rule.** Small-caps sans names a field, a table column or a slip row, as printed on a form. It is not a decorative tag placed above a heading.
+**The Field-Label Rule.** A label names a field, a table column or a slip row. It is never a decorative tag placed above a heading.
 
-**The Tabular Rule.** Every bound number and every certificate table uses tabular figures so values align in columns.
+**The Tabular Rule.** Every bound number, chip value, step count and table uses tabular figures.
 
 ## Layout
 
-One sheet, centred, max 90rem, with padding `clamp(1rem, 3vw, 2.75rem)` inside a guilloche page margin of `clamp(.5rem, 1.6vw, 1.4rem)`. Clauses stack in reading order, 2.25rem top padding, separated by a hairline and 2.5rem.
+One sheet, centred, max `{spacing.sheet-max}`, inline padding `{spacing.sheet-inline}` on the dotted ground.
 
-- **Running head:** a wrapping flex row (date line, key-size selector, seal). The seal keeps `margin-left: auto`, so it sits at the right edge at every width, including when it wraps.
-- **Clause navigation:** sticky at the top (`z-index: 4`), full bleed, ground background; clauses carry `scroll-margin-top: 3rem`.
-- **From 72rem:** clause 1 becomes two columns (reading column up to 34rem, table to the right, 3.5rem gap) and the clause numeral hangs in the left margin.
+- **Running head:** a wrapping flex row: brand on the left (`margin-right: auto`), then the data-date pill, the key-size pill with its select, the seal pill. A 2px ink rule closes it.
+- **Clause navigation:** sticky (`z-index: 4`), full bleed, cream, pill links `§n Name`, a 2px ink rule below; clauses carry `scroll-margin-top: 3.5rem`.
+- **Clauses:** 2.5rem top padding; consecutive clauses separated by a 2px ink rule and 2.5rem.
+- **Scene 1 heading row:** the `h1` on the left and the step track (seven dots joined by 2px ink segments) on the right; below 48rem the track drops under the heading.
+- **The lesson:** a two-column grid, step panel `minmax(20rem, 25rem)` and stage `1fr`, gap `{spacing.lesson-gap}`, height `clamp(36rem, 100svh - 13rem, 54rem)`. The panel scrolls inside itself; its nav row is pushed to the bottom. Below 60rem the grid becomes one column of natural height, the panel stops scrolling, and the stage drawing gets its own height (`min(26rem, 95vw)`) so wrapped chips never squeeze it.
+- **The stage:** chips row on top, the canvas filling the middle, the caption strip at the bottom behind a 2px ink rule.
+- **Under the lesson:** keyboard legend, Statement of Result, values table card, technical layer.
 - **From 60rem:** the verifier and the deadlines each split into two columns.
-- **Below 48rem (max-width 47.99rem):** every certificate table restacks each row as a small grid with named areas per table (values, register, ladder). The `thead` is visually hidden and each cell prints its column name from `data-label`. The selected row keeps its tint and double rule on the row.
+- **Below 48rem:** every table restacks each row as a small grid with named areas (values, register, ladder); the `thead` is visually hidden and each cell prints its column name from `data-label`.
 - **Below 30rem:** a deadline's date moves above its quote.
 
 ## Elevation & Depth
 
-Flat. There are no shadows. Depth is printed: the sheet is a double hairline (a 1px border plus a 1px outline inset by 5px), the Statement of Result is a double rule in ink, and the selected row is a 3px double rule above and below. Stacking exists only for the sticky navigation (4), the seal's slip (5) and the skip link (10).
+Depth is a solid ink drop straight down, no blur, no spread: the world is neobrutalist-lite on purpose, and the drop is its chosen depth system. Pressing something pushes it down onto its drop. There are no ambient shadows, no glows and no tonal elevation. In the three.js stage depth is the isometric projection and flat face shading (top 1.0, right .82, left .66), with no lights and no cast shadows.
+
+### Shadow Vocabulary
+- **Card drop** (`--drop`: `0 5px 0` ink): cards (step panel, stage, values table).
+- **Small drop** (`--drop-s`: `0 3px 0` ink): pills, current nav link, chips, options, back button, slips, the ask pin, the current track dot, the Statement box, the verifier result and buttons.
+- **Pressed** (`translateY(3px)` and `0 0 0` or `0 1px 0` ink): a pressed option, an active Continue or back button; the verifier button moves 2px.
+
+### Named Rules
+**The Straight-Drop Rule.** A drop is ink, vertical and unblurred. It sits under outlined elements that can be touched or that hold a lesson; text and rules never get one.
+
+**The Push-Down Rule.** Pressing moves the element onto its drop instead of changing its colour alone.
 
 ## Shapes
 
-Square corners everywhere (radius 0). The only circular forms are marks: the measured and projected circles (11px, 50%), the 7px current-clause dot, ruler points, dots, the plate's discs and outline circles, and the seal rings. The seal is three concentric stamp-blue circles in a 96-unit view box drawn at 120px, the same form as `public/favicon.svg`.
+Rounded, toy-like forms, every one outlined in 2px ink (1.5px for the key select and table row rules, 2.5px for the far-frame ring). Radii grow with the size of the object: a 3px nib on a bound number's hover wash, 6px on keys and the focus ring, 8px on pins and option keys, 12px on chips, slips and fields, 14px on options and verdict boxes, 16px on buttons and the technical layer, 18px on the Statement and result boxes, 22px on cards, and full pills for navigation, the Statement label and head controls. Circles (`50%`) are marks: track dots, table marks, the ring. The 10px radius exists only on the scene 4 quote and is legacy from the alias period.
+
+On the bench, a block is a box with an ink outline drawn in the fragment shader from the face uv, about 1.5 CSS px wide and never more than .055 of the face, so a thousand blocks are one draw call and a tiny far block keeps its colour. A cut block keeps its left edge. RSA-2048 is not blocks: it is the outline of the square a single layer of its blocks would cover, in ink, solid for the low end of the range and dashed for the high end, 1.75 CSS px wide at every pixel ratio.
 
 ## Components
 
 ### Running head and seal
-The date line sits in a hairline box (600, .8125rem). The key-size selector is labelled "Key size in every clause"; it highlights the matching row of the Table of Measured Values and loads the matching factored example into the verifier. The seal stacks ring and text in one grid cell. Its label and the chain hash (mono 600, .625rem, first 8 and last 4 hex characters) are in stamp blue. The seal's slip is absolutely placed under the head, right-aligned to the sheet padding, `min(28rem, 100% - padding)` wide.
+Brand mark (two outlined rounded squares, blue record and amber block) and name; then three pills: "Data as of" with the bound date, "Key size" with a pill select (1.5px ink, paper), and "Sealed" with the chain hash in mono. The seal's slip drops under the head, right-aligned, `min(28rem, 100% - 2rem)` wide.
 
-### Clause
-A `section` with `aria-labelledby`. Its heading is preceded by a numeral (the section sign and the reading-order number, Public Sans 600 in `--ink-2`). The numeral follows reading order 1 to 5, the same as the navigation. Then comes the **Statement of Result**: a double ink frame (outer 1px with 4px padding, inner 1px), max 44rem, with a "Statement of result" label and the one sentence to cite.
+### Clause navigation
+Pill links with a transparent 2px border; hover shows the ink outline; the clause in view (`aria-current="location"`) is a card-white pill with the outline and small drop.
 
-### Certificate table
-`table.cert` inside a focusable scroll region (`role="region"`, `aria-label`, `tabindex="0"`) with a visually hidden caption. Heads use the label style over a 2px ink rule; rows have hairline rules. The selected key's row takes the #e6ebf5 tint and the 3px double ink rule, never a side stripe.
+### Cards
+- **Corner Style:** 22px.
+- **Background:** Card White.
+- **Shadow Strategy:** card drop.
+- **Border:** 2px ink.
+- **Internal Padding:** 1.375rem (panel), 1.25rem 1.375rem .5rem (table card).
 
-- **Log ruler:** a 200x24 SVG, decade ticks 10^0 to 10^13 GPU-years, longer every third decade. A measured value is a 3.5-radius stamp point. A projection is a band plus a bracket drawn at the real width of its stated range, even when that is under a pixel.
-- **Range bracket motion:** it draws in once (`draw`, .6s, `cubic-bezier(.3, .7, .2, 1)`, .15s delay) using `pathLength="1"`.
-- **CPU rows:** a CPU record shows the note "CPU core-years: not placed on the GPU ruler" in place of a ruler.
+### Step track
+Seven 1.5rem circles joined by 1.125rem ink segments. Done dots are mint, the current dot grows to 2rem, turns amber, shows its number and takes the small drop (size eases .25s `cubic-bezier(.16, 1, .3, 1)`); hover washes amber. Each dot is a button labelled "Step n of 7: kind", the current one `aria-current="step"`.
 
-### Scale plate (three.js)
-Below the table, the dot field of clause 1: one dot per GPU-year, each GPU-year row packed in a disc (a sunflower spiral, area proportional to the count), the discs standing side by side on one baseline. It draws with three.js on a transparent `canvas.plate` over the ground (16/7, 4/3 below 48rem, a 1px ink baseline under it), in stamp blue with no light, shadow or dark backdrop. Marks are the SVG field's marks: filled dot reported, open dot projected, dashed dot inside the stated range; a fractional total ends in a cut filled dot. A projection too large to draw (RSA-2048) is its outline only: a solid circle for the low end of the range, a dashed one for the high end, both 1.5 CSS px wide (three.js `Line2` + `LineMaterial`, so the rim reads at full stamp at every pixel ratio). The dot shader ends in three.js's output colour conversion, so a dot renders #2E4FA3, not its linear value.
+### Step panel
+Top bar with the count (`n / 7`, Small-Print Ink, tabular), the step title, step prose, then the Predict options when the step asks, then the nav row at the bottom and a polite hint line. Title and prose sit in a polite live region. Arrow keys step, keys 1 to 3 pick a guess. The shipped panel also carries a coloured step-kind pill directly above the step title; it is a known defect (an eyebrow over a heading), not a pattern: the step kind is already said by the track dot label and the title.
 
-- **Steps:** one square `button` per disc (`aria-pressed`, the selected one tinted #e6ebf5 with the 3px double ink rule, as a selected row). A step calls the key-size selector, so every clause follows; focus stays on the button.
-- **Camera:** orthographic. Each step frames every disc up to the chosen one, never smaller than 20 world units tall, and hides the larger discs, so no disc is cut by the frame. The change of key zooms on a log scale; its duration grows with the decades crossed (500ms + 350ms per decade, 600 to 2200ms). Under `prefers-reduced-motion: reduce` it jumps.
-- **Sub-pixel disc:** a disc narrower than one device pixel is not drawn at all (WebGL would draw a point at least one device pixel wide, which enlarges it), so the result is the same on every screen; a 7px ink ring marks where it is, and the legend says so in words. The canvas carries `data-mark="x,y"` (CSS px) while the ring shows.
-- **Audit:** `scripts/audit.mjs` reads the canvas pixels: at RSA-260 the commonest non-ground colour must be the stamp (±3), and at RSA-2048 the 3x3 pixels at the ring centre must be bare ground (±3).
-- **Legend:** a polite live region that describes the marks of the current step in words only; the bound numbers stay in the rows of the dot field, which remain as the text alternative. The canvas is `aria-hidden`.
-- **Loading and fallback:** three.js (MIT) loads in its own chunk when the figure comes within 400px of the viewport. Without WebGL2, on a load error or on a lost GPU context, the figure stays in (or returns to) `data-mode="svg"`: the SVG rows of dots. The canvas is passed to three.js and sized with `setSize(w, h, false)`, so three.js writes no `style` attribute.
+### Buttons
+- **Continue:** Deep Record Blue, white text, 16px, min height 3.5rem, a "Continue" line with an arrow and a "Next: ..." sub-line; its drop is a literal `0 4px 0` ink, off the two drop tokens (drift, not a third step). While a guess is missing it is `aria-disabled`, Soft Record Blue with ink text, and the hint asks for a guess.
+- **Back:** 3.5rem square, paper, small drop, arrow only (`aria-label`); disabled at step 1 (opacity .4, no drop).
+- **Verifier (`act`):** Deep Record Blue, white, 14px, small drop, hover to ink; `act.small` is paper with ink text and an amber wash on hover. Disabled while checking (opacity .6, progress cursor).
 
-### Verdict marks
-Shape, not colour, separates verdicts in the register of claims (16px, stamp blue): verified is a filled circle; real, not factoring is a filled square; credible, unverified is an open circle; asymptotic only is an open triangle; rumor is a dashed open diamond. An unknown verdict throws. The legend repeats each mark with its bound count.
+### Predict options
+Full-width paper rows, 14px, small drop, a numbered 1.625rem key in an 8px outlined square, label at 800. Hover is an amber wash; the chosen one (`aria-pressed="true"`) turns Soft Record Blue, its key Deep Record Blue with white digit, and it sits pressed onto its drop. The revealed answer opens with a verdict box: mint "Right.", amber wash "Not quite.", or paper for a skipped guess.
+
+### Chips
+- **Style:** paper, 2px ink, 12px, small drop, key in Secondary Ink then the value at 800 tabular.
+- **State:** the hot chip (GPU-years of the step) is mint with ink key. Chips hold bound numbers; a chip's slip opens under it.
+
+### Stage (three.js bench)
+- **Drawing:** orthographic isometric camera, instanced blocks (one per GPU-year) on a Bench Tan slab, the rose figure in front of the first pile, transparent canvas over the card. No render loop: a frame is drawn on a step, a resize or during a tween.
+- **Motion:** each step zooms on a log scale, `650ms + 260ms per decade`, clamped 700 to 2400ms, ease-out quartic with no overshoot; new blocks land row by row while the camera steps back. Under reduced motion it jumps.
+- **Pins:** a pile's name sits in an 8px paper pin leaning up and right from its back vertex; overlapping pins hide (newest kept). The "?" pin is amber with a small drop and stands where the next pile will go. Pins and the ring are placed through an adopted `CSSStyleSheet` whose rules the scene replaces each frame, because the CSP forbids `style` attributes.
+- **Far frame:** when the bench is narrower than one device pixel it is not drawn; a 2.25rem ink ring (2.5px) marks it, settling in from 7rem (.5s) when motion is allowed, and the canvas carries `data-mark`.
+- **Caption and fallback:** the caption strip says in words what the bench shows; the canvas is `aria-hidden`. three.js loads in its own chunk 400px before the stage is visible. Without WebGL2, on load failure or on a lost context the stage stays in text mode: chips and caption only.
+
+### Statement of Result
+A card-white box, 18px, small drop, max 50rem, a mint "Statement of result" label pill, then the citable sentence in the Statement style.
 
 ### Traceability button and slip
-Every bound number is a `button.trace` that inherits the font, with a dotted hairline underline (ink on hover, 1.5px solid ink when open), `aria-expanded` and `aria-controls`. Activating it opens a `role="note"` slip in place. A slip is a 1px ink box on the ground in the UI face, with rows Source, Stored value, Derived from, and Fact (id, capture date, source link). It mounts inside its table cell, at the end of its list item, or after its paragraph, so a sentence is never split. Escape pressed inside the slip closes it and returns focus to the button. It is never a hover tooltip.
+Every bound number is a `button.trace` that inherits its font, with a 2px dotted Small-Print Ink underline; hover washes Soft Record Blue with a Deep Record Blue underline; open (`aria-expanded="true"`) keeps the wash with a solid underline. Activating it opens a `role="note"` slip in place: paper, 12px, small drop, rows Source, Stored value, Derived from, Fact. Escape closes it and returns focus. It is never a hover tooltip.
 
-### Verifier
-Fields: mono textareas and a select on the field ground with a 1px ink border. The primary button (`.act`) is ink-filled and inverts on hover; `.act.small` is transparent ink and fills on hover. The result panel is a hairline box with `aria-live="polite"`. States:
-- **Empty:** "Nothing checked yet" in `--ink-2`, no mark.
-- **Checking:** one plain line; the button is disabled (opacity .6, progress cursor).
-- **Holds:** a filled stamp-blue disc (20px) and "The claim holds".
-- **Does not hold:** an open ink square and "The claim does not hold".
-- **Not checked:** an open ink square and the worker's message (time limit or error).
-- **Nothing to check:** no mark, an explanation, and a small button that switches to the largest factored key, keeping focus on the example select.
-
-**Stamp motion:** the verdict stamp lands once (`land`, .22s, `cubic-bezier(.16, 1, .3, 1)`, from scale 1.35 and opacity 0, no overshoot).
-
-### Ladder
-A certificate table: rung, bits, the digits of N in mono, its sha256 shown as a bound digest, and a small "Load into the verifier" button. Loading fills N, clears p and moves focus to the N field.
+### Values table
+`table.cert` in a focusable scroll region. Heads are labels over a 2px ink rule; rows have 1.5px Soft Rule lines; the selected key's row is Soft Record Blue with 2px ink rules above and below, never a side stripe. Marks: a 12px circle outlined in ink, filled Record Blue for measured, dashed and Pale Coral for projected. The log ruler (200x24 SVG, decades 10^0 to 10^13) puts a blue point for a record and a coral bracket over a pale band, at the real width of the range; the bracket draws in once (.6s `cubic-bezier(.3, .7, .2, 1)`, .15s delay).
 
 ### Technical layer
-A `details` element between hairlines, with a 12px SVG chevron in ink that rotates 90 degrees (.18s ease-out) when open.
+A card-white `details`, 16px, 2px ink, no drop; summary at 800 with a 12px ink chevron that turns 90 degrees (.18s ease-out); hover washes amber.
+
+### Scenes 2 to 5 (alias period)
+Scenes 2 to 5 still name `--stamp`, `--hair`, `--serif` and `--sans`, which now resolve to Record Blue, Soft Rule and Nunito. The verifier: mono fields on paper (12px, 2px ink), a result box (18px, small drop, polite live) with states Empty, Checking, Holds (filled blue disc), Does not hold and Not checked (open ink square), Nothing to check; the stamp lands once (.22s `cubic-bezier(.16, 1, .3, 1)`, from scale 1.35). The register marks verdicts by shape in blue: filled circle verified, filled square real not factoring, open circle credible unverified, open triangle asymptotic only, dashed diamond rumor. The ladder and the register use the shared table restack; the deadlines are a list whose date moves above its quote below 30rem.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** bind every data number through `cite()` in `src/lib/trace.ts`, which writes a `data` element from `src/lib/num.ts` and a traceability button. Data figures are never typed into prose. Words for scale ("ten trillion") describe the ruler, not the data.
-- **Do** place drawn geometry with SVG attributes, as the shipped code does (the one canvas, the scale plate, is drawn by three.js and sized as a drawing buffer, never through a `style` attribute). The CSP (`style-src 'self'` in `index.html`) forbids `style` attributes; CSSOM `style.setProperty` is the only other permitted route.
-- **Do** keep CPU core-years off the GPU-years axis: list them as text and never convert them.
-- **Do** keep the 2px stamp-blue focus ring at a 2px offset (4px on table regions), a skip link, keyboard reach for every slip, and `aria-current="location"` on the clause in view.
-- **Do** write table roles out with `tableRoles()` in `src/lib/table.ts`, so restacked rows keep table, row, header and cell semantics and carry `data-label`.
-- **Do** hide marks from assistive tech (`aria-hidden`) and say their meaning in text (visually hidden or adjacent).
-- **Do** stop all motion under `prefers-reduced-motion: reduce`. Animations run only inside `no-preference`.
+- **Do** bind every data number through `cite()` (which writes the `data` element and its traceability button); no figure is typed into prose, a chip, a pin label or a caption.
+- **Do** place anything that follows the drawing through SVG attributes or the adopted stylesheet; the CSP (`style-src 'self'`) forbids `style` attributes, and three.js gets our canvas with `setSize(w, h, false)` so it writes none.
+- **Do** keep the colour mapping fixed: blue measured, coral projected, pale coral the high end, amber your turn, mint right or current, rose the figure.
+- **Do** outline in 2px ink and use the straight drops (`0 5px 0`, `0 3px 0`); pressing moves onto the drop.
+- **Do** draw a thing at its true size; when it falls under a device pixel, hide it, ring it and say so in words.
+- **Do** give every scene a text version, keyboard access and a reduced-motion path; motion runs only inside `prefers-reduced-motion: no-preference`.
+- **Do** keep the 3px Deep Record Blue focus ring at a 3px offset (4px on table regions), the skip link, and live regions for step text and hints.
+- **Do** hide marks and the canvas from assistive tech and say their meaning in text.
 
 ### Don't:
-- **Don't** use `--stamp` for links, hovers, headings, buttons or slips.
-- **Don't** use red, or colour alone, to say a claim failed.
+- **Don't** blur, spread or colour a drop, or add glows, blended gradient fills or glass (the hard-stop dot grid of the ground is the one gradient).
+- **Don't** use colour alone, or an alarm colour, to say a guess missed or a claim failed.
+- **Don't** enlarge a sub-pixel object to make it visible.
 - **Don't** give an attack and a rumor the same mark.
-- **Don't** add shadows, rounded corners or a dark theme.
 - **Don't** use hover-only tooltips for provenance.
-- **Don't** let a certificate table scroll sideways below 48rem; restack it.
-- **Don't** spread the guilloche beyond the page margin and running head.
-- **Don't** invent identifiers (certificate or page numbers). The chain hash in the seal is the certificate's identity.
+- **Don't** let a table scroll sideways below 48rem; restack it.
+- **Don't** put a label above a heading as a category tag.
+- **Don't** convert CPU core-years onto the GPU-years axis.

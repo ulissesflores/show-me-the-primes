@@ -2,9 +2,10 @@
 // Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
 /**
  * Browser audit of the built site (ADR-0006): Lighthouse accessibility score, axe-core
- * violations, CSP violations, keyboard reachability, number parity and the three.js scale
- * plate (WebGL mode, step buttons, no style attribute, stamp-blue dots and an undrawn
- * sub-pixel disc, read from the canvas pixels) on the rendered page.
+ * violations, CSP violations, keyboard reachability, number parity (derived ratios recomputed
+ * here, independently) and the scene 1 lesson (WebGL mode, all seven steps walked with the
+ * Continue button and a guess on each prediction, selector following the step, no style
+ * attribute, record-blue blocks and an undrawn sub-pixel bench, read from the canvas pixels).
  *
  * Drives the Chrome already installed on the machine through puppeteer-core (no browser is
  * downloaded; no Playwright, no Chrome for Testing). Serves `dist/` with `vite preview` on
@@ -79,6 +80,27 @@ function decodePng(buf) {
 const hex = (s) => [1, 3, 5].map((i) => parseInt(s.trim().slice(i, i + 2), 16));
 const near = (a, b, tol = 3) => a.every((v, i) => Math.abs(v - b[i]) <= tol);
 
+/**
+ * The lesson's derived numbers, recomputed here from results.json by bit size, without the
+ * site's code (src/data/derived.ts), so a slip in either shows up as a parity error.
+ */
+function derivedRoot(r) {
+  const gpu = r.scale.anchors.filter((a) => a.unit === "GPU-years");
+  const rec = gpu.reduce((a, b) => (b.bits > a.bits ? b : a));
+  const proj = (bits) => r.scale.projections.find((p) => p.bits === bits && p.status !== "near calibration anchor");
+  const [mid, far] = [proj(1024), proj(2048)];
+  return {
+    scale: {
+      record_bits: rec.bits,
+      mid_over_record: { min: mid.cost_gpu_years.min / rec.reported_total, max: mid.cost_gpu_years.max / rec.reported_total },
+      far_over_mid: far.cost_gpu_years.min / mid.cost_gpu_years.min,
+      far_over_mid_high: far.cost_gpu_years.max / mid.cost_gpu_years.max,
+      bits_record_to_mid: mid.bits - rec.bits,
+      bits_mid_to_far: far.bits - mid.bits,
+    },
+  };
+}
+
 /** Independent re-check: the value of every bound number equals the JSON at its path. */
 function valueParity(bound) {
   const roots = {
@@ -88,6 +110,7 @@ function valueParity(bound) {
     provenance: JSON.parse(readFileSync(join(SITE, "../output/provenance.json"), "utf8")),
     challenges: JSON.parse(readFileSync(join(SITE, "../data/challenges.json"), "utf8")),
   };
+  roots.derived = derivedRoot(roots.results);
   const errors = [];
   for (const { src, value } of bound) {
     const [source, path] = src.split(/:(.*)/s);
@@ -133,8 +156,8 @@ try {
   // Identify each focusable by its position in document order: identical buttons (one
   // "Load into the verifier" per rung) must still count as distinct stops.
   const FOCUSABLE = "a[href], button, input, textarea, select, summary, [tabindex]:not([tabindex='-1'])";
-  // Counted on every step, not once: the scale plate's step buttons only become visible when
-  // the plate starts (as the walk scrolls near it), so a count taken up front is stale.
+  // Counted on every step, not once: controls that appear later (the lesson's stage once
+  // three.js starts, as the walk scrolls near it) would make a count taken up front stale.
   const state = (sel) => {
     const all = [...document.querySelectorAll(sel)];
     // Content of a closed <details> is not focusable until it opens: not a tab stop.
@@ -159,61 +182,89 @@ try {
   const parityAttr = await page.evaluate(() => document.documentElement.dataset.parity ?? "absent");
   report.gates.parity = { bound: bound.length, in_page: parityAttr, value_errors: valueParity(bound) };
 
-  // Scale plate (three.js): it must start in WebGL here (a real GPU through ANGLE), step
-  // through every key size from its own buttons, write no style attribute, and pass axe in
-  // that mode too. Runs after the keyboard walk, which must start from the top of the page.
-  await page.evaluate(() => document.querySelector("#scale .dotfield")?.scrollIntoView());
+  // Scene 1 lesson (three.js): it must start in WebGL here (a real GPU through ANGLE), walk
+  // its seven steps with its own Continue button (third option on each prediction), keep the
+  // header selector on the step's key, write no style attribute, and pass axe in that mode.
+  // Runs after the keyboard walk, which must start from the top of the page.
+  const res = JSON.parse(readFileSync(join(SITE, "../output/results.json"), "utf8"));
+  const gpuBits = res.scale.anchors.filter((a) => a.unit === "GPU-years").map((a) => a.bits);
+  const expectBits = [gpuBits[0], Math.max(...gpuBits), 1024, 1024, 2048, 2048, 2048].map(String);
+  await page.evaluate(() => document.querySelector("#scale .stage")?.scrollIntoView({ block: "center" }));
   const mode = await page
-    .waitForFunction(() => document.querySelector("#scale .dotfield")?.getAttribute("data-mode") === "webgl", { timeout: 10_000 })
-    .then(() => "webgl", () => "svg");
+    .waitForFunction(() => document.querySelector("#scale .stage")?.getAttribute("data-mode") === "webgl", { timeout: 10_000 })
+    .then(() => "webgl", () => "text");
+  await page.click("#scale .track .dot[data-step='0']");
   const steps = [];
-  for (const bits of await page.$$eval("#scale .plate-steps button", (bs) => bs.map((b) => b.dataset.bits))) {
-    await page.click(`#scale .plate-steps button[data-bits="${bits}"]`);
-    await new Promise((r) => setTimeout(r, 2_500)); // the longest zoom takes 2.2 s (plate3d ZOOM_MAX_MS)
-    // Pixels, not just DOM: on the first key the commonest non-ground colour is the stamp blue
-    // (catches a linear-colour shader); on RSA-2048 the ring centre is bare ground (a disc
-    // under one device pixel must not be drawn at all).
-    const shot = decodePng(await (await page.$("#scale canvas.plate")).screenshot());
+  for (let i = 0; i < 7; i++) {
+    const kind = await page.$eval("#scale .tag", (el) => el.dataset.kind);
+    let blocked = null;
+    if (kind === "predict") {
+      blocked = await page.$eval("#scale .btn.go", (b) => b.getAttribute("aria-disabled"));
+      await page.$eval("#scale .opt:nth-child(3)", (b) => b.scrollIntoView({ block: "center" }));
+      await page.click("#scale .opt:nth-child(3)");
+    }
+    await new Promise((r) => setTimeout(r, 2_700)); // longest tween is 2.4 s (bench3d TWEEN_MAX_MS)
+    const shot = decodePng(await (await page.$("#scale canvas.bench")).screenshot());
     const css = await page.evaluate(() => {
       const s = getComputedStyle(document.documentElement);
-      return { stamp: s.getPropertyValue("--stamp"), ground: s.getPropertyValue("--ground"), mark: document.querySelector("#scale canvas.plate")?.dataset.mark ?? null };
+      const v = (n) => s.getPropertyValue(n);
+      return { prime: v("--prime"), card: v("--card"), ground: v("--ground"), bench: v("--bench"), ink: v("--ink"),
+        mark: document.querySelector("#scale canvas.bench")?.dataset.mark ?? null };
     });
-    const [stamp, ground] = [hex(css.stamp), hex(css.ground)];
     const pixel = {};
-    if (bits === "862") {
+    if (i === 0) {
+      // Commonest colour that is not the card, the slab or the ink: the blocks' top faces,
+      // which must be the record blue exactly (catches a linear-colour shader).
+      const skip = [css.card, css.ground, css.bench, css.ink].map(hex);
       const counts = new Map();
       for (let y = 0; y < shot.h; y++) for (let x = 0; x < shot.w; x++) {
         const c = shot.at(x, y);
-        if (!near(c, ground)) counts.set(c.join(), (counts.get(c.join()) ?? 0) + 1);
+        if (!skip.some((k) => near(c, k, 6))) counts.set(c.join(), (counts.get(c.join()) ?? 0) + 1);
       }
       const top = [...counts].sort((p, q) => q[1] - p[1])[0];
       pixel.commonest = top ? top[0] : null;
-      pixel.ok = !!top && near(top[0].split(",").map(Number), stamp);
+      pixel.ok = !!top && near(top[0].split(",").map(Number), hex(css.prime));
     }
-    if (bits === "2048") {
+    if (i === 5) {
+      // Far view: the bench, under one device pixel, is not drawn at all and never enlarged.
+      // It stands at the back vertex of the RSA-2048 square, where both outlines start, so the
+      // 3x3 device pixels at the ring's centre may hold ink or its antialiased blend with the
+      // card, but no block colour: every one is neutral (card, ink, or a grey between them).
       pixel.mark = css.mark;
-      const ratio = shot.w / (await page.$eval("#scale canvas.plate", (c) => c.clientWidth));
+      const ratio = shot.w / (await page.$eval("#scale canvas.bench", (c) => c.clientWidth));
       const [mx, my] = (css.mark ?? "").split(",").map((v) => Math.round(Number(v) * ratio));
       const centre = css.mark ? [-1, 0, 1].flatMap((dy) => [-1, 0, 1].map((dx) => shot.at(mx + dx, my + dy))) : [];
       pixel.centre = centre.map((c) => c.join());
-      pixel.ok = centre.length === 9 && centre.every((c) => near(c, ground));
+      const neutral = (c) => Math.max(...c) - Math.min(...c) <= 20; // card and ink are both near grey; blue, coral, bench are not
+      pixel.ok = centre.length === 9 && centre.every(neutral);
     }
-    steps.push(await page.evaluate((b, px) => ({
-      pixel: px,
-      bits: b,
-      select: document.querySelector("#key-size")?.value,
-      pressed: document.querySelector(`#scale .plate-steps button[data-bits="${b}"]`)?.getAttribute("aria-pressed"),
-      focused: document.activeElement?.dataset?.bits === b,
-    }), bits, pixel));
+    steps.push({
+      step: i + 1,
+      kind,
+      blocked,
+      bits: expectBits[i],
+      select: await page.$eval("#key-size", (s) => s.value),
+      count: await page.$eval("#scale .count", (el) => el.textContent),
+      pixel,
+    });
+    // A reader scrolls the button into view before pressing it; a half-visible button would
+    // be clicked under the sticky clause bar instead.
+    if (i < 6) {
+      await page.$eval("#scale .btn.go", (b) => b.scrollIntoView({ block: "center" }));
+      await page.click("#scale .btn.go");
+    }
   }
-  const plateAxe = await page.evaluate(() => globalThis.axe.run("#scale .dotfield", { runOnly: ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa", "best-practice"] }));
-  report.gates.plate = {
+  // axe's target-size rule counts a control the sticky bar covers as too small: look at the
+  // panel the way a reader does, scrolled into view.
+  await page.$eval("#scale .panel", (p) => p.scrollIntoView({ block: "center" }));
+  const lessonAxe = await page.evaluate(() => globalThis.axe.run("#scale .lesson", { runOnly: ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa", "best-practice"] }));
+  report.gates.lesson = {
     mode,
     steps,
-    step_errors: steps.filter((s) => s.select !== s.bits || s.pressed !== "true" || !s.focused).map((s) => s.bits),
-    pixel_errors: steps.filter((s) => ["862", "2048"].includes(s.bits) && s.pixel.ok !== true).map((s) => s.bits),
+    step_errors: steps.filter((s) => s.select !== s.bits || s.count !== `${s.step} / 7` || (s.kind === "predict" && s.blocked !== "true")).map((s) => s.step),
+    pixel_errors: steps.filter((s) => [1, 6].includes(s.step) && s.pixel.ok !== true).map((s) => s.step),
     style_attrs: await page.evaluate(() => document.querySelectorAll("[style]").length),
-    axe_violations: plateAxe.violations.map((v) => v.id),
+    axe_violations: lessonAxe.violations.map((v) => `${v.id} @ ${v.nodes.map((n) => n.target.join(" ")).join(" | ")}`),
   };
   report.gates.csp = { violations: cspViolations, console_errors: consoleErrors };
 
@@ -237,13 +288,12 @@ const failures = [
   g.keyboard.reached < g.keyboard.focusables && `keyboard reached ${g.keyboard.reached} of ${g.keyboard.focusables}`,
   g.parity.value_errors.length > 0 && `parity: ${g.parity.value_errors.length} value error(s)`,
   !["ok", "absent"].includes(g.parity.in_page) && `in-page parity: ${g.parity.in_page}`,
-  g.plate.mode !== "webgl" && `plate: stayed in ${g.plate.mode} mode`,
-  g.plate.steps.length === 0 && "plate: no step buttons",
-  g.plate.step_errors.length > 0 && `plate: steps ${g.plate.step_errors.join(", ")} did not reach the selector`,
-  (g.plate.pixel_errors.length > 0 || !["862", "2048"].every((b) => g.plate.steps.some((s) => s.bits === b))) &&
-    `plate pixels: steps ${g.plate.pixel_errors.join(", ") || "862/2048 missing"} (stamp colour at 862, bare ground at the RSA-2048 ring)`,
-  g.plate.style_attrs > 0 && `plate: ${g.plate.style_attrs} style attribute(s)`,
-  g.plate.axe_violations.length > 0 && `plate axe: ${g.plate.axe_violations.join(", ")}`,
+  g.lesson.mode !== "webgl" && `lesson: stayed in ${g.lesson.mode} mode`,
+  g.lesson.steps.length !== 7 && `lesson: walked ${g.lesson.steps.length} of 7 steps`,
+  g.lesson.step_errors.length > 0 && `lesson: steps ${g.lesson.step_errors.join(", ")} lost the selector, the count or the guess lock`,
+  g.lesson.pixel_errors.length > 0 && `lesson pixels: steps ${g.lesson.pixel_errors.join(", ")} (record blue at step 1, no block colour at the step 6 ring)`,
+  g.lesson.style_attrs > 0 && `lesson: ${g.lesson.style_attrs} style attribute(s)`,
+  g.lesson.axe_violations.length > 0 && `lesson axe: ${g.lesson.axe_violations.join(", ")}`,
 ].filter(Boolean);
 report.failures = failures;
 mkdirSync(OUT, { recursive: true });

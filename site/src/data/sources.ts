@@ -6,19 +6,21 @@
  * (they are sealed there and are not computed results); scene 6 reads the frozen
  * `data/challenge-ladder.json`; the seal reads `output/provenance.json` (site/ is not in the
  * sealed file list, so reading the seal here is not circular); scene 2 loads factored
- * examples from `data/challenges.json`. Every rendered number keeps the path it came from.
+ * examples from `data/challenges.json`; ratios between keys are computed from results.json
+ * in `derived.ts`. Every rendered number keeps the path it came from.
  */
 import results from "@output/results.json";
 import lock from "@data/sources.lock.json";
 import ladder from "@data/challenge-ladder.json";
 import challenges from "@data/challenges.json";
 import provenance from "@output/provenance.json";
+import { derived } from "./derived";
 
-export { results, ladder, challenges, provenance };
+export { results, ladder, challenges, provenance, derived };
 
-export type SourceName = "results" | "lock" | "ladder" | "provenance" | "challenges";
+export type SourceName = "results" | "lock" | "ladder" | "provenance" | "challenges" | "derived";
 
-const ROOTS: Record<SourceName, unknown> = { results, lock, ladder, provenance, challenges };
+const ROOTS: Record<SourceName, unknown> = { results, lock, ladder, provenance, challenges, derived };
 
 /** Repository path of each source, shown in the traceability slip. */
 export const SOURCE_FILES: Record<SourceName, string> = {
@@ -27,6 +29,7 @@ export const SOURCE_FILES: Record<SourceName, string> = {
   ladder: "data/challenge-ladder.json",
   provenance: "output/provenance.json",
   challenges: "data/challenges.json",
+  derived: "site/src/data/derived.ts (computed from output/results.json)",
 };
 
 /** A locked fact, looked up by its id. Throws if the id is unknown (a typo must not render). */

@@ -25,6 +25,12 @@ describe("number binding", () => {
     expect(() => fact("no-such-fact")).toThrow(/unknown fact id/);
   });
 
+  it("names dollars above a trillion in words, where Intl's compact form stops", () => {
+    expect(format(2.47176e16, "usdWords")).toBe("$24.7 quadrillion");
+    expect(format(4.70217e16, "usdWords")).toBe("$47 quadrillion");
+    expect(format(2.12166e7, "usdWords")).toBe("$21.2 million");
+  });
+
   it("refuses non-numeric values", () => {
     expect(() => format("12", "int")).toThrow(TypeError);
     expect(() => format(Number.NaN, "sig3")).toThrow(TypeError);
