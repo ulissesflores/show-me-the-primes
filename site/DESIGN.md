@@ -177,7 +177,7 @@ Flat. There are no shadows. Depth is printed: the sheet is a double hairline (a 
 
 ## Shapes
 
-Square corners everywhere (radius 0). The only circular forms are marks: the measured and projected circles (11px, 50%), the 7px current-clause dot, ruler points, dots and the seal rings. The seal is three concentric stamp-blue circles in a 96-unit view box drawn at 120px, the same form as `public/favicon.svg`.
+Square corners everywhere (radius 0). The only circular forms are marks: the measured and projected circles (11px, 50%), the 7px current-clause dot, ruler points, dots, the plate's discs and outline circles, and the seal rings. The seal is three concentric stamp-blue circles in a 96-unit view box drawn at 120px, the same form as `public/favicon.svg`.
 
 ## Components
 
@@ -193,6 +193,16 @@ A `section` with `aria-labelledby`. Its heading is preceded by a numeral (the se
 - **Log ruler:** a 200x24 SVG, decade ticks 10^0 to 10^13 GPU-years, longer every third decade. A measured value is a 3.5-radius stamp point. A projection is a band plus a bracket drawn at the real width of its stated range, even when that is under a pixel.
 - **Range bracket motion:** it draws in once (`draw`, .6s, `cubic-bezier(.3, .7, .2, 1)`, .15s delay) using `pathLength="1"`.
 - **CPU rows:** a CPU record shows the note "CPU core-years: not placed on the GPU ruler" in place of a ruler.
+
+### Scale plate (three.js)
+Below the table, the dot field of clause 1: one dot per GPU-year, each GPU-year row packed in a disc (a sunflower spiral, area proportional to the count), the discs standing side by side on one baseline. It draws with three.js on a transparent `canvas.plate` over the ground (16/7, 4/3 below 48rem, a 1px ink baseline under it), in stamp blue with no light, shadow or dark backdrop. Marks are the SVG field's marks: filled dot reported, open dot projected, dashed dot inside the stated range; a fractional total ends in a cut filled dot. A projection too large to draw (RSA-2048) is its outline only: a solid circle for the low end of the range, a dashed one for the high end, both 1.5 CSS px wide (three.js `Line2` + `LineMaterial`, so the rim reads at full stamp at every pixel ratio). The dot shader ends in three.js's output colour conversion, so a dot renders #2E4FA3, not its linear value.
+
+- **Steps:** one square `button` per disc (`aria-pressed`, the selected one tinted #e6ebf5 with the 3px double ink rule, as a selected row). A step calls the key-size selector, so every clause follows; focus stays on the button.
+- **Camera:** orthographic. Each step frames every disc up to the chosen one, never smaller than 20 world units tall, and hides the larger discs, so no disc is cut by the frame. The change of key zooms on a log scale; its duration grows with the decades crossed (500ms + 350ms per decade, 600 to 2200ms). Under `prefers-reduced-motion: reduce` it jumps.
+- **Sub-pixel disc:** a disc narrower than one device pixel is not drawn at all (WebGL would draw a point at least one device pixel wide, which enlarges it), so the result is the same on every screen; a 7px ink ring marks where it is, and the legend says so in words. The canvas carries `data-mark="x,y"` (CSS px) while the ring shows.
+- **Audit:** `scripts/audit.mjs` reads the canvas pixels: at RSA-260 the commonest non-ground colour must be the stamp (±3), and at RSA-2048 the 3x3 pixels at the ring centre must be bare ground (±3).
+- **Legend:** a polite live region that describes the marks of the current step in words only; the bound numbers stay in the rows of the dot field, which remain as the text alternative. The canvas is `aria-hidden`.
+- **Loading and fallback:** three.js (MIT) loads in its own chunk when the figure comes within 400px of the viewport. Without WebGL2, on a load error or on a lost GPU context, the figure stays in (or returns to) `data-mode="svg"`: the SVG rows of dots. The canvas is passed to three.js and sized with `setSize(w, h, false)`, so three.js writes no `style` attribute.
 
 ### Verdict marks
 Shape, not colour, separates verdicts in the register of claims (16px, stamp blue): verified is a filled circle; real, not factoring is a filled square; credible, unverified is an open circle; asymptotic only is an open triangle; rumor is a dashed open diamond. An unknown verdict throws. The legend repeats each mark with its bound count.
@@ -221,7 +231,7 @@ A `details` element between hairlines, with a 12px SVG chevron in ink that rotat
 
 ### Do:
 - **Do** bind every data number through `cite()` in `src/lib/trace.ts`, which writes a `data` element from `src/lib/num.ts` and a traceability button. Data figures are never typed into prose. Words for scale ("ten trillion") describe the ruler, not the data.
-- **Do** place drawn geometry with SVG attributes, as the shipped code does. The CSP (`style-src 'self'` in `index.html`) forbids `style` attributes; CSSOM `style.setProperty` is the only other permitted route.
+- **Do** place drawn geometry with SVG attributes, as the shipped code does (the one canvas, the scale plate, is drawn by three.js and sized as a drawing buffer, never through a `style` attribute). The CSP (`style-src 'self'` in `index.html`) forbids `style` attributes; CSSOM `style.setProperty` is the only other permitted route.
 - **Do** keep CPU core-years off the GPU-years axis: list them as text and never convert them.
 - **Do** keep the 2px stamp-blue focus ring at a 2px offset (4px on table regions), a skip link, keyboard reach for every slip, and `aria-current="location"` on the clause in view.
 - **Do** write table roles out with `tableRoles()` in `src/lib/table.ts`, so restacked rows keep table, row, header and cell semantics and carry `data-label`.

@@ -3,11 +3,13 @@
 /**
  * Scene 1, Scale: the Table of Measured Values. Records are reported totals; projections
  * are labelled extrapolations with their stated range. Only GPU-years go on the log ruler:
- * CPU core-years are listed, never converted. Below it, a field of dots, one per GPU-year.
+ * CPU core-years are listed, never converted. Below it, a field of dots, one per GPU-year:
+ * a three.js plate where WebGL is available (scenes/plate3d.ts), the SVG rows otherwise.
  */
 import { results } from "../data/sources";
-import { clause, layer, onKey, type Clause } from "../frame";
+import { clause, layer, onKey, selectKey, type Clause } from "../frame";
 import { h, s } from "../lib/dom";
+import { clusterFor, clusters, type Cluster } from "../lib/plate";
 import { tableRoles } from "../lib/table";
 import { cite } from "../lib/trace";
 
@@ -101,9 +103,11 @@ function dotGroup(doc: Document, key: string, filled: number, ranged: number, me
   for (let k = 0; k < total; k += 1) {
     const cx = 4 + (k % COLS) * PITCH;
     const cy = 4 + Math.floor(k / COLS) * PITCH;
-    const inRange = k >= Math.floor(filled);
+    // Only a projection has a range; a measured total ends in a filled (possibly cut) dot.
+    const inRange = ranged > 0 && k >= Math.floor(filled);
     const cls = !inRange ? (measured ? "d d-m" : "d d-p") : "d d-r";
-    const frac = !inRange ? 1 : k + 1 > filled + ranged ? filled + ranged - k : 1;
+    const end = inRange ? filled + ranged : filled;
+    const frac = k + 1 > end ? end - k : 1;
     if (frac < 1) {
       const clip = `clip-${key}-${k}`;
       dots.push(s(doc, "clipPath", { id: clip }, s(doc, "rect", { x: cx - 3, y: cy - 3, width: 6 * frac, height: 6 })));
@@ -116,11 +120,81 @@ function dotGroup(doc: Document, key: string, filled: number, ranged: number, me
   return s(doc, "svg", { viewBox: `0 0 ${COLS * PITCH + 2} ${height}`, width: COLS * PITCH + 2, height, class: "dots", "aria-hidden": "true" }, ...dots);
 }
 
+/** What the plate shows at each step, in words: the numbers stay in the rows below it. */
+export function plateSay(c: Cluster | undefined): string {
+  if (!c) return "This key's record is in CPU core-years, which are never placed on the GPU plate; the plate stays on the smallest GPU record.";
+  if (c.outline) {
+    return "A projection too large to draw: only its outline, the solid circle for the low end of the stated range and the dashed one for the high end. "
+      + "The clouds of the steps before it are too small to show at this scale: the small ring marks where they are, and nothing is enlarged.";
+  }
+  if (!c.measured) return "A projection: open dots up to the low end of the stated range, dashed dots for the rest of it. The records are the small discs at the left.";
+  return Number.isInteger(c.filled)
+    ? "A reported record: every dot is drawn, filled."
+    : "A reported record: every dot is drawn, filled; the last one is cut, because the total is not a whole number of years.";
+}
+
+/**
+ * The three.js plate: one disc per GPU-year row, the camera stepping back as the key grows.
+ * The canvas is decorative (aria-hidden); the step buttons, the spoken legend and the rows
+ * below carry the same content. three.js loads only when the figure comes near the viewport.
+ */
+function plate(doc: Document, fig: HTMLElement): HTMLElement {
+  const all = clusters();
+  const canvas = h(doc, "canvas", { class: "plate", "aria-hidden": "true" });
+  const say = h(doc, "p", { class: "plate-say", "aria-live": "polite" });
+  const steps = h(doc, "div", { class: "plate-steps", role: "group", "aria-label": "Step the plate through the key sizes" });
+  const buttons = all.map((c) => {
+    const b = h(doc, "button", { type: "button", "aria-pressed": "false", "data-bits": String(c.bits) }, c.name);
+    b.addEventListener("click", () => selectKey(doc, c.bits)); // focus stays on the button
+    steps.append(b);
+    return b;
+  });
+  let bits = 0;
+  let view: Awaited<ReturnType<typeof import("./plate3d").mountPlate>> = null;
+  const reduced = (): boolean => doc.defaultView?.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+  const own = (): Cluster | undefined => all.find((c) => c.bits === bits);
+  onKey(doc, (next) => {
+    bits = next;
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset["bits"]) === bits)));
+    say.textContent = plateSay(own());
+    const target = clusterFor(all, bits);
+    if (view && target) view.show(target, !reduced());
+  });
+
+  const mount = async (): Promise<void> => {
+    const ink = doc.defaultView?.getComputedStyle(doc.documentElement);
+    const tokens = { stamp: ink?.getPropertyValue("--stamp").trim() || "#2e4fa3", ink: ink?.getPropertyValue("--ink").trim() || "#14213d" };
+    try {
+      const { mountPlate } = await import("./plate3d");
+      view = await mountPlate(canvas, all, tokens);
+    } catch {
+      view = null; // three.js failed to load or to start: the SVG rows stay
+    }
+    if (!view) return;
+    fig.setAttribute("data-mode", "webgl");
+    const target = clusterFor(all, bits);
+    if (target) view.show(target, false);
+  };
+  // A lost GPU context leaves a blank canvas: fall back to the SVG rows.
+  canvas.addEventListener("webglcontextlost", () => fig.setAttribute("data-mode", "svg"));
+  const IO = (doc.defaultView as (Window & typeof globalThis) | null)?.IntersectionObserver as typeof IntersectionObserver | undefined;
+  if (IO) {
+    const io = new IO((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      void mount();
+    }, { rootMargin: "400px 0px" });
+    queueMicrotask(() => io.observe(fig));
+  }
+  return h(doc, "div", { class: "plate-wrap" }, canvas, steps, say);
+}
+
 function dotField(doc: Document): HTMLElement {
   const gpuAnchors = results.scale.anchors.map((a, i) => ({ a, i })).filter(({ a }) => a.unit === "GPU-years");
-  const fig = h(doc, "figure", { class: "dotfield" },
+  const fig = h(doc, "figure", { class: "dotfield", "data-mode": "svg" },
     h(doc, "figcaption", {}, h(doc, "span", { class: "lab" }, "One dot is one GPU-year"),
       " Filled dots are reported work; open dots are a projection, and the dashed ones its stated range."));
+  fig.append(plate(doc, fig));
   for (const { a, i } of gpuAnchors) {
     fig.append(h(doc, "div", { class: "dotrow" },
       h(doc, "p", {}, cite(doc, "results", `scale.anchors.${i}.name`, "text"), ": ",

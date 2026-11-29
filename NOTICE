@@ -12,3 +12,7 @@ from npm (Fontsource) and served from the site itself:
 - Public Sans, Copyright 2015 The Public Sans Project Authors (@fontsource/public-sans)
 - JetBrains Mono, Copyright 2020 The JetBrains Mono Project Authors (@fontsource/jetbrains-mono)
 The licence text ships with each package (LICENSE in node_modules/<package>/).
+
+The website bundles three.js (npm package "three"), Copyright 2010-2026 three.js authors,
+under the MIT License. It is loaded only for the scale plate in clause 1; its licence header
+is kept in the built chunk and its full text ships with the package (node_modules/three/LICENSE).

@@ -199,6 +199,18 @@ table.cert { width: 100%; border-collapse: collapse; font-variant-numeric: tabul
 .dots .d-p { fill: none; stroke: var(--stamp); stroke-width: 1; }
 .dots .d-r { fill: none; stroke: var(--stamp); stroke-width: 1; stroke-dasharray: 1.5 1.2; }
 
+/* Scale plate (three.js). The SVG rows above are the fallback: one mode shows at a time. */
+.dotfield[data-mode="svg"] .plate-wrap { display: none; }
+.dotfield[data-mode="webgl"] .dots { display: none; }
+.plate-wrap { margin: 0 0 1.25rem; }
+.plate { display: block; width: 100%; aspect-ratio: 16 / 7; border-bottom: 1px solid var(--ink); }
+@media (max-width: 48rem) { .plate { aspect-ratio: 4 / 3; } }
+.plate-steps { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0 .5rem; }
+.plate-steps button { font: 500 .8125rem var(--sans); color: var(--ink); background: var(--ground); border: 1px solid var(--ink); padding: .25rem .75rem; min-height: 2rem; cursor: pointer; }
+.plate-steps button:hover { background: #e6ebf5; }
+.plate-steps button[aria-pressed="true"] { background: #e6ebf5; border-block: 3px double var(--ink); font-weight: 600; }
+.plate-say { margin: 0; font: 500 .875rem/1.5 var(--sans); max-width: var(--measure); min-height: 3em; }
+
 /* Technical layer */
 .layer { border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); margin: 0 0 1rem; }
 .layer summary { cursor: pointer; padding: .75rem 0; font: 600 .875rem var(--sans); list-style: none; display: flex; align-items: center; gap: .5rem; }
