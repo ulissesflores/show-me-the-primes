@@ -1,6 +1,6 @@
 # Hash chain
 
-- **chain_hash** (SHA-256 over code, tests, declared data and derived results): `89f961daeaa7b606ea9353fb4da666fe708e700fb8247db09a692c8a4fe1d630`
+- **chain_hash** (SHA-256 over code, tests, declared data and derived results): `b7883909fcfe5a20d354bb018090794b2d0929d8c8a5aa78a3aaaaedf50841eb`
 - Recompute with `python make_provenance.py --verify`; cross-check with `shasum -a 256 -c SHA256SUMS`.
 - The chain depends on file bytes only. Running `python run_all.py` on any machine rebuilds the derived results and must reproduce this value.
 
@@ -9,7 +9,7 @@
 - `3f7be94c83db18767e5c45127a94683a0d30c9efc4974e00a35d8821c5e3c7e4`  make_provenance.py
 - `b7611ffc86ecf3ede8e47ac2c3412f909c729fdb96b212a096675c5844dbbf43`  run_all.py
 - `589ab2b9e43b5754a9759f522d1d1d2fe882a050e0509e26e4a2a89ad1beb901`  scripts/analyze_measure_ladder.py
-- `b201a1dd80b43e8241b0a2df5d8fea895e2aff68c6342a2d82443b5932c0f783`  scripts/build_certificates.py
+- `a761a03d8d62762d511a4188e00463ef28233aebbbf6764d2dd28159b6e73016`  scripts/build_certificates.py
 - `a288a34b49fead3baf8a402f694113e44e8c930dc8b23927c48e4016b4844dfd`  scripts/build_challenges.py
 - `0486fca654ae347f778ba4a837f4f78249bd0ee489fd28c22ce769f85cb538e9`  scripts/build_primality_vectors.py
 - `7919bcf20ad29bffc67f56783c51e59facdcb3c2d107de616e27e2e441e552ca`  scripts/build_results.py
@@ -17,9 +17,9 @@
 - `ca37eac05d1f9cec73803c51fee1f2537e23cc1a3fcf82627d7d5cfd96d4820d`  scripts/generate_ladder.py
 - `ab5692c250ae880a56efd89ba3884a8ab57f11435d282137c559377e63fc15cd`  scripts/generate_measure_ladder.py
 - `0d9a97722ff5782a411fd1cc7fe67990b7e215c61dad2635f5a901010c159a92`  scripts/generate_nums_series.py
-- `43331363dc336167383672824572499a4433e4c5927a45fd2c9aa20ae1a2f9e1`  scripts/make_figures.py
+- `c3400c6929b1a5b8286352baa9ccb10f494c706166f32fffa239e4d5d3134f76`  scripts/make_figures.py
 - `63a155c52f9d72ff3f3d947415a1d0c1846dc740408322bf06e6ec35ecf26b59`  scripts/n2_pinned_b200.sh
-- `11a8f01a3e5c8ff09a83554559558d310cdea217d97fa11b29d869cabe384634`  scripts/n2_pod.sh
+- `62cf5bf8cce5324f8d4bc1678687182a17b34c1264904dd1c924e00439f026d0`  scripts/n2_pod.sh
 - `171cf65afce38ccab157fc30e5d09dccaac426faa1b3400f898978582928d428`  scripts/run_en3.py
 - `26f5cbd3ae995359b4f1c399adb58bad2580ebfc6f79726a2dea79f1d274dbc3`  scripts/run_measure_ladder.py
 - `d9c569465d861a0dad8de4b69c8746b1cb4a2b36665ecb0a9615af85504d0a34`  scripts/run_n2.py
@@ -34,7 +34,7 @@
 - `bd85dfd7b1d765a3b451624591878149b8533f097873a632d94f673b1c630079`  src/twoprimes/primality.py
 - `023338f1a95812264b27feaa740c4d821bf35514cf75f96af512c307c6f9bb6c`  src/twoprimes/quantum.py
 - `b714c617f9fda389a23000b2d2138738a6913f88b42034feb9dce39f8453404a`  src/twoprimes/scale.py
-- `e080398f6a8652333627bc0985cde9ede3236303eb388a16c319f8de450332c9`  src/twoprimes/unconventional.py
+- `012ad9be0e03da156dcaa2d02177ef0f3809e479d65e3fe72a210cb8a40dc204`  src/twoprimes/unconventional.py
 - `d47b6853fe493f814c6f9abfe8235146a9066cbf264b8ae4268fd510a755ff78`  src/twoprimes/verify.py
 
 ## Tests (hashed)
@@ -43,7 +43,7 @@
 - `2886eb1b8cde5ca0e159217ba37be8ca32b37d100c2d82d671ea03a6cf88704b`  tests/test_certificates.py
 - `4dd15b3e296fd8361b2ad5ba28f5e02f5c49213d8134a6644222a75fcb041cd2`  tests/test_challenges.py
 - `1eea8b5f997cc9488f479c1223b781efcbad14c18ae08497295a557f5d1b403e`  tests/test_claims.py
-- `991677a3e870f439dddd434e570986c5d8a6d41972f1d354562f8084ae8ce526`  tests/test_crossover.py
+- `b4fb37c37c3bfb56a9bd6eb466705b63d845a8812b251a54f69597ba5a7e93f8`  tests/test_crossover.py
 - `e66959b5e4738e4fc2fbb1a11b1172cd3aa9047979a2b4b2d76e738bc4a670d1`  tests/test_ecpp_verify.py
 - `0acd2effb13bea009d58c5c67f62f0d7496e508905b280d1d41da702a84da81f`  tests/test_generate_measure_ladder.py
 - `ec7a3ecb971712111321145f92025caa869886d4922c83df0157d5089b5ddf05`  tests/test_hygiene.py
@@ -140,7 +140,7 @@
 - `0fb905bb2f48340324fa5242d454e9da5e7480826b06b6f06c2b5683d8bbd2bc`  data/n2/b200-pinned/runs.tsv
 - `b9ac4e3a32a7168d90634d9672c04a3addd681766ca42476621ed4002e5bc2fb`  data/n2/b200/binary.sha256
 - `55e1bc6c1a712c279d072d4422e19ae129775237605c2168616dfe96890ca264`  data/n2/b200/build.log
-- `e4bb7bc286a2f123bdf9bdb04951de2e6b56524d77d8ed4f288bfced2e51454a`  data/n2/b200/env.txt
+- `4e2b76c0e01e803041ba2cad2ca3cd7f4cb8dd183357b78564b7c3c5d54e171a`  data/n2/b200/env.txt
 - `4a255ee290696090a2dd6d9a4f0616be718b9e6469031533fcc16b97a6535d83`  data/n2/b200/n110-1.log
 - `452522e091766cb1b8632cb901315d2203f91060b9321a6cf86aa00aaa6ad5a0`  data/n2/b200/n110-2.log
 - `84d5ebd80ec10c76dc016a926b0ce6a1bcc8bbea3ab982b731705d768d5d9856`  data/n2/b200/rsa100-0.log
@@ -150,7 +150,7 @@
 - `99ba1ebf0f93c6bf6cefa9f328642bdfda7a641657b590939d76a65d64407274`  data/n2/b200/runs.tsv
 - `69a58d00d6f6f383bc7e788a04c60ea8ce128118d68fed6fca36f6e1bfb035f8`  data/n2/h100/binary.sha256
 - `247721711953b7d7c7ed61e237cef5d6b21e365b8fb32ca67a847fa7640de947`  data/n2/h100/build.log
-- `62662d3a27389888eafa72b848ee9be6e5103c631f413db6ca2a79664c653ac8`  data/n2/h100/env.txt
+- `40c44d07e455ea75a61fcc6431d1e604cbd6a15f3ad0d45ab1d3308c55627c86`  data/n2/h100/env.txt
 - `cf79808292b61be51c85351a83c16e525cae17521e7fa30f4c869911f2b9191d`  data/n2/h100/n110-1.log
 - `7324fbd63badd4076e8e07688ac34caf29a8ab9eca91253bb2d04d6435b2af34`  data/n2/h100/n110-2.log
 - `95dbddac9db0262061fdd0f64157dfda6264296324a0407763b4612ee38df8e5`  data/n2/h100/pinned100-1.log
@@ -167,7 +167,7 @@
 - `b7d8f6d907bd380eaaafd29f03f126ad38239d5c13a8da4ec4dc34350f49fe6f`  data/preregistration.sha256.tsr
 - `d46e2cb75ecb5e3a6b34e68cfd1b7701a9e095fa13da14913a4212351b035d56`  data/primality-adversarial.json
 - `5bd64015ef188ea693e448731c465f5cd47f7e0ef7dbb3830a9d801467600d40`  data/quantum-table.json
-- `4c430fb1255dbdc925919e00eae37f4d86792af00bb4be8de167fb494817951a`  data/sources.lock.json
+- `44d9e059fdb2caf26298f5114e086a8515fe7e6e4923b72367814b82dbe4d005`  data/sources.lock.json
 - `490f414390bb5a70be84ea69cb14a8079e7562dc0f1f850a92581e40d79fb4f4`  data/test-vectors.json
 - `2151b61137ffa86bf664691ba67e7da0b19f98c758e3d228d5d8ebf27e044438`  data/timestamps/freetsa-cacert.pem
 - `8bfb0305bb64e2571ca507552ef3245cb1c2fee8728e0ff8689225081ea13467`  data/timestamps/freetsa-tsa.crt
@@ -186,7 +186,7 @@
 - Recorded, not hashed: these values vary by machine or toolchain, or are upgraded after the seal, so folding them into chain_hash would break the guarantee.
 - platform: `macOS-26.7.3-arm64-arm-64bit-Mach-O`
 - python: `3.13.9`
-- git_commit: `3dddd40dae11abe3afefcad5acbf6fd115fbe275`
+- git_commit: `fbf67ce32e92001961a987cc42c3b6f63da4b1a9`
 - `42a621a28ed0c95014c1c6d76815d32ecbec90b437b20fc23900f6a5e650fc0f`  data/preregistration.sha256.ots
 - `ce0083405e84207cd9085cab0703dbf9943ad889696129dac0026ea342b58841`  requirements.lock
 - `c20d17464864792806fe85d9aef1ff66b36f70e49fe7fb781c5308d3583214f2`  uv.lock

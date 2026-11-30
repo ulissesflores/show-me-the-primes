@@ -7,6 +7,8 @@
 version = 1
 
 # Frozen evidence and data produced by this project: text and data licence.
+# Third-party quotations inside these files ("quote" fields, quoted sentences) stay the
+# work of their authors and are not covered by this licence: see the "Quotations" note in NOTICE.
 [[annotations]]
 path = [
   "data/*.json",

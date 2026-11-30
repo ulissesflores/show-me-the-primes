@@ -168,6 +168,7 @@ def genetic_factor(
     mask = (1 << half_bits) - 1
 
     def tournament(pop: list[int], fit: list[int]) -> int:
+        """Return the fitter of two individuals drawn at random (lower fitness wins)."""
         a, b = rng.randrange(len(pop)), rng.randrange(len(pop))
         return pop[a] if fit[a] <= fit[b] else pop[b]
 

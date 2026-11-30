@@ -476,7 +476,7 @@
     "sha256": "9ac07593ca90c0f315af0b0214320823a43e7c905e6700948261ebb09a4d537d",
     "capture": "cogentic-pdf.pdf",
     "reason": null,
-    "open_question": "Not independently verified; 105 confirmed in abstract and Theorem 1.1. exp(105*(ln N)^(1/3)(lnln N)^(2/3)) at N=2^2048 is ~exp(4.4e3) (computed in report).",
+    "open_question": "Not independently verified; 105 confirmed in abstract and Theorem 1.1. exp(105*(ln N)^(1/3)(lnln N)^(2/3)) at N=2^2048 is ~exp(4.4e3) (computed).",
     "reported_by": null
   },
   {
@@ -492,7 +492,7 @@
     "sha256": "0ccf115516dab3cbeee15167f2dea62fcb29d03a19224cb4a9ae69a5ce402993",
     "capture": "cogentic-det-factoring-pdf.pdf",
     "reason": null,
-    "open_question": "Wayback save failed (Internet Archive HTTP 523, 2026-11-27/28); retry before release",
+    "open_question": "No Wayback copy: the Internet Archive save failed (HTTP 523, 2026-11-27/28).",
     "reported_by": null
   },
   {
@@ -636,7 +636,7 @@
     "sha256": "447d9571e916f2bdf7c22fd9c3bf3d8eb985a778ee9eaf284388af6a04711010",
     "capture": "ellipticnews-2026-10-29.html",
     "reason": null,
-    "open_question": "Blog comment, not a paper; he says he confirmed with Claude and ChatGPT; phrase is ambiguous (bitlength b ~2^(2^17) vs p ~2^(2^(2^17))). Label as 'comment by Menezes'.",
+    "open_question": "Blog comment, not a paper; he says he confirmed with Claude and ChatGPT; phrase is ambiguous (bitlength b ~2^(2^17) vs p ~2^(2^(2^17))). Labelled 'comment by Menezes'.",
     "reported_by": "ellipticnews.wordpress.com"
   },
   {
@@ -652,7 +652,7 @@
     "sha256": "694f90b9771170003a92856ef431d552aefbd4f03779276ee039b930f756a5c5",
     "capture": "slait-readme.md",
     "reason": null,
-    "open_question": "Repo is a fork (Slait) of kaarelkaarelson/fast-ecdlp; original also captured. Not subexponential by itself, contra Zhejiang abstract. ; Wayback save failed (Internet Archive HTTP 523, 2026-11-27/28); retry before release",
+    "open_question": "Repo is a fork (Slait) of kaarelkaarelson/fast-ecdlp; original also captured. Not subexponential by itself, contra Zhejiang abstract. ; No Wayback copy: the Internet Archive save failed (HTTP 523, 2026-11-27/28).",
     "reported_by": null
   },
   {
@@ -668,7 +668,7 @@
     "sha256": "694f90b9771170003a92856ef431d552aefbd4f03779276ee039b930f756a5c5",
     "capture": "slait-readme.md",
     "reason": null,
-    "open_question": "Wayback save failed (Internet Archive HTTP 523, 2026-11-27/28); retry before release",
+    "open_question": "No Wayback copy: the Internet Archive save failed (HTTP 523, 2026-11-27/28).",
     "reported_by": null
   },
   {
@@ -684,7 +684,7 @@
     "sha256": "694f90b9771170003a92856ef431d552aefbd4f03779276ee039b930f756a5c5",
     "capture": "slait-readme.md",
     "reason": null,
-    "open_question": "README says 'about a billion times earlier than version 1' but 5e11/6.292e7 is ~8e3; inconsistent as stated (probably refers to p, not loglog p). ; Wayback save failed (Internet Archive HTTP 523, 2026-11-27/28); retry before release",
+    "open_question": "README says 'about a billion times earlier than version 1' but 5e11/6.292e7 is ~8e3; inconsistent as stated (probably refers to p, not loglog p). ; No Wayback copy: the Internet Archive save failed (HTTP 523, 2026-11-27/28).",
     "reported_by": null
   },
   {
@@ -700,7 +700,7 @@
     "sha256": "f2024750550bd9cee655dd4c7fb7482777b100ae3de42c25102ad34813de8b8b",
     "capture": "slait-verification.md",
     "reason": null,
-    "open_question": "The 'sorry' in the Lean file is the Challenge statement by design, not a gap. Isogeny-labs assessment flags 'its disclosed sorry'. ; Wayback save failed (Internet Archive HTTP 523, 2026-11-27/28); retry before release",
+    "open_question": "The 'sorry' in the Lean file is the Challenge statement by design, not a gap. Isogeny-labs assessment flags 'its disclosed sorry'. ; No Wayback copy: the Internet Archive save failed (HTTP 523, 2026-11-27/28).",
     "reported_by": null
   },
   {
@@ -716,7 +716,7 @@
     "sha256": "694f90b9771170003a92856ef431d552aefbd4f03779276ee039b930f756a5c5",
     "capture": "slait-readme.md",
     "reason": null,
-    "open_question": "Wayback save failed (Internet Archive HTTP 523, 2026-11-27/28); retry before release",
+    "open_question": "No Wayback copy: the Internet Archive save failed (HTTP 523, 2026-11-27/28).",
     "reported_by": null
   },
   {
@@ -732,7 +732,7 @@
     "sha256": "804af8a99d6e66b8ac043761c86a82d22006b47b99eaa871302e6e4dc2d0f5d5",
     "capture": "isogeny-pr4672.html",
     "reason": null,
-    "open_question": "'unverified' describes THEIR assessment, not a refutation of Kaarelson. ; Wayback save failed (Internet Archive HTTP 523, 2026-11-27/28); retry before release",
+    "open_question": "'unverified' describes THEIR assessment, not a refutation of Kaarelson. ; No Wayback copy: the Internet Archive save failed (HTTP 523, 2026-11-27/28).",
     "reported_by": "github.com"
   },
   {
@@ -780,7 +780,7 @@
     "sha256": "3b4f12245369b5b6fd610dd4eeb7604c46e07b78afbd7310ed88aa18f9358912",
     "capture": "eprint-abs-2026-3020.html",
     "reason": null,
-    "open_question": "Contradicts Kaarelson's own README (p^{2/m}, not subexponential per se): third-party mischaracterisation to flag.",
+    "open_question": "Contradicts Kaarelson's own README (p^{2/m}, not subexponential per se): third-party mischaracterisation.",
     "reported_by": null
   },
   {
@@ -844,7 +844,7 @@
     "sha256": "a848762fef334c6bd14dcafceca249ec19de494ad1651fc9f28ca4b1daf1d4b4",
     "capture": "zenodo-szeider.html",
     "reason": null,
-    "open_question": "Wayback save failed (Internet Archive HTTP 523, 2026-11-27/28); retry before release",
+    "open_question": "No Wayback copy: the Internet Archive save failed (HTTP 523, 2026-11-27/28).",
     "reported_by": null
   },
   {
@@ -860,7 +860,7 @@
     "sha256": "a848762fef334c6bd14dcafceca249ec19de494ad1651fc9f28ca4b1daf1d4b4",
     "capture": "zenodo-szeider.html",
     "reason": null,
-    "open_question": "131071 = 2^17-1. ; Wayback save failed (Internet Archive HTTP 523, 2026-11-27/28); retry before release",
+    "open_question": "131071 = 2^17-1. ; No Wayback copy: the Internet Archive save failed (HTTP 523, 2026-11-27/28).",
     "reported_by": null
   },
   {
@@ -876,7 +876,7 @@
     "sha256": "a848762fef334c6bd14dcafceca249ec19de494ad1651fc9f28ca4b1daf1d4b4",
     "capture": "zenodo-szeider.html",
     "reason": null,
-    "open_question": "Wayback save failed (Internet Archive HTTP 523, 2026-11-27/28); retry before release",
+    "open_question": "No Wayback copy: the Internet Archive save failed (HTTP 523, 2026-11-27/28).",
     "reported_by": null
   },
   {
@@ -892,7 +892,7 @@
     "sha256": "a848762fef334c6bd14dcafceca249ec19de494ad1651fc9f28ca4b1daf1d4b4",
     "capture": "zenodo-szeider.html",
     "reason": null,
-    "open_question": "Primary now captured: hexagon-eth-anthropic. ; Wayback save failed (Internet Archive HTTP 523, 2026-11-27/28); retry before release",
+    "open_question": "Primary now captured: hexagon-eth-anthropic. ; No Wayback copy: the Internet Archive save failed (HTTP 523, 2026-11-27/28).",
     "reported_by": "doi.org"
   },
   {
@@ -988,7 +988,7 @@
     "sha256": null,
     "capture": null,
     "reason": "x.com: login wall / JS-rendered; read in a logged-in browser on 2026-11-27, no screenshot kept",
-    "open_question": "'1,600x' not found in either working paper PDF (pdftotext search 2026-11-27): label it a post-only estimate.",
+    "open_question": "'1,600x' not found in either working paper PDF (pdftotext search 2026-11-27): treated as a post-only estimate.",
     "reported_by": null
   },
   {
@@ -1132,7 +1132,7 @@
     "sha256": "d0b956a312321dff56a520d8d3c5274065549ce0859b09ed22e5494ed0b093d3",
     "capture": "willow-blog.html",
     "reason": null,
-    "open_question": "Dec 2024 announcement; check for newer Google chips in 2026.",
+    "open_question": "Dec 2024 announcement.",
     "reported_by": null
   },
   {
@@ -1324,7 +1324,7 @@
     "sha256": null,
     "capture": null,
     "reason": "Dynamic page (chart rendered by JS); curl gets 403 and the Wayback copy has no value",
-    "open_question": "Read in a real Chrome browser (rendered DOM) on 2026-11-27, window Nov 21-27, worldwide; no screenshot kept; time-varying: re-read the day before release.",
+    "open_question": "Read in a real Chrome browser (rendered DOM) on 2026-11-27, window Nov 21-27, worldwide; no screenshot kept; time-varying value.",
     "reported_by": null
   },
   {
@@ -1420,7 +1420,7 @@
     "sha256": "3049cdfdd7c20417cf588a3d55ace6e8813982d1499502b7ef69e9593b2dc280",
     "capture": "nist-ir-8547.pdf",
     "reason": null,
-    "open_question": "Final Oct 2026 text; also states Dec 31, 2030 (key establishment) / Dec 31, 2031 (signatures) for the most sensitive federal systems. ; Wayback save failed (Internet Archive HTTP 523, 2026-11-27/28); retry before release",
+    "open_question": "Final Oct 2026 text; also states Dec 31, 2030 (key establishment) / Dec 31, 2031 (signatures) for the most sensitive federal systems. ; No Wayback copy: the Internet Archive save failed (HTTP 523, 2026-11-27/28).",
     "reported_by": null
   },
   {
@@ -1500,7 +1500,7 @@
     "sha256": null,
     "capture": null,
     "reason": "scmp.com returns HTTP 403 (paywall/bot block) to curl",
-    "open_question": "Quote is the search-engine snippet of this URL; body paywalled; underlying paper not identified: keep unverified.",
+    "open_question": "Quote is the search-engine snippet of this URL; body paywalled; underlying paper not identified: kept unverified.",
     "reported_by": "scmp.com"
   },
   {
@@ -1532,7 +1532,7 @@
     "sha256": "929d88bfb8a3eebd3652b9ab4fae087f89eaa6bed760d83dce3632ec44c155cc",
     "capture": "deepmind-modular-roots.pdf",
     "reason": null,
-    "open_question": "PDF prints no date; secondaries say announced 2026-11-06. Linear algebra on GPUs not counted (paper: charging 17 core-years still gives 3.4x). ; Wayback save pending (new source 2026-11-27); retry before the seal",
+    "open_question": "PDF prints no date; secondaries say announced 2026-11-06. Linear algebra on GPUs not counted (paper: charging 17 core-years still gives 3.4x).",
     "reported_by": null
   },
   {
@@ -1548,7 +1548,7 @@
     "sha256": "929d88bfb8a3eebd3652b9ab4fae087f89eaa6bed760d83dce3632ec44c155cc",
     "capture": "deepmind-modular-roots.pdf",
     "reason": null,
-    "open_question": "Wayback save pending (new source 2026-11-27); retry before the seal",
+    "open_question": null,
     "reported_by": null
   },
   {
@@ -1564,7 +1564,7 @@
     "sha256": "929d88bfb8a3eebd3652b9ab4fae087f89eaa6bed760d83dce3632ec44c155cc",
     "capture": "deepmind-modular-roots.pdf",
     "reason": null,
-    "open_question": "Estimate relayed from [SHS+26]; locate its origin before using it as a headline. ; Wayback save pending (new source 2026-11-27); retry before the seal",
+    "open_question": "Estimate relayed from [SHS+26]; origin not located, so not used as a headline.",
     "reported_by": null
   },
   {
@@ -1580,7 +1580,7 @@
     "sha256": "929d88bfb8a3eebd3652b9ab4fae087f89eaa6bed760d83dce3632ec44c155cc",
     "capture": "deepmind-modular-roots.pdf",
     "reason": null,
-    "open_question": "Wayback save pending (new source 2026-11-27); retry before the seal",
+    "open_question": null,
     "reported_by": null
   },
   {
@@ -1596,7 +1596,7 @@
     "sha256": "8eacf071a9bf2c8a1d48cb8d991cda4cea7b26c740f6ada20231cea212366468",
     "capture": "deepmind-fan-factories.pdf",
     "reason": null,
-    "open_question": "Modular Roots carries the same sentence with \"don't\". ; Wayback save pending (new source 2026-11-27); retry before the seal",
+    "open_question": "Modular Roots carries the same sentence with \"don't\".",
     "reported_by": null
   },
   {
@@ -1612,7 +1612,7 @@
     "sha256": "8eacf071a9bf2c8a1d48cb8d991cda4cea7b26c740f6ada20231cea212366468",
     "capture": "deepmind-fan-factories.pdf",
     "reason": null,
-    "open_question": "Leading-order estimate, not a measurement. ; Wayback save pending (new source 2026-11-27); retry before the seal",
+    "open_question": "Leading-order estimate, not a measurement.",
     "reported_by": null
   },
   {
@@ -1628,7 +1628,7 @@
     "sha256": "8eacf071a9bf2c8a1d48cb8d991cda4cea7b26c740f6ada20231cea212366468",
     "capture": "deepmind-fan-factories.pdf",
     "reason": null,
-    "open_question": "Wayback save pending (new source 2026-11-27); retry before the seal",
+    "open_question": null,
     "reported_by": null
   },
   {
@@ -1660,7 +1660,7 @@
     "sha256": "58d7a14d82224df819855f28467b5c1b20d6f5aa4869d74aa4f99e4dbb37011f",
     "capture": "hexagon-2610-00577.html",
     "reason": null,
-    "open_question": "Unrefereed preprint. ; Wayback save pending (new source 2026-11-27); retry before the seal",
+    "open_question": "Unrefereed preprint.",
     "reported_by": null
   },
   {
@@ -1676,7 +1676,7 @@
     "sha256": "58d7a14d82224df819855f28467b5c1b20d6f5aa4869d74aa4f99e4dbb37011f",
     "capture": "hexagon-2610-00577.html",
     "reason": null,
-    "open_question": "Wayback save pending (new source 2026-11-27); retry before the seal",
+    "open_question": null,
     "reported_by": null
   },
   {
@@ -1692,7 +1692,7 @@
     "sha256": "705e8840badc87337aaa95538ac896c064a293557fdb1659ebf8e81780548903",
     "capture": "hexagon-2610-00600.html",
     "reason": null,
-    "open_question": "Page header says Version 1 / Oct 29, 2026; history says deposit Oct 28, 2026. Ideas and Lean proof generated by Claude Opus 5.5 (page). ; Wayback save pending (new source 2026-11-27); retry before the seal",
+    "open_question": "Page header says Version 1 / Oct 29, 2026; history says deposit Oct 28, 2026. Ideas and Lean proof generated by Claude Opus 5.5 (page).",
     "reported_by": null
   },
   {
@@ -1708,7 +1708,7 @@
     "sha256": "4f1b8139a6bc973bd71b344ac320d931ed8a986c8ee30855fba4f591e6d4cdae",
     "capture": "hexagon-2610-00711.pdf",
     "reason": null,
-    "open_question": "Constant hidden in O(); no crossover in bits stated in the abstract. ; Wayback save pending (new source 2026-11-27); retry before the seal",
+    "open_question": "Constant hidden in O(); no crossover in bits stated in the abstract.",
     "reported_by": null
   },
   {
@@ -1724,7 +1724,7 @@
     "sha256": "92265720834f03247a723fed3fa4f87817269f2af266bf38caa2f10099d779a5",
     "capture": "ibm-newsroom-2026-11-11.html",
     "reason": null,
-    "open_question": "Wayback save pending (new source 2026-11-27); retry before the seal",
+    "open_question": null,
     "reported_by": null
   },
   {
@@ -1740,7 +1740,7 @@
     "sha256": "dcdb0b930e2201ec6c81cf238f9a80490f05e0fdebbee7892f562f69d6cde4ef",
     "capture": "ibm-hardware.html",
     "reason": null,
-    "open_question": "Wayback save pending (new source 2026-11-27); retry before the seal",
+    "open_question": null,
     "reported_by": null
   },
   {
@@ -1756,7 +1756,7 @@
     "sha256": "8a97b0dc423aba9aeaf8ebfe3dcbd0a966ee4ed2215e613fb8d10d6b70fffc6f",
     "capture": "atom-computing-2026-11-13.html",
     "reason": null,
-    "open_question": "A secondary read saw 'over 1,200 qubits' on an aggregator page of the company; not captured, not used. ; Wayback save pending (new source 2026-11-27); retry before the seal",
+    "open_question": "A secondary read saw 'over 1,200 qubits' on an aggregator page of the company; not captured, not used.",
     "reported_by": null
   },
   {
@@ -1772,7 +1772,7 @@
     "sha256": "5afb669447e3c98ca2609bf05bf1285c4fffdb85edd6d7a75cfbd2abc98f2e12",
     "capture": "nvidia-h100.html",
     "reason": null,
-    "open_question": "Wayback save pending (new source 2026-11-27); retry before the seal",
+    "open_question": null,
     "reported_by": null
   },
   {
@@ -1788,7 +1788,7 @@
     "sha256": "00257921db6b5ffdc8f7e91bb12208ff3cea839218a0a958cb43844ee6d5ac29",
     "capture": "runpod-h100.html",
     "reason": null,
-    "open_question": "Not the market floor: aggregators list Vast.ai at ~US$1.73-1.79/h (not captured); use as one point of a price band. ; Wayback save pending (new source 2026-11-27); retry before the seal",
+    "open_question": "Not the market floor: aggregators list Vast.ai at ~US$1.73-1.79/h (not captured); use as one point of a price band.",
     "reported_by": null
   },
   {
@@ -2284,7 +2284,7 @@
     "sha256": "f47187eae8d7c59458671befe39023110951e7873abbbf61a28bf139999ce7cb",
     "capture": "wikipedia-rsa-numbers.html",
     "reason": null,
-    "open_question": "Negative result of a search run on 2026-11-27 after the pre-registration was frozen. The section states size, date and attribution only. Wayback save pending.",
+    "open_question": "Negative result of a search run on 2026-11-27 after the pre-registration was frozen. The section states size, date and attribution only.",
     "reported_by": "en.wikipedia.org"
   },
   {

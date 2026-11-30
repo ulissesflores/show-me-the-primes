@@ -23,7 +23,8 @@ How to run
 ----------
 ``uv run python scripts/build_certificates.py``
 
-Status: registered deliverable (primality certificates). Author: Carlos Ulisses Flores (ORCID 0000-0002-6034-7765).
+Status: registered deliverable (primality certificates).
+Author: Carlos Ulisses Flores (ORCID 0000-0002-6034-7765).
 Repository: https://github.com/ulissesflores/show-me-the-primes
 """
 

@@ -26,7 +26,10 @@ cd /workspace
 
 {
   date -u +%FT%TZ
-  nvidia-smi -q | sed -n '1,60p'
+  # Allow-list of device fields: never the full dump, which carries serial, UUID and PDI of the
+  # rented board. The 2026-11-28 runs used the full dump; those identifiers were removed from
+  # data/n2/*/env.txt afterwards (docs/privacy-removals.md).
+  nvidia-smi -q | grep -E '^(Driver Version|CUDA Version)|Product (Name|Architecture)|VBIOS Version'
   nvidia-smi --query-gpu=name,compute_cap,driver_version,memory.total,clocks.max.sm --format=csv
   nvcc --version | tail -2
   lscpu | grep -E 'Model name|^CPU\(s\)|Thread|Socket'

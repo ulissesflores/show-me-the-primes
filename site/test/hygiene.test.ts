@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
-// Static guards: no HTML injection sinks in the source and a strict CSP on the page.
+// Static guards: no HTML injection sinks in the source, a strict CSP on the page, and only the
+// public fields of data/sources.lock.json reach the bundle.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import lock from "@data/sources.lock.json";
 
 const ROOT = join(import.meta.dirname, "..");
 
@@ -31,5 +33,11 @@ describe("source hygiene", () => {
     expect(csp).not.toMatch(/unsafe-inline|unsafe-eval|https?:/);
     expect(html).not.toMatch(/(src|href)="https?:/);
     expect(html).not.toMatch(/<script(?![^>]*\bsrc=)[^>]*>/);
+  });
+
+  it("the page receives only the public fields of the sources lock", () => {
+    const keys = new Set(lock.flatMap((f) => Object.keys(f)));
+    for (const working of ["capture", "reason", "open_question", "reported_by"]) expect(keys).not.toContain(working);
+    expect(lock.length).toBeGreaterThan(0);
   });
 });
