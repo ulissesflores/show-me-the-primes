@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
 /**
- * Scene 1, Scale, as a lesson: a step panel on the left (how it works, the record, two
- * predictions, their answers, the takeaway) and an isometric bench on the right where one
- * block is one GPU-year (scenes/bench3d.ts, three.js, loaded on demand). The panel carries
+ * Scene 1, Scale, as a lesson read by scrolling: beats on the left (the unit, the record, two
+ * predictions, their answers, the takeaway) and an isometric bench pinned on the right where one
+ * block is one GPU-year (scenes/bench3d.ts, three.js, loaded on demand). The beats carry
  * every word and number; the bench is decorative (aria-hidden) and its caption says what it
  * shows. Without WebGL the stage keeps the chips and the caption. Below the lesson: the
  * Statement of Result, the Table of Measured Values (the full text version) and the
@@ -11,12 +11,13 @@
  */
 import { at, results } from "../data/sources";
 import { clause, layer, onKey, selectKey, type Clause } from "../frame";
-import { BLOCK, OPTIONS, clusters, rightOption, steps, type Cluster, type Step } from "../lib/bench";
+import { BLOCK, OPTIONS, clusters, dotCount, rightOption, steps, type Cluster, type Step } from "../lib/bench";
 import { h, s, type Child } from "../lib/dom";
+import { format } from "../lib/num";
 import { tableRoles } from "../lib/table";
 import { cite } from "../lib/trace";
 
-export const SCALE: Clause = { id: "scale", short: "Escala" };
+export const SCALE: Clause = { id: "scale", short: "Quão longe" };
 
 const DECADES = 13; // ruler spans 10^0 .. 10^13 GPU-years; RSA-2048's upper bound is below 10^13
 const RULER_W = 200;
@@ -129,21 +130,20 @@ function keyName(doc: Document, bits: number): Child[] {
   return ["RSA-", cite(doc, "results", `scale.projections.${projAt(bits)}.bits`, "plain")];
 }
 
-const TAGS: Record<Step["kind"], string> = { how: "Como funciona", record: "O recorde", predict: "Palpite", reveal: "A resposta", takeaway: "Conclusão" };
-const NEXT: Record<Step["kind"], string> = { how: "o recorde", record: "seu palpite", predict: "a resposta", reveal: "outro palpite", takeaway: "" };
+const TAGS: Record<Step["kind"], string> = { how: "A unidade", record: "O recorde", predict: "Palpite", reveal: "A resposta", takeaway: "Conclusão" };
 
 /** What the bench shows at each step, in words (the canvas itself is hidden from assistive tech). */
 export function benchSay(step: Step): string {
   switch (step.kind) {
-    case "how": return "A bancada mostra o primeiro recorde feito com GPUs: um bloco por GPU-ano, e o último bloco vem cortado. O bonequinho rosa está ali para dar a escala.";
+    case "how": return "A bancada mostra o primeiro recorde feito com GPUs: um bloco por GPU-ano, e o último bloco vem cortado. O bonequinho claro está ali para dar a escala.";
     case "record": return "Chega uma segunda pilha, maior: o recorde público.";
     case "predict": return step.guess === "mid"
       ? "O lugar da próxima pilha fica vazio até você dar o palpite."
       : "A bancada inteira está à vista. Dê o palpite antes de a câmera se mexer.";
     case "reveal": return step.frame === "far"
-      ? "A câmera recua até caber o quadrado no chão: linha cheia para a ponta baixa da faixa, tracejada para a ponta alta. A bancada inteira virou o pontinho dentro do anel, menor que um pixel; nada foi ampliado."
+      ? "A câmera recua até caber o quadrado no chão, coberto de pontos: cada ponto junta muitos GPU-anos (quantos, diz a linha ao lado dos botões). Pontos cheios até a ponta baixa da faixa, claros até a ponta alta. A bancada inteira virou o pontinho dentro do anel, menor que um pixel; nada foi ampliado. Aproxime com o botão de mais: uma potência de dez por vez, até a bancada."
       : "A câmera recua. A pilha nova é cheia até a ponta baixa da faixa projetada e clara até a ponta alta.";
-    case "takeaway": return "O quadrado no chão é o trabalho para a chave usada hoje; o pontinho no anel é tudo o que foi desenhado antes.";
+    case "takeaway": return "Os pontos do quadrado são o trabalho para a chave usada hoje; o pontinho no anel é tudo o que foi desenhado antes. Os botões de mais e de menos mergulham até a bancada e voltam.";
   }
 }
 
@@ -214,7 +214,7 @@ function stepCopy(doc: Document, step: Step, guesses: Guesses): { title: Child[]
           body: [
             verdict("far"),
             P(cite(doc, "results", `scale.projections.${far}.cost_gpu_years.min`, "words"), " a ", cite(doc, "results", `scale.projections.${far}.cost_gpu_years.max`, "words"),
-              gpuYears(sc.projections[far]!.cost_gpu_years.max), ". Nenhuma bancada comporta isso: numa camada só, na mesma escala, os blocos cobririam o quadrado no chão."),
+              gpuYears(sc.projections[far]!.cost_gpu_years.max), ". Nenhuma bancada comporta isso: numa camada só, na mesma escala, os blocos cobririam o quadrado no chão. Cada ponto do quadrado junta muitos blocos; os botões de mais e de menos trocam a escala de dez em dez, até um ponto valer um GPU-ano."),
             P("Com a câmera longe o bastante para caber esse quadrado, a bancada inteira dos primeiros passos fica menor que um pixel. O anel marca onde ela está; nada foi ampliado."),
           ],
         };
@@ -259,13 +259,9 @@ function chips(doc: Document, step: Step): HTMLElement {
   return list;
 }
 
-const arrow = (doc: Document, dir: "left" | "right"): SVGElement =>
-  s(doc, "svg", { viewBox: "0 0 20 20", width: 20, height: 20, class: "arrow", "aria-hidden": "true" },
-    s(doc, "path", { d: dir === "right" ? "M4 10 H15 M10.5 5 L15.5 10 L10.5 15" : "M16 10 H5 M9.5 5 L4.5 10 L9.5 15" }));
-
 /** The isometric bench and what goes over it; three.js starts when it comes near the viewport. */
 function stage(doc: Document, all: readonly Cluster[]): {
-  el: HTMLElement; show: (step: Step, animate: boolean) => void;
+  el: HTMLElement; show: (step: Step, animate: boolean) => void; zoom: (delta: 1 | -1) => void;
 } {
   const canvas = h(doc, "canvas", { class: "bench", "aria-hidden": "true" });
   const pins = all.map((c, i) => h(doc, "span", { class: "pin", "data-i": String(i), hidden: "" }, c.name));
@@ -274,7 +270,18 @@ function stage(doc: Document, all: readonly Cluster[]): {
   const view = h(doc, "div", { class: "stage-view" }, canvas, h(doc, "div", { class: "pins", "aria-hidden": "true" }, ...pins, ask, ring));
   const chipSlot = h(doc, "div", { class: "chip-slot" });
   const say = h(doc, "figcaption", { class: "stage-say prose" });
-  const fig = h(doc, "figure", { class: "stage card", "data-mode": "text" }, chipSlot, view, say);
+  // The powers-of-ten dive over the RSA-2048 square: farther, closer, and what one dot is now.
+  // Outside .prose (it carries digits): every number in it is computed from results.json.
+  const zoomOut = h(doc, "button", { type: "button", class: "zbtn", "aria-label": "Afastar uma potência de dez" }, "−");
+  const zoomIn = h(doc, "button", { type: "button", class: "zbtn", "aria-label": "Aproximar uma potência de dez" }, "+");
+  const replay = h(doc, "button", { type: "button", class: "zbtn", "aria-label": "Repetir o recuo, da bancada ao quadrado inteiro" }, "↻");
+  // The visible line changes level by level during the slow pull-back; a screen reader hears
+  // only where the camera stops (zoomLive), not every power of ten on the way.
+  const zoomSay = h(doc, "p", { class: "zoom-say", "aria-hidden": "true" });
+  const zoomLive = h(doc, "p", { class: "sr-only", "aria-live": "polite" });
+  const zoomBar = h(doc, "div", { class: "zoom", role: "group", "aria-label": "Zoom no quadrado do RSA-2048", hidden: "" },
+    zoomOut, zoomIn, replay, zoomSay, zoomLive);
+  const fig = h(doc, "figure", { class: "stage card", "data-mode": "text" }, chipSlot, view, zoomBar, say);
 
   // Pins and the ring follow the drawing through a stylesheet the page owns (CSSOM), so no
   // element ever carries a style attribute (style-src 'self').
@@ -293,8 +300,18 @@ function stage(doc: Document, all: readonly Cluster[]): {
   let bench: Awaited<ReturnType<typeof import("./bench3d").mountBench>> = null;
   const reduced = (): boolean => doc.defaultView?.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 
+  const zoom = (delta: 1 | -1): void => {
+    if (current?.frame === "far") bench?.zoom(delta, !reduced());
+  };
+  zoomIn.addEventListener("click", () => zoom(1));
+  zoomOut.addEventListener("click", () => zoom(-1));
+  replay.addEventListener("click", () => {
+    if (current?.frame === "far") bench?.replay(!reduced());
+  });
+
   const show = (step: Step, animate: boolean): void => {
     current = step;
+    zoomBar.hidden = !(bench && step.frame === "far");
     chipSlot.replaceChildren(chips(doc, step));
     say.textContent = benchSay(step);
     if (bench) bench.show(step, animate && !reduced());
@@ -306,8 +323,8 @@ function stage(doc: Document, all: readonly Cluster[]): {
     try {
       const { mountBench } = await import("./bench3d");
       bench = await mountBench(canvas, all, {
-        record: tok("--prime", "#2f6bff"), projection: tok("--coral", "#ff7a59"), pale: tok("--coral-soft", "#ffd9cc"),
-        bench: tok("--bench", "#f1e6cf"), ink: tok("--ink", "#1d1b24"), figure: tok("--rose", "#ffb8c9"),
+        record: tok("--prime", "#bfe9d6"), projection: tok("--coral", "#ff7a59"), pale: tok("--coral-soft", "#6e3f34"),
+        bench: tok("--bench", "#34303f"), ink: tok("--on-fill", "#1d1b24"), outline: tok("--ink", "#f6f1e7"), figure: tok("--rose", "#f6f1e7"), card: tok("--card", "#24212c"),
       });
     } catch {
       bench = null; // three.js failed to load or to start: the chips and caption stay
@@ -323,7 +340,7 @@ function stage(doc: Document, all: readonly Cluster[]): {
       for (let i = all.length - 1; i >= 0; i -= 1) {
         const c = all[i]!;
         const pin = pins[i]!;
-        pin.hidden = !(i < st.shown && st.frame !== "far");
+        pin.hidden = !(i < st.shown && (st.frame !== "far" || f.benchPx > 200));
         if (pin.hidden) continue;
         // The back vertex of the pile is its highest point on screen; the label leans up and
         // right from it (style.css .pin:not(.ask): 8 px left, 4 px up), away from the previous pile.
@@ -342,7 +359,7 @@ function stage(doc: Document, all: readonly Cluster[]): {
         const [px, py] = f.project(nextC.x0 + 1, 1.4, 0.5); // centre of askBox, where the pile will stand
         rules.push(`.pins [data-i="ask"]{translate:${px.toFixed(1)}px ${py.toFixed(1)}px}`);
       }
-      ring.hidden = !(st.frame === "far" && f.benchPx < 1);
+      ring.hidden = !(st.frame === "far" && f.benchPx < 24);
       if (!ring.hidden) {
         const last = all.at(-1)!;
         const [px, py] = f.project((last.x0 + last.cols) / 2, 0, 3);
@@ -350,9 +367,20 @@ function stage(doc: Document, all: readonly Cluster[]): {
         canvas.setAttribute("data-mark", `${Math.round(px)},${Math.round(py)}`);
       } else canvas.removeAttribute("data-mark");
       sheet.replaceSync(rules.join("\n"));
+      zoomBar.hidden = st.frame !== "far";
+      fig.setAttribute("data-settled", String(f.settled));
+      if (f.level !== null) {
+        const text = dotSay(f.level, f.settled && f.zoomAt >= f.zoomMax);
+        if (zoomSay.textContent !== text) zoomSay.textContent = text;
+        if (f.settled) {
+          zoomOut.disabled = f.zoomAt <= 0;
+          zoomIn.disabled = f.zoomAt >= f.zoomMax;
+          if (zoomLive.textContent !== text) zoomLive.textContent = text;
+        }
+      }
     });
     fig.setAttribute("data-mode", "webgl");
-    if (current) bench.show(current, false);
+    if (current) show(current, false);
   };
   // A lost GPU context leaves a blank canvas: fall back to the chips and the caption.
   canvas.addEventListener("webglcontextlost", () => fig.setAttribute("data-mode", "text"));
@@ -365,135 +393,148 @@ function stage(doc: Document, all: readonly Cluster[]): {
     }, { rootMargin: "400px 0px" });
     queueMicrotask(() => io.observe(fig));
   }
-  return { el: fig, show };
+  return { el: fig, show, zoom };
 }
 
-/** The lesson: track, step panel, stage, and the keys that drive them. */
-function lesson(doc: Document): { track: HTMLElement; body: HTMLElement; keys: HTMLElement } {
+/** What one dot stands for at a dive level, and how many fill the square: "1 ponto = 10 milhões de GPU-anos · …". */
+export function dotSay(level: number, atBench: boolean): string {
+  const { per, min, max } = dotCount(level);
+  const unit = per === 1 ? "1 GPU-ano" : `${format(per, per >= 1e6 ? "words" : "int")}${gpuYears(per)}`;
+  const n = `${format(min, "words")} a ${format(max, "words")}${de(max)} pontos`;
+  return atBench ? `Bancada: 1 bloco = 1 GPU-ano. O chão em volta é o quadrado do RSA-2048, com 1 ponto = 1 GPU-ano.`
+    : `1 ponto = ${unit} · o quadrado tem ${n}`;
+}
+
+/**
+ * The lesson as scroll, like the RSA chapter: one beat per step on the left, the bench pinned on
+ * the right. The beat read mid-screen drives the bench and the header selector. A guess never
+ * blocks the scroll: a skipped one is answered "Você pulou o palpite" in the answer beat.
+ */
+function lesson(doc: Document): { body: HTMLElement; keys: HTMLElement } {
   const all = clusters();
   const list = steps(all);
   const guesses: Guesses = {};
+  const win = doc.defaultView;
+  const st = stage(doc, all);
+  st.el.classList.add("rig");
   let at = 0;
 
-  const track = h(doc, "ol", { class: "track", "aria-label": "Passos da aula" });
-  const dots = list.map((st, i) => {
-    const b = h(doc, "button", { type: "button", class: "dot", "data-step": String(i), "aria-label": `Passo ${i + 1} de ${list.length}: ${TAGS[st.kind]}` },
-      h(doc, "span", { "aria-hidden": "true" }, String(i + 1)));
-    b.addEventListener("click", () => go(i, true));
-    track.append(h(doc, "li", {}, b));
-    return b;
-  });
-
-  const tag = h(doc, "span", { class: "tag" });
-  const count = h(doc, "span", { class: "count" });
-  const title = h(doc, "h2", { class: "step-title", id: "scale-step-title", tabindex: "-1" });
-  const copy = h(doc, "div", { class: "step-copy" });
-  const options = h(doc, "div", { class: "options", role: "group", "aria-labelledby": "scale-step-title" });
-  const back = h(doc, "button", { type: "button", class: "btn back", "aria-label": "Passo anterior" }, arrow(doc, "left"));
-  const nextLabel = h(doc, "span", { class: "next-sub" });
-  const next = h(doc, "button", { type: "button", class: "btn go" }, h(doc, "span", { class: "go-main" }, "Continuar", arrow(doc, "right")), nextLabel);
-  const hint = h(doc, "p", { class: "go-hint", "aria-live": "polite" });
-  const live = h(doc, "div", { class: "step-live", "aria-live": "polite" }, title, copy);
-  const panel = h(doc, "div", { class: "panel card", role: "region", "aria-label": "Passo da aula" },
-    h(doc, "div", { class: "panel-top" }, tag, count), live, options, h(doc, "div", { class: "nav" }, back, next), hint);
-  const st = stage(doc, all);
-
-  const needsGuess = (i: number): boolean => {
-    const s0 = list[i];
-    return s0?.kind === "predict" && s0.guess !== undefined && guesses[s0.guess] === undefined;
-  };
-
-  const render = (): void => {
-    const step = list[at]!;
-    tag.textContent = TAGS[step.kind];
-    tag.dataset["kind"] = step.kind;
-    count.textContent = `${at + 1} / ${list.length}`;
+  const items = list.map((step, i) => h(doc, "li", { class: "beat", "data-beat": String(i), "data-kind": step.kind }));
+  const fill = (i: number): void => {
+    const step = list[i]!;
     const c = stepCopy(doc, step, guesses);
-    title.replaceChildren(...c.title.filter((x): x is Node | string => Boolean(x)));
-    copy.replaceChildren(...c.body);
-    options.replaceChildren();
-    options.hidden = step.kind !== "predict";
+    const parts: Child[] = [
+      h(doc, "span", { class: "beat-no", "aria-hidden": "true" }, String(i + 1)),
+      h(doc, "p", { class: "beat-tag", "data-kind": step.kind }, TAGS[step.kind]),
+      h(doc, "h3", { id: `scale-beat-${i}` }, ...c.title),
+      ...c.body,
+    ];
     if (step.kind === "predict" && step.guess) {
       const which = step.guess;
-      OPTIONS[which].forEach((o, k) => {
-        const b = h(doc, "button", { type: "button", class: "opt", "aria-pressed": String(guesses[which] === k) },
-          h(doc, "span", { class: "opt-key", "aria-hidden": "true" }, String(k + 1)), o.label);
-        b.addEventListener("click", () => pick(k));
-        options.append(b);
-      });
+      parts.push(h(doc, "div", { class: "options", role: "group", "aria-labelledby": `scale-beat-${i}` },
+        ...OPTIONS[which].map((o, k) => {
+          const b = h(doc, "button", { type: "button", class: "opt", "aria-pressed": String(guesses[which] === k) },
+            h(doc, "span", { class: "opt-key", "aria-hidden": "true" }, String(k + 1)), o.label);
+          b.addEventListener("click", () => pick(i, k));
+          return b;
+        })));
     }
-    dots.forEach((d, i) => {
-      d.dataset["state"] = i < at ? "done" : i === at ? "now" : "todo";
-      if (i === at) d.setAttribute("aria-current", "step");
-      else d.removeAttribute("aria-current");
-    });
-    back.disabled = at === 0;
-    const last = at === list.length - 1;
-    next.hidden = last;
-    nextLabel.textContent = last ? "" : `Próximo: ${NEXT[step.kind] || "a conclusão"}`;
-    if (step.kind === "reveal" && step.frame === "far") nextLabel.textContent = "Próximo: a conclusão";
-    const blocked = needsGuess(at);
-    next.setAttribute("aria-disabled", String(blocked));
-    hint.textContent = blocked ? "Escolha um palpite primeiro (teclas um a três) e depois continue." : "";
+    items[i]!.replaceChildren(h(doc, "div", { class: "beat-in" }, ...parts));
   };
-
-  const go = (i: number, animate: boolean): void => {
-    if (i < 0 || i >= list.length) return;
-    at = i;
-    render();
-    st.show(list[at]!, animate);
-    selectKey(doc, list[at]!.bits);
-  };
-  const pick = (k: number): void => {
-    const step = list[at]!;
+  const pick = (i: number, k: number): void => {
+    const step = list[i]!;
     if (step.kind !== "predict" || !step.guess) return;
     guesses[step.guess] = k;
-    render();
-    options.querySelectorAll<HTMLButtonElement>(".opt")[k]?.focus();
+    fill(i);
+    if (list[i + 1]?.kind === "reveal") fill(i + 1);
+    items[i]!.querySelectorAll<HTMLButtonElement>(".opt")[k]?.focus();
   };
+  const activate = (i: number, animate = true): void => {
+    // The same beat again (the observer fires on any crossing) must not rebuild the stage's
+    // chips: a reader tabbing through them would lose focus, and the dive would restart.
+    if (i < 0 || i >= list.length || i === at) return;
+    at = i;
+    items.forEach((li, j) => li.toggleAttribute("data-on", j === i));
+    st.show(list[i]!, animate);
+    selectKey(doc, list[i]!.bits);
+  };
+  list.forEach((_, i) => fill(i));
+  items[0]!.toggleAttribute("data-on", true);
+  st.show(list[0]!, false);
 
-  back.addEventListener("click", () => go(at - 1, true));
-  next.addEventListener("click", () => {
-    if (needsGuess(at)) {
-      hint.textContent = "Escolha um palpite primeiro (teclas um a três) e depois continue.";
-      return;
-    }
-    go(at + 1, true);
-  });
-
-  const body = h(doc, "div", { class: "lesson" }, panel, st.el);
+  const body = h(doc, "div", { class: "machine-body", "data-mode": "text" }, st.el, h(doc, "ol", { class: "beats" }, ...items));
   body.addEventListener("keydown", (event) => {
     const t = event.target as HTMLElement | null;
     if (event.altKey || event.ctrlKey || event.metaKey || t?.closest("input, textarea, select, .slip")) return;
-    if (event.key === "ArrowRight") {
+    const i = items.indexOf(t?.closest<HTMLLIElement>("li.beat") as HTMLLIElement);
+    if (/^[1-3]$/.test(event.key) && list[i]?.kind === "predict") {
       event.preventDefault();
-      next.click();
-    } else if (event.key === "ArrowLeft") {
+      pick(i, Number(event.key) - 1);
+    } else if (["+", "=", "-"].includes(event.key) && list[at]?.frame === "far") {
       event.preventDefault();
-      go(at - 1, true);
-    } else if (/^[1-3]$/.test(event.key) && list[at]?.kind === "predict") {
-      event.preventDefault();
-      pick(Number(event.key) - 1);
+      st.zoom(event.key === "-" ? -1 : 1);
     }
   });
-  // The header's key selector, when the reader changes it, moves the lesson to that key's
-  // first step (records the lesson does not show, in CPU core-years, leave it where it is).
+  // The header's key selector, when the reader changes it, scrolls to that key's first beat
+  // (records the lesson does not show, in CPU core-years, leave it where it is).
   doc.addEventListener("change", (event) => {
     const t = event.target as HTMLSelectElement | null;
     if (t?.id !== "key-size") return;
     const bits = Number(t.value);
     if (list[at]?.bits === bits) return;
     const i = list.findIndex((x) => x.bits === bits);
-    if (i >= 0) go(i, true);
+    if (i < 0) return;
+    activate(i);
+    const reduced = win?.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? true;
+    items[i]!.scrollIntoView?.({ block: "center", behavior: reduced ? "auto" : "smooth" });
   });
-  render();
-  st.show(list[0]!, false);
+
+  // Where the page can follow the scroll, the stage pins and the beat being read drives it;
+  // elsewhere the beats and the stage simply stack. Same reading line as the RSA chapter.
+  const IO = (win as (Window & typeof globalThis) | null)?.IntersectionObserver as typeof IntersectionObserver | undefined;
+  if (win && IO) {
+    body.setAttribute("data-mode", "canvas");
+    // The pinned stage goes after the beats in the DOM (the grid still draws it at the right, or
+    // on top on a phone): Tab reaches its number and zoom buttons after the last beat, which keeps
+    // the RSA-2048 square on it. Before the beats, Tab met them showing a beat not yet read and
+    // never reached the zoom at all (it is hidden until the far beats).
+    body.append(st.el);
+    const follow = new IO((entries) => {
+      for (const e of entries) if (e.isIntersecting) activate(items.indexOf(e.target as HTMLLIElement));
+    }, { rootMargin: win.matchMedia?.("(max-width: 59.99rem)").matches ? "-70% 0px -28% 0px" : "-48% 0px -48% 0px" });
+    queueMicrotask(() => items.forEach((li) => follow.observe(li)));
+  }
 
   const keys = h(doc, "p", { class: "keys" },
-    h(doc, "span", {}, h(doc, "kbd", {}, "←"), h(doc, "kbd", {}, "→"), " passo"),
     h(doc, "span", {}, h(doc, "kbd", {}, "1"), h(doc, "kbd", {}, "2"), h(doc, "kbd", {}, "3"), " escolher palpite"),
+    h(doc, "span", {}, h(doc, "kbd", {}, "+"), h(doc, "kbd", {}, "−"), " zoom no quadrado do RSA-2048"),
     h(doc, "span", {}, "Clique em qualquer número para ver a fonte."));
-  return { track, body, keys };
+  return { body, keys };
+}
+
+/** RSA-2048's projected work in human terms: every number a bound cite backed by its locked fact. */
+function humanScale(doc: Document): HTMLElement {
+  const H = "human";
+  const r = (key: string, how: "int" | "sig3" | "words", fact: string): Child[] =>
+    [cite(doc, "derived", `${H}.${key}.min`, how, [fact]), " a ", cite(doc, "derived", `${H}.${key}.max`, how, [fact])];
+  const li = (...c: Child[]): HTMLElement => h(doc, "li", { class: "prose" }, ...c);
+  return h(doc, "div", { class: "human card" },
+    h(doc, "h2", { class: "cap-title" }, "Em escala humana: o trabalho projetado para o RSA-2048"),
+    h(doc, "ul", { class: "human-list" },
+      li("Uma GPU sozinha levaria ", ...r("universes", "int", "human-age-universe"), " vezes a idade do universo."),
+      li("Um milhão de GPUs juntas levariam ", ...r("million_gpus_years", "words", "human-age-homo-sapiens"), " de anos: ",
+        ...r("over_sapiens", "sig3", "human-age-homo-sapiens"), " vezes o tempo que a nossa espécie existe, cerca de ",
+        cite(doc, "derived", `${H}.sapiens_years`, "int", ["human-age-homo-sapiens"]), " anos."),
+      li("Só a eletricidade, com cada GPU na potência máxima da ficha técnica: ", ...r("electricity_years", "int", "human-world-electricity"),
+        " anos de toda a eletricidade que o mundo usa num ano."),
+      li("O dinheiro: ", ...r("gdp_years", "int", "human-world-gdp"), " anos de tudo o que o mundo produz, o PIB mundial inteiro."),
+      li("Para terminar em um ano, as GPUs enfileiradas, uma encostada na outra, dariam ", ...r("queue_au", "sig3", "human-astronomical-unit"),
+        " vezes a distância da Terra ao Sol."),
+      li("Se cada grão de areia fosse uma GPU trabalhando um ano: o recorde público é uma pitada de ",
+        cite(doc, "derived", `${H}.record_grains`, "sig3"), " grãos; a chave usada hoje é ", ...r("sand_m3", "sig3", "human-sand-grain-size"),
+        " metros cúbicos de areia, grão a grão."),
+    ),
+    h(doc, "p", { class: "ruler-note" }, "Cada número abre a conta e a fonte. Faixa baixa e alta, como na projeção; as contas estão em site/src/data/derived.ts."));
 }
 
 export function scaleScene(doc: Document): HTMLElement {
@@ -508,8 +549,7 @@ export function scaleScene(doc: Document): HTMLElement {
   ];
   const l = lesson(doc);
   const measure = table(doc);
-  const section = clause(doc, 1, SCALE, "O RSA foi quebrado?", statement, l.track, l.body, l.keys, measure, technical(doc));
-  section.classList.add("lesson-clause");
+  const section = clause(doc, SCALE, "O RSA foi quebrado?", statement, l.body, l.keys, humanScale(doc), measure, technical(doc));
   // The lesson comes first; the Statement of Result (the sentence to cite) follows it, above the table.
   const stmt = section.querySelector(":scope > .stmt");
   if (stmt) section.insertBefore(stmt, measure);

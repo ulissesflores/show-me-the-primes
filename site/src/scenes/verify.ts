@@ -13,7 +13,7 @@ import { COMPOSITE_LABEL, PROBABLE_PRIME_LABEL } from "../lib/primality";
 import { LABEL_NOT } from "../lib/verify";
 import { verifyInWorker, type ClientReply } from "../lib/verify-client";
 
-export const VERIFY: Clause = { id: "verify", short: "Verificar" };
+export const VERIFY: Clause = { id: "verify", short: "Confira" };
 export const LOAD_EVENT = "smtp:load";
 
 type Factored = { name: string; bits: number; n: string; p: string };
@@ -166,7 +166,7 @@ export function verifyScene(doc: Document): HTMLElement {
     "Conferir uma fatoração leva só um instante no seu navegador. Descobri-la custou anos de computação às equipes dos recordes. ",
     "Por causa dessa diferença, uma afirmação com os dois primos se resolve na hora, e uma sem eles não se resolve de jeito nenhum.",
   ];
-  return clause(doc, 2, VERIFY, "Confira você mesmo", statement,
+  return clause(doc, VERIFY, "Confira você mesmo", statement,
     h(doc, "div", { class: "verify-grid" },
       h(doc, "div", {},
         h(doc, "div", { class: "field-row" }, h(doc, "label", { for: "v-example", class: "lab" }, "Carregar um exemplo"), pick),

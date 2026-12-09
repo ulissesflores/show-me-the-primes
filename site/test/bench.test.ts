@@ -5,7 +5,10 @@
 // really leaves the bench under one pixel (nothing enlarged).
 import { describe, expect, it } from "vitest";
 import { derived, results } from "../src/data/sources";
-import { OPTIONS, askBox, benchBox, blocks, clusterBox, clusters, farSquare, fitView, pixels, rightOption, stepBox, steps, union } from "../src/lib/bench";
+import {
+  DOT_MIN_PX, FLOOR_SCALE, OPTIONS, askBox, benchBox, blocks, clusterBox, clusters, diveViews, dotCount, dotLevel, dotShown, farSquare, fitView, pixels,
+  rightOption, stepBox, steps, union,
+} from "../src/lib/bench";
 
 const all = clusters();
 const gpu = results.scale.anchors.filter((a) => a.unit === "GPU-years");
@@ -115,5 +118,53 @@ describe("lesson steps and the far view", () => {
     const view = fitView({ x0: 0, x1: sq.sideMax, z0: 0, z1: sq.sideMax, y1: 0 }, 1);
     const bench = benchBox(all);
     expect(pixels(bench.x1 - bench.x0, view.half, 1600)).toBeLessThan(1);
+  });
+});
+
+describe("the RSA-2048 square as dots and the powers-of-ten dive", () => {
+  const sq = farSquare();
+  const deviceH = 862; // the measured canvas: 431 CSS pixels at DPR 2
+  const aspect = 990 / 431;
+  const farV = fitView({ x0: 0, x1: sq.sideMax, z0: 0, z1: sq.sideMax, y1: 0 }, aspect, 1.15);
+  const benchV = fitView(union(all.map(clusterBox)), aspect, 1.35);
+  const ppw = (half: number): number => (deviceH / (2 * half)) * FLOOR_SCALE;
+
+  it("draws dots at least DOT_MIN_PX apart, one power of ten per dot, never finer than one GPU-year", () => {
+    for (const p of [0.01, 0.4, 1, DOT_MIN_PX, 50]) {
+      const l = dotShown(dotLevel(p));
+      expect(Number.isInteger(l)).toBe(true);
+      expect(l).toBeGreaterThanOrEqual(0);
+      if (l > 0) expect(10 ** (l / 2) * p).toBeGreaterThanOrEqual(DOT_MIN_PX - 1e-9);
+    }
+    expect(dotShown(dotLevel(50))).toBe(0);
+  });
+
+  it("counts the dots from the stored range: dots times GPU-years per dot is the projection", () => {
+    for (const l of [0, 3, 7]) {
+      const c = dotCount(l);
+      expect(c.min * c.per).toBeCloseTo(far.cost_gpu_years.min, -3);
+      expect(c.max * c.per).toBeCloseTo(far.cost_gpu_years.max, -3);
+    }
+  });
+
+  it("opens with sharp dots on the measured screen: tens of thousands of dots, each one power of ten of work", () => {
+    const p = ppw(farV.half);
+    const l = dotShown(dotLevel(p));
+    const pitch = 10 ** (l / 2) * p;
+    expect(pitch).toBeGreaterThanOrEqual(DOT_MIN_PX);
+    expect(pitch).toBeLessThan(DOT_MIN_PX * Math.sqrt(10));
+    expect(dotCount(l).min).toBeGreaterThan(1e4);
+  });
+
+  it("dives from the whole square to the bench, ten times closer in area at each stop", () => {
+    const v = diveViews(farV, benchV, deviceH);
+    expect(v[0]).toEqual({ half: farV.half, target: farV.target });
+    expect(v.at(-1)).toEqual(benchV);
+    const levels = v.slice(0, -1).map((x) => dotShown(dotLevel(ppw(x.half))));
+    // whole powers of ten, one per stop, down to one dot per GPU-year
+    levels.forEach((l, i) => i > 0 && expect(l).toBe(levels[i - 1]! - 1));
+    expect(levels.at(-1)).toBe(0);
+    for (let i = 1; i < v.length - 1; i += 1) expect(v[i - 1]!.half / v[i]!.half).toBeCloseTo(Math.sqrt(10), 9);
+    expect(v.at(-2)!.half).toBeGreaterThan(benchV.half);
   });
 });

@@ -76,7 +76,7 @@ export function panicsScene(doc: Document): HTMLElement {
     cite(doc, "results", "claims.counts.verified", "int"), " foram resolvidas por primos publicados que qualquer pessoa pode conferir, e ",
     cite(doc, "results", "claims.counts.rumor", "int"), " eram boatos sem nada publicado.",
   ];
-  return clause(doc, 3, PANICS, "Quais pânicos eram reais", statement,
+  return clause(doc, PANICS, "Quais pânicos eram reais", statement,
     h(doc, "p", { class: "prose lede" },
       "Uma afirmação ganha a marca pelo que publicou, não por quem a fez nem por quanto se espalhou. ",
       "Um ataque que funciona, um resultado que só vale no limite e um boato nunca dividem a mesma marca."),

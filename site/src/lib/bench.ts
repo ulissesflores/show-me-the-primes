@@ -216,3 +216,52 @@ export function rightOption(which: "mid" | "far"): number {
   const d = OPTIONS[which].map((o) => Math.abs(Math.log10(o.factor) - target));
   return d.indexOf(Math.min(...d));
 }
+
+/* ---------- the RSA-2048 square as dots, and the powers-of-ten dive ---------- */
+
+/** Smallest pitch between two dots, in device pixels, at which each dot still reads as its own. */
+export const DOT_MIN_PX = 3.4;
+
+/** World length along the floor's x axis seen on screen, per world unit (the floor is foreshortened). */
+export const FLOOR_SCALE = Math.hypot(dot([1, 0, 0], RIGHT), dot([1, 0, 0], UP));
+
+/**
+ * Finest dot level a view can draw: one dot stands for 10^level GPU-years, a cell of side
+ * 10^(level/2) blocks, and its pitch on screen must stay at least DOT_MIN_PX. `ppw` is device
+ * pixels per world unit along the floor. Fractional; never below zero (one dot = one GPU-year).
+ */
+export const dotLevel = (ppw: number): number => Math.max(0, 2 * Math.log10(DOT_MIN_PX / ppw));
+
+/** The level actually drawn: the next whole power of ten (a coarser dot, never a finer one). */
+export const dotShown = (level: number): number => Math.max(0, Math.ceil(level - 1e-9));
+
+/** How many GPU-years one dot stands for at a level, and how many dots fill the square (low, high end). */
+export function dotCount(level: number): { per: number; min: number; max: number } {
+  const per = 10 ** level;
+  const sq = farSquare();
+  return { per, min: sq.min / per, max: sq.max / per };
+}
+
+type View = { target: V3; half: number };
+
+/**
+ * The stops of the dive from the far view to the bench: each one is ten times closer in area
+ * (the half-height shrinks by the square root of ten), so the dots keep their size on screen
+ * while each stands for ten times less work. The view slides towards the bench as it closes
+ * in, keeping it inside the frame; the last stop is the bench itself. `deviceH` is the height
+ * of the canvas in device pixels.
+ */
+export function diveViews(far: View, bench: View, deviceH: number): View[] {
+  const ppwFar = (deviceH / (2 * far.half)) * FLOOR_SCALE;
+  const Z = dotShown(dotLevel(ppwFar));
+  const off = [0, 1, 2].map((i) => (far.target[i]! - bench.target[i]!) / far.half);
+  const out: View[] = [];
+  for (let z = 0; z <= Z; z += 1) {
+    const half = far.half * 10 ** (-z / 2);
+    if (half <= bench.half) break;
+    const k = (1 - z / (Z + 1)) * half;
+    out.push({ half, target: [0, 1, 2].map((i) => bench.target[i]! + off[i]! * k) as V3 });
+  }
+  out.push(bench);
+  return out;
+}

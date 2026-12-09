@@ -39,14 +39,22 @@ function timeline(doc: Document): HTMLElement {
   return list;
 }
 
-const ADVICE: readonly [string, readonly string[]][] = [
+/** Advice that rests on a published recommendation ends with the lock fact that holds it. */
+type Advice = string | { text: string; fact: string };
+
+const ADVICE: readonly [string, readonly Advice[]][] = [
   ["Todos", [
-    "Nada nesta página pede que você mude algo hoje. Mantenha o navegador e o sistema operacional atualizados: é assim que a migração chega até você.",
+    { text: "Para uma pessoa comum, nada aqui exige uma ação hoje: a avaliação oficial do governo dos Estados Unidos é que não há ameaça imediata e generalizada. Mantenha o navegador e o sistema operacional atualizados, que é como a migração chega até você:",
+      fact: "cisa-oncd-nsa-no-widespread-threat-2026-12-02" },
+    { text: "O que mudou em dezembro: os dois laboratórios e o governo confirmaram em público que foram achadas fraquezas em parte da criptografia em uso, sem publicar detalhes, e a orientação passou a ser acelerar a mudança, não esperar", fact: "anthropic-openai-joint-crypto-statement" },
     "Trate uma manchete que diz que o RSA foi quebrado como uma afirmação a conferir. O registro acima mostra quantas dessas afirmações se confirmaram.",
   ]],
   ["Desenvolvedores e administradores", [
     "Faça um inventário de todos os lugares onde se usam chaves RSA e de curvas elípticas: TLS, SSH, assinatura de código, assinaturas guardadas, firmware.",
+    { text: "A orientação oficial endureceu: depois das revelações dos laboratórios, a NSA pede para acelerar imediatamente a transição pós-quântica em sistemas de segurança nacional. Trate as datas abaixo como teto, não como folga", fact: "nsa-immediate-pqc-2026-12-02" },
     "Planeje a troca de acordo com as datas desta seção. Dados que precisam ficar em segredo por décadas vêm primeiro, porque podem ser gravados agora e atacados depois.",
+    { text: "Ao adotar os padrões pós-quânticos, escolha o nível de segurança mais alto que cada aplicação suporta, combine esquemas de bases matemáticas diferentes e projete o sistema para trocar um esquema depressa. É o que recomenda um grupo independente de criptógrafos depois dos artigos da Anthropic sobre reticulados, cujo ataque quântico por ora só vale na teoria:",
+      fact: "cirg-lattices-recommendation" },
     "Não troque nem abandone chaves às pressas por causa de um boato. Confira a afirmação e depois siga o plano.",
   ]],
   ["Jornalistas", [
@@ -57,13 +65,15 @@ const ADVICE: readonly [string, readonly string[]][] = [
 
 export function todoScene(doc: Document): HTMLElement {
   const statement = [
-    "Nenhum resultado público cria uma emergência hoje. Planeje a mudança para a criptografia pós-quântica pelos prazos que órgãos de padronização já publicaram.",
+    "Os dois laboratórios e o governo dos Estados Unidos confirmaram em público que foram achadas fraquezas em parte da criptografia em uso, sem publicar os detalhes. A avaliação oficial é que não há ameaça imediata e generalizada para o público; mesmo assim, a orientação passou a ser acelerar a mudança para a criptografia pós-quântica, não esperar.",
   ];
   const advice = h(doc, "div", { class: "advice" });
   for (const [who, items] of ADVICE) {
-    advice.append(h(doc, "section", { "aria-label": who }, h(doc, "h3", {}, who), h(doc, "ul", {}, ...items.map((t) => h(doc, "li", { class: "prose" }, t)))));
+    advice.append(h(doc, "section", { "aria-label": who }, h(doc, "h3", {}, who), h(doc, "ul", {}, ...items.map((t) => typeof t === "string"
+      ? h(doc, "li", { class: "prose" }, t)
+      : h(doc, "li", { class: "prose" }, `${t.text} `, h(doc, "span", { lang: "en" }, cite(doc, "lock", `${t.fact}.value`, "text")), ".")))));
   }
-  return clause(doc, 4, TODO, "O que fazer", statement,
+  return clause(doc, TODO, "O que fazer", statement,
     h(doc, "div", { class: "todo-grid" }, timeline(doc), advice),
     layer(doc, "Camada técnica: de onde vêm as datas",
       h(doc, "p", {}, "Cada data é lida de data/sources.lock.json pelo identificador do fato, junto com a frase citada literalmente da publicação; abra qualquer data para ver o identificador, a data da captura e a página de origem."),

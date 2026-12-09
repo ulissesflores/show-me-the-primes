@@ -48,7 +48,7 @@ export function backing(source: SourceName, path: string, facts: readonly string
   if (source === "ladder") {
     return { facts: [], derived: "gerado uma única vez por scripts/generate_ladder.py com a fonte aleatória segura do sistema operacional e então congelado; não é um fato com fonte" };
   }
-  if (source === "derived") return { facts: ANCHOR_FACTS(), derived: derivedFrom(path) };
+  if (source === "derived") return { facts: [...facts, ...ANCHOR_FACTS()], derived: derivedFrom(path) };
   if (source === "provenance") return { facts: [], derived: "calculado por run_all.py sobre os arquivos selados listados em SHA256SUMS" };
   const own = facts.length > 0 ? [...facts] : nearestIds(source, path);
   if (source === "results" && /^scale\.projections\.\d+\.bits$/.test(path)) {

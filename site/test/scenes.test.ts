@@ -7,10 +7,12 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { ladder, results } from "../src/data/sources";
 import { keySizes, selectKey } from "../src/frame";
 import { parityErrors } from "../src/lib/num";
-import { CLAUSES, buildPage } from "../src/page";
+import { CLAUSES, NAV, buildPage } from "../src/page";
+import { rightOption } from "../src/lib/bench";
 import { verdictMark, verdictName } from "../src/scenes/panics";
 import { labelPt } from "../src/scenes/verify";
 import { DEADLINES } from "../src/scenes/todo";
+import { POINTS } from "../src/scenes/calm";
 
 let root: HTMLElement;
 
@@ -21,13 +23,17 @@ beforeAll(async () => {
 });
 
 describe("certificate page", () => {
-  it("mounts the clauses in reading order, numbered §1..§5, with one h1", () => {
+  it("tells one story in reading order, unnumbered, opening with calm and one h1", () => {
+    const order = [...root.querySelectorAll(".sheet > section")].map((el) => el.id);
+    expect(order).toEqual(["calma", "rsa", "scale", "panics", "todo", "verify", "challenges"]);
+    expect(order).toEqual(NAV.map((c) => c.id));
     const ids = [...root.querySelectorAll("section.clause")].map((el) => el.id);
     expect(ids).toEqual(CLAUSES.map((c) => c.id));
-    expect(ids).toEqual(["scale", "verify", "panics", "todo", "challenges"]);
     const nav = [...root.querySelectorAll("a[data-clause]")].map((a) => a.textContent);
-    expect(nav).toEqual(CLAUSES.map((c, i) => `§${i + 1} ${c.short}`));
+    expect(nav).toEqual(NAV.map((c) => c.short));
+    expect(nav.join(" ")).not.toContain("§");
     expect(root.querySelectorAll("h1").length).toBe(1);
+    expect(root.querySelector("#calma h1")).not.toBeNull();
   });
 
   it("every bound number matches its source (parity) and there are many of them", () => {
@@ -141,10 +147,9 @@ describe("tables keep their semantics when restacked", () => {
     }
   });
 
-  it("clause numbers are part of the title, in reading order, with no kicker label", () => {
-    expect(root.querySelectorAll(".clause-no").length).toBe(0);
-    const nums = [...root.querySelectorAll("section.clause > :is(h1, h2) > .cl-no")].map((el) => el.textContent);
-    expect(nums).toEqual(CLAUSES.map((_, i) => `§${i + 1}`));
+  it("chapter titles carry no number", () => {
+    expect(root.querySelectorAll(".clause-no, .cl-no").length).toBe(0);
+    for (const t of root.querySelectorAll("section > h2, section h1")) expect(t.textContent).not.toMatch(/§/);
   });
 });
 
@@ -259,67 +264,56 @@ describe("deadlines and verifier labels", () => {
 
 describe("scene 1 lesson", () => {
   const q = <T extends Element>(sel: string): T => root.querySelector<T>(`#scale ${sel}`)!;
-  const stepNo = (): string => q(".count").textContent ?? "";
-  /** Text of the panel with every bound number taken out: what is left must have no digit. */
-  const bare = (): string => {
-    const panel = q<HTMLElement>(".panel").cloneNode(true) as HTMLElement;
-    panel.querySelectorAll(".cite, .count, .opt-key, .slip").forEach((el) => el.remove());
-    return panel.textContent ?? "";
+  const beats = (): HTMLLIElement[] => [...root.querySelectorAll<HTMLLIElement>("#scale li.beat")];
+  /** Text of one beat with every bound number taken out: what is left must have no digit. */
+  const bare = (li: HTMLElement): string => {
+    const c = li.cloneNode(true) as HTMLElement;
+    c.querySelectorAll(".cite, .beat-no, .opt-key, .slip").forEach((el) => el.remove());
+    return c.textContent ?? "";
   };
   const selector = (): string => root.querySelector<HTMLSelectElement>("#key-size")!.value;
+  const verdictOf = (i: number): string => beats()[i]!.querySelector(".verdict")?.className ?? "";
+  const opts = (i: number): HTMLButtonElement[] => [...beats()[i]!.querySelectorAll<HTMLButtonElement>(".opt")];
+  const change = (bits: number): void => {
+    const sel = root.querySelector<HTMLSelectElement>("#key-size")!;
+    sel.value = String(bits);
+    sel.dispatchEvent(new Event("change", { bubbles: true }));
+  };
 
-  it("walks seven steps; each prediction blocks Continue until a guess is picked", () => {
-    const next = q<HTMLButtonElement>(".btn.go");
-    const back = q<HTMLButtonElement>(".btn.back");
-    expect(stepNo()).toBe("1 / 7");
-    expect(back.disabled).toBe(true);
-    const seen: string[] = [];
-    for (let i = 0; i < 12 && !next.hidden; i += 1) {
-      seen.push(q(".tag").textContent ?? "");
-      expect(bare(), `step ${stepNo()}`).not.toMatch(/\d/);
-      if (q<HTMLElement>(".tag").dataset["kind"] === "predict") {
-        expect(next.getAttribute("aria-disabled")).toBe("true");
-        const at = stepNo();
-        next.click();
-        expect(stepNo()).toBe(at); // blocked: no guess yet
-        expect(q(".go-hint").textContent).toMatch(/Escolha um palpite/);
-        const opts = [...root.querySelectorAll<HTMLButtonElement>("#scale .opt")];
-        expect(opts).toHaveLength(3);
-        opts[2]!.click();
-        expect(root.querySelectorAll<HTMLButtonElement>("#scale .opt")[2]!.getAttribute("aria-pressed")).toBe("true");
-        expect(next.getAttribute("aria-disabled")).toBe("false");
-      }
-      next.click();
-    }
-    seen.push(q(".tag").textContent ?? "");
-    expect(seen).toEqual(["Como funciona", "O recorde", "Palpite", "A resposta", "Palpite", "A resposta", "Conclusão"]);
-    expect(stepNo()).toBe("7 / 7");
-    expect(bare()).not.toMatch(/\d/);
-    expect(selector()).toBe("2048");
+  it("reads as seven beats in one scroll, a prediction before each answer, no loose digit", () => {
+    expect(beats().map((li) => li.querySelector(".beat-tag")?.textContent)).toEqual(
+      ["A unidade", "O recorde", "Palpite", "A resposta", "Palpite", "A resposta", "Conclusão"]);
+    beats().forEach((li, i) => expect(bare(li), `beat ${i + 1}`).not.toMatch(/\d/));
+    expect(beats()[0]!.hasAttribute("data-on")).toBe(true);
+    expect(root.querySelector("#scale .btn, #scale .track")).toBeNull();
+    expect(opts(2)).toHaveLength(3);
+    expect(opts(4)).toHaveLength(3);
   });
 
-  it("praises the computed right answer and moves the header selector with the step", () => {
-    const dots = [...root.querySelectorAll<HTMLButtonElement>("#scale .track .dot")];
-    expect(dots).toHaveLength(7);
-    dots[3]!.click();
-    expect(q(".verdict").className).toContain("ok");
+  it("never blocks: a skipped guess is answered, a picked one updates its answer beat", () => {
+    expect(verdictOf(3)).toContain("skipped");
+    const right = rightOption("mid");
+    opts(2)[(right + 1) % 3]!.click();
+    expect(verdictOf(3)).toContain("miss");
+    opts(2)[right]!.click();
+    expect(opts(2)[right]!.getAttribute("aria-pressed")).toBe("true");
+    expect(verdictOf(3)).toContain("ok");
+  });
+
+  it("picks with the number keys inside a prediction beat", () => {
+    const beat = beats()[4]!;
+    beat.querySelector(".opt")!.dispatchEvent(new KeyboardEvent("keydown", { key: "1", bubbles: true }));
+    expect(opts(4)[0]!.getAttribute("aria-pressed")).toBe("true");
+    expect(verdictOf(5)).toMatch(/ok|miss/);
+  });
+
+  it("moves to a key's first beat when the header selector changes, and the selector follows the beat", () => {
+    change(1024);
+    expect(beats()[2]!.hasAttribute("data-on")).toBe(true);
+    expect(beats().filter((li) => li.hasAttribute("data-on"))).toHaveLength(1);
     expect(selector()).toBe("1024");
-    expect(dots[3]!.getAttribute("aria-current")).toBe("step");
-    dots[0]!.click();
-    expect(selector()).not.toBe("1024");
-  });
-
-  it("follows the arrow and number keys inside the lesson", () => {
-    const lesson = q<HTMLElement>(".lesson");
-    const key = (k: string): void => void lesson.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true }));
-    root.querySelectorAll<HTMLButtonElement>("#scale .track .dot")[2]!.click();
-    key("1");
-    expect(root.querySelectorAll<HTMLButtonElement>("#scale .opt")[0]!.getAttribute("aria-pressed")).toBe("true");
-    key("ArrowRight");
-    expect(stepNo()).toBe("4 / 7");
-    expect(q(".verdict").className).toContain("miss");
-    key("ArrowLeft");
-    expect(stepNo()).toBe("3 / 7");
+    change(2048);
+    expect(beats()[4]!.hasAttribute("data-on")).toBe(true);
   });
 
   it("keeps the stage in text mode without WebGL, with the chips and the caption", () => {
@@ -327,5 +321,73 @@ describe("scene 1 lesson", () => {
     expect(root.querySelectorAll("#scale .chips .chip").length).toBeGreaterThanOrEqual(2);
     expect(q(".stage-say").textContent?.length).toBeGreaterThan(20);
     expect(q("canvas.bench").getAttribute("aria-hidden")).toBe("true");
+  });
+});
+
+describe("chapter: how RSA works (toy numbers)", () => {
+  const rsa = (): HTMLElement => root.querySelector<HTMLElement>("#rsa")!;
+  const out = (k: string): string => rsa().querySelector<HTMLOutputElement>(`output[data-k="${k}"]`)!.value;
+
+  it("comes right after the opening, before the records, and reads as text where it cannot draw", () => {
+    const order = [...root.querySelectorAll(".sheet > section")].map((el) => el.id);
+    expect(order.slice(0, 3)).toEqual(["calma", "rsa", "scale"]);
+    expect(rsa().querySelector("h2")?.textContent).toBe("Como o RSA funciona");
+    expect(rsa().querySelector(".machine-body")?.getAttribute("data-mode")).toBe("text");
+    expect(rsa().querySelectorAll("li.beat").length).toBe(6);
+  });
+
+  it("shows the textbook key for the default primes, in outputs, never as bound data", () => {
+    expect([out("p"), out("q"), out("n"), out("e"), out("d"), out("m"), out("c")]).toEqual(["61", "53", "3233", "17", "2753", "65", "2790"]);
+    expect(rsa().querySelectorAll("data.num, button.trace").length).toBe(0);
+  });
+
+  it("its copy holds no digit of its own: every number is a computed output", () => {
+    const offenders: string[] = [];
+    for (const el of rsa().querySelectorAll(".beat-copy, .machine-lede, .toy-note, h3")) {
+      const copy = el.cloneNode(true) as HTMLElement;
+      // A formula's constants (the one in p − 1) are notation, not a figure.
+      copy.querySelectorAll("output, .formula").forEach((o) => o.remove());
+      if (/\d/.test(copy.textContent ?? "")) offenders.push((copy.textContent ?? "").slice(0, 80));
+    }
+    expect(offenders).toEqual([]);
+  });
+
+  it("follows the reader's primes and keeps them distinct", () => {
+    const p = rsa().querySelector<HTMLSelectElement>("#rsa-p")!;
+    const q = rsa().querySelector<HTMLSelectElement>("#rsa-q")!;
+    p.value = "53";
+    p.dispatchEvent(new Event("change"));
+    expect(q.value).not.toBe("53");
+    expect(Number(out("n"))).toBe(53 * Number(q.value));
+    expect(out("small")).toBe(String(Math.min(53, Number(q.value))));
+    p.value = "61"; p.dispatchEvent(new Event("change"));
+    q.value = "53"; q.dispatchEvent(new Event("change"));
+    expect(out("n")).toBe("3233");
+  });
+});
+
+describe("opening: calm, in plain words", () => {
+  const calm = (): HTMLElement => root.querySelector<HTMLElement>("#calma")!;
+
+  it("says each point in plain words and backs each announcement with its locked fact", () => {
+    expect(calm().querySelectorAll(".calm-points > li").length).toBe(POINTS.length);
+    const backed = [...calm().querySelectorAll("button.trace data")].map((d) => (d as HTMLElement).dataset["src"]);
+    for (const pt of POINTS) for (const f of pt.facts) expect(backed).toContain(`lock:${f.id}.accessed`);
+  });
+
+  it("states the official no-immediate-threat assessment and the call to hurry on the same screen", () => {
+    const text = calm().textContent ?? "";
+    expect(text).toContain("não representam uma ameaça imediata e generalizada");
+    expect(text).toContain("acelerem já a troca para a criptografia pós-quântica");
+  });
+
+  it("never pairs the announcements with the measured records (no key size, no record)", () => {
+    const text = calm().querySelector(".calm-points")!.textContent ?? "";
+    expect(text).not.toMatch(/RSA-|bits|recorde|fatora/i);
+  });
+
+  it("routes the reader to the chapters below, by their ids", () => {
+    const hrefs = [...calm().querySelectorAll(".route a")].map((a) => a.getAttribute("href"));
+    for (const href of hrefs) expect(root.querySelector(href!)).not.toBeNull();
   });
 });

@@ -23,7 +23,7 @@
       "byproducts": [
         {
           "digest": {
-            "sha256": "b7883909fcfe5a20d354bb018090794b2d0929d8c8a5aa78a3aaaaedf50841eb"
+            "sha256": "1c1fbbb20ee9ac2950d2c59d2a7925775c4643284b8cc8625542fdaca41a26f2"
           },
           "name": "chain_hash"
         }
@@ -373,7 +373,7 @@
     },
     {
       "digest": {
-        "sha256": "916c5c87cc21e11ea9ffaee1f5f8147dc61e01650c9a627018213c11486406e4"
+        "sha256": "d38ce677e1e750652afdc3d30f5e020fe532e3daccf8753bb064435be04f756d"
       },
       "name": "data/claims.json"
     },
@@ -625,7 +625,7 @@
     },
     {
       "digest": {
-        "sha256": "44d9e059fdb2caf26298f5114e086a8515fe7e6e4923b72367814b82dbe4d005"
+        "sha256": "99fa528af710b3a34550553a82bc69eaee8957e25fc554fde3511f444b8e57f2"
       },
       "name": "data/sources.lock.json"
     },
@@ -655,7 +655,7 @@
     },
     {
       "digest": {
-        "sha256": "a36b98a01b7855cfca9fe0f54f665d406305595bbe21faf0dbb29181b723496f"
+        "sha256": "d0b156688d1b84bb7c288413a1bf1235225e4f78b52149a801581ff55c2a4140"
       },
       "name": "output/parts/claims.json"
     },
@@ -679,7 +679,7 @@
     },
     {
       "digest": {
-        "sha256": "b1f389ebc66cc3cfa1bb719487146d33dad6291c8200e18110780426a83b6b0f"
+        "sha256": "968b2f0986b242864a5c606109e1d7e1b2f2dddff9a9357b25717887c824d460"
       },
       "name": "output/results.json"
     },
@@ -883,7 +883,7 @@
     },
     {
       "digest": {
-        "sha256": "1eea8b5f997cc9488f479c1223b781efcbad14c18ae08497295a557f5d1b403e"
+        "sha256": "86e6932aa62f71c4f6250efb080db73ace27e0bb83e529982e70096ab6102cbf"
       },
       "name": "tests/test_claims.py"
     },

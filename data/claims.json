@@ -1,7 +1,7 @@
 {
   "note": "Register of public claims against RSA and ECC, 2021-2026, with a verdict from a fixed five-value taxonomy. claimed_by is the author of the claim (or 'unattributed'); reported_by lists who relayed it. The verdict qualifies the claim, never the reporter. two_primes_posted is a boolean only for factoring claims: true when both primes of a named challenge number are posted and multiply back to it, false otherwise; it is null for every other kind of claim. Sources are ids of sources.lock.json. verification is 'two-primes' (checkable by multiplying posted primes) for factoring claims and 'non-trivial' for every other kind, with verification_note saying what would verify it. verify_cost and produce_cost are sourced descriptions or ranges, never a bare number; each is {text, reason, source_ids} with exactly one of text or reason set.",
   "license": "CC-BY-4.0",
-  "as_of": "2026-11-27",
+  "as_of": "2026-12-07",
   "verdicts": [
     "verified",
     "real, not factoring",
@@ -690,13 +690,15 @@
       ],
       "verdict": "rumor",
       "verdict_basis": "The reporter cites unnamed reliable sources and has seen no details; he warns the content may be distorted in retelling.",
-      "outcome": null,
+      "outcome": "An independent review group states that Anthropic shared lattice results with several of its members on 2026-11-16, before this rumor, and they became public on 2026-11-30; no source links the two. On 2026-12-05 Anthropic and OpenAI jointly confirmed they had found weaknesses in some deployed cryptography and disclosed them to the US government, without publishing details (row labs-2026-crypto-weaknesses).",
       "two_primes_posted": null,
       "challenge": null,
       "primary_source": null,
       "source_ids": [
         "aaronson-10379-bombshells",
-        "aaronson-10379-telephone"
+        "aaronson-10379-telephone",
+        "cirg-lattices-disclosure-date",
+        "anthropic-openai-joint-crypto-statement"
       ],
       "verification": "non-trivial",
       "verification_note": "Publication of the details; until then nothing can be checked.",
@@ -753,12 +755,13 @@
       ],
       "verdict": "rumor",
       "verdict_basis": "No paper or attack; the reporter doubts it himself.",
-      "outcome": null,
+      "outcome": "On 2026-11-30, five days later, Anthropic published a quantum attack on some Ring- and Module-LWE instances whose effect is asymptotic only (row anthropic-2026-module-lwe); no source says whether the rumor referred to it.",
       "two_primes_posted": null,
       "challenge": null,
       "primary_source": null,
       "source_ids": [
-        "guillemet-x-rumors-2026-11-25"
+        "guillemet-x-rumors-2026-11-25",
+        "anthropic-lattices-paper1"
       ],
       "verification": "non-trivial",
       "verification_note": "A published attack with parameters, checkable by a reproducible implementation.",
@@ -771,6 +774,79 @@
         "text": null,
         "reason": "No production cost is stated in the cited sources.",
         "source_ids": []
+      }
+    },
+    {
+      "id": "anthropic-2026-module-lwe",
+      "date": "2026-11-30",
+      "claim": "Quantum quasi-polynomial-time algorithms for module lattices of polylogarithmic rank over power-of-two cyclotomic rings, solving random instances of search Module-LWE with short secret and error for suitable polynomial-size moduli (Lean-formalized).",
+      "claim_type": "cryptanalysis",
+      "claimed_by": "Anthropic",
+      "reported_by": [
+        "Cryptography Incident Review Group"
+      ],
+      "verdict": "asymptotic only",
+      "verdict_basis": "Unrefereed; the paper itself calls the algorithms galactic and not practical for ML-KEM and ML-DSA, and an independent review group puts the cost for the smallest standard parameters far above 2^1000 quantum operations. The gain grows with the ring degree, which the standards keep fixed.",
+      "outcome": null,
+      "two_primes_posted": null,
+      "challenge": null,
+      "primary_source": "anthropic-lattices-paper1",
+      "source_ids": [
+        "anthropic-lattices-paper1",
+        "anthropic-lattices-formalization",
+        "anthropic-lattices-provenance",
+        "cirg-lattices-cost-bound",
+        "cirg-lattices-disclosure-date"
+      ],
+      "verification": "non-trivial",
+      "verification_note": "The published Lean build and Comparator check that the formal proofs prove the formal statements; that those statements match the printed theorems is for referees. Any effect on keys needs a concrete cost at standard parameters.",
+      "verify_cost": {
+        "text": "Machine check published by the authors: a little over an hour on 12 cores with 12 GB for the build, plus about 60, 40 and 5 minutes for the three Comparator configurations; not run by this project.",
+        "reason": null,
+        "source_ids": [
+          "anthropic-lattices-formalization"
+        ]
+      },
+      "produce_cost": {
+        "text": "Found by an internal research model; no compute figure is stated.",
+        "reason": null,
+        "source_ids": [
+          "anthropic-lattices-provenance"
+        ]
+      }
+    },
+    {
+      "id": "labs-2026-crypto-weaknesses",
+      "date": "2026-12-05",
+      "claim": "Frontier models at Anthropic and OpenAI separately found weaknesses in some cryptography in use today, disclosed to the US government; the labs and the government say they do not affect NIST post-quantum standards and are not an immediate, widespread threat.",
+      "claim_type": "cryptanalysis",
+      "claimed_by": "Anthropic and OpenAI",
+      "reported_by": [],
+      "verdict": "credible, unverified",
+      "verdict_basis": "Confirmed by the two labs and by a joint US-government statement, but no affected system, parameters or artifact is published and the methods are deliberately withheld, so nothing can be independently checked.",
+      "outcome": "The US government advises immediately accelerating the move to post-quantum cryptography; the two labs are bringing their own migration forward to the first half of 2027.",
+      "two_primes_posted": null,
+      "challenge": null,
+      "primary_source": "anthropic-openai-joint-crypto-statement",
+      "source_ids": [
+        "anthropic-openai-joint-crypto-statement",
+        "anthropic-openai-migration-2027",
+        "nsa-immediate-pqc-2026-12-02",
+        "cisa-oncd-nsa-no-widespread-threat-2026-12-02"
+      ],
+      "verification": "non-trivial",
+      "verification_note": "Publication of the affected systems and parameters, or a reproducible attack; until then nothing can be checked.",
+      "verify_cost": {
+        "text": null,
+        "reason": "No cost published; the affected systems and methods are withheld, so no figure to verify exists.",
+        "source_ids": []
+      },
+      "produce_cost": {
+        "text": "Found by frontier models while testing unreleased systems; no cost or discovery timeline is published, by the labs' choice.",
+        "reason": null,
+        "source_ids": [
+          "anthropic-openai-joint-crypto-statement"
+        ]
       }
     }
   ]

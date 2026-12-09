@@ -87,6 +87,16 @@ PINNED: dict[str, tuple[str, list[str], str]] = {
     ),
     "rumor-2026-ecc-broken": ("unattributed", ["Charles Guillemet"], "rumor"),
     "rumor-2026-ring-lwe": ("unattributed", ["Charles Guillemet"], "rumor"),
+    "anthropic-2026-module-lwe": (
+        "Anthropic",
+        ["Cryptography Incident Review Group"],
+        "asymptotic only",
+    ),
+    "labs-2026-crypto-weaknesses": (
+        "Anthropic and OpenAI",
+        [],
+        "credible, unverified",
+    ),
     "rumor-2026-labs-hold-bombshells": ("unattributed", ["Scott Aaronson"], "rumor"),
     "rumor-2026-riemann-proven": ("unattributed", ["Charles Guillemet"], "rumor"),
 }
@@ -158,8 +168,8 @@ def test_published_counts_and_part_are_current() -> None:
     assert json.loads(fresh)["counts"] == {
         "verified": 3,
         "real, not factoring": 1,
-        "credible, unverified": 6,
-        "asymptotic only": 6,
+        "credible, unverified": 7,
+        "asymptotic only": 7,
         "rumor": 7,
     }
 

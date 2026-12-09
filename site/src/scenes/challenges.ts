@@ -39,7 +39,7 @@ export function challengesScene(doc: Document): HTMLElement {
     cite(doc, "ladder", `rungs.${last}.bits`, "int"),
     " bits foram gerados uma única vez, e seus fatores nunca foram escritos em lugar nenhum. Fatore um deles e o verificador acima vai reconhecê-lo.",
   ];
-  return clause(doc, 5, CHALLENGES, "Desafios em aberto", statement,
+  return clause(doc, CHALLENGES, "Desafios em aberto", statement,
     h(doc, "p", { class: "prose lede" },
       "Os degraus pequenos caem diante de um notebook; os grandes sobem em direção aos recordes da primeira seção. ",
       "Como ninguém tem as respostas, um fator publicado para qualquer degrau é evidência, não uma repetição."),

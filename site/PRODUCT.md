@@ -51,6 +51,16 @@ social posts. It is published only after a privacy review.
 - Scenes in the MVP: (1) scale ladder from records to RSA-2048 and secp256k1; (2) verifier in a
   Web Worker; (5) timeline of panics with verdicts; (7) what IS at risk / what to do; (6) static
   challenge ladder verified locally. Scenes 3, 4 and the illustrated explainers come later.
+- Since 2026-12-07 the page is one story, no cards and no numbered sections: an opening "Calma" (id
+  `calma`, the page h1) that says in plain words only what the December public statements say, each with
+  its source; then "Como o RSA funciona", scale, panics, what to do; appendix: verify and challenges.
+- Since 2026-12-08 the page is one dark world (no light surfaces), and "Quão longe" is read by scrolling with a
+  fixed stage, like "Como funciona": beats on one side, the bench fixed on the other, the beat in the middle of
+  the screen drives it; a guess never blocks the scroll.
+- Chapter "Como o RSA funciona" (id `rsa`, added 2026-12-07): a
+  simulation of textbook RSA with toy primes 17 to 61 (key, lock, unlock, attack by trial division).
+  Its numbers are computed live in the page, say so on screen, and never enter the sealed data or the
+  bound-number layer. No padding, no real key sizes, no link to the December statements.
 - Every scene has a text version, keyboard access and a reduced-motion path; WCAG 2.2 AA,
   Lighthouse accessibility >= 95, axe 0 violations.
 - Strict CSP, no external resources, no analytics, no HTML injection sinks.

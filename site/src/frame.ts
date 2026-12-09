@@ -68,9 +68,7 @@ export interface Clause {
 export function head(doc: Document, clauses: readonly Clause[]): DocumentFragment {
   const nav = h(doc, "nav", { class: "clauses", "aria-label": "Seções" });
   const list = h(doc, "ol", {});
-  clauses.forEach((c, i) => {
-    list.append(h(doc, "li", {}, h(doc, "a", { href: `#${c.id}`, "data-clause": c.id }, `§${i + 1} ${c.short}`)));
-  });
+  for (const c of clauses) list.append(h(doc, "li", {}, h(doc, "a", { href: `#${c.id}`, "data-clause": c.id }, c.short)));
   nav.append(list);
   const header = h(doc, "header", { class: "head" },
     h(doc, "div", { class: "running" },
@@ -89,8 +87,14 @@ export function head(doc: Document, clauses: readonly Clause[]): DocumentFragmen
 export function trackClauses(doc: Document, win: Window): void {
   const links = [...doc.querySelectorAll<HTMLAnchorElement>("a[data-clause]")];
   const mark = (id: string): void => links.forEach((a) => {
-    if (a.dataset["clause"] === id) a.setAttribute("aria-current", "location");
-    else a.removeAttribute("aria-current");
+    if (a.dataset["clause"] !== id) return a.removeAttribute("aria-current");
+    a.setAttribute("aria-current", "location");
+    // On a phone the strip scrolls sideways: bring the current chapter into it (sideways only,
+    // never moving the page).
+    const strip = a.closest("ol");
+    if (!strip || strip.scrollWidth <= strip.clientWidth) return;
+    const [s, r] = [strip.getBoundingClientRect(), a.getBoundingClientRect()];
+    if (r.left < s.left || r.right > s.right) strip.scrollLeft += r.left - s.left - (s.width - r.width) / 2;
   });
   if (links[0]) mark(links[0].dataset["clause"] ?? "");
   const IO = (win as Window & typeof globalThis).IntersectionObserver as typeof IntersectionObserver | undefined;
@@ -105,12 +109,12 @@ export function trackClauses(doc: Document, win: Window): void {
 }
 
 /**
- * One clause of the certificate: number, title, the Statement of Result (the sentence to
- * cite), then the scene body. `statement` is built from bound numbers and plain words only.
+ * One chapter of the page: title, the Statement of Result (the sentence to cite), then the
+ * scene body. `statement` is built from bound numbers and plain words only. The page's h1 is
+ * the opening's (scenes/calm.ts); chapters are h2 and carry no number.
  */
 export function clause(
   doc: Document,
-  n: number,
   c: Clause,
   title: string,
   statement: readonly (Node | string)[],
@@ -119,10 +123,8 @@ export function clause(
   const box = h(doc, "div", { class: "stmt" },
     h(doc, "div", {}, h(doc, "span", { class: "lab" }, "Resultado em uma frase"), h(doc, "p", { class: "prose" }, ...statement)),
   );
-  // The clause number hangs in the left margin on wide screens and sits inline below; it is
-  // the same reading-order number as the navigation (§1..§5), not the internal scene id.
   return h(doc, "section", { id: c.id, class: "clause", "aria-labelledby": `${c.id}-title` },
-    h(doc, n === 1 ? "h1" : "h2", { id: `${c.id}-title` }, h(doc, "span", { class: "cl-no" }, `§${n}`), " ", title),
+    h(doc, "h2", { id: `${c.id}-title` }, title),
     box,
     ...body,
   );
