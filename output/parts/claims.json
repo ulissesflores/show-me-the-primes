@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-07",
+  "as_of": "2026-12-09",
   "claims": [
     {
       "challenge": null,
@@ -266,6 +266,35 @@
       }
     },
     {
+      "challenge": null,
+      "claim": "secp256k1 can be broken in about 25.7 days with 19,397 physical trapped-ion qubits, success probability about 63%.",
+      "claim_type": "quantum",
+      "claimed_by": "Häner et al. (IonQ)",
+      "date": "2026-09-04",
+      "id": "ionq-2026-secp256k1",
+      "outcome": null,
+      "primary_source": "ionq-2026-secp256k1",
+      "produce_cost": {
+        "reason": "No production cost is stated in the cited sources.",
+        "source_ids": [],
+        "text": null
+      },
+      "reported_by": [],
+      "source_ids": [
+        "ionq-2026-secp256k1"
+      ],
+      "two_primes_posted": null,
+      "verdict": "credible, unverified",
+      "verdict_basis": "A resource estimate that is not peer reviewed and assumes a trapped-ion machine nobody has built.",
+      "verification": "non-trivial",
+      "verification_note": "Peer review of the estimate and a trapped-ion machine of that size running the circuit.",
+      "verify_cost": {
+        "reason": "No cost published; verification depends on referees or on a machine that does not exist, and no source states a figure.",
+        "source_ids": [],
+        "text": null
+      }
+    },
+    {
       "challenge": "RSA-896",
       "claim": "RSA-896 was factored with Claude orchestrating a GPU port of CADO-NFS.",
       "claim_type": "factoring",
@@ -348,11 +377,13 @@
         "text": "Found by an internal model run, about 14M output tokens, no human input stated."
       },
       "reported_by": [
-        "Szeider"
+        "Szeider",
+        "Majdoddin"
       ],
       "source_ids": [
         "hexagon-eth-anthropic",
-        "szeider-addendum-anthropic"
+        "szeider-addendum-anthropic",
+        "majdoddin-2026-crossover"
       ],
       "two_primes_posted": null,
       "verdict": "asymptotic only",
@@ -536,6 +567,38 @@
         "reason": null,
         "source_ids": [],
         "text": "One multiplication p * q plus probable-prime tests on both factors: well under a second on a laptop."
+      }
+    },
+    {
+      "challenge": null,
+      "claim": "Shor's circuit for RSA-2048 drops below one billion Toffoli gates, with the qubit-Toffoli product 70.1% below Gidney's 2025 baseline.",
+      "claim_type": "quantum",
+      "claimed_by": "Li et al.",
+      "date": "2026-11-23",
+      "id": "li-2026-rsa-2048",
+      "outcome": null,
+      "primary_source": "li-2026-rsa2048-below-billion-toffolis",
+      "produce_cost": {
+        "reason": null,
+        "source_ids": [
+          "li-2026-rsa2048-below-billion-toffolis"
+        ],
+        "text": "Found by an LLM-driven search with a deterministic compiler; no cost is stated."
+      },
+      "reported_by": [],
+      "source_ids": [
+        "li-2026-rsa2048-below-billion-toffolis",
+        "li-2026-vs-gidney-2025"
+      ],
+      "two_primes_posted": null,
+      "verdict": "credible, unverified",
+      "verdict_basis": "A logical-circuit estimate in a preprint that is not peer reviewed; it states no physical-qubit count and no runtime, and no machine exists to run it.",
+      "verification": "non-trivial",
+      "verification_note": "An independent re-derivation of the gate count, and a physical estimate (qubits and time) that can be compared with Gidney 2025.",
+      "verify_cost": {
+        "reason": "No cost published; verification depends on referees or on a machine that does not exist, and no source states a figure.",
+        "source_ids": [],
+        "text": null
       }
     },
     {
@@ -769,6 +832,35 @@
     },
     {
       "challenge": null,
+      "claim": "An elementary, self-contained proof that the Exponential Time Hypothesis is false, by counting 3SAT assignments in time subexponential in the number of clauses.",
+      "claim_type": "complexity",
+      "claimed_by": "Mazor and Pass",
+      "date": "2026-11-27",
+      "id": "mazor-pass-2026-eth",
+      "outcome": null,
+      "primary_source": "mazor-pass-2026-eth",
+      "produce_cost": {
+        "reason": "No production cost is stated in the cited sources.",
+        "source_ids": [],
+        "text": null
+      },
+      "reported_by": [],
+      "source_ids": [
+        "mazor-pass-2026-eth"
+      ],
+      "two_primes_posted": null,
+      "verdict": "asymptotic only",
+      "verdict_basis": "Unrefereed report; a theory result with no effect at deployed key sizes, and none is claimed.",
+      "verification": "non-trivial",
+      "verification_note": "Independent referees; any effect on keys needs an explicit constant.",
+      "verify_cost": {
+        "reason": "No cost published; verification depends on referees or on a machine that does not exist, and no source states a figure.",
+        "source_ids": [],
+        "text": null
+      }
+    },
+    {
+      "challenge": null,
       "claim": "Quantum quasi-polynomial-time algorithms for module lattices of polylogarithmic rank over power-of-two cyclotomic rings, solving random instances of search Module-LWE with short secret and error for suitable polynomial-size moduli (Lean-formalized).",
       "claim_type": "cryptanalysis",
       "claimed_by": "Anthropic",
@@ -842,8 +934,8 @@
     }
   ],
   "counts": {
-    "asymptotic only": 7,
-    "credible, unverified": 7,
+    "asymptotic only": 8,
+    "credible, unverified": 9,
     "real, not factoring": 1,
     "rumor": 7,
     "verified": 3

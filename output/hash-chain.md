@@ -1,6 +1,6 @@
 # Hash chain
 
-- **chain_hash** (SHA-256 over code, tests, declared data and derived results): `1c1fbbb20ee9ac2950d2c59d2a7925775c4643284b8cc8625542fdaca41a26f2`
+- **chain_hash** (SHA-256 over code, tests, declared data and derived results): `4987bff8069670b4a219cc10a163418d7e3e43da0a7d43de83078af3e5dfd124`
 - Recompute with `python make_provenance.py --verify`; cross-check with `shasum -a 256 -c SHA256SUMS`.
 - The chain depends on file bytes only. Running `python run_all.py` on any machine rebuilds the derived results and must reproduce this value.
 
@@ -42,7 +42,7 @@
 - `9cb347faac029c06e43109cd15de3e47de4389eed1a793718700e7c1c7911c4d`  tests/__init__.py
 - `2886eb1b8cde5ca0e159217ba37be8ca32b37d100c2d82d671ea03a6cf88704b`  tests/test_certificates.py
 - `4dd15b3e296fd8361b2ad5ba28f5e02f5c49213d8134a6644222a75fcb041cd2`  tests/test_challenges.py
-- `86e6932aa62f71c4f6250efb080db73ace27e0bb83e529982e70096ab6102cbf`  tests/test_claims.py
+- `6060bea67aacdc2b96d7f75cf37e071ae8c92089a7b1536decc21fecc6a34f5e`  tests/test_claims.py
 - `b4fb37c37c3bfb56a9bd6eb466705b63d845a8812b251a54f69597ba5a7e93f8`  tests/test_crossover.py
 - `e66959b5e4738e4fc2fbb1a11b1172cd3aa9047979a2b4b2d76e738bc4a670d1`  tests/test_ecpp_verify.py
 - `0acd2effb13bea009d58c5c67f62f0d7496e508905b280d1d41da702a84da81f`  tests/test_generate_measure_ladder.py
@@ -125,7 +125,7 @@
 - `2d18ea9f2dc84fed31edc3929490b2936f8e983523af57a52c6594d9785d4ad8`  data/certificates/index.json
 - `f12f66ce167f1841acc99aba3b326822107c98706d64517aaac56d53e7a0e18d`  data/challenge-ladder.json
 - `e9746544d490309a068a4229aceadfef8e18a50836f1b78a6aa2265df1c12386`  data/challenges.json
-- `d38ce677e1e750652afdc3d30f5e020fe532e3daccf8753bb064435be04f756d`  data/claims.json
+- `8dffeff852765de2db704b08d87516fe49053776d1765e49b84f55f2aa236051`  data/claims.json
 - `4e54a61869c9a64f6c550dce0d00f016e900f0f509674cd939df7937227c5e20`  data/en3-analysis.json
 - `411ae2783b44996115cab1dc568838dabc45ba403d75fae78be1bd3ed3e3c402`  data/en3-instances.json
 - `80b94cd2223ee550ec989636378aae0f4070a9a13a6ea82c810c7a827eae7475`  data/en3-results.json
@@ -167,7 +167,7 @@
 - `b7d8f6d907bd380eaaafd29f03f126ad38239d5c13a8da4ec4dc34350f49fe6f`  data/preregistration.sha256.tsr
 - `d46e2cb75ecb5e3a6b34e68cfd1b7701a9e095fa13da14913a4212351b035d56`  data/primality-adversarial.json
 - `5bd64015ef188ea693e448731c465f5cd47f7e0ef7dbb3830a9d801467600d40`  data/quantum-table.json
-- `99fa528af710b3a34550553a82bc69eaee8957e25fc554fde3511f444b8e57f2`  data/sources.lock.json
+- `c51833baf7e905d8312defb3d91df4685e5d0d2483419a0ae97e595e306cb1bc`  data/sources.lock.json
 - `490f414390bb5a70be84ea69cb14a8079e7562dc0f1f850a92581e40d79fb4f4`  data/test-vectors.json
 - `2151b61137ffa86bf664691ba67e7da0b19f98c758e3d228d5d8ebf27e044438`  data/timestamps/freetsa-cacert.pem
 - `8bfb0305bb64e2571ca507552ef3245cb1c2fee8728e0ff8689225081ea13467`  data/timestamps/freetsa-tsa.crt
@@ -175,18 +175,18 @@
 
 ## Derived results (hashed)
 
-- `d0b156688d1b84bb7c288413a1bf1235225e4f78b52149a801581ff55c2a4140`  output/parts/claims.json
+- `8f8c8312c711be4f67b80f70b439af2e1cd16dd16531c022bd506f4bd03e2c08`  output/parts/claims.json
 - `d3035f084608dbe6e167e954f0ff45bf18f6a1b5c8105e608767b4f12cebacdf`  output/parts/crossover.json
 - `f888b0c74ba3dc06a7f50d8d86f259d9f2f23197a0a59d7b51eaa2f1d403fb30`  output/parts/quantum.json
 - `6dc22d5640ff89ace9e54b4e3db8682a03853aef5ba222cb10b913b6bf9d4a8d`  output/parts/scale.json
-- `968b2f0986b242864a5c606109e1d7e1b2f2dddff9a9357b25717887c824d460`  output/results.json
+- `b73cdaea3030c93beadb3e5a886e07c62968b9a12cdfdba694da1d1bd65b63ff`  output/results.json
 
 ## Informational (NOT hashed)
 
 - Recorded, not hashed: these values vary by machine or toolchain, or are upgraded after the seal, so folding them into chain_hash would break the guarantee.
 - platform: `macOS-26.7.3-arm64-arm-64bit-Mach-O`
 - python: `3.13.9`
-- git_commit: `d4f42553f82192bebf09f10cc7773669b0d23f66`
+- git_commit: `efe08499e92d5da2085072565a0d0a8d657c3d6c`
 - `42a621a28ed0c95014c1c6d76815d32ecbec90b437b20fc23900f6a5e650fc0f`  data/preregistration.sha256.ots
 - `ce0083405e84207cd9085cab0703dbf9943ad889696129dac0026ea342b58841`  requirements.lock
 - `c20d17464864792806fe85d9aef1ff66b36f70e49fe7fb781c5308d3583214f2`  uv.lock

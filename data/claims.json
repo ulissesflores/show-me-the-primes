@@ -1,7 +1,7 @@
 {
   "note": "Register of public claims against RSA and ECC, 2021-2026, with a verdict from a fixed five-value taxonomy. claimed_by is the author of the claim (or 'unattributed'); reported_by lists who relayed it. The verdict qualifies the claim, never the reporter. two_primes_posted is a boolean only for factoring claims: true when both primes of a named challenge number are posted and multiply back to it, false otherwise; it is null for every other kind of claim. Sources are ids of sources.lock.json. verification is 'two-primes' (checkable by multiplying posted primes) for factoring claims and 'non-trivial' for every other kind, with verification_note saying what would verify it. verify_cost and produce_cost are sourced descriptions or ranges, never a bare number; each is {text, reason, source_ids} with exactly one of text or reason set.",
   "license": "CC-BY-4.0",
-  "as_of": "2026-12-07",
+  "as_of": "2026-12-09",
   "verdicts": [
     "verified",
     "real, not factoring",
@@ -275,6 +275,35 @@
       }
     },
     {
+      "id": "ionq-2026-secp256k1",
+      "date": "2026-09-04",
+      "claim": "secp256k1 can be broken in about 25.7 days with 19,397 physical trapped-ion qubits, success probability about 63%.",
+      "claim_type": "quantum",
+      "claimed_by": "Häner et al. (IonQ)",
+      "reported_by": [],
+      "verdict": "credible, unverified",
+      "verdict_basis": "A resource estimate that is not peer reviewed and assumes a trapped-ion machine nobody has built.",
+      "outcome": null,
+      "two_primes_posted": null,
+      "challenge": null,
+      "primary_source": "ionq-2026-secp256k1",
+      "source_ids": [
+        "ionq-2026-secp256k1"
+      ],
+      "verification": "non-trivial",
+      "verification_note": "Peer review of the estimate and a trapped-ion machine of that size running the circuit.",
+      "verify_cost": {
+        "text": null,
+        "reason": "No cost published; verification depends on referees or on a machine that does not exist, and no source states a figure.",
+        "source_ids": []
+      },
+      "produce_cost": {
+        "text": null,
+        "reason": "No production cost is stated in the cited sources.",
+        "source_ids": []
+      }
+    },
+    {
       "id": "rsa-896-2026",
       "date": "2026-09-19",
       "claim": "RSA-896 was factored with Claude orchestrating a GPU port of CADO-NFS.",
@@ -347,7 +376,8 @@
       "claim_type": "complexity",
       "claimed_by": "Anthropic",
       "reported_by": [
-        "Szeider"
+        "Szeider",
+        "Majdoddin"
       ],
       "verdict": "asymptotic only",
       "verdict_basis": "Unrefereed preprint; theory result with no effect at deployed key sizes.",
@@ -357,7 +387,8 @@
       "primary_source": "hexagon-eth-anthropic",
       "source_ids": [
         "hexagon-eth-anthropic",
-        "szeider-addendum-anthropic"
+        "szeider-addendum-anthropic",
+        "majdoddin-2026-crossover"
       ],
       "verification": "non-trivial",
       "verification_note": "A machine-checked proof accepted by independent referees; any effect on keys needs an explicit constant.",
@@ -545,6 +576,38 @@
         "text": null,
         "reason": "Cost deliberately not recorded: it is the subject of a pre-registered blind prediction.",
         "source_ids": []
+      }
+    },
+    {
+      "id": "li-2026-rsa-2048",
+      "date": "2026-11-23",
+      "claim": "Shor's circuit for RSA-2048 drops below one billion Toffoli gates, with the qubit-Toffoli product 70.1% below Gidney's 2025 baseline.",
+      "claim_type": "quantum",
+      "claimed_by": "Li et al.",
+      "reported_by": [],
+      "verdict": "credible, unverified",
+      "verdict_basis": "A logical-circuit estimate in a preprint that is not peer reviewed; it states no physical-qubit count and no runtime, and no machine exists to run it.",
+      "outcome": null,
+      "two_primes_posted": null,
+      "challenge": null,
+      "primary_source": "li-2026-rsa2048-below-billion-toffolis",
+      "source_ids": [
+        "li-2026-rsa2048-below-billion-toffolis",
+        "li-2026-vs-gidney-2025"
+      ],
+      "verification": "non-trivial",
+      "verification_note": "An independent re-derivation of the gate count, and a physical estimate (qubits and time) that can be compared with Gidney 2025.",
+      "verify_cost": {
+        "text": null,
+        "reason": "No cost published; verification depends on referees or on a machine that does not exist, and no source states a figure.",
+        "source_ids": []
+      },
+      "produce_cost": {
+        "text": "Found by an LLM-driven search with a deterministic compiler; no cost is stated.",
+        "reason": null,
+        "source_ids": [
+          "li-2026-rsa2048-below-billion-toffolis"
+        ]
       }
     },
     {
@@ -765,6 +828,35 @@
       ],
       "verification": "non-trivial",
       "verification_note": "A published attack with parameters, checkable by a reproducible implementation.",
+      "verify_cost": {
+        "text": null,
+        "reason": "No cost published; verification depends on referees or on a machine that does not exist, and no source states a figure.",
+        "source_ids": []
+      },
+      "produce_cost": {
+        "text": null,
+        "reason": "No production cost is stated in the cited sources.",
+        "source_ids": []
+      }
+    },
+    {
+      "id": "mazor-pass-2026-eth",
+      "date": "2026-11-27",
+      "claim": "An elementary, self-contained proof that the Exponential Time Hypothesis is false, by counting 3SAT assignments in time subexponential in the number of clauses.",
+      "claim_type": "complexity",
+      "claimed_by": "Mazor and Pass",
+      "reported_by": [],
+      "verdict": "asymptotic only",
+      "verdict_basis": "Unrefereed report; a theory result with no effect at deployed key sizes, and none is claimed.",
+      "outcome": null,
+      "two_primes_posted": null,
+      "challenge": null,
+      "primary_source": "mazor-pass-2026-eth",
+      "source_ids": [
+        "mazor-pass-2026-eth"
+      ],
+      "verification": "non-trivial",
+      "verification_note": "Independent referees; any effect on keys needs an explicit constant.",
       "verify_cost": {
         "text": null,
         "reason": "No cost published; verification depends on referees or on a machine that does not exist, and no source states a figure.",

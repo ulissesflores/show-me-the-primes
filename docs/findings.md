@@ -166,6 +166,9 @@ physical array is 1,180 qubits (neutral atoms, 2023). The distance is therefore 
 number: 761x the largest physical array and 8,551x the below-threshold chip, counts only,
 fidelity not included. The demonstrations are tiny (15 and 21; the runs for 21 use compiled
 circuits), and a compiled circuit is not evidence of scaling (Smolin, Smith and Vargo 2013).
+A 2026-11-23 preprint brings the logical circuit for RSA-2048 below one billion Toffoli gates
+[li-2026-rsa2048-below-billion-toffolis] but states no physical-qubit count and no runtime, so it
+does not replace Gidney's 897,864 in this comparison; it is in the claims register instead.
 
 ## The attack lab
 
@@ -182,14 +185,14 @@ modulus above 256 bits and any non-integer input, so it cannot be pointed at a r
 ## The claims register
 
 
-25 claims from 2021 to 2026, each with a verdict from the five-value taxonomy:
+28 claims from 2021 to 2026, each with a verdict from the five-value taxonomy:
 
 | verdict | rows |
 |---|---|
 | verified | 3 |
 | real, not factoring | 1 |
-| credible, unverified | 7 |
-| asymptotic only | 7 |
+| credible, unverified | 9 |
+| asymptotic only | 8 |
 | rumor | 7 |
 
 The three verified rows are the factorizations of RSA-260, RSA-270 and RSA-896: both primes
@@ -207,6 +210,15 @@ is credible but unverified [anthropic-openai-joint-crypto-statement], and the US
 assessment is that there is no immediate, widespread threat
 [cisa-oncd-nsa-no-widespread-threat-2026-12-02].
 
+Three rows were added on 2026-12-09, none of them a factorization. Two quantum resource
+estimates, both preprints for machines nobody has built: RSA-2048 below one billion Toffoli gates,
+70.1% below Gidney 2025 in the qubit-Toffoli product [li-2026-vs-gidney-2025], and secp256k1 in
+about 25.7 days on 19,397 trapped-ion qubits [ionq-2026-secp256k1]. And a second, elementary proof
+that the Exponential Time Hypothesis is false, by human authors, asymptotic like the October ones
+[mazor-pass-2026-eth]. The Anthropic ETH row gains a source: an independent preprint puts the point
+where its algorithm starts to win at about 2^(8.6e9) variables, far beyond any key size
+[majdoddin-2026-crossover].
+
 ### Verifying a claim costs less than producing it
 
 Every row also says how it could be checked and what checking and producing cost, as sourced
@@ -215,7 +227,7 @@ text or as an explicit reason why no figure exists (never a bare number):
 | verification | rows | what checks it |
 |---|---|---|
 | two-primes | 8 | multiply the posted primes back to N and test both for primality |
-| non-trivial | 17 | referees, a reproduction, or a machine that does not exist; `verification_note` says which |
+| non-trivial | 20 | referees, a reproduction, or a machine that does not exist; `verification_note` says which |
 
 For the three verified factorizations the asymmetry is the whole story: checking takes one
 multiplication and two probable-prime tests, well under a second on a laptop, while producing

@@ -65,7 +65,10 @@ PINNED: dict[str, tuple[str, list[str], str]] = {
         "credible, unverified",
     ),
     "openai-2026-eth": ("OpenAI", [], "asymptotic only"),
-    "anthropic-2026-eth": ("Anthropic", ["Szeider"], "asymptotic only"),
+    "anthropic-2026-eth": ("Anthropic", ["Szeider", "Majdoddin"], "asymptotic only"),
+    "ionq-2026-secp256k1": ("Häner et al. (IonQ)", [], "credible, unverified"),
+    "li-2026-rsa-2048": ("Li et al.", [], "credible, unverified"),
+    "mazor-pass-2026-eth": ("Mazor and Pass", [], "asymptotic only"),
     "bochum-2026-subexp-ecdlp": (
         "Akshima et al. (Bochum and MPI-SP)",
         ["Charles Guillemet", "ellipticnews"],
@@ -168,8 +171,8 @@ def test_published_counts_and_part_are_current() -> None:
     assert json.loads(fresh)["counts"] == {
         "verified": 3,
         "real, not factoring": 1,
-        "credible, unverified": 7,
-        "asymptotic only": 7,
+        "credible, unverified": 9,
+        "asymptotic only": 8,
         "rumor": 7,
     }
 
