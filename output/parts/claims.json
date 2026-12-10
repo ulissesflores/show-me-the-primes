@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "claims": [
     {
       "challenge": null,
@@ -905,7 +905,7 @@
       "claimed_by": "Anthropic and OpenAI",
       "date": "2026-12-05",
       "id": "labs-2026-crypto-weaknesses",
-      "outcome": "The US government advises immediately accelerating the move to post-quantum cryptography; the two labs are bringing their own migration forward to the first half of 2027.",
+      "outcome": "The US government advises immediately accelerating the move to post-quantum cryptography; the two labs are bringing their own migration forward to the first half of 2027; Germany's BSI and France's ANSSI also see no immediate threat and urge a prompt post-quantum move; Anthropic's usage policy now bars using Claude to develop new methods to break widely used cryptography (2026-12-08).",
       "primary_source": "anthropic-openai-joint-crypto-statement",
       "produce_cost": {
         "reason": null,
@@ -919,7 +919,10 @@
         "anthropic-openai-joint-crypto-statement",
         "anthropic-openai-migration-2027",
         "nsa-immediate-pqc-2026-12-02",
-        "cisa-oncd-nsa-no-widespread-threat-2026-12-02"
+        "cisa-oncd-nsa-no-widespread-threat-2026-12-02",
+        "anthropic-usage-policy-cryptanalysis-2026-12-08",
+        "bsi-no-immediate-threat-2026-12-03",
+        "anssi-no-immediate-implication-2026-12-04"
       ],
       "two_primes_posted": null,
       "verdict": "credible, unverified",

@@ -208,7 +208,14 @@ Anthropic and OpenAI say their models found weaknesses in some cryptography in u
 disclosed them to the US government; with no affected system, parameters or artifact published it
 is credible but unverified [anthropic-openai-joint-crypto-statement], and the US government's own
 assessment is that there is no immediate, widespread threat
-[cisa-oncd-nsa-no-widespread-threat-2026-12-02].
+[cisa-oncd-nsa-no-widespread-threat-2026-12-02]. Germany's BSI and France's ANSSI reached the same
+assessment and also urge a prompt post-quantum move [bsi-no-immediate-threat-2026-12-03]
+[anssi-no-immediate-implication-2026-12-04]. Three days later Anthropic's usage policy began to bar
+using Claude to develop new methods to break widely used cryptography
+[anthropic-usage-policy-cryptanalysis-2026-12-08]. Separately, Chrome announced that from 2027-03-15 it
+will stop trusting certification-authority keys on ECDSA P-256 [chrome-p256-ca-distrust-2027-03-15]; the
+announcement gives the urgency of the post-quantum move as its reason, and no source ties it to the
+labs' disclosures. Neither is a claim, so neither is a row.
 
 Three rows were added on 2026-12-09, none of them a factorization. Two quantum resource
 estimates, both preprints for machines nobody has built: RSA-2048 below one billion Toffoli gates,

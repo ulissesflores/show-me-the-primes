@@ -1,7 +1,7 @@
 {
   "note": "Register of public claims against RSA and ECC, 2021-2026, with a verdict from a fixed five-value taxonomy. claimed_by is the author of the claim (or 'unattributed'); reported_by lists who relayed it. The verdict qualifies the claim, never the reporter. two_primes_posted is a boolean only for factoring claims: true when both primes of a named challenge number are posted and multiply back to it, false otherwise; it is null for every other kind of claim. Sources are ids of sources.lock.json. verification is 'two-primes' (checkable by multiplying posted primes) for factoring claims and 'non-trivial' for every other kind, with verification_note saying what would verify it. verify_cost and produce_cost are sourced descriptions or ranges, never a bare number; each is {text, reason, source_ids} with exactly one of text or reason set.",
   "license": "CC-BY-4.0",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "verdicts": [
     "verified",
     "real, not factoring",
@@ -916,7 +916,7 @@
       "reported_by": [],
       "verdict": "credible, unverified",
       "verdict_basis": "Confirmed by the two labs and by a joint US-government statement, but no affected system, parameters or artifact is published and the methods are deliberately withheld, so nothing can be independently checked.",
-      "outcome": "The US government advises immediately accelerating the move to post-quantum cryptography; the two labs are bringing their own migration forward to the first half of 2027.",
+      "outcome": "The US government advises immediately accelerating the move to post-quantum cryptography; the two labs are bringing their own migration forward to the first half of 2027; Germany's BSI and France's ANSSI also see no immediate threat and urge a prompt post-quantum move; Anthropic's usage policy now bars using Claude to develop new methods to break widely used cryptography (2026-12-08).",
       "two_primes_posted": null,
       "challenge": null,
       "primary_source": "anthropic-openai-joint-crypto-statement",
@@ -924,7 +924,10 @@
         "anthropic-openai-joint-crypto-statement",
         "anthropic-openai-migration-2027",
         "nsa-immediate-pqc-2026-12-02",
-        "cisa-oncd-nsa-no-widespread-threat-2026-12-02"
+        "cisa-oncd-nsa-no-widespread-threat-2026-12-02",
+        "anthropic-usage-policy-cryptanalysis-2026-12-08",
+        "bsi-no-immediate-threat-2026-12-03",
+        "anssi-no-immediate-implication-2026-12-04"
       ],
       "verification": "non-trivial",
       "verification_note": "Publication of the affected systems and parameters, or a reproducible attack; until then nothing can be checked.",

@@ -1,6 +1,6 @@
 # Hash chain
 
-- **chain_hash** (SHA-256 over code, tests, declared data and derived results): `4987bff8069670b4a219cc10a163418d7e3e43da0a7d43de83078af3e5dfd124`
+- **chain_hash** (SHA-256 over code, tests, declared data and derived results): `8e6e28e0e5641dbb158e9026bcf1a292ff40f65000e00bbc6aab230255c398e0`
 - Recompute with `python make_provenance.py --verify`; cross-check with `shasum -a 256 -c SHA256SUMS`.
 - The chain depends on file bytes only. Running `python run_all.py` on any machine rebuilds the derived results and must reproduce this value.
 
@@ -125,7 +125,7 @@
 - `2d18ea9f2dc84fed31edc3929490b2936f8e983523af57a52c6594d9785d4ad8`  data/certificates/index.json
 - `f12f66ce167f1841acc99aba3b326822107c98706d64517aaac56d53e7a0e18d`  data/challenge-ladder.json
 - `e9746544d490309a068a4229aceadfef8e18a50836f1b78a6aa2265df1c12386`  data/challenges.json
-- `8dffeff852765de2db704b08d87516fe49053776d1765e49b84f55f2aa236051`  data/claims.json
+- `f766b48ea6a9b49c9229eabeab66b8ae9a24303742b3d2d8af0f69d004bd5d21`  data/claims.json
 - `4e54a61869c9a64f6c550dce0d00f016e900f0f509674cd939df7937227c5e20`  data/en3-analysis.json
 - `411ae2783b44996115cab1dc568838dabc45ba403d75fae78be1bd3ed3e3c402`  data/en3-instances.json
 - `80b94cd2223ee550ec989636378aae0f4070a9a13a6ea82c810c7a827eae7475`  data/en3-results.json
@@ -167,7 +167,7 @@
 - `b7d8f6d907bd380eaaafd29f03f126ad38239d5c13a8da4ec4dc34350f49fe6f`  data/preregistration.sha256.tsr
 - `d46e2cb75ecb5e3a6b34e68cfd1b7701a9e095fa13da14913a4212351b035d56`  data/primality-adversarial.json
 - `5bd64015ef188ea693e448731c465f5cd47f7e0ef7dbb3830a9d801467600d40`  data/quantum-table.json
-- `c51833baf7e905d8312defb3d91df4685e5d0d2483419a0ae97e595e306cb1bc`  data/sources.lock.json
+- `8c34a85580c36d038e300416d674279fa28b4d08693c032b143d06d7acff4771`  data/sources.lock.json
 - `490f414390bb5a70be84ea69cb14a8079e7562dc0f1f850a92581e40d79fb4f4`  data/test-vectors.json
 - `2151b61137ffa86bf664691ba67e7da0b19f98c758e3d228d5d8ebf27e044438`  data/timestamps/freetsa-cacert.pem
 - `8bfb0305bb64e2571ca507552ef3245cb1c2fee8728e0ff8689225081ea13467`  data/timestamps/freetsa-tsa.crt
@@ -175,18 +175,18 @@
 
 ## Derived results (hashed)
 
-- `8f8c8312c711be4f67b80f70b439af2e1cd16dd16531c022bd506f4bd03e2c08`  output/parts/claims.json
+- `713fb57fccd854d166171f461b63d6097c688b15c6fcd98fafdede9c8cee2b50`  output/parts/claims.json
 - `d3035f084608dbe6e167e954f0ff45bf18f6a1b5c8105e608767b4f12cebacdf`  output/parts/crossover.json
 - `f888b0c74ba3dc06a7f50d8d86f259d9f2f23197a0a59d7b51eaa2f1d403fb30`  output/parts/quantum.json
 - `6dc22d5640ff89ace9e54b4e3db8682a03853aef5ba222cb10b913b6bf9d4a8d`  output/parts/scale.json
-- `b73cdaea3030c93beadb3e5a886e07c62968b9a12cdfdba694da1d1bd65b63ff`  output/results.json
+- `3c507f54a6f0f5217d723327ad528a3a5be1f3a1ef5529d7937c8df409d9c3b5`  output/results.json
 
 ## Informational (NOT hashed)
 
 - Recorded, not hashed: these values vary by machine or toolchain, or are upgraded after the seal, so folding them into chain_hash would break the guarantee.
 - platform: `macOS-26.7.3-arm64-arm-64bit-Mach-O`
 - python: `3.13.9`
-- git_commit: `efe08499e92d5da2085072565a0d0a8d657c3d6c`
+- git_commit: `696a353010ec9e66496d113d9ad9a168f75bde7f`
 - `42a621a28ed0c95014c1c6d76815d32ecbec90b437b20fc23900f6a5e650fc0f`  data/preregistration.sha256.ots
 - `ce0083405e84207cd9085cab0703dbf9943ad889696129dac0026ea342b58841`  requirements.lock
 - `c20d17464864792806fe85d9aef1ff66b36f70e49fe7fb781c5308d3583214f2`  uv.lock
