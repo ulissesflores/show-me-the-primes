@@ -52,6 +52,26 @@ commit, and the tree of the cleaning commit is identical before and after the re
 | `tests/test_crossover.py` | `991677a3e870f439dddd434e570986c5d8a6d41972f1d354562f8084ae8ce526` | `b4fb37c37c3bfb56a9bd6eb466705b63d845a8812b251a54f69597ba5a7e93f8` |
 | `site/src/main.ts` | `4500923a3b016f099335fa076e534bac246b27bb41f9458ac4e71fde59563233` | `68822e39ec9977f98e0b6582970e3d534bf6015b49cd2abfbe0e5ec0744be357` |
 
+## Second pass (2026-12-11)
+
+A final review before the first push found two kinds of behind-the-scenes text that the first pass
+had missed: a phrase in two source notes describing which kind of automated tool took a capture, and
+references to the folder of an internal design tool (an ignore rule, a test exclusion and a schema
+comment). They were removed from every commit that carried them, again before the first push. In
+the same pass, 13 commit messages were shortened to titles of at most 50 characters and bodies of
+at most 8 lines, and one mention of the internal tool was dropped from a message. No other file,
+date or author changed, the tree of the final commit is identical before and after, and every
+commit was signed again.
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `.gitignore` | `5d2fb64008abcb050aeb6f7ac2cdd36808f27e17f64c77046f5e9a894bc59b86` | `5554c1e3d3893c5db77df15f957e88004f8534880c9a2a97282dc3ae7296ecf0` |
+| `site/PRODUCT.md` | `40c77105021dfa4d853fed71fb1e2d184aadb2dddd030a3de2bbe1cf5163037f` | `899c688505e739cc539c0d3f615954955c5f337f1689586abe39f3e6431ef5fb` |
+| `tests/test_hygiene.py` | `ec7a3ecb971712111321145f92025caa869886d4922c83df0157d5089b5ddf05` | `dd6a60a11867a67b5889726c07f9b1feb9d42ed8b62cc29110dd4bcb88e2bc15` |
+| `site/PRODUCT.md` | `65a7bbb046646d76a49122a133b4c7ad815b7e6a3510835752d60376e4364be3` | `e58bf854b01809f3bc1048761f8a64c38cf337c5087b85ec1815af390baa60f3` |
+| `data/sources.lock.json` | `8c34a85580c36d038e300416d674279fa28b4d08693c032b143d06d7acff4771` | `eafa79a931bb6f4a2ca4d7c03651e30d41782b09a9c3c4402250f0a32891df47` |
+| `site/PRODUCT.md` | `e2e918ed7fbf8b90cbc59c0e355d9c1c219a45de69a42f62447db8f5fe339d63` | `846251eadcb8d64a28d9d39c9e96af3ea8cf94c77bf9f50fee5a9ade38059288` |
+
 ## Consequences for the seal
 
 - The seal (`output/provenance.json`, `SHA256SUMS`) was recomputed after the removals; the
