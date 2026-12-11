@@ -303,9 +303,14 @@ try {
       const centre = css.mark ? [-1, 0, 1].flatMap((dy) => [-1, 0, 1].map((dx) => shot.at(mx + dx, my + dy))) : [];
       pixel.centre = centre.map((c) => c.join());
       // The square's outline is ink (cream), and its anti-aliased edge sits within 40 of the mint
-      // on every channel: a pixel counts as mint only when it is also nearer the mint than the ink.
+      // on every channel: a pixel counts as mint only when it is also nearer the mint than the ink
+      // and green-tinted. Mint has green 42 above red; any blend of ink, surfaces and slab has green
+      // at or below red, so a grey anti-aliased edge (seen on the CI's software renderer as
+      // 198,194,189) is never taken for mint, while a mint blend close enough to pass the 40 test
+      // keeps green well above red.
       const d2 = (a, b) => a.reduce((t, v, k) => t + (v - b[k]) ** 2, 0);
-      const mint = (c) => near(c, hex(css.prime), 40) && d2(c, hex(css.prime)) < d2(c, hex(css.ink));
+      const mint = (c) =>
+        near(c, hex(css.prime), 40) && d2(c, hex(css.prime)) < d2(c, hex(css.ink)) && c[1] - c[0] >= 10;
       const noBench = (c) => !mint(c) && !near(c, hex(css.bench), 6);
       pixel.ok = centre.length === 9 && centre.every(noBench);
     }
