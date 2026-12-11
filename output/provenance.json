@@ -1,6 +1,6 @@
 {
   "artifact": "show-me-the-primes",
-  "chain_hash": "b6a7b9393ee0b32a91c27c8a72b452bfb28a53db809d70c4b632a67cc1bb2885",
+  "chain_hash": "92ccaaf6f18b31105605e74a0c49143f412f74e773890cad3b2718a17c11fce4",
   "informational": {
     "figures_sha256": {
       "output/figures/fig-cost-bands.png": "92a04de574222256112e5b8f85f261f9e74c25af9ae9228ef7de86a49e9337af",
@@ -8,7 +8,7 @@
       "output/figures/fig-crossover.png": "40b9afcd2aeb9dd58a1464d85626bb9416f7dfd5922f2607fc0de3a80da74777",
       "output/figures/fig-crossover.svg": "a710c8c5b5d38dd1cf603bde6a684631d35aaf9a436d1d4f3c2e9ea55ae13bbc"
     },
-    "git_commit": "91f05360186875d83603ea3f3965bfe220055e99",
+    "git_commit": "189883b1784e60a99796742511e03dbf5b18f936",
     "lock_and_proof_files_sha256": {
       "data/preregistration.sha256.ots": "42a621a28ed0c95014c1c6d76815d32ecbec90b437b20fc23900f6a5e650fc0f",
       "requirements.lock": "90c9d58ca563e65a52e853dec206e1ca68c2d353f4b6570b3a6565d9b30293db",
@@ -108,7 +108,7 @@
       "data/certificates/index.json": "2d18ea9f2dc84fed31edc3929490b2936f8e983523af57a52c6594d9785d4ad8",
       "data/challenge-ladder.json": "f12f66ce167f1841acc99aba3b326822107c98706d64517aaac56d53e7a0e18d",
       "data/challenges.json": "e9746544d490309a068a4229aceadfef8e18a50836f1b78a6aa2265df1c12386",
-      "data/claims.json": "e84a8a49830b561a92d39b7f9f7580353c66d78e5c2eda70e9494d7b2e3d9acd",
+      "data/claims.json": "650c06cac05a290b8fd3c4324982942a60d4e0277df7bb692fd6d5f66147068e",
       "data/en3-analysis.json": "4e54a61869c9a64f6c550dce0d00f016e900f0f509674cd939df7937227c5e20",
       "data/en3-instances.json": "411ae2783b44996115cab1dc568838dabc45ba403d75fae78be1bd3ed3e3c402",
       "data/en3-results.json": "80b94cd2223ee550ec989636378aae0f4070a9a13a6ea82c810c7a827eae7475",
@@ -150,18 +150,18 @@
       "data/preregistration.sha256.tsr": "b7d8f6d907bd380eaaafd29f03f126ad38239d5c13a8da4ec4dc34350f49fe6f",
       "data/primality-adversarial.json": "d46e2cb75ecb5e3a6b34e68cfd1b7701a9e095fa13da14913a4212351b035d56",
       "data/quantum-table.json": "5bd64015ef188ea693e448731c465f5cd47f7e0ef7dbb3830a9d801467600d40",
-      "data/sources.lock.json": "6b875c5caa5d9ae2e68c270737eda9b8e76618628495bb21569ff1466207111b",
+      "data/sources.lock.json": "a321f204f589a86e6ecd16ee7e72ae9152e5609091ed2215ed3d717c2235f248",
       "data/test-vectors.json": "490f414390bb5a70be84ea69cb14a8079e7562dc0f1f850a92581e40d79fb4f4",
       "data/timestamps/freetsa-cacert.pem": "2151b61137ffa86bf664691ba67e7da0b19f98c758e3d228d5d8ebf27e044438",
       "data/timestamps/freetsa-tsa.crt": "8bfb0305bb64e2571ca507552ef3245cb1c2fee8728e0ff8689225081ea13467",
       "paper_numbers.json": "92754dfa22be74f82b55ecf3c4ac7a4589bafc92ba77adc0a7bf689238a318c2"
     },
     "results": {
-      "output/parts/claims.json": "6a1a373a1f53dc322d61c1b8e5430595b0c1245dc7547d5aba43563dc2bf3da5",
+      "output/parts/claims.json": "83d2f1cc209e9a8907489780ee54e3d9c51d6dcddaa19b89b510725ee5161d01",
       "output/parts/crossover.json": "d3035f084608dbe6e167e954f0ff45bf18f6a1b5c8105e608767b4f12cebacdf",
       "output/parts/quantum.json": "f888b0c74ba3dc06a7f50d8d86f259d9f2f23197a0a59d7b51eaa2f1d403fb30",
       "output/parts/scale.json": "6dc22d5640ff89ace9e54b4e3db8682a03853aef5ba222cb10b913b6bf9d4a8d",
-      "output/results.json": "bb8089266dad19ac74551a8e3d13fea30016a9e3029ea3cc7828753f06a18930"
+      "output/results.json": "80a9cb30dd7acedca300eeaa5af81b732c8a060fdf87c98cddaf1d5f3c90b92f"
     },
     "tests": {
       "tests/__init__.py": "9cb347faac029c06e43109cd15de3e47de4389eed1a793718700e7c1c7911c4d",

@@ -2833,8 +2833,8 @@
   },
   {
     "id": "hkma-reuters-2026-12-08",
-    "fact": "Hong Kong Monetary Authority, statement to Reuters (2026-12-08): banks' cryptographic measures remain secure and effective; quantum computers could in time undermine some methods; it expects banks to be fully ready by 2030",
-    "value": "cryptography 'remain secure and effective'; banks fully ready by 2030",
+    "fact": "Hong Kong Monetary Authority, statement to Reuters (2026-12-08): banks' cryptographic measures remain secure and effective; quantum computers could in time undermine some methods; it expects to support banks to be fully ready by 2030",
+    "value": "cryptography 'remain secure and effective'; support for banks to be fully ready by 2030",
     "quote": "The banking regulator said cryptographic measures adopted by banks 'remain secure and effective' but quantum computers could, in time, undermine certain cryptographic methods, the HKMA said in a statement to Reuters.",
     "url": "https://www.reuters.com/world/asia-pacific/hong-kongs-banking-regulator-urges-banks-prepare-quantum-threats-2026-12-08/",
     "class": "secondary",

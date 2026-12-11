@@ -714,9 +714,11 @@
       "outcome": "On 2026-12-07 and 2026-12-09 The New York Times, citing anonymous people with knowledge of the matter, reported that the weakness Anthropic found in October and OpenAI largely replicated in November is in elliptic-curve cryptography, and that Anthropic's researchers estimated cracking it would cost hundreds of millions to billions of dollars; no curve is named and the labs did not address the discovery, referring to their joint statement (row labs-2026-crypto-weaknesses).",
       "primary_source": null,
       "produce_cost": {
-        "reason": "No production cost is stated in the cited sources.",
-        "source_ids": [],
-        "text": null
+        "reason": null,
+        "source_ids": [
+          "nyt-ecc-cost-2026-12-09"
+        ],
+        "text": "Hundreds of millions to billions of US dollars to crack elliptic-curve cryptography: an estimate attributed to Anthropic's researchers by anonymous sources (The New York Times, 2026-12-09); not stated by the labs and not a demonstrated attack."
       },
       "reported_by": [
         "Charles Guillemet"
@@ -909,7 +911,7 @@
       "claimed_by": "Anthropic and OpenAI",
       "date": "2026-12-05",
       "id": "labs-2026-crypto-weaknesses",
-      "outcome": "The US government advises immediately accelerating the move to post-quantum cryptography; the two labs are bringing their own migration forward to the first half of 2027; Germany's BSI sees no immediate, large-scale threat and France's ANSSI no immediate practical implication as far as is known, and both urge a prompt post-quantum move; Anthropic's usage policy now bars using Claude to develop new methods to break widely used cryptography (2026-12-08). NIST (2026-12-03) remains confident in its post-quantum standards and will soon publish a faster deprecation timeline for quantum-vulnerable ones; Germany's BaFin (2026-12-07) expects supervised firms to have a board-approved post-quantum roadmap by 2027-06-30 and names AI models as a risk factor; Hong Kong's HKMA (2026-12-08, statement to Reuters) says banks' cryptography remains secure and effective and expects banks to be fully ready by 2030; the UK National Cyber Action Plan (2026-12-09) says advances in AI could undermine some traditional encryption; at a US House hearing on 2026-12-10 one witness said AI-assisted research is undermining the safety margins of some encryption standards and another criticised frontier companies' unsubstantiated cyber-risk claims.",
+      "outcome": "The US government advises immediately accelerating the move to post-quantum cryptography; the two labs are bringing their own migration forward to the first half of 2027; Germany's BSI sees no immediate, large-scale threat and France's ANSSI no immediate practical implication as far as is known, and both urge a prompt post-quantum move; Anthropic's usage policy now bars using Claude to develop new methods to break widely used cryptography (2026-12-08). NIST (2026-12-03) remains confident in its post-quantum standards and will soon publish a faster deprecation timeline for quantum-vulnerable ones; Germany's BaFin (2026-12-07) expects supervised firms to have a board-approved post-quantum roadmap by 2027-06-30 and names AI models as a risk factor; Hong Kong's HKMA (2026-12-08, statement to Reuters) says banks' cryptography remains secure and effective and expects to support banks to be fully ready by 2030; the UK National Cyber Action Plan (2026-12-09) says advances in AI could undermine some traditional encryption; at a US House hearing on 2026-12-10 one witness said AI-assisted research is undermining the safety margins of some encryption standards and another criticised frontier companies' unsubstantiated cyber-risk claims.",
       "primary_source": "anthropic-openai-joint-crypto-statement",
       "produce_cost": {
         "reason": null,

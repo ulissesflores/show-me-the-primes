@@ -83,7 +83,7 @@ Salida esperada (últimas líneas):
 ```text
 501 passed
 == verify seal
-seal holds. chain_hash: b6a7b9393ee0b32a91c27c8a72b452bfb28a53db809d70c4b632a67cc1bb2885
+seal holds. chain_hash: 92ccaaf6f18b31105605e74a0c49143f412f74e773890cad3b2718a17c11fce4
 provenance verified
 ```
 
@@ -163,7 +163,7 @@ cifrados que se recogen hoy aún pueden ser sensibles cuando un ataque sea facti
 ## Integridad
 
 ```bash
-uv run python make_provenance.py --verify   # seal holds. chain_hash: b6a7b939...b2885
+uv run python make_provenance.py --verify   # seal holds. chain_hash: 92ccaaf6...1fce4
 shasum -a 256 -c SHA256SUMS                  # same digests, standard tool
 ```
 
