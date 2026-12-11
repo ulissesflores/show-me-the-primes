@@ -7,9 +7,9 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { ladder, results } from "../src/data/sources";
 import { keySizes, selectKey } from "../src/frame";
 import { parityErrors } from "../src/lib/num";
-import { CLAUSES, NAV, buildPage } from "../src/page";
+import { ACT_BREAKS, APPENDIX, CLAUSES, NAV, STORY, buildPage } from "../src/page";
 import { rightOption } from "../src/lib/bench";
-import { verdictMark, verdictName } from "../src/scenes/panics";
+import { verdictGist, verdictMark, verdictName } from "../src/scenes/panics";
 import { labelPt } from "../src/scenes/verify";
 import { DEADLINES } from "../src/scenes/todo";
 import { POINTS } from "../src/scenes/calm";
@@ -25,7 +25,7 @@ beforeAll(async () => {
 describe("certificate page", () => {
   it("tells one story in reading order, unnumbered, opening with calm and one h1", () => {
     const order = [...root.querySelectorAll(".sheet > section")].map((el) => el.id);
-    expect(order).toEqual(["calma", "rsa", "scale", "panics", "todo", "verify", "challenges"]);
+    expect(order).toEqual(["calma", "rsa", "scale", "panics", "todo", "registro", "verify", "challenges"]);
     expect(order).toEqual(NAV.map((c) => c.id));
     const ids = [...root.querySelectorAll("section.clause")].map((el) => el.id);
     expect(ids).toEqual(CLAUSES.map((c) => c.id));
@@ -59,6 +59,28 @@ describe("certificate page", () => {
       if (/\d/.test(text)) offenders.push(text.slice(0, 80));
     }
     expect(offenders).toEqual([]);
+  });
+
+  it("splits the navigation into the story's track and the appendix set apart", () => {
+    expect([...root.querySelectorAll(".clauses .track a")].map((a) => a.getAttribute("data-clause"))).toEqual(STORY.map((c) => c.id));
+    expect([...root.querySelectorAll(".clauses .apx-nav a")].map((a) => a.getAttribute("data-clause"))).toEqual(APPENDIX.map((c) => c.id));
+  });
+
+  it("opens each act with a break between chapters, never a label over a heading", () => {
+    const breaks = [...root.querySelectorAll(".sheet > .act-break")];
+    expect(breaks.map((b) => (b.nextElementSibling as HTMLElement).id)).toEqual(Object.keys(ACT_BREAKS));
+    expect(breaks.map((b) => b.textContent)).toEqual(Object.values(ACT_BREAKS));
+    expect(root.querySelector("#registro")!.previousElementSibling?.getAttribute("data-act")).toBe("apart");
+    for (const t of root.querySelectorAll("h1, h2")) expect(t.previousElementSibling?.className ?? "").not.toMatch(/act/);
+  });
+
+  it("carries the reader from chapter to chapter and ends the story with the door to the details", () => {
+    for (const [from, to] of [["rsa", "scale"], ["scale", "panics"], ["panics", "todo"]]) {
+      expect(root.querySelector(`#${from} p.next a`)?.getAttribute("href"), from).toBe(`#${to}`);
+    }
+    expect(root.querySelector("#todo p.next")).toBeNull();
+    const end = root.querySelector("#todo .story-end")!;
+    expect(end.querySelector("a.next")?.getAttribute("href")).toBe("#registro");
   });
 
   it("each clause opens with a Statement of Result", () => {
@@ -137,7 +159,7 @@ describe("every slip says what backs its value", () => {
 describe("tables keep their semantics when restacked", () => {
   it("every certificate table has explicit roles and labelled cells", () => {
     const tables = [...root.querySelectorAll("table.cert")];
-    expect(tables.length).toBe(3);
+    expect(tables.length).toBe(2); // values (scale) and ladder (challenges); the register is stacked entries
     for (const t of tables) {
       expect(t.getAttribute("role")).toBe("table");
       for (const tr of t.querySelectorAll("tr")) expect(tr.getAttribute("role")).toBe("row");
@@ -206,30 +228,56 @@ describe("challenges and panics", () => {
     expect(root.querySelector<HTMLTextAreaElement>("#v-p")!.value).toBe("");
   });
 
-  it("has one register row per claim and a mark for every verdict", () => {
-    expect(root.querySelectorAll("#panics tbody tr").length).toBe(results.claims.claims.length);
+  it("groups the claims by verdict in the story, one mark per claim, and lists each one in the register", () => {
+    const groups = [...root.querySelectorAll("#panics .vgroup")];
+    expect(groups.map((g) => g.getAttribute("data-verdict"))).toEqual([...results.claims.verdicts]);
+    expect(root.querySelectorAll("#panics button.vdot").length).toBe(results.claims.claims.length);
+    expect(root.querySelectorAll("#registro li.entry").length).toBe(results.claims.claims.length);
+    expect(root.querySelector("#panics table, #registro table")).toBeNull();
     for (const v of results.claims.verdicts) expect(() => verdictMark(document, v)).not.toThrow();
   });
 
   it("refuses an unknown verdict instead of drawing a default mark", () => {
     expect(() => verdictMark(document, "probably fine")).toThrow(/no mark for verdict/);
+    expect(() => verdictGist("probably fine")).toThrow(/no gist for verdict/);
   });
 
   it("names every verdict in Portuguese and still refuses an unknown one", () => {
     const names = results.claims.verdicts.map((v) => verdictName(v));
     expect(names).toEqual(["verificado", "real, mas não é fatoração", "crível, não verificado", "só assintótico", "boato"]);
     expect(() => verdictName("probably fine")).toThrow(/no name for verdict/);
-    const shown = [...root.querySelectorAll("#panics td.vcell span, #panics .vlegend li > span:not(.cite)")].map((el) => el.textContent);
+    const shown = [...root.querySelectorAll("#panics .vgroup-name > span:not(.cite), #registro .entry-verdict > span")].map((el) => el.textContent);
+    expect(shown.length).toBe(results.claims.verdicts.length + results.claims.claims.length);
     for (const v of results.claims.verdicts) expect(shown, v).not.toContain(v);
   });
 
-  it("keeps sealed English text marked lang=en, with the Outcome prefix outside it", () => {
-    const first = root.querySelector("#panics tbody tr")!;
+  it("a mark opens its claim in place, in the source's English, linked to its entry, and closes again", () => {
+    const dot = root.querySelector<HTMLButtonElement>("#panics button.vdot")!;
+    const panel = document.getElementById(dot.getAttribute("aria-controls") ?? "")!;
+    expect(panel.hidden).toBe(true);
+    dot.click();
+    expect(dot.getAttribute("aria-expanded")).toBe("true");
+    expect(panel.hidden).toBe(false);
+    expect(panel.querySelector(".vpick-claim")?.getAttribute("lang")).toBe("en");
+    const href = panel.querySelector("a")!.getAttribute("href")!;
+    expect(root.querySelector(`#registro ${href}`)).not.toBeNull();
+    dot.click();
+    expect(dot.getAttribute("aria-expanded")).toBe("false");
+    expect(panel.hidden).toBe(true);
+  });
+
+  it("keeps sealed English text marked lang=en in the register, with Base and Desfecho outside it", () => {
+    const first = root.querySelector("#registro li.entry")!;
     expect(first.querySelector(".claim")?.getAttribute("lang")).toBe("en");
-    expect(first.querySelector("small.basis")?.getAttribute("lang")).toBe("en");
-    const out = [...root.querySelectorAll("#panics small.basis")].find((el) => el.textContent?.startsWith("Desfecho: "))!;
-    expect(out.getAttribute("lang")).toBeNull();
-    expect(out.querySelector("span")?.getAttribute("lang")).toBe("en");
+    expect(first.querySelector(".entry-by")?.getAttribute("lang")).toBe("en");
+    const basis = [...root.querySelectorAll("#registro p.basis")];
+    expect(basis.length).toBeGreaterThan(0);
+    for (const b of basis) {
+      expect(b.getAttribute("lang")).toBeNull();
+      expect(b.querySelector(".lab")?.textContent).toMatch(/^(Base|Desfecho)$/);
+      expect(b.querySelector("span[lang=en]")).not.toBeNull();
+    }
+    expect(basis.some((b) => b.textContent?.startsWith("Desfecho"))).toBe(true);
     expect(root.querySelector("#challenges .layer-body p")?.getAttribute("lang")).toBe("en");
   });
 

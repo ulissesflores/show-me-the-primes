@@ -2,7 +2,7 @@
 // Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
 /**
  * The page frame: running head (brand, data date, key-size selector, seal with the chain
- * hash), clause navigation in pills, the clause wrapper every scene uses, and the traceability footer.
+ * hash), the chapter track with the appendix set apart, the clause wrapper every scene uses, and the traceability footer.
  */
 import { results } from "./data/sources";
 import { h, s } from "./lib/dom";
@@ -62,14 +62,18 @@ export interface Clause {
 }
 
 /**
- * Running head and clause navigation, as siblings: the navigation must be a child of the
- * sheet (not of the header) for `position: sticky` to hold it while the clauses scroll.
+ * Running head and chapter navigation, as siblings: the navigation must be a child of the
+ * sheet (not of the header) for `position: sticky` to hold it while the chapters scroll. The
+ * navigation is a track of the story's chapters, then, set apart, the appendix ("Para conferir").
  */
-export function head(doc: Document, clauses: readonly Clause[]): DocumentFragment {
-  const nav = h(doc, "nav", { class: "clauses", "aria-label": "Seções" });
-  const list = h(doc, "ol", {});
-  for (const c of clauses) list.append(h(doc, "li", {}, h(doc, "a", { href: `#${c.id}`, "data-clause": c.id }, c.short)));
-  nav.append(list);
+export function head(doc: Document, story: readonly Clause[], appendix: readonly Clause[]): DocumentFragment {
+  const link = (c: Clause): HTMLElement => h(doc, "li", {}, h(doc, "a", { href: `#${c.id}`, "data-clause": c.id }, c.short));
+  const nav = h(doc, "nav", { class: "clauses", "aria-label": "Seções" },
+    h(doc, "ol", { class: "track", "aria-label": "A história" }, ...story.map(link)),
+    h(doc, "div", { class: "apx-nav" },
+      h(doc, "p", { class: "apx-k", id: "apx-k" }, "Para conferir"),
+      h(doc, "ol", { "aria-labelledby": "apx-k" }, ...appendix.map(link))),
+  );
   const header = h(doc, "header", { class: "head" },
     h(doc, "div", { class: "running" },
       h(doc, "p", { class: "brand" }, mark(doc), h(doc, "span", {}, "Show Me the Primes")),
@@ -86,16 +90,21 @@ export function head(doc: Document, clauses: readonly Clause[]): DocumentFragmen
 /** Mark the clause in view as current (`aria-current`), once the page is mounted. */
 export function trackClauses(doc: Document, win: Window): void {
   const links = [...doc.querySelectorAll<HTMLAnchorElement>("a[data-clause]")];
-  const mark = (id: string): void => links.forEach((a) => {
-    if (a.dataset["clause"] !== id) return a.removeAttribute("aria-current");
-    a.setAttribute("aria-current", "location");
-    // On a phone the strip scrolls sideways: bring the current chapter into it (sideways only,
-    // never moving the page).
-    const strip = a.closest("ol");
-    if (!strip || strip.scrollWidth <= strip.clientWidth) return;
-    const [s, r] = [strip.getBoundingClientRect(), a.getBoundingClientRect()];
-    if (r.left < s.left || r.right > s.right) strip.scrollLeft += r.left - s.left - (s.width - r.width) / 2;
-  });
+  const mark = (id: string): void => {
+    // Chapters before the one in view are marked as read: the track shows how far the story has gone.
+    const at = links.findIndex((l) => l.dataset["clause"] === id);
+    links.forEach((a, i) => a.toggleAttribute("data-read", i < at));
+    links.forEach((a) => {
+      if (a.dataset["clause"] !== id) return a.removeAttribute("aria-current");
+      a.setAttribute("aria-current", "location");
+      // On a phone the strip scrolls sideways: bring the current chapter into it (sideways only,
+      // never moving the page).
+      const strip = a.closest("nav");
+      if (!strip || strip.scrollWidth <= strip.clientWidth) return;
+      const [s, r] = [strip.getBoundingClientRect(), a.getBoundingClientRect()];
+      if (r.left < s.left || r.right > s.right) strip.scrollLeft += r.left - s.left - (s.width - r.width) / 2;
+    });
+  };
   if (links[0]) mark(links[0].dataset["clause"] ?? "");
   const IO = (win as Window & typeof globalThis).IntersectionObserver as typeof IntersectionObserver | undefined;
   if (!IO) return;

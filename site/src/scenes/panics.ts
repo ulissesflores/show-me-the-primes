@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
 /**
- * Scene 3, Panics (Pânicos): the dated register of claims (output/results.json, key claims). Each
- * verdict has its own printed mark, a distinct shape, so an attack that works and a rumor
- * never share a mark and colour carries no meaning on its own.
+ * Panics (Pânicos): the claims of output/results.json (key claims), grouped by verdict in the main
+ * thread and listed in full in the appendix (Registro). Each verdict has its own printed mark, a
+ * distinct shape, so an attack that works and a rumor never share a mark and colour carries no
+ * meaning on its own.
  */
 import { results } from "../data/sources";
 import { clause, layer, type Clause } from "../frame";
 import { h, s } from "../lib/dom";
-import { tableRoles } from "../lib/table";
 import { cite } from "../lib/trace";
 
 export const PANICS: Clause = { id: "panics", short: "Pânicos" };
@@ -46,28 +46,83 @@ export function verdictMark(doc: Document, verdict: string): SVGElement {
   return s(doc, "svg", { viewBox: "0 0 16 16", width: 16, height: 16, class: "vmark", "aria-hidden": "true" }, shape(doc));
 }
 
-function legend(doc: Document): HTMLElement {
-  const list = h(doc, "ul", { class: "vlegend" });
-  for (const v of results.claims.verdicts as Verdict[]) {
-    list.append(h(doc, "li", {}, verdictMark(doc, v), h(doc, "span", {}, verdictName(v)), " ", cite(doc, "results", `claims.counts.${v}`, "int")));
-  }
+/** What each verdict means, in plain Portuguese, for the main thread (no digit: counts are bound). */
+const GISTS_PT: Record<string, string> = {
+  verified: "Quebras reais. Os dois primos foram publicados e qualquer pessoa confere multiplicando um pelo outro.",
+  "real, not factoring": "Um ataque que funciona, mas contra outra coisa: não fatora a chave.",
+  "credible, unverified": "Fontes sérias, ainda sem nada que se possa conferir: estimativas para computadores quânticos que não existem e resultados sem o método publicado.",
+  "asymptotic only": "Dizem como o custo cresce quando a chave tende ao infinito, mas não dão o custo de nenhuma chave de tamanho real.",
+  rumor: "Nada foi publicado. Só a afirmação, repetida.",
+};
+
+/** The plain gist of a verdict; an unknown verdict is a data error and throws. */
+export function verdictGist(verdict: string): string {
+  const gist = GISTS_PT[verdict];
+  if (!gist) throw new Error(`no gist for verdict: ${verdict}`);
+  return gist;
+}
+
+/** Where a claim's full entry lives in the appendix. */
+const entryId = (id: string): string => `claim-${id}`;
+
+/**
+ * The main thread's view of the register: one row per verdict, real attacks first and rumors
+ * last, each with its plain meaning, its count and one mark per claim. A mark opens that claim
+ * in place (date, who, the source's own words) and links to its full entry in the appendix.
+ */
+function groups(doc: Document): HTMLElement {
+  const list = h(doc, "ol", { class: "vgroups" });
+  (results.claims.verdicts as Verdict[]).forEach((v, g) => {
+    const panelId = `vpick-${g}`;
+    const panel = h(doc, "div", { class: "vpick", id: panelId, hidden: "" });
+    const marks = h(doc, "div", { class: "vmarks", role: "group", "aria-label": `Afirmações: ${verdictName(v)}` });
+    results.claims.claims.forEach((c, i) => {
+      if (c.verdict !== v) return;
+      const button = h(doc, "button", {
+        type: "button", class: "vdot", "aria-expanded": "false", "aria-controls": panelId,
+        "aria-label": `${verdictName(v)}: ${c.claimed_by}, ${c.date}`,
+      }, verdictMark(doc, v));
+      button.addEventListener("click", () => {
+        const open = button.getAttribute("aria-expanded") === "true";
+        marks.querySelectorAll("button.vdot").forEach((b) => b.setAttribute("aria-expanded", "false"));
+        if (open) { panel.hidden = true; panel.replaceChildren(); return; }
+        button.setAttribute("aria-expanded", "true");
+        panel.replaceChildren(
+          h(doc, "p", { class: "vpick-head" }, cite(doc, "results", `claims.claims.${i}.date`, "text"), " · ", h(doc, "span", { lang: "en" }, c.claimed_by)),
+          h(doc, "p", { class: "vpick-lab lab" }, "Texto da fonte, em inglês"),
+          h(doc, "p", { class: "vpick-claim", lang: "en" }, c.claim),
+          h(doc, "a", { href: `#${entryId(c.id)}` }, "Ver a base e o desfecho no registro"),
+        );
+        panel.hidden = false;
+      });
+      marks.append(button);
+    });
+    list.append(h(doc, "li", { class: "vgroup", "data-verdict": v },
+      h(doc, "p", { class: "vgroup-name" }, verdictMark(doc, v), h(doc, "span", {}, verdictName(v)), " ", cite(doc, "results", `claims.counts.${v}`, "int")),
+      h(doc, "p", { class: "prose vgroup-gist" }, verdictGist(v)),
+      marks,
+      panel,
+    ));
+  });
   return list;
 }
 
-function register(doc: Document): HTMLElement {
-  const body = h(doc, "tbody", {});
+/** The full register, in the appendix: one stacked entry per claim, the sources' English kept as written. */
+function entries(doc: Document): HTMLElement {
+  const list = h(doc, "ol", { class: "entries" });
   results.claims.claims.forEach((c, i) => {
     const base = `claims.claims.${i}`;
-    body.append(h(doc, "tr", {},
-      h(doc, "td", { class: "n" }, cite(doc, "results", `${base}.date`, "text")),
-      h(doc, "th", { scope: "row" }, h(doc, "span", { class: "claim", lang: "en" }, c.claim), h(doc, "small", { lang: "en" }, c.claimed_by)),
-      h(doc, "td", { class: "vcell" }, verdictMark(doc, c.verdict), h(doc, "span", {}, verdictName(c.verdict))),
-      h(doc, "td", {}, h(doc, "small", { class: "basis", lang: "en" }, c.verdict_basis), c.outcome ? h(doc, "small", { class: "basis" }, "Desfecho: ", h(doc, "span", { lang: "en" }, c.outcome)) : null),
+    list.append(h(doc, "li", { class: "entry", id: entryId(c.id) },
+      h(doc, "p", { class: "entry-head" },
+        cite(doc, "results", `${base}.date`, "text"),
+        h(doc, "span", { class: "entry-verdict" }, verdictMark(doc, c.verdict), h(doc, "span", {}, verdictName(c.verdict)))),
+      h(doc, "p", { class: "claim", lang: "en" }, c.claim),
+      h(doc, "p", { class: "entry-by", lang: "en" }, c.claimed_by),
+      h(doc, "p", { class: "basis" }, h(doc, "span", { class: "lab" }, "Base"), " ", h(doc, "span", { lang: "en" }, c.verdict_basis)),
+      c.outcome ? h(doc, "p", { class: "basis" }, h(doc, "span", { class: "lab" }, "Desfecho"), " ", h(doc, "span", { lang: "en" }, c.outcome)) : null,
     ));
   });
-  const head = h(doc, "thead", {}, h(doc, "tr", {}, ...["Data", "Afirmação", "Veredito", "Base"].map((t) => h(doc, "th", { scope: "col" }, t))));
-  return h(doc, "div", { class: "table-wrap", role: "region", "aria-label": "Registro de afirmações", tabindex: "0" },
-    tableRoles(h(doc, "table", { class: "cert register" }, h(doc, "caption", { class: "sr-only" }, "Registro de afirmações, em ordem de data"), head, body)));
+  return list;
 }
 
 export function panicsScene(doc: Document): HTMLElement {
@@ -78,10 +133,22 @@ export function panicsScene(doc: Document): HTMLElement {
   ];
   return clause(doc, PANICS, "Quais pânicos eram reais", statement,
     h(doc, "p", { class: "prose lede" },
-      "Uma afirmação ganha a marca pelo que publicou, não por quem a fez nem por quanto se espalhou. ",
-      "Um ataque que funciona, um resultado que só vale no limite e um boato nunca dividem a mesma marca."),
-    legend(doc),
-    register(doc),
+      "Cada afirmação ganha a marca pelo que publicou, não por quem a fez nem por quanto se espalhou. ",
+      "Um ataque que funciona, um resultado que só vale no limite e um boato nunca dividem a mesma marca. Toque numa marca para ver a afirmação."),
+    groups(doc),
+  );
+}
+
+export const REGISTER: Clause = { id: "registro", short: "Registro" };
+
+export function registerScene(doc: Document): HTMLElement {
+  const statement = [
+    "O registro inteiro tem ", cite(doc, "results", "claims.claims.length", "int"),
+    " afirmações, da mais antiga à mais recente, cada uma com a base do seu veredito.",
+  ];
+  return clause(doc, REGISTER, "O registro de afirmações", statement,
+    h(doc, "p", { class: "prose lede" }, "Afirmação, autoria, base e desfecho ficam no texto original das fontes, em inglês; o veredito e a data, em português."),
+    entries(doc),
     layer(doc, "Camada técnica: o que cada veredito quer dizer",
       h(doc, "p", {}, "Verificado: os fatores foram publicados e, multiplicados, dão o número. Real, mas não é fatoração: um ataque que funciona contra outra coisa, não contra a fatoração em si. Crível, não verificado: uma fonte séria, mas ainda sem nada que se possa conferir. Só assintótico: uma afirmação sobre como o custo cresce, que não dá custo nenhum em tamanhos reais de chave. Boato: nada foi publicado."),
       h(doc, "p", {}, "Registro com dados de ", cite(doc, "results", "claims.as_of", "text"), "; cada linha lista suas fontes em output/results.json, na chave claims.")),

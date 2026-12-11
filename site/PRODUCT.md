@@ -54,6 +54,11 @@ social posts. It is published only after a privacy review.
 - Since 2026-12-07 the page is one story, no cards and no numbered sections: an opening "Calma" (id
   `calma`, the page h1) that says in plain words only what the December public statements say, each with
   its source; then "Como o RSA funciona", scale, panics, what to do; appendix: verify and challenges.
+- Since 2026-12-10 the story has a beginning, a middle and an end, with the details set apart. Beginning: "Calma". Middle ("como sabemos"): how RSA works,
+  how far the records are, which panics were real. End: what to do. Appendix ("Para conferir"): the full claims
+  register with the sources' English text, the verifier, the challenges. The main thread shows panics by verdict
+  group (meaning in Portuguese, bound count, one mark per claim that opens it in place); the register entries are
+  only in the appendix. The navigation shows the story as a track and the appendix apart.
 - Since 2026-12-08 the page is one dark world (no light surfaces), and "Quão longe" is read by scrolling with a
   fixed stage, like "Como funciona": beats on one side, the bench fixed on the other, the beat in the middle of
   the screen drives it; a guess never blocks the scroll.
