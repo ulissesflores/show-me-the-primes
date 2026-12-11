@@ -10,7 +10,7 @@
       "resolvedDependencies": [
         {
           "digest": {
-            "sha256": "c20d17464864792806fe85d9aef1ff66b36f70e49fe7fb781c5308d3583214f2"
+            "sha256": "67ea081f3bf45c3a36187e9f316007170d9d30637a101073d8cfcc4a53796fc7"
           },
           "uri": "uv.lock"
         }
@@ -23,7 +23,7 @@
       "byproducts": [
         {
           "digest": {
-            "sha256": "8e6e28e0e5641dbb158e9026bcf1a292ff40f65000e00bbc6aab230255c398e0"
+            "sha256": "b6a7b9393ee0b32a91c27c8a72b452bfb28a53db809d70c4b632a67cc1bb2885"
           },
           "name": "chain_hash"
         }
@@ -373,7 +373,7 @@
     },
     {
       "digest": {
-        "sha256": "f766b48ea6a9b49c9229eabeab66b8ae9a24303742b3d2d8af0f69d004bd5d21"
+        "sha256": "e84a8a49830b561a92d39b7f9f7580353c66d78e5c2eda70e9494d7b2e3d9acd"
       },
       "name": "data/claims.json"
     },
@@ -625,7 +625,7 @@
     },
     {
       "digest": {
-        "sha256": "8c34a85580c36d038e300416d674279fa28b4d08693c032b143d06d7acff4771"
+        "sha256": "6b875c5caa5d9ae2e68c270737eda9b8e76618628495bb21569ff1466207111b"
       },
       "name": "data/sources.lock.json"
     },
@@ -655,7 +655,7 @@
     },
     {
       "digest": {
-        "sha256": "713fb57fccd854d166171f461b63d6097c688b15c6fcd98fafdede9c8cee2b50"
+        "sha256": "6a1a373a1f53dc322d61c1b8e5430595b0c1245dc7547d5aba43563dc2bf3da5"
       },
       "name": "output/parts/claims.json"
     },
@@ -679,7 +679,7 @@
     },
     {
       "digest": {
-        "sha256": "3c507f54a6f0f5217d723327ad528a3a5be1f3a1ef5529d7937c8df409d9c3b5"
+        "sha256": "bb8089266dad19ac74551a8e3d13fea30016a9e3029ea3cc7828753f06a18930"
       },
       "name": "output/results.json"
     },
@@ -751,7 +751,7 @@
     },
     {
       "digest": {
-        "sha256": "c3400c6929b1a5b8286352baa9ccb10f494c706166f32fffa239e4d5d3134f76"
+        "sha256": "d367b4dde6f7f4ee1e931faa993a62de739e41008fc7004994e19aa34805b655"
       },
       "name": "scripts/make_figures.py"
     },
@@ -841,7 +841,7 @@
     },
     {
       "digest": {
-        "sha256": "023338f1a95812264b27feaa740c4d821bf35514cf75f96af512c307c6f9bb6c"
+        "sha256": "083c6b871ce90ad4f50327d26e1f2da5eab9bff063b9893a78cfc94c3dc934b4"
       },
       "name": "src/twoprimes/quantum.py"
     },
@@ -907,7 +907,7 @@
     },
     {
       "digest": {
-        "sha256": "ec7a3ecb971712111321145f92025caa869886d4922c83df0157d5089b5ddf05"
+        "sha256": "1c807453cb286267184195f6afea1359c2a1924f8d8575485625d50500e11e36"
       },
       "name": "tests/test_hygiene.py"
     },
@@ -991,6 +991,12 @@
     },
     {
       "digest": {
+        "sha256": "ebf4e394a0c0d2c3d66d64d184259c006f426bbde45c9a61faba0ee36cc73916"
+      },
+      "name": "tests/test_readme.py"
+    },
+    {
+      "digest": {
         "sha256": "741ca1284c8c2dc7169460516da190b93426f3d4bec4877b7eca7a97053af426"
       },
       "name": "tests/test_results_guard.py"
@@ -1009,7 +1015,7 @@
     },
     {
       "digest": {
-        "sha256": "2ea49cb2de59976e3d3244b3efa0b573f81502beef6973830b8966adb161c32c"
+        "sha256": "946152d1bec56bbe948d5dcaf993f3655964a29df0b05f0de1b9264e2377f4c0"
       },
       "name": "tests/test_sources_lock.py"
     },

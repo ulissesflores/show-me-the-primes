@@ -13,6 +13,13 @@ from npm (Fontsource) and served from the site itself:
 - Nunito, Copyright 2014 The Nunito Project Authors (@fontsource-variable/nunito)
 - JetBrains Mono, Copyright 2020 The JetBrains Mono Project Authors (@fontsource/jetbrains-mono)
 
+Codex Hash Research Laboratory mark (assets/brand/lab-lockup-light.png, the laboratory's
+original file, and assets/brand/lab-lockup-dark.png, derived from it by
+assets/brand/make_brand.py): all rights reserved, outside the Apache-2.0 and CC-BY-4.0 licences
+(LICENSES/LicenseRef-CodexHash-mark.txt). The README art drawn by code (banners and finding
+cards) is CC-BY-4.0; its lettering is drawn as outlines from the website's typefaces (SIL Open
+Font License 1.1, above) and from DejaVu Sans (bundled with matplotlib, Bitstream Vera licence).
+
 The website bundles three.js (npm package "three"), Copyright 2010-2026 three.js authors,
 under the MIT License. Its licence header is kept in the built chunk.
 
@@ -24,3 +31,7 @@ website and in output/ are short verbatim excerpts of third-party publications, 
 source URL, reproduced for citation, criticism and verification. They remain the work of their
 authors and are not licensed under CC-BY-4.0 by this project; the CC-BY-4.0 notice of the data
 files covers the selection, structure and the project's own text around them.
+
+World Bank data. data/captures/wb-gdp.json is the unmodified response of the World Bank API
+for series NY.GDP.MKTP.CD (GDP, current US$), read on 2026-11-30. Source: The World Bank,
+World Development Indicators (https://data.worldbank.org), licensed under CC BY 4.0.

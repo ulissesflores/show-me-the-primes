@@ -17,9 +17,9 @@ interface Point { lead: string; text: string; facts: readonly { id: string; who:
 
 export const POINTS: readonly Point[] = [
   { lead: "O que se sabe",
-    text: "A Anthropic e a OpenAI, duas empresas de inteligência artificial, contaram que, testando modelos ainda não lançados, acharam fraquezas em parte da criptografia que protege a internet. Avisaram o governo dos Estados Unidos e não publicaram os métodos.",
+    text: "A Anthropic e a OpenAI, duas empresas de inteligência artificial, contaram que, testando modelos ainda não lançados, acharam fraquezas em parte da criptografia que protege a internet. Avisaram o governo dos Estados Unidos e não publicaram os métodos. Segundo elas, essas fraquezas não afetam os padrões pós-quânticos do NIST e não têm relação com os artigos da Anthropic sobre reticulados.",
     facts: [{ id: "anthropic-openai-joint-crypto-statement", who: "Declaração conjunta da Anthropic e da OpenAI" }] },
-  { lead: "Não é uma ameaça imediata",
+  { lead: "Não é uma ameaça imediata e generalizada",
     text: "A avaliação oficial do governo americano, feita junto com as duas empresas, é que essas descobertas não representam uma ameaça imediata e generalizada a essa criptografia.",
     facts: [{ id: "cisa-oncd-nsa-no-widespread-threat-2026-12-02", who: "Declaração da CISA, do ONCD e da NSA" }] },
   { lead: "Mas pede pressa",

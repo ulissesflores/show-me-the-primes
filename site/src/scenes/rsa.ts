@@ -524,11 +524,11 @@ export function rsaScene(doc: Document): HTMLElement {
       p(doc, "Escolha uma letra para trancar:"),
       h(doc, "div", { class: "picks" }, pickL),
       p(doc, "O computador guarda a letra ", out(doc, "letter"), " como o número ", h(doc, "span", { class: "eq" }, "m = ", out(doc, "m")),
-        ". Trancar é multiplicar m por ele mesmo e vezes, sempre dando a volta no relógio. Ninguém faz isso multiplicação por multiplicação: elevando ao quadrado e multiplicando, bastam ",
+        ". Trancar é elevar m à potência e, módulo n: um produto de e cópias de m, sempre dando a volta no relógio. Ninguém faz isso multiplicação por multiplicação: elevando ao quadrado e multiplicando, bastam ",
         out(doc, "lockHops"), " pulos. A letra trancada é ", h(doc, "span", { class: "eq" }, "c = ", out(doc, "c")), "."),
       fixedNote,
       replayLock),
-    beat(doc, 4, "Destrancar: só com os primos",
+    beat(doc, 4, "Destrancar: com a chave secreta",
       p(doc, "Para voltar é preciso outro expoente, ", h(doc, "span", { class: "eq" }, "d = ", out(doc, "d")),
         ". Ele sai de ", h(doc, "span", { class: "eq" }, h(doc, "span", { class: "formula" }, "(p − 1) × (q − 1)"), " = ", out(doc, "phi")),
         ", uma conta que exige conhecer os dois primos. Com d, a mesma dança de ", out(doc, "unlockHops"),
@@ -539,8 +539,8 @@ export function rsaScene(doc: Document): HTMLElement {
       p(doc, "Quem não tem os primos vê só ", h(doc, "span", { class: "eq" }, "n = ", out(doc, "n")),
         ". Para achar d, precisa reencontrar os lados do retângulo: separar os pontos em grupos de dois, de três, de cinco, e assim por diante, até um tamanho de grupo não deixar sobra. Aqui foram ",
         out(doc, "tries"), " tentativas; com grupos de ", out(doc, "small"), " não sobrou nada, e os pontos voltaram a ser o retângulo."),
-      p(doc, "Com primos de brinquedo isso é instantâneo; troque os primos lá em cima e veja as tentativas mudarem. Uma chave de verdade tem centenas de dígitos, e as tentativas crescem tão depressa que nem os melhores métodos conhecidos dão conta: a seção ",
-        h(doc, "a", { href: "#scale" }, "Quão longe"), " mede quanto custa."),
+      p(doc, "Com primos de brinquedo isso é instantâneo; troque os primos lá em cima e veja as tentativas mudarem. Uma chave de verdade tem centenas de dígitos, e as tentativas crescem tão depressa que até os melhores métodos conhecidos custam anos de computação, mais quanto maior a chave: a seção ",
+        h(doc, "a", { href: "#scale" }, "Quão longe"), " mede quanto custa. Fatorar é o caminho que esta página mede; chaves mal geradas ou sistemas mal configurados podem cair por outros caminhos."),
       h(doc, "div", { class: "beat-acts" }, replayAttack, h(doc, "a", { class: "bridge", href: "#scale" }, "Quanto custa numa chave de verdade"))),
   );
 
@@ -617,7 +617,7 @@ export function rsaScene(doc: Document): HTMLElement {
       layer(doc, "Camada técnica: o que esta simulação simplifica",
         h(doc, "p", {}, "É o RSA de livro, uma letra por vez e sem o embaralhamento (padding, como o OAEP) que o RSA de verdade aplica antes de trancar. Assim, ele serve para ver a ideia, nunca para proteger nada."),
         h(doc, "p", {}, "O expoente público e é o primeiro de uma lista curta (dezessete primeiro, como no exemplo clássico dos livros) que não tem divisor em comum com (p − 1)(q − 1), difere do próprio inverso e deixa o menor número de letras paradas. O expoente secreto d é o inverso de e módulo (p − 1)(q − 1), calculado pelo algoritmo de Euclides estendido."),
-        h(doc, "p", {}, "Os pulos são o método de elevar ao quadrado e multiplicar: um quadrado por bit do expoente e uma multiplicação a mais por bit igual a um. É por isso que trancar e destrancar são rápidos mesmo com expoentes enormes."),
+        h(doc, "p", {}, "Os pulos são o método de elevar ao quadrado e multiplicar: o primeiro bit do expoente só põe a base no lugar; depois dele, um quadrado por bit e uma multiplicação a mais por bit igual a um. É por isso que trancar e destrancar são rápidos mesmo com expoentes enormes."),
         h(doc, "p", {}, "O ataque mostrado é a divisão por tentativa, o mais simples que existe. Os recordes da seção Quão longe usam o crivo de corpo numérico (GNFS), muito mais rápido, e mesmo assim caro."))),
   );
 }

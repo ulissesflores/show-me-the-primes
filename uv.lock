@@ -1231,6 +1231,7 @@ source = { editable = "." }
 dev = [
     { name = "hypothesis" },
     { name = "interrogate" },
+    { name = "mpmath" },
     { name = "mypy" },
     { name = "pytest" },
     { name = "ruff" },
@@ -1248,6 +1249,7 @@ figures = [
 dev = [
     { name = "hypothesis" },
     { name = "interrogate" },
+    { name = "mpmath", specifier = ">=1.3.0" },
     { name = "mypy" },
     { name = "pytest" },
     { name = "ruff" },

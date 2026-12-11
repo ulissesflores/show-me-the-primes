@@ -67,7 +67,7 @@ AXIS_LABELS: dict[str, dict[str, str]] = {
     },
     "fig-crossover/b": {
         "x": "Origin of the work estimate",
-        "y": "Work to factor a 2048-bit modulus, log2 of operations",
+        "y": "Leading-term work at 2048 bits, log2\n(lower-order terms omitted)",
     },
 }
 CLAIM_MAP: dict[str, str] = {
@@ -284,7 +284,10 @@ def draw_crossover() -> list[Path]:
     bx.set_xlabel(AXIS_LABELS["fig-crossover/b"]["x"])
     bx.set_ylabel(AXIS_LABELS["fig-crossover/b"]["y"])
     bx.set_title(
-        "Explicit constant 105: impractical at 2048 bits", fontsize=10, color=INK, loc="left"
+        "Constant 105, leading terms only:\nno advantage over GNFS",
+        fontsize=10,
+        color=INK,
+        loc="left",
     )
     _style(bx)
     fig.tight_layout()

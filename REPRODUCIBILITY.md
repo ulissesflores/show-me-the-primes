@@ -60,7 +60,8 @@ part of the chain hash; each figure's claim is stated in the docstring of `scrip
   its amendments section, and a test recomputes its hash.
 - **The archived web captures** named in `data/sources.lock.json`. Pages change; the lock stores
   the digest of what was read, and `scripts/build_challenges.py` refuses captures whose digest
-  differs.
+  differs. The World Bank API response, which has no archive copy, is published unmodified as
+  `data/captures/wb-gdp.json`, and a test checks it against its digest in the lock.
 - **Readings that failed.** A source that could not be read (for example an HTTP 403) is recorded
   as such in the lock and is not re-tried by any script.
 

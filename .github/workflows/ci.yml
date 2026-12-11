@@ -131,3 +131,35 @@ jobs:
         env:
           CHROME_PATH: /usr/bin/google-chrome
         run: node scripts/audit.mjs --out audit-report
+
+  attest:
+    # Signed build provenance (Sigstore, public transparency log) for the website build and the
+    # sealed manifests, only for pushes to main. Check one locally with:
+    #   gh attestation verify <file> --repo ulissesflores/show-me-the-primes
+    name: attest build provenance
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [verify, site]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+      - name: Build the website from the lockfile
+        working-directory: site
+        run: npm ci --ignore-scripts && npm run build
+      - name: Attest the website build and the sealed manifests
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            site/dist/**
+            SHA256SUMS
+            output/provenance.json
+            output/provenance.intoto.json

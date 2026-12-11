@@ -202,7 +202,7 @@ describe("key-size selector", () => {
   it("offers a switch to the largest factored key, which reaches the selector and the table", () => {
     selectKey(document, 2048);
     const go = root.querySelector<HTMLButtonElement>("#verify .out button.act")!;
-    expect(go.textContent).toMatch(/maior chave já fatorada/);
+    expect(go.textContent).toMatch(/maior número de desafio já fatorado/);
     go.click();
     expect(root.querySelector<HTMLSelectElement>("#key-size")!.value).toBe("896");
     expect(root.querySelector(`#scale tr[data-key="on"]`)?.getAttribute("data-bits")).toBe("896");

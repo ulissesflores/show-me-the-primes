@@ -172,18 +172,18 @@ function stepCopy(doc: Document, step: Step, guesses: Guesses): { title: Child[]
       return {
         title: ["Um bloco é um GPU-ano"],
         body: [
-          P("Quebrar uma chave RSA é uma pilha enorme e fixa de contas. Medimos essa pilha em GPU-anos: uma placa de vídeo (GPU) trabalhando um ano inteiro. Nesta bancada, cada bloco é um GPU-ano."),
+          P("Com o melhor método clássico conhecido, o GNFS, fatorar uma chave RSA é uma pilha enorme de contas. Medimos essa pilha em GPU-anos: uma placa de vídeo (GPU) trabalhando um ano inteiro. Nesta bancada, cada bloco é um GPU-ano. Um computador quântico atacaria de outro jeito, e esta conta não vale para ele."),
           P(...keyName(doc, sc.anchors[first]!.bits), ", uma chave de ", cite(doc, "results", `scale.anchors.${first}.bits`, "int"), " bits, levou cerca de ",
             cite(doc, "results", `scale.anchors.${first}.reported_total`, "sig3", ids(first)), " GPU-anos. O último bloco vem cortado porque o total não fecha um ano inteiro."),
         ],
       };
     case "record":
       return {
-        title: ["A maior chave já quebrada em público"],
+        title: ["O maior número de desafio RSA fatorado em público"],
         body: [
           P(...keyName(doc, sc.anchors[rec]!.bits), ", de ", cite(doc, "results", `scale.anchors.${rec}.bits`, "int"), " bits, foi fatorado com cerca de ",
             cite(doc, "results", `scale.anchors.${rec}.reported_total`, "sig3", ids(rec)), " GPU-anos de trabalho, segundo a equipe que fez."),
-          P("Muitas GPUs por um ano ou uma GPU por muitos anos: a bancada conta o mesmo trabalho dos dois jeitos."),
+          P("O GPU-ano soma o tempo de uso das placas: muitas GPUs por um ano ou uma GPU por muitos anos dão os mesmos blocos. Na prática, juntar mais GPUs não encurta o prazo na mesma proporção, e modelos diferentes de placa não rendem igual."),
         ],
       };
     case "predict":
@@ -220,12 +220,12 @@ function stepCopy(doc: Document, step: Step, guesses: Guesses): { title: Child[]
         };
     case "takeaway":
       return {
-        title: ["O RSA foi quebrado? O RSA-", cite(doc, "results", `scale.projections.${far}.bits`, "plain"), ", não."],
+        title: ["Alguém fatorou o RSA-", cite(doc, "results", `scale.projections.${far}.bits`, "plain"), " em público? Não."],
         body: [
-          P("O maior número RSA fatorado em público é o ", ...keyName(doc, sc.anchors[rec]!.bits), ", com cerca de ",
+          P("O maior número de desafio RSA fatorado em público é o ", ...keyName(doc, sc.anchors[rec]!.bits), ", com cerca de ",
             cite(doc, "results", `scale.anchors.${rec}.reported_total`, "sig3", ids(rec)), " GPU-anos. A chave usada hoje está projetada em cerca de ",
             cite(doc, "derived", "scale.far_over_mid", "words"), times(at("derived", "scale.far_over_mid")).replace(" mais", ""), " o trabalho do RSA-", cite(doc, "results", `scale.projections.${mid}.bits`, "plain"), "."),
-          P("Chaves menores são outra história, e dados gravados hoje para serem decifrados depois também. ",
+          P("Isso vale para o registro público: não prova que todo sistema com RSA está seguro, nem é motivo para adiar a troca para a criptografia pós-quântica. Chaves menores, como as de ", cite(doc, "results", `scale.projections.${mid}.bits`, "plain"), " bits que ainda restam em sistemas antigos, têm custo projetado muito menor e estão entre as primeiras a trocar; dados gravados hoje para serem decifrados depois também. ",
             h(doc, "a", { href: "#todo" }, "O que está em risco de verdade e o que fazer"), "."),
         ],
       };
@@ -253,7 +253,7 @@ function chips(doc: Document, step: Step): HTMLElement {
   const base = `scale.projections.${p}`;
   list.append(
     chip("GPU-anos", true, cite(doc, "results", `${base}.cost_gpu_years.min`, big ? "words" : "sig3"), " a ", cite(doc, "results", `${base}.cost_gpu_years.max`, big ? "words" : "sig3")),
-    chip("Custo", false, cite(doc, "results", `${base}.cost_usd.min`, "usdWords"), " a ", cite(doc, "results", `${base}.cost_usd.max`, "usdWords")),
+    chip("Custo indicativo", false, cite(doc, "results", `${base}.cost_usd.min`, "usdWords"), " a ", cite(doc, "results", `${base}.cost_usd.max`, "usdWords")),
     chip("Situação", false, "projeção, não validada"),
   );
   return list;
@@ -520,20 +520,22 @@ function humanScale(doc: Document): HTMLElement {
   const li = (...c: Child[]): HTMLElement => h(doc, "li", { class: "prose" }, ...c);
   return h(doc, "div", { class: "human card" },
     h(doc, "h2", { class: "cap-title" }, "Em escala humana: o trabalho projetado para o RSA-2048"),
+    h(doc, "p", { class: "prose" }, "Estas comparações ilustram uma extrapolação clássica que ninguém validou nesse tamanho. A faixa cobre só duas projeções, não toda a incerteza; os custos em dinheiro são indicativos, e ninguém mostrou que um cálculo desse porte seria possível."),
     h(doc, "ul", { class: "human-list" },
       li("Uma GPU sozinha levaria ", ...r("universes", "int", "human-age-universe"), " vezes a idade do universo."),
-      li("Um milhão de GPUs juntas levariam ", ...r("million_gpus_years", "words", "human-age-homo-sapiens"), " de anos: ",
+      li("Um milhão de GPUs juntas, com paralelismo perfeito (que na prática não existe), levariam ", ...r("million_gpus_years", "words", "human-age-homo-sapiens"), " de anos: ",
         ...r("over_sapiens", "sig3", "human-age-homo-sapiens"), " vezes o tempo que a nossa espécie existe, cerca de ",
         cite(doc, "derived", `${H}.sapiens_years`, "int", ["human-age-homo-sapiens"]), " anos."),
-      li("Só a eletricidade, com cada GPU na potência máxima da ficha técnica: ", ...r("electricity_years", "int", "human-world-electricity"),
+      li("Só a eletricidade, supondo ", cite(doc, "derived", `${H}.gpu_watts`, "int", ["human-h100-sxm-tdp"]), " W por GPU nas duas projeções (a potência máxima da placa de referência) e sem contar o resto do equipamento: ", ...r("electricity_years", "int", "human-world-electricity"),
         " anos de toda a eletricidade que o mundo usa num ano."),
       li("O dinheiro: ", ...r("gdp_years", "int", "human-world-gdp"), " anos de tudo o que o mundo produz, o PIB mundial inteiro."),
-      li("Para terminar em um ano, as GPUs enfileiradas, uma encostada na outra, dariam ", ...r("queue_au", "sig3", "human-astronomical-unit"),
+      li("Para terminar em um ano com paralelismo perfeito, as GPUs enfileiradas, uma encostada na outra, dariam ", ...r("queue_au", "sig3", "human-astronomical-unit"),
         " vezes a distância da Terra ao Sol."),
       li("Se cada grão de areia fosse uma GPU trabalhando um ano: o recorde público é uma pitada de ",
         cite(doc, "derived", `${H}.record_grains`, "sig3"), " grãos; a chave usada hoje é ", ...r("sand_m3", "sig3", "human-sand-grain-size"),
         " metros cúbicos de areia, grão a grão."),
     ),
+    h(doc, "p", { class: "prose" }, "Essas imagens descrevem só esta extrapolação clássica. Não estimam o custo de um ataque quântico nem o prazo até ele, e não dão margem para adiar a migração."),
     h(doc, "p", { class: "ruler-note" }, "Cada número abre a conta e a fonte. Faixa baixa e alta, como na projeção; as contas estão em site/src/data/derived.ts."));
 }
 
@@ -542,14 +544,14 @@ export function scaleScene(doc: Document): HTMLElement {
   const top = anchors.reduce((best, a, i) => (a.bits > (anchors[best]?.bits ?? 0) ? i : best), 0);
   const far = results.scale.projections.findIndex((p) => p.bits === Math.max(...results.scale.projections.map((q) => q.bits)));
   const statement = [
-    "O RSA-", cite(doc, "results", `scale.projections.${far}.bits`, "plain"), ", não. O maior número RSA fatorado em público é o ",
+    "Em público, o RSA-", cite(doc, "results", `scale.projections.${far}.bits`, "plain"), " não. O maior número de desafio RSA fatorado em público é o ",
     cite(doc, "results", `scale.anchors.${top}.name`, "text"), " (", cite(doc, "results", `scale.anchors.${top}.bits`, "int"),
     " bits), relatado com cerca de ", cite(doc, "results", `scale.anchors.${top}.reported_total`, "sig3", anchors[top]?.source_ids ?? []),
     " GPU-anos.",
   ];
   const l = lesson(doc);
   const measure = table(doc);
-  const section = clause(doc, SCALE, "O RSA foi quebrado?", statement, l.body, l.keys, humanScale(doc), measure, technical(doc));
+  const section = clause(doc, SCALE, "Alguém quebrou o RSA em público?", statement, l.body, l.keys, humanScale(doc), measure, technical(doc));
   // The lesson comes first; the Statement of Result (the sentence to cite) follows it, above the table.
   const stmt = section.querySelector(":scope > .stmt");
   if (stmt) section.insertBefore(stmt, measure);

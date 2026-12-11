@@ -160,11 +160,12 @@ algorithm is randomized and some bases fail.
 
 The quantum table (15 rows, each citing the source lock) separates two regimes in the
 `qubit_regime` column: `physical` and `below threshold`. The only row below threshold is
-Google's Willow (105 qubits). The best published estimate for RSA-2048 needs 897,864 physical
-noisy qubits (Gidney 2025, 4.96 days, assuming 0.1% gate error); the largest demonstrated
-physical array is 1,180 qubits (neutral atoms, 2023). The distance is therefore a band, not a
-number: 761x the largest physical array and 8,551x the below-threshold chip, counts only,
-fidelity not included. The demonstrations are tiny (15 and 21; the runs for 21 use compiled
+Google's Willow (105 qubits). Gidney's 2025 design for RSA-2048 needs 897,864 physical
+noisy qubits (4.96 days, assuming 0.1% gate error); the largest physical array recorded in this
+table is 1,180 qubits (neutral atoms, 2023). Designs on other hardware, such as about 23,000 cat
+qubits [aliceandbob-rsa2048], rest on different assumptions and are not directly comparable. The
+distance is therefore a band, not a number: 761x the largest array recorded here and 8,551x the
+below-threshold chip, counts only, fidelity not included. The demonstrations are tiny (15 and 21; the runs for 21 use compiled
 circuits), and a compiled circuit is not evidence of scaling (Smolin, Smith and Vargo 2013).
 A 2026-11-23 preprint brings the logical circuit for RSA-2048 below one billion Toffoli gates
 [li-2026-rsa2048-below-billion-toffolis] but states no physical-qubit count and no runtime, so it
@@ -199,7 +200,8 @@ The three verified rows are the factorizations of RSA-260, RSA-270 and RSA-896: 
 are posted and multiply back to N (checked against `data/challenges.json`). The one real
 non-factoring attack is the raw-oracle signature forgery (Shea et al.). The five rumors of
 November 2026 and the two older ones (Schnorr 2021, the D-Wave "military-grade" headline of 2024) have
-no artifact; in the rumor rows the verdict qualifies the claim, and the people who relayed
+no public evidence of the practical break they allege (Schnorr's paper posted operation counts but
+no factored number); in the rumor rows the verdict qualifies the claim, and the people who relayed
 them are listed separately under `reported_by`. The 2026-11-30 row is the first claim
 against post-quantum cryptography with a paper: a quantum algorithm for some Ring- and Module-LWE
 instances, asymptotic only, which its authors call not practical for ML-KEM and ML-DSA
@@ -208,8 +210,9 @@ Anthropic and OpenAI say their models found weaknesses in some cryptography in u
 disclosed them to the US government; with no affected system, parameters or artifact published it
 is credible but unverified [anthropic-openai-joint-crypto-statement], and the US government's own
 assessment is that there is no immediate, widespread threat
-[cisa-oncd-nsa-no-widespread-threat-2026-12-02]. Germany's BSI and France's ANSSI reached the same
-assessment and also urge a prompt post-quantum move [bsi-no-immediate-threat-2026-12-03]
+[cisa-oncd-nsa-no-widespread-threat-2026-12-02]. Germany's BSI sees no immediate, large-scale
+threat and France's ANSSI no immediate practical implication as far as is known; both urge a
+prompt post-quantum move [bsi-no-immediate-threat-2026-12-03]
 [anssi-no-immediate-implication-2026-12-04]. Three days later Anthropic's usage policy began to bar
 using Claude to develop new methods to break widely used cryptography
 [anthropic-usage-policy-cryptanalysis-2026-12-08]. Separately, Chrome announced that from 2027-03-15 it
@@ -240,8 +243,9 @@ For the three verified factorizations the asymmetry is the whole story: checking
 multiplication and two probable-prime tests, well under a second on a laptop, while producing
 RSA-896 took about 30 GPU-years as declared by its authors [rsa-896-weis-gpu-years]. For the
 rumors, producing has no cost to state because nothing was produced. Claims the taxonomy cannot
-describe on its own (Schnorr's paper was withdrawn on 2021-06-05; the D-Wave headline describes a
-different cipher from the paper; the Ring-LWE rumor of 2026-11-25 was followed five days later by
+describe on its own (Schnorr's paper was withdrawn on 2021-06-05; the reports behind the D-Wave headline
+describe symmetric ciphers while the paper examined here factors an integer, and whether every
+report referred to that paper is unresolved; the Ring-LWE rumor of 2026-11-25 was followed five days later by
 a published asymptotic attack that no source ties to it) keep their verdict and carry the detail
 in `outcome`, as ADR-0005 requires.
 

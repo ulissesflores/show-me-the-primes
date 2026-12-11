@@ -50,9 +50,9 @@ export function verdictMark(doc: Document, verdict: string): SVGElement {
 const GISTS_PT: Record<string, string> = {
   verified: "Quebras reais. Os dois primos foram publicados e qualquer pessoa confere multiplicando um pelo outro.",
   "real, not factoring": "Um ataque que funciona, mas contra outra coisa: não fatora a chave.",
-  "credible, unverified": "Fontes sérias, ainda sem nada que se possa conferir: estimativas para computadores quânticos que não existem e resultados sem o método publicado.",
-  "asymptotic only": "Dizem como o custo cresce quando a chave tende ao infinito, mas não dão o custo de nenhuma chave de tamanho real.",
-  rumor: "Nada foi publicado. Só a afirmação, repetida.",
+  "credible, unverified": "Fontes sérias, com material para examinar, mas o resultado ainda não foi conferido de forma independente: experimentos pequenos sem replicação, estimativas para computadores quânticos que não existem e resultados sem o método publicado.",
+  "asymptotic only": "Resultados de teoria ou extrapolações: dizem como o custo cresce, ou quanto bastaria em tese, mas pela evidência registrada não mostram um ataque prático nos tamanhos de chave em uso.",
+  rumor: "Sem evidência pública que sustente a quebra alegada. Algumas têm artigo ou relato publicado; o registro diz o que faltou e o que veio depois.",
 };
 
 /** The plain gist of a verdict; an unknown verdict is a data error and throws. */
@@ -68,7 +68,7 @@ const entryId = (id: string): string => `claim-${id}`;
 /**
  * The main thread's view of the register: one row per verdict, real attacks first and rumors
  * last, each with its plain meaning, its count and one mark per claim. A mark opens that claim
- * in place (date, who, the source's own words) and links to its full entry in the appendix.
+ * in place (date, who, our English summary of the claim) and links to its full entry in the appendix.
  */
 function groups(doc: Document): HTMLElement {
   const list = h(doc, "ol", { class: "vgroups" });
@@ -89,7 +89,7 @@ function groups(doc: Document): HTMLElement {
         button.setAttribute("aria-expanded", "true");
         panel.replaceChildren(
           h(doc, "p", { class: "vpick-head" }, cite(doc, "results", `claims.claims.${i}.date`, "text"), " · ", h(doc, "span", { lang: "en" }, c.claimed_by)),
-          h(doc, "p", { class: "vpick-lab lab" }, "Texto da fonte, em inglês"),
+          h(doc, "p", { class: "vpick-lab lab" }, "Resumo da afirmação, em inglês"),
           h(doc, "p", { class: "vpick-claim", lang: "en" }, c.claim),
           h(doc, "a", { href: `#${entryId(c.id)}` }, "Ver a base e o desfecho no registro"),
         );
@@ -107,7 +107,7 @@ function groups(doc: Document): HTMLElement {
   return list;
 }
 
-/** The full register, in the appendix: one stacked entry per claim, the sources' English kept as written. */
+/** The full register, in the appendix: one stacked entry per claim, each in our English summary. */
 function entries(doc: Document): HTMLElement {
   const list = h(doc, "ol", { class: "entries" });
   results.claims.claims.forEach((c, i) => {
@@ -129,12 +129,12 @@ export function panicsScene(doc: Document): HTMLElement {
   const statement = [
     "Das ", cite(doc, "results", "claims.claims.length", "int"), " afirmações deste registro, ",
     cite(doc, "results", "claims.counts.verified", "int"), " foram resolvidas por primos publicados que qualquer pessoa pode conferir, e ",
-    cite(doc, "results", "claims.counts.rumor", "int"), " eram boatos sem nada publicado.",
+    cite(doc, "results", "claims.counts.rumor", "int"), " foram classificadas como boato quando surgiram, por falta de evidência pública que sustente a quebra alegada; o registro conta o que veio depois.",
   ];
   return clause(doc, PANICS, "Quais pânicos eram reais", statement,
     h(doc, "p", { class: "prose lede" },
       "Cada afirmação ganha a marca pelo que publicou, não por quem a fez nem por quanto se espalhou. ",
-      "Um ataque que funciona, um resultado que só vale no limite e um boato nunca dividem a mesma marca. Toque numa marca para ver a afirmação."),
+      "Um ataque que funciona, um resultado sobre como o custo cresce e um boato nunca dividem a mesma marca. As afirmações são de tipos diferentes e pedem verificações diferentes, então as contagens não medem a proporção de notícias falsas. Toque numa marca para ver a afirmação."),
     groups(doc),
   );
 }
@@ -147,10 +147,10 @@ export function registerScene(doc: Document): HTMLElement {
     " afirmações, da mais antiga à mais recente, cada uma com a base do seu veredito.",
   ];
   return clause(doc, REGISTER, "O registro de afirmações", statement,
-    h(doc, "p", { class: "prose lede" }, "Afirmação, autoria, base e desfecho ficam no texto original das fontes, em inglês; o veredito e a data, em português."),
+    h(doc, "p", { class: "prose lede" }, "Afirmação, autoria, base e desfecho são resumos deste projeto, escritos em inglês a partir das fontes; o veredito e a data, em português. As frases citadas das fontes estão no registro de fontes."),
     entries(doc),
     layer(doc, "Camada técnica: o que cada veredito quer dizer",
-      h(doc, "p", {}, "Verificado: os fatores foram publicados e, multiplicados, dão o número. Real, mas não é fatoração: um ataque que funciona contra outra coisa, não contra a fatoração em si. Crível, não verificado: uma fonte séria, mas ainda sem nada que se possa conferir. Só assintótico: uma afirmação sobre como o custo cresce, que não dá custo nenhum em tamanhos reais de chave. Boato: nada foi publicado."),
+      h(doc, "p", {}, "Verificado: os fatores foram publicados e, multiplicados, dão o número. Real, mas não é fatoração: um ataque que funciona contra outra coisa, não contra a fatoração em si. Crível, não verificado: uma fonte séria, mas o resultado ainda não foi conferido de forma independente. Só assintótico: um resultado de teoria ou uma extrapolação sobre como o custo cresce, que não mostra um ataque prático nos tamanhos de chave em uso. Boato: quando surgiu, não havia evidência pública que sustentasse a quebra alegada; o desfecho conta o que veio depois."),
       h(doc, "p", {}, "Registro com dados de ", cite(doc, "results", "claims.as_of", "text"), "; cada linha lista suas fontes em output/results.json, na chave claims.")),
   );
 }

@@ -1,6 +1,6 @@
 # Hash chain
 
-- **chain_hash** (SHA-256 over code, tests, declared data and derived results): `8e6e28e0e5641dbb158e9026bcf1a292ff40f65000e00bbc6aab230255c398e0`
+- **chain_hash** (SHA-256 over code, tests, declared data and derived results): `b6a7b9393ee0b32a91c27c8a72b452bfb28a53db809d70c4b632a67cc1bb2885`
 - Recompute with `python make_provenance.py --verify`; cross-check with `shasum -a 256 -c SHA256SUMS`.
 - The chain depends on file bytes only. Running `python run_all.py` on any machine rebuilds the derived results and must reproduce this value.
 
@@ -17,7 +17,7 @@
 - `ca37eac05d1f9cec73803c51fee1f2537e23cc1a3fcf82627d7d5cfd96d4820d`  scripts/generate_ladder.py
 - `ab5692c250ae880a56efd89ba3884a8ab57f11435d282137c559377e63fc15cd`  scripts/generate_measure_ladder.py
 - `0d9a97722ff5782a411fd1cc7fe67990b7e215c61dad2635f5a901010c159a92`  scripts/generate_nums_series.py
-- `c3400c6929b1a5b8286352baa9ccb10f494c706166f32fffa239e4d5d3134f76`  scripts/make_figures.py
+- `d367b4dde6f7f4ee1e931faa993a62de739e41008fc7004994e19aa34805b655`  scripts/make_figures.py
 - `63a155c52f9d72ff3f3d947415a1d0c1846dc740408322bf06e6ec35ecf26b59`  scripts/n2_pinned_b200.sh
 - `62cf5bf8cce5324f8d4bc1678687182a17b34c1264904dd1c924e00439f026d0`  scripts/n2_pod.sh
 - `171cf65afce38ccab157fc30e5d09dccaac426faa1b3400f898978582928d428`  scripts/run_en3.py
@@ -32,7 +32,7 @@
 - `668e241fd14969bb2dfd06472e8e3151d809a9f40be39a6517ea8822466f21ec`  src/twoprimes/lab.py
 - `4979473469b9dee2631e73caf4a355f7bf16a80829fbf22273a97f3f3caeb844`  src/twoprimes/ladder_fit.py
 - `bd85dfd7b1d765a3b451624591878149b8533f097873a632d94f673b1c630079`  src/twoprimes/primality.py
-- `023338f1a95812264b27feaa740c4d821bf35514cf75f96af512c307c6f9bb6c`  src/twoprimes/quantum.py
+- `083c6b871ce90ad4f50327d26e1f2da5eab9bff063b9893a78cfc94c3dc934b4`  src/twoprimes/quantum.py
 - `b714c617f9fda389a23000b2d2138738a6913f88b42034feb9dce39f8453404a`  src/twoprimes/scale.py
 - `012ad9be0e03da156dcaa2d02177ef0f3809e479d65e3fe72a210cb8a40dc204`  src/twoprimes/unconventional.py
 - `d47b6853fe493f814c6f9abfe8235146a9066cbf264b8ae4268fd510a755ff78`  src/twoprimes/verify.py
@@ -46,7 +46,7 @@
 - `b4fb37c37c3bfb56a9bd6eb466705b63d845a8812b251a54f69597ba5a7e93f8`  tests/test_crossover.py
 - `e66959b5e4738e4fc2fbb1a11b1172cd3aa9047979a2b4b2d76e738bc4a670d1`  tests/test_ecpp_verify.py
 - `0acd2effb13bea009d58c5c67f62f0d7496e508905b280d1d41da702a84da81f`  tests/test_generate_measure_ladder.py
-- `ec7a3ecb971712111321145f92025caa869886d4922c83df0157d5089b5ddf05`  tests/test_hygiene.py
+- `1c807453cb286267184195f6afea1359c2a1924f8d8575485625d50500e11e36`  tests/test_hygiene.py
 - `d4816a0a19b6fb0469aaac8cd441dfeacf9e14c1df44449b442d91857ccdd4fa`  tests/test_lab.py
 - `6a82acf4f004354c13be8e053866986e8f18ba99e5e2744c323f5e0167fddb3f`  tests/test_lab_audit.py
 - `e00c6e8988e11f2c3fdb18858f12df82a9017dd2a6b6f32af0290e14c98c5da2`  tests/test_ladder.py
@@ -60,10 +60,11 @@
 - `ebd8b3d9ab3a0cf1f23a4a14684dd7767d0ea3194acdd99c86181b6c3df4dd82`  tests/test_primality_adversarial.py
 - `868d5625051b228c81262353746395c1d58c33ae7cb98a43867d74febe6511e8`  tests/test_provenance.py
 - `e12453301d59368b61af088919e0e29e99ac396f74d8eee5eb38217bc5ccbd76`  tests/test_quantum.py
+- `ebf4e394a0c0d2c3d66d64d184259c006f426bbde45c9a61faba0ee36cc73916`  tests/test_readme.py
 - `741ca1284c8c2dc7169460516da190b93426f3d4bec4877b7eca7a97053af426`  tests/test_results_guard.py
 - `85c1998ab1df14b511d0712708ae6b2ffde0f84c74727c8499ffe80add7a235d`  tests/test_run_n2.py
 - `fc1b2c216feb5ab4e56c596177560a870d2e504494c09890a91be6072b666af8`  tests/test_scale.py
-- `2ea49cb2de59976e3d3244b3efa0b573f81502beef6973830b8966adb161c32c`  tests/test_sources_lock.py
+- `946152d1bec56bbe948d5dcaf993f3655964a29df0b05f0de1b9264e2377f4c0`  tests/test_sources_lock.py
 - `b7a1523bac90bc2aacf1a094bd6f187a00ee4807db9f42c4c1d283215d2162f3`  tests/test_unconventional.py
 - `445a415d6ae50a9008b73577df758e18ca746e9e93049d25158877d10daefc84`  tests/test_verify.py
 
@@ -125,7 +126,7 @@
 - `2d18ea9f2dc84fed31edc3929490b2936f8e983523af57a52c6594d9785d4ad8`  data/certificates/index.json
 - `f12f66ce167f1841acc99aba3b326822107c98706d64517aaac56d53e7a0e18d`  data/challenge-ladder.json
 - `e9746544d490309a068a4229aceadfef8e18a50836f1b78a6aa2265df1c12386`  data/challenges.json
-- `f766b48ea6a9b49c9229eabeab66b8ae9a24303742b3d2d8af0f69d004bd5d21`  data/claims.json
+- `e84a8a49830b561a92d39b7f9f7580353c66d78e5c2eda70e9494d7b2e3d9acd`  data/claims.json
 - `4e54a61869c9a64f6c550dce0d00f016e900f0f509674cd939df7937227c5e20`  data/en3-analysis.json
 - `411ae2783b44996115cab1dc568838dabc45ba403d75fae78be1bd3ed3e3c402`  data/en3-instances.json
 - `80b94cd2223ee550ec989636378aae0f4070a9a13a6ea82c810c7a827eae7475`  data/en3-results.json
@@ -167,7 +168,7 @@
 - `b7d8f6d907bd380eaaafd29f03f126ad38239d5c13a8da4ec4dc34350f49fe6f`  data/preregistration.sha256.tsr
 - `d46e2cb75ecb5e3a6b34e68cfd1b7701a9e095fa13da14913a4212351b035d56`  data/primality-adversarial.json
 - `5bd64015ef188ea693e448731c465f5cd47f7e0ef7dbb3830a9d801467600d40`  data/quantum-table.json
-- `8c34a85580c36d038e300416d674279fa28b4d08693c032b143d06d7acff4771`  data/sources.lock.json
+- `6b875c5caa5d9ae2e68c270737eda9b8e76618628495bb21569ff1466207111b`  data/sources.lock.json
 - `490f414390bb5a70be84ea69cb14a8079e7562dc0f1f850a92581e40d79fb4f4`  data/test-vectors.json
 - `2151b61137ffa86bf664691ba67e7da0b19f98c758e3d228d5d8ebf27e044438`  data/timestamps/freetsa-cacert.pem
 - `8bfb0305bb64e2571ca507552ef3245cb1c2fee8728e0ff8689225081ea13467`  data/timestamps/freetsa-tsa.crt
@@ -175,22 +176,22 @@
 
 ## Derived results (hashed)
 
-- `713fb57fccd854d166171f461b63d6097c688b15c6fcd98fafdede9c8cee2b50`  output/parts/claims.json
+- `6a1a373a1f53dc322d61c1b8e5430595b0c1245dc7547d5aba43563dc2bf3da5`  output/parts/claims.json
 - `d3035f084608dbe6e167e954f0ff45bf18f6a1b5c8105e608767b4f12cebacdf`  output/parts/crossover.json
 - `f888b0c74ba3dc06a7f50d8d86f259d9f2f23197a0a59d7b51eaa2f1d403fb30`  output/parts/quantum.json
 - `6dc22d5640ff89ace9e54b4e3db8682a03853aef5ba222cb10b913b6bf9d4a8d`  output/parts/scale.json
-- `3c507f54a6f0f5217d723327ad528a3a5be1f3a1ef5529d7937c8df409d9c3b5`  output/results.json
+- `bb8089266dad19ac74551a8e3d13fea30016a9e3029ea3cc7828753f06a18930`  output/results.json
 
 ## Informational (NOT hashed)
 
 - Recorded, not hashed: these values vary by machine or toolchain, or are upgraded after the seal, so folding them into chain_hash would break the guarantee.
 - platform: `macOS-26.7.3-arm64-arm-64bit-Mach-O`
 - python: `3.13.9`
-- git_commit: `696a353010ec9e66496d113d9ad9a168f75bde7f`
+- git_commit: `91f05360186875d83603ea3f3965bfe220055e99`
 - `42a621a28ed0c95014c1c6d76815d32ecbec90b437b20fc23900f6a5e650fc0f`  data/preregistration.sha256.ots
-- `ce0083405e84207cd9085cab0703dbf9943ad889696129dac0026ea342b58841`  requirements.lock
-- `c20d17464864792806fe85d9aef1ff66b36f70e49fe7fb781c5308d3583214f2`  uv.lock
+- `90c9d58ca563e65a52e853dec206e1ca68c2d353f4b6570b3a6565d9b30293db`  requirements.lock
+- `67ea081f3bf45c3a36187e9f316007170d9d30637a101073d8cfcc4a53796fc7`  uv.lock
 - `92a04de574222256112e5b8f85f261f9e74c25af9ae9228ef7de86a49e9337af`  output/figures/fig-cost-bands.png
 - `69c23cbc6375b1b565c2c1d3da69f2f141e373e87406aee57041ef54e8d157a7`  output/figures/fig-cost-bands.svg
-- `a672d80e690e6ec921f1226c4657aa998745c28123cdc8c928c85a0cb97a0864`  output/figures/fig-crossover.png
-- `dab25521119815045ba3e1b0cc386ca8b61b9b624987da6e864ffccac5f01dec`  output/figures/fig-crossover.svg
+- `40b9afcd2aeb9dd58a1464d85626bb9416f7dfd5922f2607fc0de3a80da74777`  output/figures/fig-crossover.png
+- `a710c8c5b5d38dd1cf603bde6a684631d35aaf9a436d1d4f3c2e9ea55ae13bbc`  output/figures/fig-crossover.svg

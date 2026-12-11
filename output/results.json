@@ -26,7 +26,7 @@
         ],
         "two_primes_posted": false,
         "verdict": "rumor",
-        "verdict_basis": "No artifact: no RSA challenge number or any other factorization was posted, only operation counts.",
+        "verdict_basis": "The paper posted no factorization of an RSA challenge number or of any other integer, only operation counts, so nothing in the record substantiates a practical break.",
         "verification": "two-primes",
         "verification_note": null,
         "verify_cost": {
@@ -37,7 +37,7 @@
       },
       {
         "challenge": null,
-        "claim": "372 physical qubits and a circuit depth of thousands would be enough to challenge RSA-2048.",
+        "claim": "The authors estimate that a quantum circuit with 372 physical qubits and a depth of thousands is necessary to challenge RSA-2048 with their algorithm.",
         "claim_type": "quantum",
         "claimed_by": "Yan et al.",
         "date": "2022-12-23",
@@ -58,7 +58,7 @@
         ],
         "two_primes_posted": null,
         "verdict": "asymptotic only",
-        "verdict_basis": "Extrapolation with no demonstration at deployed size; an expert reviewer called the paper one of the most actively misleading in 25 years.",
+        "verdict_basis": "Extrapolation with no demonstration at deployed size: the recorded experiment does not establish the claimed scaling or a practical runtime at RSA-2048; Scott Aaronson publicly disputes the paper's scaling claim.",
         "verification": "non-trivial",
         "verification_note": "A machine with that many qubits factoring a challenge number of cryptographic size, or an independent re-derivation of the estimate.",
         "verify_cost": {
@@ -138,7 +138,7 @@
         "claimed_by": "unattributed",
         "date": "2024-10-14",
         "id": "dwave-2024-military-grade",
-        "outcome": "Secondary reports disagree with the paper: they describe symmetric ciphers (SPN) while the paper is about RSA integer factoring.",
+        "outcome": "The accessible secondary reports describe symmetric ciphers (SPN), while the CJC paper examined here is about RSA integer factoring; this review could not establish whether every report referred to that paper.",
         "primary_source": null,
         "produce_cost": {
           "reason": "No production cost is stated in the cited sources.",
@@ -156,7 +156,7 @@
         ],
         "two_primes_posted": null,
         "verdict": "rumor",
-        "verdict_basis": "No artifact at a deployed size: the underlying paper factors 22 bits.",
+        "verdict_basis": "The accessible reports do not establish a break of deployed encryption, and the CJC paper examined here factors a 22-bit integer; the link between the reports and that paper is unresolved (see outcome).",
         "verification": "non-trivial",
         "verification_note": "A factorization of a challenge number of cryptographic size, with both primes posted.",
         "verify_cost": {
@@ -198,7 +198,7 @@
       },
       {
         "challenge": null,
-        "claim": "With temporary access to a raw RSA signing oracle, a 1024-bit signature can be forged in 1380 core-years.",
+        "claim": "With temporary access to a raw RSA signing oracle and 2^32 queries, a 1380 core-year precomputation lets an attacker forge 1024-bit signatures at 180 core-years each.",
         "claim_type": "forgery",
         "claimed_by": "Shea, Haller, Suhl, Heninger and Thome",
         "date": "2026-09",
@@ -216,11 +216,12 @@
         "reported_by": [],
         "source_ids": [
           "shea-core-years",
-          "shea-raw-oracle"
+          "shea-raw-oracle",
+          "shea-forge-180"
         ],
         "two_primes_posted": null,
         "verdict": "real, not factoring",
-        "verdict_basis": "A real attack with a paper and measured cost; it needs a raw oracle (a hardware module without padding), it does not factor the modulus and does not touch 2048-bit keys.",
+        "verdict_basis": "A real attack with a paper and measured cost; it needs a raw oracle (a hardware module without padding) and does not factor the modulus; the reported experiment is 1024-bit and does not demonstrate a practical attack on RSA-2048.",
         "verification": "non-trivial",
         "verification_note": "Replication of the attack against a raw-oracle instance with the query trace; a forged signature verifies under the public key, but that alone does not show the forger lacked the key.",
         "verify_cost": {
@@ -268,7 +269,7 @@
       },
       {
         "challenge": null,
-        "claim": "secp256k1 can be broken in about 25.7 days with 19,397 physical trapped-ion qubits, success probability about 63%.",
+        "claim": "The authors estimate that a trapped-ion machine meeting their assumptions could break secp256k1 in about 25.7 days with 19,397 physical qubits, success probability about 63%.",
         "claim_type": "quantum",
         "claimed_by": "Häner et al. (IonQ)",
         "date": "2026-09-04",
@@ -320,7 +321,7 @@
         ],
         "two_primes_posted": true,
         "verdict": "verified",
-        "verdict_basis": "Both primes are posted on the author's blog and p * q equals RSA-896 (checked by test); the author states no algorithmic improvement and no effect on RSA-2048.",
+        "verdict_basis": "Both primes are posted on the author's blog and p * q equals RSA-896 (checked by test); the author states no algorithmic improvement and no effect on RSA-2048. The verdict covers the factorization; the account of Claude's role and of the hardware is the author's.",
         "verification": "two-primes",
         "verification_note": null,
         "verify_cost": {
@@ -352,7 +353,7 @@
         ],
         "two_primes_posted": null,
         "verdict": "asymptotic only",
-        "verdict_basis": "A theory result with no effect at deployed key sizes: the gain over brute force starts only around n = 10^32; an independent working group has not given a verdict.",
+        "verdict_basis": "A theory result with no practical attack shown at deployed key sizes: a third-party analysis puts the gain over brute force only around n = 10^32, under its C = 2 assumption; an independent working group has not given a verdict.",
         "verification": "non-trivial",
         "verification_note": "Independent referees or the working group's verdict plus a machine-checked proof; any effect on keys needs an explicit constant.",
         "verify_cost": {
@@ -388,7 +389,7 @@
         ],
         "two_primes_posted": null,
         "verdict": "asymptotic only",
-        "verdict_basis": "Unrefereed preprint; theory result with no effect at deployed key sizes.",
+        "verdict_basis": "Unrefereed preprint; theory result with no practical effect shown at deployed key sizes.",
         "verification": "non-trivial",
         "verification_note": "A machine-checked proof accepted by independent referees; any effect on keys needs an explicit constant.",
         "verify_cost": {
@@ -399,7 +400,7 @@
       },
       {
         "challenge": null,
-        "claim": "secp256k1 can be broken with at most 30,000 cat qubits in one hour.",
+        "claim": "The authors estimate that secp256k1 could be broken with at most 30,000 cat qubits in one hour, assuming their noise model with no bit-flips.",
         "claim_type": "quantum",
         "claimed_by": "Alice & Bob",
         "date": "2026-10-28",
@@ -484,11 +485,12 @@
         "source_ids": [
           "kaarelson-complexity",
           "kaarelson-crossover-v2",
-          "isogeny-pr4672-unverified"
+          "isogeny-pr4672-unverified",
+          "kaarelson-lean-sorry"
         ],
         "two_primes_posted": null,
         "verdict": "credible, unverified",
-        "verdict_basis": "Public repository with an explicit crossover and a Lean statement; no independent verification: the only assessment is labelled unverified; the crossover is astronomically beyond any deployed curve.",
+        "verdict_basis": "Public repository with an explicit crossover and Lean proof files; this project has not checked the proof, and the only external assessment found is itself labelled unverified; the crossover is astronomically beyond any deployed curve.",
         "verification": "non-trivial",
         "verification_note": "Independent verification of the proof (the Lean statement is not enough) and an implementation that solves a discrete log on a challenge curve.",
         "verify_cost": {
@@ -499,7 +501,7 @@
       },
       {
         "challenge": null,
-        "claim": "Forging 1024-bit signatures is about 1600 times cheaper and each further key about 30 times cheaper.",
+        "claim": "The authors estimate that forging 1024-bit signatures could be about 1,600 times cheaper than the previous best method and, after a shared precomputation, each further 1024-bit integer about 30 times cheaper to factor than with MNFS; the measured result is 3.5 times fewer CPU core-years on a restricted-oracle computation.",
         "claim_type": "forgery",
         "claimed_by": "Google DeepMind",
         "date": "2026-11-05",
@@ -527,7 +529,7 @@
         ],
         "two_primes_posted": null,
         "verdict": "credible, unverified",
-        "verdict_basis": "The 1600x and 30x figures are labelled estimates by the authors; the measured result is 3.5x fewer core-years; no fan factory was implemented; the authors state no threat to RSA-2048.",
+        "verdict_basis": "The 1,600x and 30x figures are theoretical estimates by the authors and were not demonstrated end to end; the measured result is 3.5x fewer core-years on a restricted-oracle computation; no fan factory was implemented; the authors state no threat to RSA-2048.",
         "verification": "non-trivial",
         "verification_note": "Released code and a replication on the same instance for the measured 3.5x; the 1600x and 30x estimates need an implemented fan factory, which does not exist.",
         "verify_cost": {
@@ -593,7 +595,7 @@
         ],
         "two_primes_posted": null,
         "verdict": "credible, unverified",
-        "verdict_basis": "A logical-circuit estimate in a preprint that is not peer reviewed; it states no physical-qubit count and no runtime, and no machine exists to run it.",
+        "verdict_basis": "A logical-circuit estimate in a preprint that is not peer reviewed; the abstract captured here gives no physical-qubit count and no runtime, so the record holds no end-to-end physical estimate, and no machine exists to run it.",
         "verification": "non-trivial",
         "verification_note": "An independent re-derivation of the gate count, and a physical estimate (qubits and time) that can be compared with Gidney 2025.",
         "verify_cost": {
@@ -627,7 +629,7 @@
         ],
         "two_primes_posted": false,
         "verdict": "rumor",
-        "verdict_basis": "No paper, algorithm or factored number; one reporter asked not to be cited as an authority for it.",
+        "verdict_basis": "Classification at the time of the report: no paper, algorithm or factored number; one reporter asked not to be cited as an authority for it.",
         "verification": "two-primes",
         "verification_note": null,
         "verify_cost": {
@@ -694,7 +696,7 @@
         ],
         "two_primes_posted": false,
         "verdict": "asymptotic only",
-        "verdict_basis": "An explicit constant of 105 makes the algorithm impractical against the number field sieve at 2048 bits; both reporters call it theory without practical relevance and not factoring in P; no number was factored.",
+        "verdict_basis": "With the explicit constant 105, the stated bound gives no practical advantage over the number field sieve at 2048 bits (a leading-term comparison of bounds, not a runtime estimate); both reporters call it theory without practical relevance and not factoring in P; no number was factored.",
         "verification": "two-primes",
         "verification_note": null,
         "verify_cost": {
@@ -710,7 +712,7 @@
         "claimed_by": "unattributed",
         "date": "2026-11-25",
         "id": "rumor-2026-ecc-broken",
-        "outcome": null,
+        "outcome": "On 2026-12-07 and 2026-12-09 The New York Times, citing anonymous people with knowledge of the matter, reported that the weakness Anthropic found in October and OpenAI largely replicated in November is in elliptic-curve cryptography, and that Anthropic's researchers estimated cracking it would cost hundreds of millions to billions of dollars; no curve is named and the labs did not address the discovery, referring to their joint statement (row labs-2026-crypto-weaknesses).",
         "primary_source": null,
         "produce_cost": {
           "reason": "No production cost is stated in the cited sources.",
@@ -721,11 +723,13 @@
           "Charles Guillemet"
         ],
         "source_ids": [
-          "guillemet-x-rumors-2026-11-25"
+          "guillemet-x-rumors-2026-11-25",
+          "nyt-ecc-weakness-2026-12-07",
+          "nyt-ecc-cost-2026-12-09"
         ],
         "two_primes_posted": null,
         "verdict": "rumor",
-        "verdict_basis": "No paper, algorithm or broken key; the reporter doubts it himself.",
+        "verdict_basis": "Classification at the time of the report: no paper, algorithm or broken key, and the reporter doubted it himself.",
         "verification": "non-trivial",
         "verification_note": "A published algorithm plus a solved discrete log on a challenge curve.",
         "verify_cost": {
@@ -759,7 +763,7 @@
         ],
         "two_primes_posted": null,
         "verdict": "rumor",
-        "verdict_basis": "The reporter cites unnamed reliable sources and has seen no details; he warns the content may be distorted in retelling.",
+        "verdict_basis": "Classification at the time of the report: the reporter cited unnamed reliable sources and had seen no details, and warned the content may be distorted in retelling. Later developments are in the outcome; the sources do not establish whether they concern the same result.",
         "verification": "non-trivial",
         "verification_note": "Publication of the details; until then nothing can be checked.",
         "verify_cost": {
@@ -822,7 +826,7 @@
         ],
         "two_primes_posted": null,
         "verdict": "rumor",
-        "verdict_basis": "No paper or attack; the reporter doubts it himself.",
+        "verdict_basis": "Classification at the time of the report: no paper or attack, and the reporter doubted it himself.",
         "verification": "non-trivial",
         "verification_note": "A published attack with parameters, checkable by a reproducible implementation.",
         "verify_cost": {
@@ -851,7 +855,7 @@
         ],
         "two_primes_posted": null,
         "verdict": "asymptotic only",
-        "verdict_basis": "Unrefereed report; a theory result with no effect at deployed key sizes, and none is claimed.",
+        "verdict_basis": "Unrefereed report; a theory result with no practical effect shown at deployed key sizes, and none is claimed.",
         "verification": "non-trivial",
         "verification_note": "Independent referees; any effect on keys needs an explicit constant.",
         "verify_cost": {
@@ -901,12 +905,12 @@
       },
       {
         "challenge": null,
-        "claim": "Frontier models at Anthropic and OpenAI separately found weaknesses in some cryptography in use today, disclosed to the US government; the labs and the government say they do not affect NIST post-quantum standards and are not an immediate, widespread threat.",
+        "claim": "Frontier models at Anthropic and OpenAI separately found weaknesses in some cryptography in use today, disclosed to the US government; the labs say they do not affect NIST post-quantum standards, and a joint US-government statement assesses them as no immediate and widespread threat.",
         "claim_type": "cryptanalysis",
         "claimed_by": "Anthropic and OpenAI",
         "date": "2026-12-05",
         "id": "labs-2026-crypto-weaknesses",
-        "outcome": "The US government advises immediately accelerating the move to post-quantum cryptography; the two labs are bringing their own migration forward to the first half of 2027; Germany's BSI and France's ANSSI also see no immediate threat and urge a prompt post-quantum move; Anthropic's usage policy now bars using Claude to develop new methods to break widely used cryptography (2026-12-08).",
+        "outcome": "The US government advises immediately accelerating the move to post-quantum cryptography; the two labs are bringing their own migration forward to the first half of 2027; Germany's BSI sees no immediate, large-scale threat and France's ANSSI no immediate practical implication as far as is known, and both urge a prompt post-quantum move; Anthropic's usage policy now bars using Claude to develop new methods to break widely used cryptography (2026-12-08). NIST (2026-12-03) remains confident in its post-quantum standards and will soon publish a faster deprecation timeline for quantum-vulnerable ones; Germany's BaFin (2026-12-07) expects supervised firms to have a board-approved post-quantum roadmap by 2027-06-30 and names AI models as a risk factor; Hong Kong's HKMA (2026-12-08, statement to Reuters) says banks' cryptography remains secure and effective and expects banks to be fully ready by 2030; the UK National Cyber Action Plan (2026-12-09) says advances in AI could undermine some traditional encryption; at a US House hearing on 2026-12-10 one witness said AI-assisted research is undermining the safety margins of some encryption standards and another criticised frontier companies' unsubstantiated cyber-risk claims.",
         "primary_source": "anthropic-openai-joint-crypto-statement",
         "produce_cost": {
           "reason": null,
@@ -923,7 +927,12 @@
           "cisa-oncd-nsa-no-widespread-threat-2026-12-02",
           "anthropic-usage-policy-cryptanalysis-2026-12-08",
           "bsi-no-immediate-threat-2026-12-03",
-          "anssi-no-immediate-implication-2026-12-04"
+          "anssi-no-immediate-implication-2026-12-04",
+          "nist-confident-pqc-2026-12-03",
+          "bafin-pqc-roadmap-2026-12-07",
+          "hkma-reuters-2026-12-08",
+          "uk-national-cyber-action-plan-2026-12-09",
+          "house-hearing-ai-encryption-2026-12-10"
         ],
         "two_primes_posted": null,
         "verdict": "credible, unverified",

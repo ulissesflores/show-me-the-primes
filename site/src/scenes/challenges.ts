@@ -37,16 +37,16 @@ export function challengesScene(doc: Document): HTMLElement {
   const statement = [
     cite(doc, "ladder", "rungs.length", "int"), " números de ", cite(doc, "ladder", "rungs.0.bits", "int"), " a ",
     cite(doc, "ladder", `rungs.${last}.bits`, "int"),
-    " bits foram gerados uma única vez, e seus fatores nunca foram escritos em lugar nenhum. Fatore um deles e o verificador acima vai reconhecê-lo.",
+    " bits foram gerados uma única vez por um programa que descarta os fatores sem gravá-los. Fatore um deles e o verificador acima vai reconhecê-lo.",
   ];
   return clause(doc, CHALLENGES, "Desafios em aberto", statement,
     h(doc, "p", { class: "prose lede" },
       "Os degraus pequenos caem diante de um notebook; os grandes sobem em direção aos recordes da primeira seção. ",
-      "Como ninguém tem as respostas, um fator publicado para qualquer degrau é evidência, não uma repetição."),
+      "O projeto declara não ter guardado as respostas (é preciso confiar nisso, como explica a camada técnica), então um fator publicado para qualquer degrau é evidência, não uma repetição."),
     h(doc, "div", { class: "table-wrap", role: "region", "aria-label": "Escada de desafios", tabindex: "0" },
       tableRoles(h(doc, "table", { class: "cert ladder" }, h(doc, "caption", { class: "sr-only" }, "Escada de desafios"), head, body))),
     layer(doc, "Camada técnica: como a escada foi feita",
       h(doc, "p", { lang: "en" }, cite(doc, "ladder", "note", "text")),
-      h(doc, "p", {}, "Cada N é o produto de dois primos do mesmo tamanho, sorteados na fonte aleatória segura do sistema operacional; a coluna sha256 permite a qualquer pessoa confirmar que o número não foi alterado depois do congelamento.")),
+      h(doc, "p", {}, "Cada N é o produto de dois primos do mesmo tamanho, sorteados na fonte aleatória segura do sistema operacional; a coluna sha256 permite a qualquer pessoa confirmar que o número não foi alterado depois do congelamento. Os fatores passaram pela memória do programa e foram descartados; nenhum código prova que ninguém os guardou, então essa parte é uma declaração do autor em que se confia.")),
   );
 }

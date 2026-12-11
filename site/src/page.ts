@@ -62,7 +62,7 @@ function withBreaks(doc: Document, sections: readonly HTMLElement[]): HTMLElemen
 function close(doc: Document): HTMLElement {
   return h(doc, "div", { class: "story-end" },
     h(doc, "p", { class: "story-end-k" }, "Fim da história"),
-    h(doc, "p", { class: "prose" }, "O que ficou à parte: o registro de cada afirmação com o texto das fontes, um verificador para conferir uma fatoração e os desafios ainda em aberto."),
+    h(doc, "p", { class: "prose" }, "O que ficou à parte: o registro de cada afirmação, com um resumo nosso e o link de cada fonte, um verificador para conferir uma fatoração e os desafios ainda em aberto."),
     h(doc, "a", { href: `#${REGISTER.id}`, class: "next" }, "Para conferir: o registro inteiro"),
   );
 }

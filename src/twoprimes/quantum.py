@@ -312,7 +312,7 @@ def qubit_gap(table: dict[str, Any]) -> dict[str, Any]:
     """Compare the qubits an RSA-2048 estimate needs with the machines that exist.
 
     The result is a band, never one number: the required physical qubits divided by the
-    largest demonstrated physical array and by the below-threshold chip. Qubit quality is
+    largest physical array in the table and by the below-threshold chip. Qubit quality is
     not captured by a count, so the band is a lower bound on the real distance.
 
     Parameters

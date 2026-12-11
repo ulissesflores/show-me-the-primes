@@ -113,6 +113,7 @@ function derivedRoot(r, lock) {
       million_gpus_years: range((g) => g / 1e6),
       over_sapiens: range((g) => g / 1e6 / H.sapiens),
       sapiens_years: H.sapiens,
+      gpu_watts: H.watts,
       electricity_years: range((g) => (g * H.watts * 365.25 * 24) / 1e12 / H.twh),
       gdp_years: { min: far.cost_usd.min / H.gdp, max: far.cost_usd.max / H.gdp },
       queue_au: range((g) => (g * H.length) / H.au),

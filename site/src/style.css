@@ -157,6 +157,8 @@ h2 { font-size: clamp(1.875rem, 3.2vw, 2.75rem); line-height: 1.06; }
 .chip.hot { background: var(--mint); color: var(--on-fill); }
 .chip.hot .chip-k { color: var(--on-fill); }
 .chip.hot .trace { border-bottom-color: var(--on-fill); }
+/* The hover and open fill is dark: the number goes back to cream so it stays readable on it. */
+.chip.hot .trace:hover, .chip.hot .trace[aria-expanded="true"] { color: var(--ink); }
 .chip .slip { position: absolute; top: calc(100% + .375rem); left: -2px; width: min(24rem, 70vw); z-index: 5; margin: 0; }
 .stage-view { position: relative; flex: 1; min-height: 0; }
 .stage[data-mode="text"] .stage-view { display: none; }
@@ -512,7 +514,7 @@ p.next { margin: clamp(2.5rem, 5vw, 4rem) 0 0; padding-top: .75rem; border-top: 
   .vgroup-name .cite { margin-left: .25rem; }
 }
 
-/* The register, in the appendix: stacked entries, two columns on a wide screen; the sources' English kept as written. */
+/* The register, in the appendix: stacked entries, two columns on a wide screen; each claim in our English summary. */
 .entries { list-style: none; margin: 0 0 2rem; padding: 0; display: grid; gap: 0 clamp(2rem, 4vw, 3.5rem); border-top: var(--line); }
 @media (min-width: 60rem) { .entries { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .entry { min-width: 0; padding: 1.125rem 0 1.25rem; border-bottom: 1.5px solid var(--rule); scroll-margin-top: 4.5rem; }

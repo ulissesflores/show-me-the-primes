@@ -9,8 +9,8 @@ text file leaks private paths, internal jargon or e-mail addresses.
 
 Inputs
 ------
-The files of the repository working tree (the virtual environment, git data and
-node_modules are skipped).
+The files of the repository working tree (hidden directories other than .github,
+node_modules and build output are skipped).
 
 Outputs
 -------
@@ -59,7 +59,9 @@ def _walk() -> Iterator[Path]:
     """
     for path in sorted(ROOT.rglob("*")):
         rel = path.relative_to(ROOT)
-        if any(part in SKIP_DIRS for part in rel.parts):
+        # Hidden directories other than .github hold tool caches and local drafts, never published.
+        hidden = any(p.startswith(".") and p != ".github" for p in rel.parts[:-1])
+        if hidden or any(part in SKIP_DIRS for part in rel.parts):
             continue
         if path.is_file():
             yield path

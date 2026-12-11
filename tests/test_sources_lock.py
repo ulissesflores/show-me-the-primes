@@ -11,7 +11,7 @@ is the subject of a blind pre-registered prediction.
 
 Inputs
 ------
-``data/sources.lock.json``.
+``data/sources.lock.json`` and the captures published under ``data/captures/``.
 
 Outputs
 -------
@@ -27,6 +27,7 @@ Carlos Ulisses Flores (ORCID 0000-0002-6034-7765)
 https://github.com/ulissesflores/show-me-the-primes
 """
 
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -102,6 +103,16 @@ def test_captures_are_bare_file_names() -> None:
         cap = e["capture"]
         if cap is not None:
             assert "/" not in cap and "\\" not in cap, e["id"]
+
+
+def test_published_captures_match_the_lock() -> None:
+    """Every capture published under data/captures/ is named in the lock with its sha256."""
+    by_name = {e["capture"]: e["sha256"] for e in _entries() if e["capture"] is not None}
+    published = sorted((ROOT / "data" / "captures").glob("*"))
+    assert published, "data/captures/ is empty"
+    for path in published:
+        assert path.name in by_name, path.name
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == by_name[path.name], path.name
 
 
 def test_no_rsa270_cost_recorded() -> None:

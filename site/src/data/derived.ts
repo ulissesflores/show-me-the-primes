@@ -68,6 +68,8 @@ export const derived = {
     million_gpus_years: range((g) => g / 1e6),
     over_sapiens: range((g) => g / 1e6 / I.sapiens_years),
     sapiens_years: I.sapiens_years,
+    /** The GPU power assumed for both projections (rated power of the reference card). */
+    gpu_watts: I.gpu_watts,
     /** Electricity at the GPU's rated power, in years of all the electricity the world used in a year. */
     electricity_years: range((g) => (g * I.gpu_watts * HOURS_PER_YEAR) / 1e12 / I.electricity_twh),
     /** The projected dollar cost, in years of the whole world's output. */
@@ -96,6 +98,7 @@ export function derivedFrom(path: string): string {
       million_gpus_years: "a projeção do RSA-2048 em GPU-anos dividida por um milhão de GPUs",
       over_sapiens: "os anos com um milhão de GPUs divididos pela idade da nossa espécie",
       sapiens_years: "a idade da nossa espécie, do fato citado",
+      gpu_watts: "a potência máxima da ficha da placa de referência, do fato citado, usada nas duas projeções",
       electricity_years: "GPU-anos vezes a potência da GPU vezes as horas de um ano juliano (365,25 dias), dividido pela eletricidade usada no mundo num ano",
       gdp_years: "o custo projetado do RSA-2048 em dólares (output/results.json) dividido pelo PIB mundial de um ano",
       queue_au: "GPU-anos (uma GPU por GPU-ano, trabalhando um ano) vezes o comprimento de uma placa, dividido pela distância Terra-Sol",

@@ -7,11 +7,11 @@
 ## Context
 
 The website (`site/`) shows numbers that must be the numbers of the frozen repository, runs a
-verifier that must agree with the Python one, and takes arbitrary text from visitors. The plan
-requires Lighthouse accessibility of at least 95, zero axe-core violations, full keyboard
+verifier that must agree with the Python one, and takes arbitrary text from visitors. The site
+targets Lighthouse accessibility of at least 95, zero axe-core violations, full keyboard
 navigation, a strict Content Security Policy, no HTML injection sink and a timeout for any
-computation, and asks for the test browser to be chosen in an ADR. The audit must not download
-a browser of its own (Playwright, Chrome for Testing): it runs on the browser people actually use.
+computation, and the test browser has to be chosen on record. The audit should not download a
+browser of its own (Playwright, Chrome for Testing): it runs on the browser people actually use.
 
 ## Decision
 
@@ -45,6 +45,21 @@ a browser of its own (Playwright, Chrome for Testing): it runs on the browser pe
    fails on `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, `eval`,
    `new Function` or `srcdoc` anywhere in `site/src/`. Headers that a meta tag cannot carry
    (`frame-ancestors`, HSTS) are set at deploy time.
+
+## Alternatives considered
+
+- **Playwright with its bundled browsers.** Rejected: it downloads its own browser builds, so the
+  tests would run on a browser no visitor uses, and the download is one more unpinned artefact.
+- **`@axe-core/puppeteer`.** Rejected: it depends on the full `puppeteer` package, which fetches a
+  browser on install; evaluating axe-core inside the page gives the same rule sets without it.
+- **jsdom only, no real browser.** Rejected: jsdom has no layout, no real focus order, no CSP
+  report in a console and no Lighthouse, which are four of the gates.
+- **Snapshot tests of the rendered HTML for number parity.** Rejected: a snapshot records what
+  the page showed, not where each number came from; `<data>` elements tie every value to its
+  source file and path, so a re-seal is checked without editing a snapshot.
+- **Content Security Policy only in hosting headers.** Rejected as the only layer: a local build
+  or any other static host would run without it. The meta tag travels with `index.html`; the
+  headers a meta tag cannot carry are added at deploy time.
 
 ## Consequences
 

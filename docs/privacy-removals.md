@@ -1,7 +1,7 @@
 # Privacy removals
 
 This repository was reviewed for privacy before its first publication: a pattern scan with
-gitleaks, a manual review, and an independent audit by a second model with an open brief. The
+gitleaks, a manual review, and an independent second audit with an open brief. The
 items below were removed from the working tree and from every commit of the history before the
 first push. Nothing was removed that a result, a test or a seal depends on; each removal is listed
 with its reason and the sha256 of the file before and after.

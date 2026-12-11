@@ -142,7 +142,7 @@ export function verifyScene(doc: Document): HTMLElement {
         h(doc, "p", {}, "Nenhum número de desafio do tamanho de chave escolhido no cabeçalho foi fatorado, então não existe par de primos para conferir."),
       ];
       if (largest) {
-        const go = h(doc, "button", { type: "button", class: "act small" }, `Trocar para ${largest.name}, a maior chave já fatorada`);
+        const go = h(doc, "button", { type: "button", class: "act small" }, `Trocar para ${largest.name}, o maior número de desafio já fatorado`);
         go.addEventListener("click", () => {
           selectKey(doc, largest.bits); // the check that follows replaces this button
           pick.focus(); // so keep the keyboard focus on the control that now shows the example
@@ -164,7 +164,7 @@ export function verifyScene(doc: Document): HTMLElement {
 
   const statement = [
     "Conferir uma fatoração leva só um instante no seu navegador. Descobri-la custou anos de computação às equipes dos recordes. ",
-    "Por causa dessa diferença, uma afirmação com os dois primos se resolve na hora, e uma sem eles não se resolve de jeito nenhum.",
+    "Por causa dessa diferença, uma afirmação de fatoração com os dois primos se resolve na hora; sem eles, este verificador não tem o que conferir.",
   ];
   return clause(doc, VERIFY, "Confira você mesmo", statement,
     h(doc, "div", { class: "verify-grid" },

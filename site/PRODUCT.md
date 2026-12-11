@@ -1,6 +1,5 @@
 # Product
 
-
 ## Platform
 
 web
@@ -37,8 +36,7 @@ Every number on the site is the number of a frozen, sealed, reproducible reposit
 (`output/results.json`, `data/sources.lock.json`, hash chain), and the page proves it: each
 rendered number carries its source path and is re-checked by tests. Claims are judged with a
 fixed taxonomy (verified / real, not factoring / credible, unverified / asymptotic only / rumor),
-and "two primes posted?" is asked only of factoring claims. A neighbor site that only writes
-explanations cannot copy this.
+and "two primes posted?" is asked only of factoring claims.
 
 ## Operating Context
 
@@ -50,7 +48,7 @@ social posts. It is published only after a privacy review.
 
 - Scenes in the MVP: (1) scale ladder from records to RSA-2048 and secp256k1; (2) verifier in a
   Web Worker; (5) timeline of panics with verdicts; (7) what IS at risk / what to do; (6) static
-  challenge ladder verified locally. Scenes 3, 4 and the illustrated explainers come later.
+  challenge ladder verified locally. The RSA explainer shipped on 2026-12-07 (below).
 - Since 2026-12-07 the page is one story, no cards and no numbered sections: an opening "Calma" (id
   `calma`, the page h1) that says in plain words only what the December public statements say, each with
   its source; then "Como o RSA funciona", scale, panics, what to do; appendix: verify and challenges.
@@ -82,7 +80,7 @@ of the scale idea (one dot = one GPU-year) and of the claims map. Author: Carlos
 ## Evidence on Hand
 
 `output/results.json` (scale anchors and projections, crossover, quantum gap, claims register),
-`data/sources.lock.json` (147 sourced facts: 132 archived, 15 recorded as unarchivable with the reason), `data/challenge-ladder.json`,
+`data/sources.lock.json` (every sourced fact, archived or recorded as unarchivable with the reason), `data/challenge-ladder.json`,
 `data/test-vectors.json`, measured runs in `data/n2/`, `docs/findings.md`. No testimonials, no
 users, no press: none may be invented.
 
