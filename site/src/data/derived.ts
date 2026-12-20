@@ -8,6 +8,7 @@
  * in the order of the rows cannot point a ratio at the wrong key.
  */
 import results from "@output/results.json";
+import { t, tf, type Key } from "../i18n";
 
 const anchor = (bits: number): (typeof results.scale.anchors)[number] => {
   const a = results.scale.anchors.find((x) => x.bits === bits);
@@ -87,26 +88,26 @@ export const derived = {
 export function derivedFrom(path: string): string {
   const s = "site/src/data/derived.ts";
   if (path.startsWith("scale.mid_over_record")) {
-    return `calculado por ${s}: a projeção do RSA-1024 (output/results.json, scale.projections) dividida pelo total relatado do maior recorde em GPU (scale.anchors)`;
+    return tf("derived.midOverRecord", { file: s });
   }
   if (path.startsWith("scale.far_over_mid")) {
-    return `calculado por ${s}: a projeção do RSA-2048 dividida pela do RSA-1024, ponta baixa por ponta baixa; as duas vêm do mesmo modelo e dos mesmos recordes, então as pontas altas dão a mesma razão`;
+    return tf("derived.farOverMid", { file: s });
   }
   if (path.startsWith("human.")) {
-    const what: Record<string, string> = {
-      universes: "a projeção do RSA-2048 em GPU-anos (output/results.json) dividida pela idade do universo",
-      million_gpus_years: "a projeção do RSA-2048 em GPU-anos dividida por um milhão de GPUs",
-      over_sapiens: "os anos com um milhão de GPUs divididos pela idade da nossa espécie",
-      sapiens_years: "a idade da nossa espécie, do fato citado",
-      gpu_watts: "a potência máxima da ficha da placa de referência, do fato citado, usada nas duas projeções",
-      electricity_years: "GPU-anos vezes a potência da GPU vezes as horas de um ano juliano (365,25 dias), dividido pela eletricidade usada no mundo num ano",
-      gdp_years: "o custo projetado do RSA-2048 em dólares (output/results.json) dividido pelo PIB mundial de um ano",
-      queue_au: "GPU-anos (uma GPU por GPU-ano, trabalhando um ano) vezes o comprimento de uma placa, dividido pela distância Terra-Sol",
-      sand_m3: "GPU-anos (um grão por GPU-ano) vezes o volume de um cubo de meio milímetro, o maior grão de areia média",
-      record_grains: "o total relatado do recorde público, um grão por GPU-ano",
+    const what: Record<string, Key> = {
+      universes: "derived.what.universes",
+      million_gpus_years: "derived.what.million_gpus_years",
+      over_sapiens: "derived.what.over_sapiens",
+      sapiens_years: "derived.what.sapiens_years",
+      gpu_watts: "derived.what.gpu_watts",
+      electricity_years: "derived.what.electricity_years",
+      gdp_years: "derived.what.gdp_years",
+      queue_au: "derived.what.queue_au",
+      sand_m3: "derived.what.sand_m3",
+      record_grains: "derived.what.record_grains",
     };
-    return `calculado por ${s}: ${what[path.split(".")[1] ?? ""] ?? "a partir de output/results.json e dos fatos citados"}`;
+    return tf("derived.by", { file: s, what: t(what[path.split(".")[1] ?? ""] ?? "derived.what.other") });
   }
-  if (path.startsWith("scale.bits_")) return `calculado por ${s}: a diferença entre dois tamanhos de chave em output/results.json, scale`;
-  return `calculado por ${s} a partir de output/results.json, scale`;
+  if (path.startsWith("scale.bits_")) return tf("derived.bits", { file: s });
+  return tf("derived.fallback", { file: s });
 }

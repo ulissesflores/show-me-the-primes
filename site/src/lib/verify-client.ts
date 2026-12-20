@@ -4,6 +4,7 @@
  * Main-thread side of the verifier: validates the input, hands it to a fresh Web Worker
  * and kills the worker if it does not answer in time, so no input can freeze the page.
  */
+import { t, tf, type Key } from "../i18n";
 import { MAX_DIGITS, type VerifyResult } from "./verify";
 
 export const DEFAULT_TIMEOUT_MS = 20_000;
@@ -13,12 +14,15 @@ export interface WorkerRequest {
   readonly p: string;
 }
 
+/** What the worker posts: a result, or a dictionary key that the page turns into text (the worker carries no wording). */
 export type WorkerReply =
   | { readonly status: "done"; readonly result: VerifyResult }
-  | { readonly status: "invalid"; readonly message: string }
-  | { readonly status: "error"; readonly message: string };
+  | { readonly status: "invalid" | "error"; readonly message: Key };
 
-export type ClientReply = WorkerReply | { readonly status: "timeout"; readonly message: string };
+/** What the page shows: a result, or a message already in the page's language. */
+export type ClientReply =
+  | { readonly status: "done"; readonly result: VerifyResult }
+  | { readonly status: "invalid" | "error" | "timeout"; readonly message: string };
 
 /** The part of `Worker` the client uses; injectable so the timeout path can be tested. */
 export interface WorkerLike {
@@ -34,8 +38,8 @@ export const defaultWorkerFactory = (): WorkerLike =>
 /** Cheap checks done before any worker starts: digits only and the shared size limit. */
 export function precheck(n: string, p: string): string | null {
   for (const [what, text] of [["N", n], ["p", p]] as const) {
-    if (!/^[0-9]+$/.test(text)) return `${what} deve ter só dígitos, de zero a nove`;
-    if (text.length > MAX_DIGITS) return `${what} tem mais de ${MAX_DIGITS} dígitos`;
+    if (!/^[0-9]+$/.test(text)) return tf("verify.err.digits", { what });
+    if (text.length > MAX_DIGITS) return tf("verify.err.tooLong", { what, max: MAX_DIGITS });
   }
   return null;
 }
@@ -53,8 +57,8 @@ export function verifyInWorker(
     try {
       worker = factory();
     } catch {
-      // No worker (blocked by policy or unsupported): report it instead of hanging on "Verificando".
-      resolve({ status: "error", message: "Este navegador não conseguiu iniciar o verificador em segundo plano" });
+      // No worker (blocked by policy or unsupported): report it instead of hanging on "verifying".
+      resolve({ status: "error", message: t("verify.err.noWorker") });
       return;
     }
     const finish = (reply: ClientReply): void => {
@@ -63,11 +67,11 @@ export function verifyInWorker(
       resolve(reply);
     };
     const timer = setTimeout(
-      () => finish({ status: "timeout", message: `Sem resposta em ${timeoutMs / 1000} s; interrompido` }),
+      () => finish({ status: "timeout", message: tf("verify.err.timeout", { seconds: timeoutMs / 1000 }) }),
       timeoutMs,
     );
-    worker.onmessage = (event) => finish(event.data);
-    worker.onerror = () => finish({ status: "error", message: "O verificador em segundo plano falhou" });
+    worker.onmessage = (event) => finish(event.data.status === "done" ? event.data : { status: event.data.status, message: t(event.data.message) });
+    worker.onerror = () => finish({ status: "error", message: t("verify.err.failed") });
     worker.postMessage({ n, p });
   });
 }

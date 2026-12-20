@@ -6,8 +6,9 @@ web
 
 ## Stack
 
-Vite + TypeScript (strict) + three.js, static site, no backend. Content in Brazilian Portuguese
-first; other languages in a later phase.
+Vite + TypeScript (strict) + three.js, static site, no backend. Five languages, one static page each:
+Brazilian Portuguese (the default, at `/`), English (`/en/`), Spanish (`/es/`), Italian (`/it/`) and
+Hebrew (`/he/`, right to left). See ADR-0007.
 
 ## Users
 
@@ -67,6 +68,12 @@ social posts. It is published only after a privacy review.
 - Every scene has a text version, keyboard access and a reduced-motion path; WCAG 2.2 AA,
   Lighthouse accessibility >= 95, axe 0 violations.
 - Strict CSP, no external resources, no analytics, no HTML injection sinks.
+- Languages: every sentence lives in a typed dictionary per language (`src/i18n/`), pt-BR being the source;
+  the numbers, their sources and the order of the story are identical in all five pages (tests compare
+  them). Each page is static HTML with its own `lang`/`dir`, title, description, canonical address,
+  hreflang alternates, share card and structured data, built from one list of languages together with
+  `sitemap.xml` and `robots.txt` (`build/pages.ts`). The language switch is plain links, one per language,
+  each named in its own language.
 - Numbers only through the bound-number layer (ADR-0006). No number typed by hand.
 - A real attack is never shown next to a rumor with the same visual "NO".
 

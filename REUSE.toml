@@ -60,6 +60,8 @@ path = [
   "site/package.json",
   "site/package-lock.json",
   "site/tsconfig.json",
+  # The Hebrew dictionaries carry their own header; the encoding guess of the checker can miss it.
+  "site/src/i18n/he/*.ts",
   "colab/**",
   "assets/demo/*.tape",
 ]
@@ -67,9 +69,9 @@ precedence = "closest"
 SPDX-FileCopyrightText = "2026 Carlos Ulisses Flores (Codex Hash Ltda.)"
 SPDX-License-Identifier = "Apache-2.0"
 
-# README art drawn by code (banner, finding cards) and the recorded terminal demos.
+# README art drawn by code (banner, finding cards), the recorded terminal demos and the website's share cards.
 [[annotations]]
-path = ["assets/brand/*.svg", "assets/demo/*.gif"]
+path = ["assets/brand/*.svg", "assets/demo/*.gif", "site/public/share/*.png"]
 precedence = "closest"
 SPDX-FileCopyrightText = "2026 Carlos Ulisses Flores (Codex Hash Ltda.)"
 SPDX-License-Identifier = "CC-BY-4.0"

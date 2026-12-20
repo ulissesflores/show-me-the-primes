@@ -10,8 +10,8 @@ self.onmessage = (event: MessageEvent<WorkerRequest>): void => {
     reply = { status: "done", result: verify(event.data.n, event.data.p) };
   } catch (error) {
     reply = error instanceof InvalidInputError
-      ? { status: "invalid", message: error.message }
-      : { status: "error", message: "unexpected error in the verifier" };
+      ? { status: "invalid", message: "verify.err.rejected" }
+      : { status: "error", message: "verify.err.unexpected" };
   }
   self.postMessage(reply);
 };

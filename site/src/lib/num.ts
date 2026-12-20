@@ -6,32 +6,62 @@
  * resolve that path again and compare. Text is set with `textContent`, never as HTML.
  */
 import { at, type SourceName } from "../data/sources";
+import { currentLang, t, tf, type Key, type Lang } from "../i18n";
 
-const FORMATS = {
-  // Up to 3 significant digits, Brazilian grouping (1.050; 13,5); keeps small and large values legible.
-  sig3: new Intl.NumberFormat("pt-BR", { maximumSignificantDigits: 3 }),
-  int: new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 0 }),
-  sci: new Intl.NumberFormat("pt-BR", { notation: "scientific", maximumSignificantDigits: 3 }),
-  usd: new Intl.NumberFormat("pt-BR", { style: "currency", currency: "USD", notation: "compact", maximumSignificantDigits: 3 }),
-  // Key sizes inside names ("RSA-2048"): no grouping separator.
-  plain: new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 0, useGrouping: false }),
-  // Stored constants shown exactly as stored (1.923 stays 1.923).
-  exact: new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 20 }),
-  // Very large values in words: 1,05 trilhão.
-  words: new Intl.NumberFormat("pt-BR", { notation: "compact", compactDisplay: "long", maximumSignificantDigits: 3 }),
-} as const;
+/** Intl locale of each page language (Spanish is Spain's, which does not group four digits: 1050). */
+const LOCALES: Readonly<Record<Lang, string>> = { "pt-BR": "pt-BR", en: "en", es: "es", it: "it", he: "he" };
+
+function formatsFor(locale: string) {
+  return {
+    // Up to 3 significant digits with the language's own grouping (pt 1.050; 13,5 / en 1,050; 13.5).
+    sig3: new Intl.NumberFormat(locale, { maximumSignificantDigits: 3 }),
+    int: new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }),
+    sci: new Intl.NumberFormat(locale, { notation: "scientific", maximumSignificantDigits: 3 }),
+    usd: new Intl.NumberFormat(locale, { style: "currency", currency: "USD", notation: "compact", maximumSignificantDigits: 3 }),
+    // Key sizes inside names ("RSA-2048"): no grouping separator.
+    plain: new Intl.NumberFormat(locale, { maximumFractionDigits: 0, useGrouping: false }),
+    // Stored constants shown exactly as stored (1.923 stays 1.923).
+    exact: new Intl.NumberFormat(locale, { maximumFractionDigits: 20 }),
+  } as const;
+}
+
+const cache = new Map<Lang, ReturnType<typeof formatsFor>>();
+/** The number formats of the active language, built once per language. */
+function FORMATS(): ReturnType<typeof formatsFor> {
+  const lang = currentLang();
+  let f = cache.get(lang);
+  if (!f) cache.set(lang, (f = formatsFor(LOCALES[lang])));
+  return f;
+}
 
 /**
- * Dollars in words, in Brazilian Portuguese ("US$ 21,2 milhões"). Intl's compact notation stops
- * at trilhões ("24.700 trilhões"), so the two steps above it are named here, singular below 2
- * as Intl does ("1,05 trilhão"); below a quadrillion it is Intl's own long compact form.
+ * Powers of ten the page says in words, largest first. Each language names them in its own
+ * dictionary (`num.scale.<id>.one|other`); Spanish and Italian use the long scale, so their
+ * "billón" and "bilione" are 10^12, the trillion of English.
  */
-const BIG = [[1e18, "quintilhão", "quintilhões"], [1e15, "quatrilhão", "quatrilhões"]] as const;
+const SCALES = [[1e18, "qi"], [1e15, "q"], [1e12, "t"], [1e9, "b"], [1e6, "m"], [1e3, "k"]] as const;
+
+/**
+ * A large value in words ("1,05 trilhão", "13 thousand"): three significant digits, then the
+ * name of the power of ten, in the singular where the language says it so. Intl's own compact
+ * notation stops at trillions and names the long scale differently from language to language.
+ */
+function words(v: number): string {
+  const plain = FORMATS().sig3;
+  let i = SCALES.findIndex(([size]) => Math.abs(v) >= size);
+  if (i < 0) return plain.format(v);
+  const sig = (x: number): number => Number(x.toPrecision(3));
+  // 999 600 rounds to 1000 thousand: say it with the next power of ten up.
+  if (i > 0 && Math.abs(sig(v / SCALES[i]![0])) >= 1000) i -= 1;
+  const [size, id] = SCALES[i]!;
+  const k = sig(v / size);
+  const form = new Intl.PluralRules(LOCALES[currentLang()]).select(Math.abs(k)) === "one" ? "one" : "other";
+  return `${plain.format(k)} ${t(`num.scale.${id}.${form}` as Key)}`;
+}
+
+/** Dollars in words ("US$ 21,2 milhões"); each language puts the currency where it belongs. */
 function usdWords(v: number): string {
-  const unit = BIG.find(([n]) => Math.abs(v) >= n);
-  if (!unit) return `US$ ${FORMATS.words.format(v)}`;
-  const k = v / unit[0];
-  return `US$ ${FORMATS.sig3.format(k)} ${Math.abs(k) < 2 ? unit[1] : unit[2]}`;
+  return tf(Math.abs(v) >= 1e6 ? "num.usd.scaled" : "num.usd.plain", { n: words(v) });
 }
 
 /** String formats: `text` shows the stored string as is; `hash` shows a digest as `first8…last4`. */
@@ -43,7 +73,7 @@ const TEXT_FORMATS = {
   },
 } as const;
 
-export type Format = keyof typeof FORMATS | keyof typeof TEXT_FORMATS | "usdWords";
+export type Format = keyof ReturnType<typeof formatsFor> | keyof typeof TEXT_FORMATS | "words" | "usdWords";
 
 /** Format a finite number (or a string, for the string formats); anything else throws. */
 export function format(value: unknown, how: Format): string {
@@ -54,7 +84,9 @@ export function format(value: unknown, how: Format): string {
   if (typeof value !== "number" || !Number.isFinite(value)) {
     throw new TypeError(`not a finite number: ${String(value)}`);
   }
-  return how === "usdWords" ? usdWords(value) : FORMATS[how].format(value);
+  if (how === "usdWords") return usdWords(value);
+  if (how === "words") return words(value);
+  return FORMATS()[how].format(value);
 }
 
 /** Create the bound `<data>` element for the value at `source:path`. */

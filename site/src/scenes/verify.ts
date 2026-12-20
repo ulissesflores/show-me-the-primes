@@ -8,12 +8,13 @@
  */
 import { challenges } from "../data/sources";
 import { clause, keySizes, layer, onKey, selectKey, type Clause } from "../frame";
+import { t, tf, type Key } from "../i18n";
 import { h, s } from "../lib/dom";
 import { COMPOSITE_LABEL, PROBABLE_PRIME_LABEL } from "../lib/primality";
 import { LABEL_NOT } from "../lib/verify";
 import { verifyInWorker, type ClientReply } from "../lib/verify-client";
 
-export const VERIFY: Clause = { id: "verify", short: "Confira" };
+export const VERIFY: Clause = { id: "verify", get short() { return t("verify.short"); } };
 export const LOAD_EVENT = "smtp:load";
 
 type Factored = { name: string; bits: number; n: string; p: string };
@@ -29,21 +30,21 @@ export function examples(): Factored[] {
 
 /**
  * lib/verify.ts and lib/primality.ts are a port of the Python verifier, locked by shared test
- * vectors, so they keep their English labels; the page says them in Portuguese here. A label
- * that is not mapped is shown as it came.
+ * vectors, so they keep their English labels; the page says them in its own language here
+ * (dictionary entries read when the page is built). A label that is not mapped is shown as it came.
  */
-const LABELS_PT = new Map<string, string>([
-  [COMPOSITE_LABEL, "composto (reprovado em uma camada do teste de primalidade)"],
-  [PROBABLE_PRIME_LABEL, "provável primo (BPSW e Miller-Rabin com sessenta e quatro bases)"],
-  [LABEL_NOT, "NÃO é um número do desafio RSA e NÃO é um degrau da escada"],
+const LABEL_KEYS = new Map<string, Key>([
+  [COMPOSITE_LABEL, "verify.label.composite"],
+  [PROBABLE_PRIME_LABEL, "verify.label.probablePrime"],
+  [LABEL_NOT, "verify.label.not"],
 ]);
 
-/** The printed label, in Portuguese; `RSA-<k>` is already the canonical name. */
-export function labelPt(label: string): string {
-  const known = LABELS_PT.get(label);
-  if (known) return known;
+/** The printed label, in the page's language; `RSA-<k>` is already the canonical name. */
+export function labelText(label: string): string {
+  const key = LABEL_KEYS.get(label);
+  if (key) return t(key);
   const rung = /^Show Me the Primes ladder, rung (\d+)$/.exec(label);
-  return rung ? `escada do Show Me the Primes, degrau ${rung[1]}` : label;
+  return rung ? tf("verify.label.rung", { n: rung[1] ?? "" }) : label;
 }
 
 function stamp(doc: Document, ok: boolean): SVGElement {
@@ -54,19 +55,19 @@ function stamp(doc: Document, ok: boolean): SVGElement {
 
 function report(doc: Document, reply: ClientReply): HTMLElement {
   if (reply.status !== "done") {
-    return h(doc, "div", { class: "result" }, h(doc, "p", { class: "res-head" }, stamp(doc, false), "Não verificado"), h(doc, "p", {}, reply.message));
+    return h(doc, "div", { class: "result" }, h(doc, "p", { class: "res-head" }, stamp(doc, false), t("verify.res.notVerified")), h(doc, "p", {}, reply.message));
   }
   const r = reply.result;
   const rows: HTMLElement[] = [
-    h(doc, "p", { class: "res-head" }, stamp(doc, r.ok), r.ok ? "A afirmação vale: N = p × q, com os dois fatores prováveis primos" : "A afirmação não vale"),
-    h(doc, "p", {}, h(doc, "span", { class: "lab" }, "Rótulo de N"), " ", labelPt(r.label)),
+    h(doc, "p", { class: "res-head" }, stamp(doc, r.ok), r.ok ? t("verify.res.holds") : t("verify.res.fails")),
+    h(doc, "p", {}, h(doc, "span", { class: "lab" }, t("verify.res.labelN")), " ", labelText(r.label)),
   ];
   if (r.q !== null) rows.push(h(doc, "p", {}, h(doc, "span", { class: "lab" }, "q = N / p"), " ", h(doc, "code", { class: "digits" }, r.q)));
   if (r.primality) {
-    rows.push(h(doc, "p", {}, h(doc, "span", { class: "lab" }, "p"), " ", labelPt(r.primality.p.label)));
-    rows.push(h(doc, "p", {}, h(doc, "span", { class: "lab" }, "q"), " ", labelPt(r.primality.q.label)));
+    rows.push(h(doc, "p", {}, h(doc, "span", { class: "lab" }, "p"), " ", labelText(r.primality.p.label)));
+    rows.push(h(doc, "p", {}, h(doc, "span", { class: "lab" }, "q"), " ", labelText(r.primality.q.label)));
   } else if (r.q === null) {
-    rows.push(h(doc, "p", {}, "p não divide N, ou p está fora do intervalo de dois até N."));
+    rows.push(h(doc, "p", {}, t("verify.res.noDivide")));
   }
   return h(doc, "div", { class: "result" }, ...rows);
 }
@@ -76,13 +77,13 @@ export function verifyScene(doc: Document): HTMLElement {
   const pField = h(doc, "textarea", { id: "v-p", name: "p", rows: "2", spellcheck: "false", autocomplete: "off", inputmode: "numeric" });
   const out = h(doc, "div", { class: "out", "aria-live": "polite" });
   const empty = (): void => out.replaceChildren(h(doc, "div", { class: "result empty" },
-    h(doc, "p", { class: "res-head" }, "Nada verificado ainda"),
-    h(doc, "p", {}, "Cole N e um fator p que alguém afirma ser dele, ou carregue um exemplo, e aperte Verificar.")));
+    h(doc, "p", { class: "res-head" }, t("verify.res.emptyHead")),
+    h(doc, "p", {}, t("verify.res.emptyBody"))));
   empty();
-  const submit = h(doc, "button", { type: "submit", class: "act" }, "Verificar");
+  const submit = h(doc, "button", { type: "submit", class: "act" }, t("verify.submit"));
   const form = h(doc, "form", { class: "verifier", novalidate: "" },
-    h(doc, "label", { for: "v-n", class: "lab" }, "N, o produto afirmado (só dígitos)"), nField,
-    h(doc, "label", { for: "v-p", class: "lab" }, "p, um fator afirmado (só dígitos)"), pField,
+    h(doc, "label", { for: "v-n", class: "lab" }, t("verify.field.n")), nField,
+    h(doc, "label", { for: "v-p", class: "lab" }, t("verify.field.p")), pField,
     h(doc, "div", { class: "row" }, submit),
   );
   // Every run and every reset takes a new ticket; a reply is shown only if its ticket is still
@@ -95,7 +96,7 @@ export function verifyScene(doc: Document): HTMLElement {
   const run = (): void => {
     const mine = ++ticket;
     submit.disabled = true;
-    out.replaceChildren(h(doc, "p", {}, "Verificando em segundo plano; para sozinho se demorar demais."));
+    out.replaceChildren(h(doc, "p", {}, t("verify.res.running")));
     void verifyInWorker(nField.value.trim(), pField.value.trim()).then((reply) => {
       if (mine !== ticket) return;
       out.replaceChildren(report(doc, reply));
@@ -107,8 +108,8 @@ export function verifyScene(doc: Document): HTMLElement {
     run();
   });
 
-  const pick = h(doc, "select", { id: "v-example", name: "example" }, h(doc, "option", { value: "" }, "Escolha um número de desafio já fatorado"));
-  for (const e of examples()) pick.append(h(doc, "option", { value: e.name }, `${e.name} · ${e.bits} bits`));
+  const pick = h(doc, "select", { id: "v-example", name: "example" }, h(doc, "option", { value: "" }, t("verify.example.placeholder")));
+  for (const e of examples()) pick.append(h(doc, "option", { value: e.name }, tf("verify.example.option", { name: e.name, bits: e.bits })));
   const note = h(doc, "p", { class: "hint", "aria-live": "polite" });
   const load = (name: string): void => {
     const e = examples().find((x) => x.name === name);
@@ -127,9 +128,9 @@ export function verifyScene(doc: Document): HTMLElement {
     if (e) {
       pick.value = e.name;
       load(e.name);
-      note.textContent = `Carregado: ${e.name}, o número de desafio já fatorado do tamanho de chave escolhido no cabeçalho.`;
+      note.textContent = tf("verify.note.loaded", { name: e.name });
     } else {
-      note.textContent = "Nenhum número de desafio do tamanho de chave escolhido foi fatorado, então não há nada para carregar. Cole quaisquer números para testar.";
+      note.textContent = t("verify.note.none");
       reset();
       pick.value = "";
       nField.value = "";
@@ -138,11 +139,11 @@ export function verifyScene(doc: Document): HTMLElement {
       const offered = new Set(keySizes().map((k) => k.bits));
       const largest = examples().filter((x) => offered.has(x.bits)).sort((a, b) => b.bits - a.bits)[0];
       const rows: HTMLElement[] = [
-        h(doc, "p", { class: "res-head" }, "Nada para verificar neste tamanho de chave"),
-        h(doc, "p", {}, "Nenhum número de desafio do tamanho de chave escolhido no cabeçalho foi fatorado, então não existe par de primos para conferir."),
+        h(doc, "p", { class: "res-head" }, t("verify.none.head")),
+        h(doc, "p", {}, t("verify.none.body")),
       ];
       if (largest) {
-        const go = h(doc, "button", { type: "button", class: "act small" }, `Trocar para ${largest.name}, o maior número de desafio já fatorado`);
+        const go = h(doc, "button", { type: "button", class: "act small" }, tf("verify.none.switch", { name: largest.name }));
         go.addEventListener("click", () => {
           selectKey(doc, largest.bits); // the check that follows replaces this button
           pick.focus(); // so keep the keyboard focus on the control that now shows the example
@@ -158,24 +159,20 @@ export function verifyScene(doc: Document): HTMLElement {
     reset();
     empty();
     pick.value = "";
-    note.textContent = "Número da escada carregado. Os fatores dele não estão registrados: digite um fator que você encontrou.";
+    note.textContent = t("verify.note.rung");
     nField.focus();
   });
 
-  const statement = [
-    "Conferir uma fatoração leva só um instante no seu navegador. Descobri-la custou anos de computação às equipes dos recordes. ",
-    "Por causa dessa diferença, uma afirmação de fatoração com os dois primos se resolve na hora; sem eles, este verificador não tem o que conferir.",
-  ];
-  return clause(doc, VERIFY, "Confira você mesmo", statement,
+  return clause(doc, VERIFY, t("verify.title"), [t("verify.statement")],
     h(doc, "div", { class: "verify-grid" },
       h(doc, "div", {},
-        h(doc, "div", { class: "field-row" }, h(doc, "label", { for: "v-example", class: "lab" }, "Carregar um exemplo"), pick),
+        h(doc, "div", { class: "field-row" }, h(doc, "label", { for: "v-example", class: "lab" }, t("verify.example.label")), pick),
         note,
         form),
-      h(doc, "div", { class: "verify-out" }, h(doc, "p", { class: "lab" }, "Resultado"), out)),
-    layer(doc, "Camada técnica: o que o navegador executa",
-      h(doc, "p", {}, "A página confere se p divide N e depois testa p e N / p com o teste de Miller-Rabin sobre um conjunto fixo de bases e com o teste de Baillie-PSW. Quem passa é chamado de provável primo, o nome honesto para esse tipo de teste."),
-      h(doc, "p", {}, "O código é uma tradução linha a linha do verificador em Python do repositório, e os dois leem os mesmos vetores de teste em data/test-vectors.json. Nada do que você digita sai da página."),
-      h(doc, "p", {}, "O rótulo de N diz se ele é um número canônico do desafio RSA, um degrau da escada deste projeto ou nenhum dos dois, para que um número conhecido não passe por novo.")),
+      h(doc, "div", { class: "verify-out" }, h(doc, "p", { class: "lab" }, t("verify.res.heading")), out)),
+    layer(doc, t("verify.layer.title"),
+      h(doc, "p", {}, t("verify.layer.0")),
+      h(doc, "p", {}, t("verify.layer.1")),
+      h(doc, "p", {}, t("verify.layer.2"))),
   );
 }

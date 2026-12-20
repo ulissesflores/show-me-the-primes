@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import type { Plugin } from "vite";
 import { defineConfig } from "vitest/config";
+import { languagePages } from "./build/pages";
 
 const repo = (path: string): string => fileURLToPath(new URL(`../${path}`, import.meta.url));
 const pkg = (path: string): string => fileURLToPath(new URL(`node_modules/${path}`, import.meta.url));
@@ -32,6 +33,7 @@ const THIRD_PARTY_LICENSES: Record<string, string> = {
   "three.js-MIT.txt": "three/LICENSE",
   "bricolage-grotesque-OFL-1.1.txt": "@fontsource-variable/bricolage-grotesque/LICENSE",
   "nunito-OFL-1.1.txt": "@fontsource-variable/nunito/LICENSE",
+  "heebo-OFL-1.1.txt": "@fontsource-variable/heebo/LICENSE",
   "jetbrains-mono-OFL-1.1.txt": "@fontsource/jetbrains-mono/LICENSE",
 };
 
@@ -50,7 +52,7 @@ function thirdPartyLicenses(): Plugin {
 // The site reads the frozen repository outputs directly (single source): `@data` is the
 // repository's `data/`, `@output` its `output/`. Nothing is copied into `site/`.
 export default defineConfig({
-  plugins: [publicLockFields(), thirdPartyLicenses()],
+  plugins: [publicLockFields(), thirdPartyLicenses(), languagePages()],
   resolve: { alias: { "@data": repo("data"), "@output": repo("output") } },
   server: { fs: { allow: [repo("")] } },
   // Keep third-party licence headers (three.js, MIT) in the bundled chunks.

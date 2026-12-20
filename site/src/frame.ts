@@ -5,7 +5,8 @@
  * hash), the chapter track with the appendix set apart, the clause wrapper every scene uses, and the traceability footer.
  */
 import { results } from "./data/sources";
-import { h, s } from "./lib/dom";
+import { LANGS, NATIVE_NAMES, PATHS, currentLang, t, tf } from "./i18n";
+import { h, s, type Child } from "./lib/dom";
 import { cite } from "./lib/trace";
 
 export const KEY_EVENT = "smtp:key";
@@ -33,7 +34,7 @@ export function onKey(doc: Document, apply: (bits: number) => void): void {
 
 /** The seal: the chain hash of the frozen repository; its slip opens to the provenance file. */
 function seal(doc: Document): HTMLElement {
-  return h(doc, "div", { class: "seal pill" }, h(doc, "span", { class: "seal-k" }, "Selado"), cite(doc, "provenance", "chain_hash", "hash"));
+  return h(doc, "div", { class: "seal pill" }, h(doc, "span", { class: "seal-k" }, t("frame.seal")), cite(doc, "provenance", "chain_hash", "hash"));
 }
 
 /** Brand mark: two blocks, one record (blue) and one projection (amber), the bench's own unit. */
@@ -46,14 +47,26 @@ function mark(doc: Document): SVGElement {
 
 function selector(doc: Document): HTMLElement {
   const select = h(doc, "select", { id: "key-size", name: "key-size" });
-  for (const k of keySizes()) select.append(h(doc, "option", { value: String(k.bits) }, `${k.name} · ${k.bits} bits`));
+  for (const k of keySizes()) select.append(h(doc, "option", { value: String(k.bits) }, tf("frame.keyOption", { name: k.name, bits: k.bits })));
   select.value = String(keySizes().at(-1)?.bits ?? "");
   select.addEventListener("change", () => selectKey(doc, Number(select.value)));
   // A scene may switch the key (the verifier's "largest factored key" button): follow it.
   onKey(doc, (bits) => {
     if (select.value !== String(bits) && keySizes().some((k) => k.bits === bits)) select.value = String(bits);
   });
-  return h(doc, "div", { class: "key pill" }, h(doc, "label", { for: "key-size" }, "Tamanho da chave"), select);
+  return h(doc, "div", { class: "key pill" }, h(doc, "label", { for: "key-size" }, t("frame.keyLabel")), select);
+}
+
+/**
+ * The language switch: one plain link per language, each named in its own language and its own
+ * script, pointing at that language's page (a different address, so it needs no script and a
+ * search engine can follow it). The current page is marked `aria-current`.
+ */
+function languages(doc: Document): HTMLElement {
+  const here = currentLang();
+  return h(doc, "nav", { class: "langs", "aria-label": t("site.langLabel") },
+    h(doc, "ul", {}, ...LANGS.map((l) => h(doc, "li", {},
+      h(doc, "a", { href: PATHS[l], hreflang: l, lang: l, ...(l === here ? { "aria-current": "page" } : {}) }, NATIVE_NAMES[l])))));
 }
 
 export interface Clause {
@@ -68,18 +81,19 @@ export interface Clause {
  */
 export function head(doc: Document, story: readonly Clause[], appendix: readonly Clause[]): DocumentFragment {
   const link = (c: Clause): HTMLElement => h(doc, "li", {}, h(doc, "a", { href: `#${c.id}`, "data-clause": c.id }, c.short));
-  const nav = h(doc, "nav", { class: "clauses", "aria-label": "Seções" },
-    h(doc, "ol", { class: "track", "aria-label": "A história" }, ...story.map(link)),
+  const nav = h(doc, "nav", { class: "clauses", "aria-label": t("nav.sections") },
+    h(doc, "ol", { class: "track", "aria-label": t("nav.story") }, ...story.map(link)),
     h(doc, "div", { class: "apx-nav" },
-      h(doc, "p", { class: "apx-k", id: "apx-k" }, "Para conferir"),
+      h(doc, "p", { class: "apx-k", id: "apx-k" }, t("nav.appendix")),
       h(doc, "ol", { "aria-labelledby": "apx-k" }, ...appendix.map(link))),
   );
   const header = h(doc, "header", { class: "head" },
     h(doc, "div", { class: "running" },
       h(doc, "p", { class: "brand" }, mark(doc), h(doc, "span", {}, "Show Me the Primes")),
-      h(doc, "p", { class: "asof pill" }, h(doc, "span", { class: "asof-k" }, "Dados de"), " ", cite(doc, "results", "claims.as_of", "text")),
+      h(doc, "p", { class: "asof pill" }, h(doc, "span", { class: "asof-k" }, t("frame.asof")), " ", cite(doc, "results", "claims.as_of", "text")),
       selector(doc),
       seal(doc),
+      languages(doc),
     ),
   );
   const parts = doc.createDocumentFragment();
@@ -126,11 +140,11 @@ export function clause(
   doc: Document,
   c: Clause,
   title: string,
-  statement: readonly (Node | string)[],
+  statement: readonly Child[],
   ...body: (Node | null)[]
 ): HTMLElement {
   const box = h(doc, "div", { class: "stmt" },
-    h(doc, "div", {}, h(doc, "span", { class: "lab" }, "Resultado em uma frase"), h(doc, "p", { class: "prose" }, ...statement)),
+    h(doc, "div", {}, h(doc, "span", { class: "lab" }, t("frame.statementLabel")), h(doc, "p", { class: "prose" }, ...statement)),
   );
   return h(doc, "section", { id: c.id, class: "clause", "aria-labelledby": `${c.id}-title` },
     h(doc, "h2", { id: `${c.id}-title` }, title),
@@ -140,7 +154,7 @@ export function clause(
 }
 
 /** Technical layer of a scene: one step away from the plain reading. */
-export function layer(doc: Document, summary: string, ...children: (Node | string)[]): HTMLDetailsElement {
+export function layer(doc: Document, summary: string, ...children: Child[]): HTMLDetailsElement {
   const chevron = s(doc, "svg", { viewBox: "0 0 12 12", width: 12, height: 12, class: "chev", "aria-hidden": "true" },
     s(doc, "path", { d: "M4 2.5 L7.5 6 L4 9.5" }));
   return h(doc, "details", { class: "layer" }, h(doc, "summary", {}, chevron, summary), h(doc, "div", { class: "layer-body" }, ...children));
@@ -148,7 +162,7 @@ export function layer(doc: Document, summary: string, ...children: (Node | strin
 
 export function foot(doc: Document): HTMLElement {
   return h(doc, "footer", { class: "foot" },
-    h(doc, "p", { class: "mono" }, "Rastreabilidade: output/results.json · data/sources.lock.json · data/challenge-ladder.json · output/provenance.json"),
-    h(doc, "p", { class: "lab" }, "Carlos Ulisses Flores · Codex Hash Research"),
+    h(doc, "p", { class: "mono" }, tf("frame.foot.trace", { files: "output/results.json · data/sources.lock.json · data/challenge-ladder.json · output/provenance.json" })),
+    h(doc, "p", { class: "lab author" }, "Carlos ", h(doc, "a", { href: "https://ulissesflores.com", rel: "author" }, "Ulisses Flores"), " · Codex Hash Research"),
   );
 }
