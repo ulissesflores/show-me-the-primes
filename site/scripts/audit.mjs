@@ -165,7 +165,14 @@ let browser;
 const report = { url: URL_, chrome: CHROME, when: new Date().toISOString(), gates: {} };
 try {
   await waitForServer(URL_, 15_000);
-  browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ["--no-first-run"] });
+  // A runner has no GPU. Chrome no longer falls back to its software WebGL (SwiftShader) on its
+  // own, so without this flag the lesson starts in text mode and its canvas is display:none.
+  // The flag only permits that fallback; a real GPU is still used when there is one.
+  browser = await puppeteer.launch({
+    executablePath: CHROME,
+    headless: true,
+    args: ["--no-first-run", "--enable-unsafe-swiftshader"],
+  });
   report.chrome_version = await browser.version();
   const page = await browser.newPage();
   const cspViolations = [];
@@ -240,8 +247,8 @@ try {
   const parityAttr = await page.evaluate(() => document.documentElement.dataset.parity ?? "absent");
   report.gates.parity = { bound: bound.length, in_page: parityAttr, value_errors: valueParity(bound) };
 
-  // Scene 1 lesson (three.js), read by scrolling: it must start in WebGL here (a real GPU through
-  // ANGLE); each of its seven beats, scrolled to the middle of the screen, must turn on, drive the
+  // Scene 1 lesson (three.js), read by scrolling: it must start in WebGL here (a GPU through
+  // ANGLE, or SwiftShader on a runner); each of its seven beats, scrolled to the middle of the screen, must turn on, drive the
   // header selector to its key and leave the stage settled; a prediction is answered with its
   // third option (and never blocks the scroll); no style attribute; axe passes in that mode.
   // Runs after the keyboard walk, which must start from the top of the page.
