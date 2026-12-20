@@ -172,6 +172,15 @@ the platform are recorded but not hashed because they vary by machine
 ([`REPRODUCIBILITY.md`](REPRODUCIBILITY.md), two seals). The pre-registration hash carries an
 RFC 3161 timestamp (FreeTSA) and an OpenTimestamps proof (`data/preregistration.sha256.*`).
 
+The repository is archived in [Software Heritage](https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/ulissesflores/show-me-the-primes), independent of GitHub. Permanent identifiers (SWHID) of the archived copy; the release, revision and tree are the `v0.1.0` tag, and the snapshot is the archive's capture of the repository on 2026-12-11:
+
+```text
+swh:1:snp:0a98dc0c56ffa555319b1a84f2e604e6f9e575a1   # snapshot of the archive visit
+swh:1:rel:7e356240d7f1305a3145277a3793704c1c24aeef   # release (tag v0.1.0)
+swh:1:rev:7948a7bda5d5131b3615d6321115478851b30f14   # revision tagged v0.1.0
+swh:1:dir:3357dccb903287c1bb746dd1159492c7bebfc7e1   # source tree of v0.1.0
+```
+
 ## Layout
 
 ```text

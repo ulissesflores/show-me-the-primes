@@ -172,6 +172,15 @@ shasum -a 256 -c SHA256SUMS                  # same digests, standard tool
 ([`REPRODUCIBILITY.md`](REPRODUCIBILITY.md), שני חותמות). ערך הגיבוב של ה־pre-registration נושא חותמת
 RFC 3161 (FreeTSA) והוכחת OpenTimestamps (`data/preregistration.sha256.*`).
 
+המאגר מאורכב ב־[Software Heritage](https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/ulissesflores/show-me-the-primes), בנפרד מ־GitHub. מזהים קבועים (SWHID) של העותק המאורכב; ה־release, ה־revision והעץ הם התגית `v0.1.0`, וה־snapshot הוא צילום המאגר שהארכיון ביצע ב־2026-12-11:
+
+```text
+swh:1:snp:0a98dc0c56ffa555319b1a84f2e604e6f9e575a1   # snapshot of the archive visit
+swh:1:rel:7e356240d7f1305a3145277a3793704c1c24aeef   # release (tag v0.1.0)
+swh:1:rev:7948a7bda5d5131b3615d6321115478851b30f14   # revision tagged v0.1.0
+swh:1:dir:3357dccb903287c1bb746dd1159492c7bebfc7e1   # source tree of v0.1.0
+```
+
 ## מבנה
 
 ```text
