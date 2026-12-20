@@ -7,6 +7,8 @@
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · **Italiano** · [עברית](README.he.md)
 
+Sito web (in portoghese): [showmetheprimes.com](https://showmetheprimes.com/)
+
 **Verificare l'affermazione di aver fattorizzato un numero RSA costa poco: pubblica i due primi. Questo repository verifica quei primi, attribuisce un prezzo ai record pubblici con fasce oneste e tiene un registro datato delle affermazioni pubbliche fatte dal 2021, con le prove di ciascuna.**
 
 [![CI](https://github.com/ulissesflores/show-me-the-primes/actions/workflows/ci.yml/badge.svg)](https://github.com/ulissesflores/show-me-the-primes/actions/workflows/ci.yml)

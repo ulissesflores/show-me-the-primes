@@ -21,6 +21,7 @@ identifiers:
   - type: swh
     value: "swh:1:snp:0a98dc0c56ffa555319b1a84f2e604e6f9e575a1"
     description: "Software Heritage snapshot of the repository captured on 2026-12-11."
+url: "https://showmetheprimes.com/"
 repository-code: "https://github.com/ulissesflores/show-me-the-primes"
 abstract: >-
   A catalogue of verified integer-factoring and discrete-logarithm records,

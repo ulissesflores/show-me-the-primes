@@ -7,6 +7,8 @@
 
 **English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
 
+Website (in Portuguese): [showmetheprimes.com](https://showmetheprimes.com/)
+
 **A claim to have factored an RSA number is cheap to check: post the two primes. This repository checks them, prices the public records with honest bands, and keeps a dated register of public claims made since 2021, with the evidence for each.**
 
 [![CI](https://github.com/ulissesflores/show-me-the-primes/actions/workflows/ci.yml/badge.svg)](https://github.com/ulissesflores/show-me-the-primes/actions/workflows/ci.yml)
