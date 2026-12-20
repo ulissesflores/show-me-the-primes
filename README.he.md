@@ -7,6 +7,8 @@
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [Italiano](README.it.md) · **עברית**
 
+אתר (בפורטוגזית): [showmetheprimes.com](https://showmetheprimes.com/)
+
 **קל ובזול לבדוק טענה שפורק מספר RSA: מפרסמים את שני הראשוניים. המאגר הזה בודק אותם, מתמחר את הרשומות הציבוריות בטווחים הגונים, ומנהל רישום מתוארך של טענות ציבוריות שנטענו מאז 2021, עם הראיות לכל אחת.**
 
 [![CI](https://github.com/ulissesflores/show-me-the-primes/actions/workflows/ci.yml/badge.svg)](https://github.com/ulissesflores/show-me-the-primes/actions/workflows/ci.yml)

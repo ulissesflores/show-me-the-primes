@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
+#
+# Publish the website build to GitHub Pages.
+# Purpose: serve site/dist (the same build the ci workflow audits) at the repository's Pages address.
+# Inputs: the commit it is run on. Outputs: a Pages deployment; the URL is printed by the deploy step.
+# Run it by hand from the Actions tab or with `gh workflow run pages.yml`; there is no automatic trigger,
+# so a push never publishes.
+# Author: Carlos Ulisses Flores (ORCID 0000-0002-6034-7765)
+# Repository: https://github.com/ulissesflores/show-me-the-primes
+# Every action is pinned by full commit SHA; the tag is in the trailing comment.
+name: pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: build the website
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+      - name: Build from the lockfile (no install scripts)
+        working-directory: site
+        run: npm ci --ignore-scripts && npm run build
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site/dist
+
+  deploy:
+    name: deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

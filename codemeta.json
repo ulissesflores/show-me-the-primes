@@ -5,6 +5,7 @@
   "version": "0.1.0",
   "license": "https://spdx.org/licenses/Apache-2.0",
   "codeRepository": "https://github.com/ulissesflores/show-me-the-primes",
+  "url": "https://showmetheprimes.com/",
   "programmingLanguage": "Python",
   "description": "A catalogue of verified integer-factoring and discrete-logarithm records, paired with a calibrated cost model that reports uncertainty bands instead of point estimates, and a verification standard for claims about breaking RSA and ECC (two primes or it didn't happen).",
   "author": [
