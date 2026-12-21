@@ -8,10 +8,11 @@
  */
 import { results } from "../data/sources";
 import { clause, layer, type Clause } from "../frame";
+import { rich, t, tf, type Key } from "../i18n";
 import { h, s } from "../lib/dom";
 import { cite } from "../lib/trace";
 
-export const PANICS: Clause = { id: "panics", short: "Pânicos" };
+export const PANICS: Clause = { id: "panics", get short() { return t("panics.short"); } };
 
 type Verdict = (typeof results.claims.verdicts)[number];
 
@@ -23,20 +24,20 @@ const SHAPES: Record<string, (doc: Document) => SVGElement> = {
   rumor: (doc) => s(doc, "path", { d: "M8 1.5 L14.5 8 L8 14.5 L1.5 8 Z", class: "open dashed" }),
 };
 
-/** Portuguese names of the verdicts; the data keys stay in English (SHAPES and counts are indexed by them). */
-const NAMES_PT: Record<string, string> = {
-  verified: "verificado",
-  "real, not factoring": "real, mas não é fatoração",
-  "credible, unverified": "crível, não verificado",
-  "asymptotic only": "só assintótico",
-  rumor: "boato",
+/** Dictionary entries of each verdict; the data keys stay in English (SHAPES and counts are indexed by them). */
+const TEXT: Record<string, { readonly name: Key; readonly gist: Key }> = {
+  verified: { name: "panics.verdict.verified.name", gist: "panics.verdict.verified.gist" },
+  "real, not factoring": { name: "panics.verdict.realNotFactoring.name", gist: "panics.verdict.realNotFactoring.gist" },
+  "credible, unverified": { name: "panics.verdict.credibleUnverified.name", gist: "panics.verdict.credibleUnverified.gist" },
+  "asymptotic only": { name: "panics.verdict.asymptoticOnly.name", gist: "panics.verdict.asymptoticOnly.gist" },
+  rumor: { name: "panics.verdict.rumor.name", gist: "panics.verdict.rumor.gist" },
 };
 
 /** The name shown for a verdict; an unknown verdict is a data error and throws. */
 export function verdictName(verdict: string): string {
-  const name = NAMES_PT[verdict];
-  if (!name) throw new Error(`no name for verdict: ${verdict}`);
-  return name;
+  const entry = TEXT[verdict];
+  if (!entry) throw new Error(`no name for verdict: ${verdict}`);
+  return t(entry.name);
 }
 
 /** The printed mark of a verdict; an unknown verdict is a data error and throws. */
@@ -46,20 +47,11 @@ export function verdictMark(doc: Document, verdict: string): SVGElement {
   return s(doc, "svg", { viewBox: "0 0 16 16", width: 16, height: 16, class: "vmark", "aria-hidden": "true" }, shape(doc));
 }
 
-/** What each verdict means, in plain Portuguese, for the main thread (no digit: counts are bound). */
-const GISTS_PT: Record<string, string> = {
-  verified: "Quebras reais. Os dois primos foram publicados e qualquer pessoa confere multiplicando um pelo outro.",
-  "real, not factoring": "Um ataque que funciona, mas contra outra coisa: não fatora a chave.",
-  "credible, unverified": "Fontes sérias, com material para examinar, mas o resultado ainda não foi conferido de forma independente: experimentos pequenos sem replicação, estimativas para computadores quânticos que não existem e resultados sem o método publicado.",
-  "asymptotic only": "Resultados de teoria ou extrapolações: dizem como o custo cresce, ou quanto bastaria em tese, mas pela evidência registrada não mostram um ataque prático nos tamanhos de chave em uso.",
-  rumor: "Sem evidência pública que sustente a quebra alegada. Algumas têm artigo ou relato publicado; o registro diz o que faltou e o que veio depois.",
-};
-
-/** The plain gist of a verdict; an unknown verdict is a data error and throws. */
+/** The plain gist of a verdict, for the main thread (no digit: counts are bound); an unknown verdict is a data error and throws. */
 export function verdictGist(verdict: string): string {
-  const gist = GISTS_PT[verdict];
-  if (!gist) throw new Error(`no gist for verdict: ${verdict}`);
-  return gist;
+  const entry = TEXT[verdict];
+  if (!entry) throw new Error(`no gist for verdict: ${verdict}`);
+  return t(entry.gist);
 }
 
 /** Where a claim's full entry lives in the appendix. */
@@ -75,12 +67,12 @@ function groups(doc: Document): HTMLElement {
   (results.claims.verdicts as Verdict[]).forEach((v, g) => {
     const panelId = `vpick-${g}`;
     const panel = h(doc, "div", { class: "vpick", id: panelId, hidden: "" });
-    const marks = h(doc, "div", { class: "vmarks", role: "group", "aria-label": `Afirmações: ${verdictName(v)}` });
+    const marks = h(doc, "div", { class: "vmarks", role: "group", "aria-label": tf("panics.group.aria", { verdict: verdictName(v) }) });
     results.claims.claims.forEach((c, i) => {
       if (c.verdict !== v) return;
       const button = h(doc, "button", {
         type: "button", class: "vdot", "aria-expanded": "false", "aria-controls": panelId,
-        "aria-label": `${verdictName(v)}: ${c.claimed_by}, ${c.date}`,
+        "aria-label": tf("panics.dot.aria", { verdict: verdictName(v), by: c.claimed_by, date: c.date }),
       }, verdictMark(doc, v));
       button.addEventListener("click", () => {
         const open = button.getAttribute("aria-expanded") === "true";
@@ -88,10 +80,12 @@ function groups(doc: Document): HTMLElement {
         if (open) { panel.hidden = true; panel.replaceChildren(); return; }
         button.setAttribute("aria-expanded", "true");
         panel.replaceChildren(
-          h(doc, "p", { class: "vpick-head" }, cite(doc, "results", `claims.claims.${i}.date`, "text"), " · ", h(doc, "span", { lang: "en" }, c.claimed_by)),
-          h(doc, "p", { class: "vpick-lab lab" }, "Resumo da afirmação, em inglês"),
+          h(doc, "p", { class: "vpick-head" }, ...rich("panics.pick.head", {
+            date: cite(doc, "results", `claims.claims.${i}.date`, "text"), by: h(doc, "span", { lang: "en" }, c.claimed_by),
+          })),
+          h(doc, "p", { class: "vpick-lab lab" }, t("panics.pick.lab")),
           h(doc, "p", { class: "vpick-claim", lang: "en" }, c.claim),
-          h(doc, "a", { href: `#${entryId(c.id)}` }, "Ver a base e o desfecho no registro"),
+          h(doc, "a", { href: `#${entryId(c.id)}` }, t("panics.pick.link")),
         );
         panel.hidden = false;
       });
@@ -118,39 +112,34 @@ function entries(doc: Document): HTMLElement {
         h(doc, "span", { class: "entry-verdict" }, verdictMark(doc, c.verdict), h(doc, "span", {}, verdictName(c.verdict)))),
       h(doc, "p", { class: "claim", lang: "en" }, c.claim),
       h(doc, "p", { class: "entry-by", lang: "en" }, c.claimed_by),
-      h(doc, "p", { class: "basis" }, h(doc, "span", { class: "lab" }, "Base"), " ", h(doc, "span", { lang: "en" }, c.verdict_basis)),
-      c.outcome ? h(doc, "p", { class: "basis" }, h(doc, "span", { class: "lab" }, "Desfecho"), " ", h(doc, "span", { lang: "en" }, c.outcome)) : null,
+      h(doc, "p", { class: "basis" }, h(doc, "span", { class: "lab" }, t("register.basis")), " ", h(doc, "span", { lang: "en" }, c.verdict_basis)),
+      c.outcome ? h(doc, "p", { class: "basis" }, h(doc, "span", { class: "lab" }, t("register.outcome")), " ", h(doc, "span", { lang: "en" }, c.outcome)) : null,
     ));
   });
   return list;
 }
 
 export function panicsScene(doc: Document): HTMLElement {
-  const statement = [
-    "Das ", cite(doc, "results", "claims.claims.length", "int"), " afirmações deste registro, ",
-    cite(doc, "results", "claims.counts.verified", "int"), " foram resolvidas por primos publicados que qualquer pessoa pode conferir, e ",
-    cite(doc, "results", "claims.counts.rumor", "int"), " foram classificadas como boato quando surgiram, por falta de evidência pública que sustente a quebra alegada; o registro conta o que veio depois.",
-  ];
-  return clause(doc, PANICS, "Quais pânicos eram reais", statement,
-    h(doc, "p", { class: "prose lede" },
-      "Cada afirmação ganha a marca pelo que publicou, não por quem a fez nem por quanto se espalhou. ",
-      "Um ataque que funciona, um resultado sobre como o custo cresce e um boato nunca dividem a mesma marca. As afirmações são de tipos diferentes e pedem verificações diferentes, então as contagens não medem a proporção de notícias falsas. Toque numa marca para ver a afirmação."),
+  const statement = rich("panics.statement", {
+    total: cite(doc, "results", "claims.claims.length", "int"),
+    verified: cite(doc, "results", "claims.counts.verified", "int"),
+    rumor: cite(doc, "results", "claims.counts.rumor", "int"),
+  });
+  return clause(doc, PANICS, t("panics.title"), statement,
+    h(doc, "p", { class: "prose lede" }, t("panics.lede")),
     groups(doc),
   );
 }
 
-export const REGISTER: Clause = { id: "registro", short: "Registro" };
+export const REGISTER: Clause = { id: "registro", get short() { return t("register.short"); } };
 
 export function registerScene(doc: Document): HTMLElement {
-  const statement = [
-    "O registro inteiro tem ", cite(doc, "results", "claims.claims.length", "int"),
-    " afirmações, da mais antiga à mais recente, cada uma com a base do seu veredito.",
-  ];
-  return clause(doc, REGISTER, "O registro de afirmações", statement,
-    h(doc, "p", { class: "prose lede" }, "Afirmação, autoria, base e desfecho são resumos deste projeto, escritos em inglês a partir das fontes; o veredito e a data, em português. As frases citadas das fontes estão no registro de fontes."),
+  const statement = rich("register.statement", { total: cite(doc, "results", "claims.claims.length", "int") });
+  return clause(doc, REGISTER, t("register.title"), statement,
+    h(doc, "p", { class: "prose lede" }, t("register.lede")),
     entries(doc),
-    layer(doc, "Camada técnica: o que cada veredito quer dizer",
-      h(doc, "p", {}, "Verificado: os fatores foram publicados e, multiplicados, dão o número. Real, mas não é fatoração: um ataque que funciona contra outra coisa, não contra a fatoração em si. Crível, não verificado: uma fonte séria, mas o resultado ainda não foi conferido de forma independente. Só assintótico: um resultado de teoria ou uma extrapolação sobre como o custo cresce, que não mostra um ataque prático nos tamanhos de chave em uso. Boato: quando surgiu, não havia evidência pública que sustentasse a quebra alegada; o desfecho conta o que veio depois."),
-      h(doc, "p", {}, "Registro com dados de ", cite(doc, "results", "claims.as_of", "text"), "; cada linha lista suas fontes em output/results.json, na chave claims.")),
+    layer(doc, t("register.layer.title"),
+      h(doc, "p", {}, t("register.layer.verdicts")),
+      h(doc, "p", {}, ...rich("register.layer.asof", { asof: cite(doc, "results", "claims.as_of", "text") }))),
   );
 }

@@ -10,7 +10,8 @@
  */
 import { derivedFrom } from "../data/derived";
 import { SOURCE_FILES, at, fact, results, type SourceName } from "../data/sources";
-import { h } from "./dom";
+import { rich, t, tf } from "../i18n";
+import { h, type Child } from "./dom";
 import { numberEl, type Format } from "./num";
 
 let slipCount = 0;
@@ -46,25 +47,25 @@ function nearestIds(source: SourceName, path: string): string[] {
 export function backing(source: SourceName, path: string, facts: readonly string[] = []): Backing {
   if (source === "lock") return { facts: [path.split(".")[0] ?? ""], derived: null };
   if (source === "ladder") {
-    return { facts: [], derived: "gerado uma única vez por scripts/generate_ladder.py com a fonte aleatória segura do sistema operacional e então congelado; não é um fato com fonte" };
+    return { facts: [], derived: t("trace.derived.ladder") };
   }
   if (source === "derived") return { facts: [...facts, ...ANCHOR_FACTS()], derived: derivedFrom(path) };
-  if (source === "provenance") return { facts: [], derived: "calculado por run_all.py sobre os arquivos selados listados em SHA256SUMS" };
+  if (source === "provenance") return { facts: [], derived: t("trace.derived.provenance") };
   const own = facts.length > 0 ? [...facts] : nearestIds(source, path);
   if (source === "results" && /^scale\.projections\.\d+\.bits$/.test(path)) {
-    return { facts: [], derived: "o tamanho de chave para o qual esta projeção é feita: uma entrada de src/twoprimes/scale.py, não um resultado" };
+    return { facts: [], derived: t("trace.derived.projectionBits") };
   }
   if (source === "results" && path.startsWith("scale.projections.")) {
-    return { facts: own.length > 0 ? own : ANCHOR_FACTS(), derived: "calculado por src/twoprimes/scale.py: o modelo em scale.model aplicado aos recordes de calibração" };
+    return { facts: own.length > 0 ? own : ANCHOR_FACTS(), derived: t("trace.derived.projection") };
   }
   if (source === "results" && path.startsWith("scale.model.")) {
-    return { facts: ANCHOR_FACTS(), derived: "o modelo de src/twoprimes/scale.py, ajustado aos recordes de calibração" };
+    return { facts: ANCHOR_FACTS(), derived: t("trace.derived.model") };
   }
   if (own.length > 0) return { facts: own, derived: null };
   if (source === "results" && path.startsWith("claims.")) {
-    return { facts: [], derived: "contado por src/twoprimes/claims.py sobre o registro em data/claims.json" };
+    return { facts: [], derived: t("trace.derived.claims") };
   }
-  return { facts: [], derived: `lido de ${SOURCE_FILES[source]}` };
+  return { facts: [], derived: tf("trace.derived.read", { file: SOURCE_FILES[source] }) };
 }
 
 /** Where the slip goes: in the cell, at the end of a list item, or after the paragraph. */
@@ -118,16 +119,16 @@ export function cite(
 }
 
 function fillSlip(doc: Document, slip: HTMLElement, source: SourceName, path: string, b: Backing): void {
-  const row = (label: string, ...value: (Node | string)[]): HTMLSpanElement =>
+  const row = (label: string, ...value: Child[]): HTMLSpanElement =>
     h(doc, "span", { class: "slip-row" }, h(doc, "span", { class: "lab" }, label), ...value);
   slip.append(
-    row("Arquivo", h(doc, "code", {}, `${SOURCE_FILES[source]} → ${path}`)),
-    row("Valor guardado", h(doc, "code", {}, JSON.stringify(at(source, path)))),
+    row(t("trace.row.file"), h(doc, "code", {}, `${SOURCE_FILES[source]} → ${path}`)),
+    row(t("trace.row.value"), h(doc, "code", {}, JSON.stringify(at(source, path)))),
   );
-  if (b.derived) slip.append(row("De onde vem", b.derived));
+  if (b.derived) slip.append(row(t("trace.row.derived"), b.derived));
   for (const id of b.facts) {
     const f = fact(id);
-    const link = h(doc, "a", { href: f.url, rel: "noreferrer noopener external" }, "página da fonte");
-    slip.append(row("Fato", h(doc, "code", {}, id), ` · capturado em ${f.accessed} · `, link));
+    const link = h(doc, "a", { href: f.url, rel: "noreferrer noopener external" }, t("trace.fact.link"));
+    slip.append(row(t("trace.row.fact"), ...rich("trace.fact.row", { id: h(doc, "code", {}, id), date: f.accessed, link })));
   }
 }

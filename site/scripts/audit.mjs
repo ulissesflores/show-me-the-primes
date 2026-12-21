@@ -6,6 +6,8 @@
  * here, independently) and the scene 1 lesson (WebGL mode, all seven steps walked with the
  * Continue button and a guess on each prediction, selector following the step, no style
  * attribute, record-blue blocks and an undrawn sub-pixel bench, read from the canvas pixels).
+ * Then the five language pages, each at its own address: lang/dir, head (canonical, hreflang,
+ * structured data), the switch, the same bound numbers as the root page, axe and CSP.
  *
  * Drives the Chrome already installed on the machine through puppeteer-core (no browser is
  * downloaded; no Playwright, no Chrome for Testing). Serves `dist/` with `vite preview` on
@@ -355,6 +357,66 @@ try {
   };
   mkdirSync(OUT, { recursive: true });
   writeFileSync(join(OUT, "lighthouse.json"), lh.report);
+
+  // Languages: each is its own static page at its own address. The server must answer each address
+  // with that language's page (a fall-back to the root page would pass everything else on pt-BR),
+  // and every page must carry its own head, the same story, the same bound numbers, no axe
+  // violation and no CSP violation.
+  const ORIGIN = "https://showmetheprimes.com";
+  const PAGES = { "pt-BR": ["/", "ltr"], en: ["/en/", "ltr"], es: ["/es/", "ltr"], it: ["/it/", "ltr"], he: ["/he/", "rtl"] };
+  const AXE_RULES = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
+  const reads = {};
+  for (const [lang, [path, dir]] of Object.entries(PAGES)) {
+    const tab = await browser.newPage();
+    const csp = [];
+    tab.on("console", (m) => /Content Security Policy/i.test(m.text()) && csp.push(m.text()));
+    await tab.goto(`http://127.0.0.1:${PORT}${path}`, { waitUntil: "networkidle0" });
+    await tab.evaluate(axeSource);
+    const read = await tab.evaluate(async (rules) => {
+      const ld = JSON.parse(document.querySelector('script[type="application/ld+json"]')?.textContent ?? "{}");
+      const result = await globalThis.axe.run(document, { runOnly: rules });
+      return {
+        lang: document.documentElement.lang,
+        dir: document.documentElement.dir,
+        title: document.title,
+        h1: document.querySelector("h1")?.textContent ?? "",
+        canonical: document.querySelector("link[rel=canonical]")?.href ?? "",
+        alternates: [...document.querySelectorAll("link[rel=alternate][hreflang]")].map((l) => `${l.getAttribute("hreflang")} ${l.href}`),
+        ldTypes: (ld["@graph"] ?? []).map((n) => n["@type"]),
+        current: document.querySelector("nav.langs a[aria-current]")?.getAttribute("hreflang") ?? null,
+        author: document.querySelector("footer a[rel=author]")?.href ?? null,
+        sections: [...document.querySelectorAll(".sheet > section")].map((e) => e.id),
+        bound: [...document.querySelectorAll("data.num")].map((el) => ({ src: el.dataset.src, value: el.value })),
+        axe: result.violations.map((v) => `${v.id} (${v.nodes.length})`),
+      };
+    }, AXE_RULES);
+    await tab.close();
+    reads[lang] = { path, dir, csp, ...read };
+  }
+  const base = reads["pt-BR"];
+  const sortedBound = (list) => JSON.stringify(list.map((n) => `${n.src}|${n.value}`).sort());
+  const languages = Object.fromEntries(Object.entries(reads).map(([lang, r]) => {
+    const errors = [
+      r.lang !== lang && `html lang is "${r.lang}"`,
+      r.dir !== PAGES[lang][1] && `html dir is "${r.dir}"`,
+      r.canonical !== `${ORIGIN}${r.path}` && `canonical is ${r.canonical}`,
+      r.alternates.join("|") !== base.alternates.join("|") && "hreflang alternates differ from the root page",
+      r.alternates.length !== 6 && `${r.alternates.length} alternates (expected 5 languages and x-default)`,
+      !["WebSite", "WebPage", "Person"].every((t) => r.ldTypes.includes(t)) && `JSON-LD types: ${r.ldTypes.join(",")}`,
+      r.current !== lang && `switch marks "${r.current}" as current`,
+      r.author !== "https://ulissesflores.com/" && `author link is ${r.author}`,
+      r.sections.join() !== base.sections.join() && "chapters differ from the root page",
+      // Grammar may move a number inside its sentence, so the set is compared, not the order.
+      sortedBound(r.bound) !== sortedBound(base.bound) && "bound numbers differ from the root page",
+      ...valueParity(r.bound),
+      r.axe.length > 0 && `axe: ${r.axe.join(", ")}`,
+      r.csp.length > 0 && `CSP: ${r.csp.length} violation(s)`,
+      lang !== "pt-BR" && r.title === base.title && "title not translated",
+      lang !== "pt-BR" && r.h1 === base.h1 && "h1 not translated",
+    ].filter(Boolean);
+    return [lang, { path: r.path, title: r.title, bound: r.bound.length, errors }];
+  }));
+  report.gates.languages = languages;
 } finally {
   await browser?.close();
   server.kill("SIGTERM");
@@ -374,6 +436,7 @@ const failures = [
   g.lesson.pixel_errors.length > 0 && `lesson pixels: steps ${g.lesson.pixel_errors.join(", ")} (measured mint at step 1, nothing of the bench at the step 6 ring)`,
   g.lesson.style_attrs > 0 && `lesson: ${g.lesson.style_attrs} style attribute(s)`,
   g.lesson.axe_violations.length > 0 && `lesson axe: ${g.lesson.axe_violations.join(", ")}`,
+  ...Object.entries(g.languages).flatMap(([lang, l]) => l.errors.map((e) => `language ${lang}: ${e}`)),
 ].filter(Boolean);
 report.failures = failures;
 mkdirSync(OUT, { recursive: true });

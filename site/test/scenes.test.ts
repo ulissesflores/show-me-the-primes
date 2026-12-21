@@ -10,7 +10,7 @@ import { parityErrors } from "../src/lib/num";
 import { ACT_BREAKS, APPENDIX, CLAUSES, NAV, STORY, buildPage } from "../src/page";
 import { rightOption } from "../src/lib/bench";
 import { verdictGist, verdictMark, verdictName } from "../src/scenes/panics";
-import { labelPt } from "../src/scenes/verify";
+import { labelText } from "../src/scenes/verify";
 import { DEADLINES } from "../src/scenes/todo";
 import { POINTS } from "../src/scenes/calm";
 
@@ -301,12 +301,12 @@ describe("deadlines and verifier labels", () => {
   });
 
   it("maps the verifier's labels to Portuguese and leaves an unmapped one as it came", () => {
-    expect(labelPt("RSA-768")).toBe("RSA-768");
-    expect(labelPt("Show Me the Primes ladder, rung 3")).toBe("escada do Show Me the Primes, degrau 3");
-    expect(labelPt("probable prime (BPSW + 64-base Miller-Rabin)")).toMatch(/^provável primo/);
-    expect(labelPt("composite (failed a primality layer)")).toMatch(/^composto/);
-    expect(labelPt("NOT an RSA challenge number / NOT a ladder rung")).toMatch(/^NÃO é/);
-    expect(labelPt("something else")).toBe("something else");
+    expect(labelText("RSA-768")).toBe("RSA-768");
+    expect(labelText("Show Me the Primes ladder, rung 3")).toBe("escada do Show Me the Primes, degrau 3");
+    expect(labelText("probable prime (BPSW + 64-base Miller-Rabin)")).toMatch(/^provável primo/);
+    expect(labelText("composite (failed a primality layer)")).toMatch(/^composto/);
+    expect(labelText("NOT an RSA challenge number / NOT a ladder rung")).toMatch(/^NÃO é/);
+    expect(labelText("something else")).toBe("something else");
   });
 });
 

@@ -2,6 +2,7 @@
 // Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
 /** The whole page, in reading order; separate from main.ts so tests can build it. */
 import { foot, head, keySizes, selectKey, trackClauses } from "./frame";
+import { t } from "./i18n";
 import { h } from "./lib/dom";
 import { CALM, calmScene } from "./scenes/calm";
 import { CHALLENGES, challengesScene } from "./scenes/challenges";
@@ -28,16 +29,16 @@ export const CLAUSES = [SCALE, PANICS, TODO, REGISTER, VERIFY, CHALLENGES] as co
  * Field-Label Rule). The opening needs none; the story's start is the top of the page.
  */
 export const ACT_BREAKS: Readonly<Record<string, string>> = {
-  rsa: "Meio: como sabemos",
-  todo: "Fim",
-  registro: "Detalhes à parte",
+  get rsa() { return t("page.act.rsa"); },
+  get todo() { return t("page.act.todo"); },
+  get registro() { return t("page.act.registro"); },
 };
 
 /** The line that carries the reader from one story chapter to the next. */
 const NEXT: Readonly<Record<string, string>> = {
-  rsa: "A seguir: quão longe está a maior quebra feita em público",
-  scale: "A seguir: quais pânicos eram reais",
-  panics: "A seguir: o que fazer",
+  get rsa() { return t("page.next.rsa"); },
+  get scale() { return t("page.next.scale"); },
+  get panics() { return t("page.next.panics"); },
 };
 
 /** Inside the story, the way on to the next chapter. */
@@ -61,9 +62,9 @@ function withBreaks(doc: Document, sections: readonly HTMLElement[]): HTMLElemen
 /** The end of the story, and the door to the details. */
 function close(doc: Document): HTMLElement {
   return h(doc, "div", { class: "story-end" },
-    h(doc, "p", { class: "story-end-k" }, "Fim da história"),
-    h(doc, "p", { class: "prose" }, "O que ficou à parte: o registro de cada afirmação, com um resumo nosso e o link de cada fonte, um verificador para conferir uma fatoração e os desafios ainda em aberto."),
-    h(doc, "a", { href: `#${REGISTER.id}`, class: "next" }, "Para conferir: o registro inteiro"),
+    h(doc, "p", { class: "story-end-k" }, t("page.end.k")),
+    h(doc, "p", { class: "prose" }, t("page.end.text")),
+    h(doc, "a", { href: `#${REGISTER.id}`, class: "next" }, t("page.end.link")),
   );
 }
 

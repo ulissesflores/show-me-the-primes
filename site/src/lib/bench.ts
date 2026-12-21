@@ -8,6 +8,7 @@
  * Every count comes from output/results.json; nothing here is typed.
  */
 import { derived, results } from "../data/sources";
+import { t, type Key } from "../i18n";
 
 /** Block pitch on the bench (world units) and block size inside it. */
 export const PITCH = 1;
@@ -191,17 +192,12 @@ export function steps(all: readonly Cluster[]): Step[] {
 /** A guess: a multiplier in words. Which one is right is computed, never typed. */
 export interface Option { readonly factor: number; readonly label: string }
 
+/** An option whose label is read from the dictionary when it is asked for, never when the module loads. */
+const option = (factor: number, key: Key): Option => ({ factor, get label() { return t(key); } });
+
 export const OPTIONS: Record<"mid" | "far", readonly Option[]> = {
-  mid: [
-    { factor: 2, label: "Cerca de duas vezes mais" },
-    { factor: 10, label: "Cerca de dez vezes mais" },
-    { factor: 30, label: "Cerca de trinta vezes mais" },
-  ],
-  far: [
-    { factor: 1e3, label: "Cerca de mil vezes mais" },
-    { factor: 1e6, label: "Cerca de um milhão de vezes mais" },
-    { factor: 1e9, label: "Cerca de um bilhão de vezes mais" },
-  ],
+  mid: [option(2, "bench.option.mid.0"), option(10, "bench.option.mid.1"), option(30, "bench.option.mid.2")],
+  far: [option(1e3, "bench.option.far.0"), option(1e6, "bench.option.far.1"), option(1e9, "bench.option.far.2")],
 };
 
 /** The model's answer to each guess: the derived ratio (geometric middle of a range). */

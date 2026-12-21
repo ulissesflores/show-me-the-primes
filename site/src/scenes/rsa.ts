@@ -16,9 +16,10 @@
 import type { Clause } from "../frame";
 import { layer } from "../frame";
 import { h, type Child } from "../lib/dom";
+import { pluralForm, rich, t, tf } from "../i18n";
 import { LETTERS, TOY_PRIMES, makeKey, modPowHops, trialDivision, type ToyKey } from "../lib/rsa-toy";
 
-export const RSA: Clause = { id: "rsa", short: "Como funciona" };
+export const RSA: Clause = { id: "rsa", get short() { return t("rsa.nav.short"); } };
 
 const DEFAULT = { p: 61, q: 53, letter: "A" };
 
@@ -277,7 +278,7 @@ function mountStage(canvas: HTMLCanvasElement, say: HTMLElement, win: Window, in
     else {
       ctx.fillStyle = head; ctx.beginPath(); ctx.arc(hx, hy, 5, 0, 2 * Math.PI); ctx.fill();
     }
-    text(`${Math.min(j, values.length - 1)} / ${values.length - 1} pulos`, ring.cx, ring.cy + 26, CREAM, MONO);
+    text(tf("rsa.stage.hops", { done: Math.min(j, values.length - 1), total: values.length - 1 }), ring.cx, ring.cy + 26, CREAM, MONO);
     return !finished;
   };
 
@@ -316,8 +317,8 @@ function mountStage(canvas: HTMLCanvasElement, say: HTMLElement, win: Window, in
     if (beat <= 1) {
       const g = grid(k.n, k.p, w, hgt, 72);
       const [x0, y0, bw, bh] = g.box;
-      text(`p = ${k.p}`, x0 + bw / 2, y0 - 20, AMBER, LABEL);
-      text(`q = ${k.q}`, x0 - 18, y0 + bh / 2, AMBER, LABEL, "right");
+      text(tf("rsa.stage.p", { p: k.p }), x0 + bw / 2, y0 - 20, AMBER, LABEL);
+      text(tf("rsa.stage.q", { q: k.q }), x0 - 18, y0 + bh / 2, AMBER, LABEL, "right");
       if (beat === 1) text(`n = ${k.p} × ${k.q} = ${k.n}`, w / 2, Math.min(hgt - 14, y0 + bh + 24), CREAM, LABEL);
       return false;
     }
@@ -352,8 +353,8 @@ function mountStage(canvas: HTMLCanvasElement, say: HTMLElement, win: Window, in
       ctx.strokeRect(x0 - g.step / 2 - 3, y0 - g.step / 2 - 3, bw + g.step + 6, bh + g.step + 6);
       ctx.globalAlpha = 1;
     }
-    const msg = closed ? `grupos de ${t.divisor}: não sobra nada · ${k.n} = ${t.divisor} × ${k.n / t.divisor}`
-      : `grupos de ${t.divisor}: sobra${t.remainder === 1 ? "" : "m"} ${t.remainder}`;
+    const msg = closed ? tf("rsa.stage.groups.closed", { d: t.divisor, n: k.n, other: k.n / t.divisor })
+      : tf(pluralForm(t.remainder) === "one" ? "rsa.stage.groups.left.one" : "rsa.stage.groups.left.other", { d: t.divisor, r: t.remainder });
     text(msg, w / 2, 22, closed ? MINT : AMBER, LABEL);
     score(at);
     return false;
@@ -457,12 +458,12 @@ function mountStage(canvas: HTMLCanvasElement, say: HTMLElement, win: Window, in
 
 /** What the stage shows at each beat, said in the caption strip under it. */
 const SAY: ((m: Model) => string)[] = [
-  (m) => `Os lados do retângulo: p = ${m.key.p} pontos e q = ${m.key.q} pontos.`,
-  (m) => `${m.key.q} fileiras de ${m.key.p}: n = ${m.key.n} pontos.`,
-  (m) => `Os mesmos ${m.key.n} pontos, agora um relógio. Chave pública: n = ${m.key.n}, e = ${m.key.e}.`,
-  (m) => `${m.letter} = ${m.m} trancada em ${m.lock.length - 1} pulos: c = ${m.c}.`,
-  (m) => `Com d = ${m.key.d}, ${m.unlock.length - 1} pulos levam c = ${m.c} de volta a ${m.m}.`,
-  (m) => `O atacante tenta grupos de cada primo: ${m.tries.length} tentativas até não sobrar nada com ${Math.min(m.key.p, m.key.q)}.`,
+  (m) => tf("rsa.say.0", { p: m.key.p, q: m.key.q }),
+  (m) => tf("rsa.say.1", { q: m.key.q, p: m.key.p, n: m.key.n }),
+  (m) => tf("rsa.say.2", { n: m.key.n, e: m.key.e }),
+  (m) => tf("rsa.say.3", { letter: m.letter, m: m.m, hops: m.lock.length - 1, c: m.c }),
+  (m) => tf("rsa.say.4", { d: m.key.d, hops: m.unlock.length - 1, c: m.c, m: m.m }),
+  (m) => tf("rsa.say.5", { tries: m.tries.length, small: Math.min(m.key.p, m.key.q) }),
 ];
 
 /* ---------- The beats: words, toy numbers in <output>, the reader's choices ---------- */
@@ -493,55 +494,56 @@ export function rsaScene(doc: Document): HTMLElement {
   const win = doc.defaultView;
   let M = model(DEFAULT.p, DEFAULT.q, DEFAULT.letter);
 
-  const pickP = choice(doc, "rsa-p", "Primeiro primo, p", TOY_PRIMES, DEFAULT.p);
-  const pickQ = choice(doc, "rsa-q", "Segundo primo, q", TOY_PRIMES, DEFAULT.q);
-  const pickL = choice(doc, "rsa-letter", "Letra", LETTERS, DEFAULT.letter);
+  const pickP = choice(doc, "rsa-p", t("rsa.pick.p"), TOY_PRIMES, DEFAULT.p);
+  const pickQ = choice(doc, "rsa-q", t("rsa.pick.q"), TOY_PRIMES, DEFAULT.q);
+  const pickL = choice(doc, "rsa-letter", t("rsa.pick.letter"), LETTERS, DEFAULT.letter);
   const keyLive = h(doc, "p", { class: "sr-only", "aria-live": "polite" });
-  const replayLock = h(doc, "button", { type: "button", class: "again" }, "Trancar de novo");
-  const replayUnlock = h(doc, "button", { type: "button", class: "again" }, "Destrancar de novo");
-  const replayAttack = h(doc, "button", { type: "button", class: "again" }, "Atacar de novo");
-  const fixedNote = p(doc, "Coincidência: com estes primos, a letra ", out(doc, "letter"),
-    " cai nela mesma. O RSA de livro tem alguns pontos assim; o RSA de verdade embaralha a mensagem antes de trancar, e eles deixam de importar.");
+  const replayLock = h(doc, "button", { type: "button", class: "again" }, t("rsa.btn.lock"));
+  const replayUnlock = h(doc, "button", { type: "button", class: "again" }, t("rsa.btn.unlock"));
+  const replayAttack = h(doc, "button", { type: "button", class: "again" }, t("rsa.btn.attack"));
+  const fixedNote = p(doc, ...rich("rsa.fixedNote", { letter: out(doc, "letter") }));
   fixedNote.classList.add("aside");
 
+  /** A formula span (outputs and notation glued: language-neutral, so it stays in code). */
+  const eq = (...parts: Child[]): HTMLElement => h(doc, "span", { class: "eq" }, ...parts);
+
   const beats = h(doc, "ol", { class: "beats" },
-    beat(doc, 0, "Dois primos, guardados em segredo",
-      p(doc, "Tudo começa com dois números primos que só o dono da chave conhece. Escolha os dois:"),
+    beat(doc, 0, t("rsa.beat.0.title"),
+      p(doc, t("rsa.beat.0.intro")),
       h(doc, "div", { class: "picks" }, pickP, pickQ),
-      p(doc, "No palco, cada primo é um lado de um retângulo de pontos: um lado com ", out(doc, "p"), " pontos, o outro com ", out(doc, "q"), "."),
+      p(doc, ...rich("rsa.beat.0.sides", { p: out(doc, "p"), q: out(doc, "q") })),
       keyLive),
-    beat(doc, 1, "Multiplicar é fácil",
-      p(doc, "Preencha o retângulo: ", out(doc, "q"), " fileiras de ", out(doc, "p"), " pontos. A contagem é ",
-        h(doc, "span", { class: "eq" }, "n = ", out(doc, "p"), " × ", out(doc, "q"), " = ", out(doc, "n")),
-        ". Para um computador essa multiplicação é instantânea, mesmo com primos de centenas de dígitos.")),
-    beat(doc, 2, "O número que todo mundo vê",
-      p(doc, "Agora as paredes somem. O dono publica só a contagem, ", h(doc, "span", { class: "eq" }, "n = ", out(doc, "n")),
-        ", e um segundo número, ", h(doc, "span", { class: "eq" }, "e = ", out(doc, "e")),
-        ". Essa dupla é a chave pública. Os pontos viram um relógio de ", out(doc, "n"),
-        " posições, onde toda conta dá a volta, como as horas depois do meio-dia."),
-      p(doc, "Repare no que se perdeu: olhando só o relógio, não dá para ver de que retângulo os pontos vieram.")),
-    beat(doc, 3, "Trancar: pular pelo relógio",
-      p(doc, "Escolha uma letra para trancar:"),
+    beat(doc, 1, t("rsa.beat.1.title"),
+      p(doc, ...rich("rsa.beat.1.fill", {
+        q: out(doc, "q"), p: out(doc, "p"),
+        eq: eq("n = ", out(doc, "p"), " × ", out(doc, "q"), " = ", out(doc, "n")),
+      }))),
+    beat(doc, 2, t("rsa.beat.2.title"),
+      p(doc, ...rich("rsa.beat.2.public", {
+        eqN: eq("n = ", out(doc, "n")), eqE: eq("e = ", out(doc, "e")), n: out(doc, "n"),
+      })),
+      p(doc, t("rsa.beat.2.lost"))),
+    beat(doc, 3, t("rsa.beat.3.title"),
+      p(doc, t("rsa.beat.3.intro")),
       h(doc, "div", { class: "picks" }, pickL),
-      p(doc, "O computador guarda a letra ", out(doc, "letter"), " como o número ", h(doc, "span", { class: "eq" }, "m = ", out(doc, "m")),
-        ". Trancar é elevar m à potência e, módulo n: um produto de e cópias de m, sempre dando a volta no relógio. Ninguém faz isso multiplicação por multiplicação: elevando ao quadrado e multiplicando, bastam ",
-        out(doc, "lockHops"), " pulos. A letra trancada é ", h(doc, "span", { class: "eq" }, "c = ", out(doc, "c")), "."),
+      p(doc, ...rich("rsa.beat.3.lock", {
+        letter: out(doc, "letter"), eqM: eq("m = ", out(doc, "m")), hops: out(doc, "lockHops"), eqC: eq("c = ", out(doc, "c")),
+      })),
       fixedNote,
       replayLock),
-    beat(doc, 4, "Destrancar: com a chave secreta",
-      p(doc, "Para voltar é preciso outro expoente, ", h(doc, "span", { class: "eq" }, "d = ", out(doc, "d")),
-        ". Ele sai de ", h(doc, "span", { class: "eq" }, h(doc, "span", { class: "formula" }, "(p − 1) × (q − 1)"), " = ", out(doc, "phi")),
-        ", uma conta que exige conhecer os dois primos. Com d, a mesma dança de ", out(doc, "unlockHops"),
-        " pulos leva ", h(doc, "span", { class: "eq" }, "c = ", out(doc, "c")), " de volta a ", h(doc, "span", { class: "eq" }, "m = ", out(doc, "m")),
-        ": a letra ", out(doc, "letter"), "."),
+    beat(doc, 4, t("rsa.beat.4.title"),
+      p(doc, ...rich("rsa.beat.4.unlock", {
+        eqD: eq("d = ", out(doc, "d")),
+        eqPhi: eq(h(doc, "span", { class: "formula" }, "(p − 1) × (q − 1)"), " = ", out(doc, "phi")),
+        hops: out(doc, "unlockHops"), eqC: eq("c = ", out(doc, "c")), eqM: eq("m = ", out(doc, "m")), letter: out(doc, "letter"),
+      })),
       replayUnlock),
-    beat(doc, 5, "Por que fatorar é o gargalo",
-      p(doc, "Quem não tem os primos vê só ", h(doc, "span", { class: "eq" }, "n = ", out(doc, "n")),
-        ". Para achar d, precisa reencontrar os lados do retângulo: separar os pontos em grupos de dois, de três, de cinco, e assim por diante, até um tamanho de grupo não deixar sobra. Aqui foram ",
-        out(doc, "tries"), " tentativas; com grupos de ", out(doc, "small"), " não sobrou nada, e os pontos voltaram a ser o retângulo."),
-      p(doc, "Com primos de brinquedo isso é instantâneo; troque os primos lá em cima e veja as tentativas mudarem. Uma chave de verdade tem centenas de dígitos, e as tentativas crescem tão depressa que até os melhores métodos conhecidos custam anos de computação, mais quanto maior a chave: a seção ",
-        h(doc, "a", { href: "#scale" }, "Quão longe"), " mede quanto custa. Fatorar é o caminho que esta página mede; chaves mal geradas ou sistemas mal configurados podem cair por outros caminhos."),
-      h(doc, "div", { class: "beat-acts" }, replayAttack, h(doc, "a", { class: "bridge", href: "#scale" }, "Quanto custa numa chave de verdade"))),
+    beat(doc, 5, t("rsa.beat.5.title"),
+      p(doc, ...rich("rsa.beat.5.tries", {
+        eqN: eq("n = ", out(doc, "n")), tries: out(doc, "tries"), small: out(doc, "small"),
+      })),
+      p(doc, ...rich("rsa.beat.5.cost", { link: h(doc, "a", { href: "#scale" }, t("rsa.beat.5.costLink")) })),
+      h(doc, "div", { class: "beat-acts" }, replayAttack, h(doc, "a", { class: "bridge", href: "#scale" }, t("rsa.beat.5.bridge")))),
   );
 
   const canvas = h(doc, "canvas", { class: "rig-canvas", "aria-hidden": "true" });
@@ -574,7 +576,7 @@ export function rsaScene(doc: Document): HTMLElement {
     }
     M = model(Number(selP.value), Number(selQ.value), selL.value);
     fill();
-    if (moved !== selL) keyLive.textContent = `Chave nova: n = ${M.key.n}, e = ${M.key.e}, d = ${M.key.d}.`;
+    if (moved !== selL) keyLive.textContent = tf("rsa.keyLive", { n: M.key.n, e: M.key.e, d: M.key.d });
     stage?.setModel(M);
   };
   for (const sel of [selP, selQ, selL]) sel.addEventListener("change", () => update(sel));
@@ -610,14 +612,14 @@ export function rsaScene(doc: Document): HTMLElement {
   return h(doc, "section", { id: RSA.id, class: "machine", "aria-labelledby": "rsa-title" },
     h(doc, "div", { class: "machine-in" },
       h(doc, "header", { class: "machine-head" },
-        h(doc, "h2", { id: "rsa-title" }, "Como o RSA funciona"),
-        h(doc, "p", { class: "machine-lede" }, "Antes de medir quanto custa quebrar, veja o que se quebra. Role a página: a mesma nuvem de pontos vira uma chave, tranca uma letra, destranca e depois resiste a um ataque."),
-        h(doc, "p", { class: "toy-note" }, "Números de brinquedo, calculados no seu navegador a partir dos primos que você escolher. Não vêm do repositório selado e não são uma chave de verdade.")),
+        h(doc, "h2", { id: "rsa-title" }, t("rsa.head.title")),
+        h(doc, "p", { class: "machine-lede" }, t("rsa.head.lede")),
+        h(doc, "p", { class: "toy-note" }, t("rsa.head.toyNote"))),
       body,
-      layer(doc, "Camada técnica: o que esta simulação simplifica",
-        h(doc, "p", {}, "É o RSA de livro, uma letra por vez e sem o embaralhamento (padding, como o OAEP) que o RSA de verdade aplica antes de trancar. Assim, ele serve para ver a ideia, nunca para proteger nada."),
-        h(doc, "p", {}, "O expoente público e é o primeiro de uma lista curta (dezessete primeiro, como no exemplo clássico dos livros) que não tem divisor em comum com (p − 1)(q − 1), difere do próprio inverso e deixa o menor número de letras paradas. O expoente secreto d é o inverso de e módulo (p − 1)(q − 1), calculado pelo algoritmo de Euclides estendido."),
-        h(doc, "p", {}, "Os pulos são o método de elevar ao quadrado e multiplicar: o primeiro bit do expoente só põe a base no lugar; depois dele, um quadrado por bit e uma multiplicação a mais por bit igual a um. É por isso que trancar e destrancar são rápidos mesmo com expoentes enormes."),
-        h(doc, "p", {}, "O ataque mostrado é a divisão por tentativa, o mais simples que existe. Os recordes da seção Quão longe usam o crivo de corpo numérico (GNFS), muito mais rápido, e mesmo assim caro."))),
+      layer(doc, t("rsa.layer.title"),
+        h(doc, "p", {}, t("rsa.layer.0")),
+        h(doc, "p", {}, t("rsa.layer.1")),
+        h(doc, "p", {}, t("rsa.layer.2")),
+        h(doc, "p", {}, t("rsa.layer.3")))),
   );
 }

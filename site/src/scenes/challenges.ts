@@ -7,19 +7,20 @@
  */
 import { ladder } from "../data/sources";
 import { clause, layer, type Clause } from "../frame";
+import { rich, t } from "../i18n";
 import { h } from "../lib/dom";
 import { tableRoles } from "../lib/table";
 import { cite } from "../lib/trace";
 import { LOAD_EVENT, VERIFY } from "./verify";
 
-export const CHALLENGES: Clause = { id: "challenges", short: "Desafios" };
+export const CHALLENGES: Clause = { id: "challenges", get short() { return t("nav.challenges"); } };
 
 export function challengesScene(doc: Document): HTMLElement {
   const last = ladder.rungs.length - 1;
   const body = h(doc, "tbody", {});
   ladder.rungs.forEach((r, i) => {
     const base = `rungs.${i}`;
-    const load = h(doc, "button", { type: "button", class: "act small" }, "Carregar no verificador");
+    const load = h(doc, "button", { type: "button", class: "act small" }, t("challenges.load"));
     load.addEventListener("click", () => {
       doc.dispatchEvent(new CustomEvent<string>(LOAD_EVENT, { detail: r.n }));
       doc.getElementById(VERIFY.id)?.scrollIntoView({ block: "start" });
@@ -32,21 +33,19 @@ export function challengesScene(doc: Document): HTMLElement {
       h(doc, "td", {}, load),
     ));
   });
-  const head = h(doc, "thead", {}, h(doc, "tr", {}, ...["Degrau", "Bits", "N", "sha256 de N"].map((t) => h(doc, "th", { scope: "col" }, t)),
-    h(doc, "th", { scope: "col" }, h(doc, "span", { class: "sr-only" }, "Ação"))));
-  const statement = [
-    cite(doc, "ladder", "rungs.length", "int"), " números de ", cite(doc, "ladder", "rungs.0.bits", "int"), " a ",
-    cite(doc, "ladder", `rungs.${last}.bits`, "int"),
-    " bits foram gerados uma única vez por um programa que descarta os fatores sem gravá-los. Fatore um deles e o verificador acima vai reconhecê-lo.",
-  ];
-  return clause(doc, CHALLENGES, "Desafios em aberto", statement,
-    h(doc, "p", { class: "prose lede" },
-      "Os degraus pequenos caem diante de um notebook; os grandes sobem em direção aos recordes da primeira seção. ",
-      "O projeto declara não ter guardado as respostas (é preciso confiar nisso, como explica a camada técnica), então um fator publicado para qualquer degrau é evidência, não uma repetição."),
-    h(doc, "div", { class: "table-wrap", role: "region", "aria-label": "Escada de desafios", tabindex: "0" },
-      tableRoles(h(doc, "table", { class: "cert ladder" }, h(doc, "caption", { class: "sr-only" }, "Escada de desafios"), head, body))),
-    layer(doc, "Camada técnica: como a escada foi feita",
+  const head = h(doc, "thead", {}, h(doc, "tr", {}, ...([t("challenges.col.rung"), t("challenges.col.bits"), t("challenges.col.n"), t("challenges.col.sha")]).map((label) => h(doc, "th", { scope: "col" }, label)),
+    h(doc, "th", { scope: "col" }, h(doc, "span", { class: "sr-only" }, t("challenges.col.action")))));
+  const statement = rich("challenges.statement", {
+    count: cite(doc, "ladder", "rungs.length", "int"),
+    from: cite(doc, "ladder", "rungs.0.bits", "int"),
+    to: cite(doc, "ladder", `rungs.${last}.bits`, "int"),
+  });
+  return clause(doc, CHALLENGES, t("challenges.title"), statement,
+    h(doc, "p", { class: "prose lede" }, t("challenges.lede")),
+    h(doc, "div", { class: "table-wrap", role: "region", "aria-label": t("challenges.table"), tabindex: "0" },
+      tableRoles(h(doc, "table", { class: "cert ladder" }, h(doc, "caption", { class: "sr-only" }, t("challenges.table")), head, body))),
+    layer(doc, t("challenges.layer.title"),
       h(doc, "p", { lang: "en" }, cite(doc, "ladder", "note", "text")),
-      h(doc, "p", {}, "Cada N é o produto de dois primos do mesmo tamanho, sorteados na fonte aleatória segura do sistema operacional; a coluna sha256 permite a qualquer pessoa confirmar que o número não foi alterado depois do congelamento. Os fatores passaram pela memória do programa e foram descartados; nenhum código prova que ninguém os guardou, então essa parte é uma declaração do autor em que se confia.")),
+      h(doc, "p", {}, t("challenges.layer.text"))),
   );
 }
