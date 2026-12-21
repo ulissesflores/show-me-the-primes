@@ -11,6 +11,7 @@ export const heShell: Readonly<Record<keyof typeof ptShell, string>> = {
   "frame.keyOption": "{name} · {bits} ביט",
   "frame.statementLabel": "התוצאה במשפט אחד",
   "frame.foot.trace": "עקיבות: {files}",
+  "frame.foot.privacy": "ספירה אנונימית של ביקורים, ללא עוגיות, בידי שירות האחסון (Vercel Web Analytics) באותו דומיין. אין מעקבים אחרים.",
 
   // nav: chapter track and clause names
   "nav.sections": "פרקים",

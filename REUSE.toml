@@ -60,6 +60,7 @@ path = [
   "site/package.json",
   "site/package-lock.json",
   "site/tsconfig.json",
+  "site/vercel.json",
   # The Hebrew dictionaries carry their own header; the encoding guess of the checker can miss it.
   "site/src/i18n/he/*.ts",
   "colab/**",

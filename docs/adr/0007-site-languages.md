@@ -35,7 +35,8 @@ a translation must not be able to change a number, drop a source or reorder the 
    verifier's fields and the sources' own English keep a left-to-right isolate inside the Hebrew
    page; the canvas stages and rulers, placed in physical pixels, stay left to right. Hebrew letters
    come from a bundled OFL typeface (Heebo), fetched only by the Hebrew page.
-6. **No analytics.** The strict CSP and the "no analytics" rule stand. Structured data is a data
+6. **No analytics** (amended by ADR-0008: a first-party, cookieless visit counter is allowed; the
+   strict CSP stands). Structured data is a data
    block, not executable script, so `script-src 'self'` is unchanged.
 
 ## Alternatives considered

@@ -11,6 +11,7 @@ export const itShell: Readonly<Record<keyof typeof ptShell, string>> = {
   "frame.keyOption": "{name} · {bits} bit",
   "frame.statementLabel": "Risultato in una frase",
   "frame.foot.trace": "Tracciabilità: {files}",
+  "frame.foot.privacy": "Conteggio anonimo delle visite, senza cookie, fatto dall'hosting (Vercel Web Analytics) su questo stesso dominio. Nessun altro tracker.",
 
   // nav: chapter track and clause names
   "nav.sections": "Sezioni",

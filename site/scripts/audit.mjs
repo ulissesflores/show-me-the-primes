@@ -180,7 +180,8 @@ try {
   const cspViolations = [];
   const consoleErrors = [];
   page.on("console", (m) => {
-    if (m.type() === "error") consoleErrors.push(m.text());
+    // The host serves /_vercel/insights/*; a local preview answers 404, which is not a defect of the page.
+    if (m.type() === "error" && !m.location()?.url?.includes("/_vercel/insights/")) consoleErrors.push(m.text());
     if (/Content Security Policy/i.test(m.text())) cspViolations.push(m.text());
   });
   await page.goto(URL_, { waitUntil: "networkidle0" });
@@ -370,6 +371,9 @@ try {
     const tab = await browser.newPage();
     const csp = [];
     tab.on("console", (m) => /Content Security Policy/i.test(m.text()) && csp.push(m.text()));
+    // Every request the page makes must stay on its own origin (no third-party host, counter included).
+    const foreign = [];
+    tab.on("request", (r) => !r.url().startsWith(`http://127.0.0.1:${PORT}/`) && !r.url().startsWith("data:") && foreign.push(r.url()));
     await tab.goto(`http://127.0.0.1:${PORT}${path}`, { waitUntil: "networkidle0" });
     await tab.evaluate(axeSource);
     const read = await tab.evaluate(async (rules) => {
@@ -385,13 +389,15 @@ try {
         ldTypes: (ld["@graph"] ?? []).map((n) => n["@type"]),
         current: document.querySelector("nav.langs a[aria-current]")?.getAttribute("hreflang") ?? null,
         author: document.querySelector("footer a[rel=author]")?.href ?? null,
+        counters: [...document.querySelectorAll("script[src]")].map((s) => s.getAttribute("src")).filter((u) => !u.startsWith("/assets/")),
+        privacy: document.querySelector("footer p:not(.mono):not(.author)")?.textContent ?? "",
         sections: [...document.querySelectorAll(".sheet > section")].map((e) => e.id),
         bound: [...document.querySelectorAll("data.num")].map((el) => ({ src: el.dataset.src, value: el.value })),
         axe: result.violations.map((v) => `${v.id} (${v.nodes.length})`),
       };
     }, AXE_RULES);
     await tab.close();
-    reads[lang] = { path, dir, csp, ...read };
+    reads[lang] = { path, dir, csp, foreign, ...read };
   }
   const base = reads["pt-BR"];
   const sortedBound = (list) => JSON.stringify(list.map((n) => `${n.src}|${n.value}`).sort());
@@ -411,6 +417,9 @@ try {
       ...valueParity(r.bound),
       r.axe.length > 0 && `axe: ${r.axe.join(", ")}`,
       r.csp.length > 0 && `CSP: ${r.csp.length} violation(s)`,
+      r.foreign.length > 0 && `requests to another origin: ${r.foreign.join(", ")}`,
+      r.counters.join() !== "/_vercel/insights/script.js" && `scripts outside the bundle: ${r.counters.join(", ") || "none"} (expected only the same-origin counter)`,
+      !/Vercel Web Analytics/.test(r.privacy) && "footer has no statement about the anonymous visit counting",
       lang !== "pt-BR" && r.title === base.title && "title not translated",
       lang !== "pt-BR" && r.h1 === base.h1 && "h1 not translated",
     ].filter(Boolean);

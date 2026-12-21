@@ -9,6 +9,7 @@ export const ptShell = {
   "frame.keyOption": "{name} · {bits} bits",
   "frame.statementLabel": "Resultado em uma frase",
   "frame.foot.trace": "Rastreabilidade: {files}",
+  "frame.foot.privacy": "Contagem anônima de visitas, sem cookie, feita pela hospedagem (Vercel Web Analytics) neste mesmo domínio. Nenhum outro rastreador.",
 
   // nav: chapter track and clause names
   "nav.sections": "Seções",
