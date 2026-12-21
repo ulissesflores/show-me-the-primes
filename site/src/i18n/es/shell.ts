@@ -11,6 +11,7 @@ export const esShell: Readonly<Record<keyof typeof ptShell, string>> = {
   "frame.keyOption": "{name} · {bits} bits",
   "frame.statementLabel": "Resultado en una frase",
   "frame.foot.trace": "Trazabilidad: {files}",
+  "frame.foot.privacy": "Conteo anónimo de visitas, sin cookies, hecho por el alojamiento (Vercel Web Analytics) en este mismo dominio. Ningún otro rastreador.",
 
   // nav: chapter track and clause names
   "nav.sections": "Secciones",

@@ -67,7 +67,9 @@ social posts. It is published only after a privacy review.
   bound-number layer. No padding, no real key sizes, no link to the December statements.
 - Every scene has a text version, keyboard access and a reduced-motion path; WCAG 2.2 AA,
   Lighthouse accessibility >= 95, axe 0 violations.
-- Strict CSP, no external resources, no analytics, no HTML injection sinks.
+- Strict CSP (every source `'self'`), no external resources, no HTML injection sinks. No third-party analytics;
+  first-party cookieless Vercel Web Analytics only (owner decision 2026-12-20): the host serves the counter from
+  this same origin (`/_vercel/insights/*`), it sets no cookie, and the footer of each of the five pages says so.
 - Languages: every sentence lives in a typed dictionary per language (`src/i18n/`), pt-BR being the source;
   the numbers, their sources and the order of the story are identical in all five pages (tests compare
   them). Each page is static HTML with its own `lang`/`dir`, title, description, canonical address,

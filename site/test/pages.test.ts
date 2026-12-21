@@ -46,6 +46,21 @@ describe("one static page per language", () => {
         expect(meta(html, "twitter:image")).toEqual([`${ORIGIN}/share/${lang}.png`]);
       });
 
+      it("loads the visit counter from its own origin and nothing else (strict CSP stays)", () => {
+        expect(html).toContain('<script defer src="/_vercel/insights/script.js"></script>');
+        const csp = /Content-Security-Policy" content="([^"]*)"/.exec(html)?.[1] ?? "";
+        expect(csp).toContain("script-src 'self';");
+        expect(csp).toContain("connect-src 'self';");
+        expect(csp).not.toMatch(/https?:|unsafe-inline|\*/);
+        // The counter is a script with a src: no inline script, only the JSON-LD data block.
+        const inline = [...html.matchAll(/<script(?![^>]*\bsrc=)([^>]*)>/g)].map((m) => m[1]?.trim());
+        expect(inline).toEqual(['type="application/ld+json"']);
+      });
+
+      it("leaves the counter out of the dev server page", () => {
+        expect(applyLanguage(TEMPLATE, lang, { counter: false })).not.toContain("/_vercel/");
+      });
+
       it("carries structured data: the site, this page and its author with ORCID", () => {
         const raw = /<script type="application\/ld\+json">(.*?)<\/script>/s.exec(html)?.[1] ?? "";
         const graph = (JSON.parse(raw) as { "@graph": Record<string, unknown>[] })["@graph"];

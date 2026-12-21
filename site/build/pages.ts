@@ -111,11 +111,24 @@ export function seoBlock(lang: Lang): string {
   return lines.join("\n");
 }
 
-/** `index.html` for one language: the markers filled and `<html lang dir>` set. */
-export function applyLanguage(html: string, lang: Lang): string {
+/**
+ * The visit counter: Vercel Web Analytics, served by the host from this same origin
+ * (`/_vercel/insights/*`), so `script-src 'self'` and `connect-src 'self'` stay as they are. It sets
+ * no cookie. Where the host does not serve the path (a local preview, the audit) the request is a
+ * plain 404 and nothing is counted. The queue stub of the documented snippet is an inline script
+ * and is left out: page views need no queue (custom events are not used).
+ */
+export const COUNTER = `    <script defer src="/_vercel/insights/script.js"></script>`;
+
+/**
+ * `index.html` for one language: the markers filled and `<html lang dir>` set. The counter is left
+ * out of the dev server (`counter: false`), which would only ask the host for a script it lacks.
+ */
+export function applyLanguage(html: string, lang: Lang, { counter = true }: { counter?: boolean } = {}): string {
   const d = DICTIONARIES[lang];
   const parts: Record<string, string> = {
     seo: seoBlock(lang),
+    counter: counter ? COUNTER : "",
     skip: escapeText(d["site.skip"]),
     boot: escapeText(d["site.boot"]),
     noscript: escapeText(d["site.noscript"]),
@@ -158,7 +171,7 @@ export function languagePages(): Plugin {
     transformIndexHtml: {
       order: "pre",
       handler(html, ctx) {
-        return ctx.server ? applyLanguage(html, langOfPath(ctx.originalUrl ?? ctx.path)) : html;
+        return ctx.server ? applyLanguage(html, langOfPath(ctx.originalUrl ?? ctx.path), { counter: false }) : html;
       },
     },
     generateBundle() {

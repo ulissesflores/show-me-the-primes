@@ -163,6 +163,7 @@ export function layer(doc: Document, summary: string, ...children: Child[]): HTM
 export function foot(doc: Document): HTMLElement {
   return h(doc, "footer", { class: "foot" },
     h(doc, "p", { class: "mono" }, tf("frame.foot.trace", { files: "output/results.json · data/sources.lock.json · data/challenge-ladder.json · output/provenance.json" })),
+    h(doc, "p", { class: "lab" }, t("frame.foot.privacy")),
     h(doc, "p", { class: "lab author" }, "Carlos ", h(doc, "a", { href: "https://ulissesflores.com", rel: "author" }, "Ulisses Flores"), " · Codex Hash Research"),
   );
 }

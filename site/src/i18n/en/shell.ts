@@ -11,6 +11,7 @@ export const enShell: Readonly<Record<keyof typeof ptShell, string>> = {
   "frame.keyOption": "{name} · {bits} bits",
   "frame.statementLabel": "Result in one sentence",
   "frame.foot.trace": "Traceability: {files}",
+  "frame.foot.privacy": "Anonymous, cookie-free visit counting, done by the host (Vercel Web Analytics) on this same domain. No other tracker.",
 
   // nav: chapter track and clause names
   "nav.sections": "Sections",
