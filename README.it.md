@@ -18,6 +18,7 @@ Sito web (in portoghese): [showmetheprimes.com](https://showmetheprimes.com/)
 [![Tests: 501 passing](https://img.shields.io/badge/tests-501%20passing-brightgreen)](tests/)
 [![Reproducible: SHA-256 chain](https://img.shields.io/badge/reproducible-SHA--256%20chain-6f42c1)](output/hash-chain.md)
 [![REUSE compliant](https://img.shields.io/badge/REUSE-compliant-green)](REUSE.toml)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18551/badge)](https://www.bestpractices.dev/projects/18551)
 
 </div>
 
