@@ -1,10 +1,35 @@
 # Findings
 
-Results of the Show Me the Primes repository, one section per deliverable. Every number below
-is asserted by a test (`tests/test_scale.py`, `tests/test_crossover.py`, `tests/test_quantum.py`,
-`tests/test_lab.py`, `tests/test_claims.py`, `tests/test_results_guard.py`) against the committed
-parts in `output/parts/` and the merged `output/results.json`. Source identifiers in brackets are entries of `data/sources.lock.json`.
+Results of the Show Me the Primes repository, one section per deliverable. The numbers of the cost
+model, the crossover, the quantum table, the lab and the claims register are asserted by tests
+(`tests/test_scale.py`, `tests/test_crossover.py`, `tests/test_quantum.py`, `tests/test_lab.py`,
+`tests/test_claims.py`, `tests/test_results_guard.py`) against the committed parts in
+`output/parts/` and the merged `output/results.json`. The numbers of the measured ladder (A1), of
+E-N3 (A2), of N2 and of the table "What did not hold" are read from the frozen analysis files
+`data/measure-ladder-analysis.json`, `data/en3-analysis.json` and `data/n2-analysis.json`, and
+`tests/test_findings_numbers.py` checks that the text states what those files say. Source identifiers in brackets are entries of `data/sources.lock.json`.
 Costs and energy are always `[min, max]` bands, never single numbers.
+
+## What did not hold
+
+Before the results, the predictions written down in `PREREGISTRATION.md` that came out wrong. They
+are listed first on purpose, with the same weight as the ones that held. The full record, with the
+numbers, is amendment A4 of the pre-registration.
+
+| Registered prediction | What was expected | What happened | What it changes |
+|---|---|---|---|
+| A1, C2: shape of the cost law | The fixed-constant L[1/3] law of the model is within 2 AIC points of the best of five laws | **It is 189 points away.** The best law is L[1/2] with a free constant; the fixed-constant law predicted 10,369 s at 100 digits, the observed median is 2,357 s | The model's shape was not confirmed by our own measured ladder (60 to 100 digits). Its bands rest on the public anchors (RSA-260 and RSA-896 for GPU-years, plus RSA-768 for energy) and on theory, not on a shape check. Read them as a lower bound on the uncertainty |
+| A3: H100 over B200, Total time | A ratio between 1.1 and 2.5 | **0.94 and 0.90**: the H100 took 6% and 10% less time with this program | Nothing about the GPUs themselves: on both, the program fell back to a default setting, so the test measures that fallback (section N2). With the authors' own settings the B200 was faster (1.14, exploratory) |
+| A3: environment check | The authors' H100 command within 15% of their 29.18 s | **36.75 s, 26% away** | The H100 pod is flagged as not like theirs; the comparison is still reported |
+
+Held: A1 C1 (the 100-digit median is inside the registered band, which is wide: a factor of about
+34), A2 (annealing and the genetic algorithm scale worse than Pollard rho and solve fewer sizes),
+A3 Linear Algebra ratio above the Sieve ratio, and the RSA-250 over RSA-240 consistency check.
+RSA-270 stays **untested** (no cost found in a readable source).
+
+One wording error was also corrected: the anchor of RSA-896 is "about 30 GPU-years" as the post says
+it. The post names H100 for the nodes and for the sieving window, not for the total (details in
+"Projections" below and in A4).
 
 ## Cost model and bands
 
@@ -62,7 +87,11 @@ converted across models anywhere in this repository.
 ### Projections (bands)
 
 GPU class, two anchors kept apart by GPU model: RSA-260 (13.5 GPU-years on B200, GB200 and
-GB300) and RSA-896 (30 GPU-years on H100). A B200-class GPU-year is not assumed equal to an H100
+GB300) and RSA-896 (about 30 GPU-years as declared; the post does not name a GPU model for that
+total, it names H100 for the 8-GPU nodes and for the sieving window of 177,929 GPU-hours, so the
+anchor is treated as H100 and this is an assumption, not a quote). The fleet ceiling of 2,048
+GPUs for 10.07 days would be about 56 GPU-years, so 30 is not a ceiling figure. A B200-class
+GPU-year is not assumed equal to an H100
 GPU-year: no readable primary or vendor source gives a same-software throughput ratio between
 them (the RSA-260 post reports per-model workunit times but no H100 figure), so none is invented
 and `GPU_CONVERSIONS` in `src/twoprimes/scale.py` is empty. Each model is projected from its own
@@ -105,7 +134,7 @@ with a deployed size can be claimed. The hidden constant `c` is never an axis of
 | Result | Explicit constant or threshold? | What is stated |
 |---|---|---|
 | Google, unconditional factoring [cogentic-factoring-105] | yes | `L_N[1/3, 105]`; at 2048 bits the work exponent is about e^4424 against about e^81 for GNFS (2^6382 against 2^117) |
-| Kaarelson, Semaev index calculus [kaarelson-crossover-v2] | yes | bites only for log2 log2 p at least 6.292e7 (v2; 5e11 in v1), that is b above 2^62920000; unverified (Lean proof with a deliberate sorry) |
+| An independent author, Semaev index calculus [ic-ecdlp-crossover-v2] | yes | bites only for log2 log2 p at least 6.292e7 (v2; 5e11 in v1), that is b above 2^62920000; unverified (Lean proof with a deliberate sorry) |
 | Bochum / MPI-SP [menezes-bochum-bitlength] | labelled | threshold stated by a third party (comment by Menezes): b about 2^(2^17); the paper's own phrase is ambiguous and says nothing about P-256 or Ed25519 |
 | Zhejiang [zhejiang-no-explicit-constant] | no | time `2^(O(b / sqrt(log log b)))`, no constant, no crossover in bits; conditional on the unrefereed OpenAI claim |
 | OpenAI, ETH [openai-eth-abstract] | no | `2^(n / (log n)^(1/2 + o(1)))` for counting k-SAT; a third-party analysis finds a gain only for n about 10^32 with C = 2 [dias-lima-n-1e32] |
@@ -227,7 +256,7 @@ about 25.7 days on 19,397 trapped-ion qubits [ionq-2026-secp256k1]. And a second
 that the Exponential Time Hypothesis is false, by human authors, asymptotic like the October ones
 [mazor-pass-2026-eth]. The Anthropic ETH row gains a source: an independent preprint puts the point
 where its algorithm starts to win at about 2^(8.6e9) variables, far beyond any key size
-[majdoddin-2026-crossover].
+[eth-crossover-3sat-2026-10-30].
 
 ### Verifying a claim costs less than producing it
 
@@ -241,7 +270,7 @@ text or as an explicit reason why no figure exists (never a bare number):
 
 For the three verified factorizations the asymmetry is the whole story: checking takes one
 multiplication and two probable-prime tests, well under a second on a laptop, while producing
-RSA-896 took about 30 GPU-years as declared by its authors [rsa-896-weis-gpu-years]. For the
+RSA-896 took about 30 GPU-years as declared by its author, without a GPU model for that total [rsa-896-weis-gpu-years]. For the
 rumors, producing has no cost to state because nothing was produced. Claims the taxonomy cannot
 describe on its own (Schnorr's paper was withdrawn on 2021-06-05; the reports behind the D-Wave headline
 describe symmetric ciphers while the paper examined here factors an integer, and whether every
@@ -282,6 +311,68 @@ These additions change no published number; they add ways to check the existing 
   `benchmarks/results/`): see `benchmarks/README.md`.
 
 
+## A1. A measured factoring ladder, 60 to 100 digits (amendment A1)
+
+Forty-five balanced semiprimes, five at each of 60, 65, ..., 100 decimal digits, factored with
+CADO-NFS (commit 692ecb7e62f0f3bdab88ee44cc60b8ded0ea1a1b, default parameters, 8 threads) on an
+Apple M4 Pro, in random order. All 45 runs finished and every printed factor pair multiplies back
+to N; none was censored. Statistics: `data/measure-ladder-analysis.json`
+(`scripts/run_measure_ladder.py analyse`).
+
+| Digits | Median CPU time (s) | Spread between the 5 instances (CV) | Linear algebra share |
+|---|---|---|---|
+| 60 | 20.7 | 4.2% | 3.8% |
+| 70 | 58.6 | 3.7% | 3.3% |
+| 80 | 245.5 | 2.3% | 2.8% |
+| 90 | 887.6 | 9.8% | 3.4% |
+| 95 | 1,249.5 | 13.9% | 9.8% |
+| 100 | 2,357.3 | 9.8% | 8.9% |
+
+- **C1 (the decision check) held.** The law is fitted on 60 to 95 digits with only its scale free;
+  it predicts a 100-digit median of 10,369 s with the registered band 1,771 to 60,719 s. The
+  observed 2,357 s is inside, so the registered outcome is "consistent". The band is wide (about a
+  factor of 34) and the observation sits near its low end, so this is a weak confirmation.
+- **C2 (the shape comparison) failed its expectation.** Registered expectation: the fixed-constant
+  L[1/3] law is within delta-AIC 2 of the best law. Result:
+
+  | Law | Delta-AIC |
+  |---|---|
+  | L[1/2], free constant (best) | 0.00 |
+  | Exponential in bits | 1.09 |
+  | L[1/3], free constant (c = 1.19) | 3.71 |
+  | Power of bits | 19.61 |
+  | L[1/3], fixed constant (c = 1.923, the model's law) | **189.17** |
+
+  The fixed-constant law is the worst of the five by a wide margin: across this range CADO-NFS time
+  grows more slowly than the model's constant says. Three laws are within about 4 points of each
+  other, so the range cannot tell them apart; that the fixed-constant one is far outside is not
+  ambiguous. Likely reading, not tested here: at 60 to 100 digits the o(1) term of the asymptotic
+  law is not negligible, so a law with o(1) = 0 does not describe small sizes.
+- **What this does not show.** It does not show that the model is wrong at 768 to 896 bits, where
+  it is anchored on public records; and it does not show it is right at 1024 or 2048 bits. It
+  removes the argument "the shape was checked on a measured ladder": it was, and it did not hold.
+- **C3 and C4 (descriptive).** The spread between instances of one size is 2.3% to 13.9% (CV of CPU
+  time); the linear-algebra share is below 4% up to 90 digits and about 9% to 10% at 95 and 100.
+
+## A2. Unconventional factoring against Pollard rho, 20 to 76 bits (amendment A2)
+
+Forty semiprimes, five per size of 20, 28, ..., 76 bits, four methods in pure Python on one core:
+simulated annealing, a genetic algorithm, Pollard rho and the SymPy quadratic sieve. Statistics:
+`data/en3-analysis.json`. Fit: log2 T = a + k bits; only the slopes k are comparable.
+
+| Method | k (95% interval) | Largest size with all 5 solved |
+|---|---|---|
+| Simulated annealing | 0.67 (0.56 to 0.78) | 36 bits |
+| Genetic algorithm | 0.41 (0.36 to 0.46) | 52 bits |
+| Pollard rho | 0.26 (0.23 to 0.28) | 76 bits |
+| Quadratic sieve (SymPy) | 0.02 (-0.01 to 0.04) | 68 bits |
+
+Both registered verdicts came out as expected (this is a prediction that held; the quadratic
+sieve had one censored pair at 60 bits and one at 76 bits, which is why its largest fully solved
+size is 68): neither
+annealing nor the genetic algorithm scales better than rho, and both solve fewer sizes. The result
+says nothing about quantum annealers or about RSA-2048.
+
 ## N2. One GPU code on an NVIDIA B200 and an H100 SXM (amendment A3)
 
 CUDA-MPQS v1.0.8 (quadratic sieve, not GNFS) run with the registered command on two RunPod
@@ -303,8 +394,8 @@ and 0.90; Linear Algebra 1.11 and 1.06.
 
 Registered verdicts, as they came out:
 
-- **Total ratio in [1.1, 2.5]: refuted on both sizes.** With this command the H100 was 6% and
-  10% faster than the B200.
+- **Total ratio in [1.1, 2.5]: refuted on both sizes.** With this command the H100 took 6% and
+  10% less time than the B200.
 - **Linear Algebra ratio larger than the Sieve ratio: holds on both sizes** (1.11 > 0.91; 1.06 >
   0.90).
 - **Environment check: failed.** The authors' pinned H100 command took a median of 36.75 s here

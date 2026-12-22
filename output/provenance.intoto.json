@@ -23,7 +23,7 @@
       "byproducts": [
         {
           "digest": {
-            "sha256": "92ccaaf6f18b31105605e74a0c49143f412f74e773890cad3b2718a17c11fce4"
+            "sha256": "77d5c49bb770333fe43a7537aca3d59d1a03c5ea3ef254034c5bda085fb90e93"
           },
           "name": "chain_hash"
         }
@@ -37,7 +37,7 @@
   "subject": [
     {
       "digest": {
-        "sha256": "a99c5178cd506a24cfabfedf48f664b5ed490eb7efa1f8714700b09d0a627df3"
+        "sha256": "3abfebca06a6e29d4997e9df98598fd2fce9b845642216bd43ebe8b666095c3a"
       },
       "name": "PREREGISTRATION.md"
     },
@@ -373,7 +373,7 @@
     },
     {
       "digest": {
-        "sha256": "650c06cac05a290b8fd3c4324982942a60d4e0277df7bb692fd6d5f66147068e"
+        "sha256": "3016dda6a3b50cf15a825753d700f566ff24bb97e5ac26ee413dc080bea6f81c"
       },
       "name": "data/claims.json"
     },
@@ -625,7 +625,7 @@
     },
     {
       "digest": {
-        "sha256": "a321f204f589a86e6ecd16ee7e72ae9152e5609091ed2215ed3d717c2235f248"
+        "sha256": "ff8d3a4fcfbfcf02dbc2078e12eb0104196b3cb925e05f1c99cb4d7ff36982b5"
       },
       "name": "data/sources.lock.json"
     },
@@ -655,13 +655,13 @@
     },
     {
       "digest": {
-        "sha256": "83d2f1cc209e9a8907489780ee54e3d9c51d6dcddaa19b89b510725ee5161d01"
+        "sha256": "e5e1bcaaed210c49d2e5c5881a751302411fb2e16c821b93cbc4f0e73e1d8bae"
       },
       "name": "output/parts/claims.json"
     },
     {
       "digest": {
-        "sha256": "d3035f084608dbe6e167e954f0ff45bf18f6a1b5c8105e608767b4f12cebacdf"
+        "sha256": "a41b4ea20e07e09e8e3cefdc024d5976ecd5ae8cf4d50c5ee4fa287175a72f27"
       },
       "name": "output/parts/crossover.json"
     },
@@ -673,13 +673,13 @@
     },
     {
       "digest": {
-        "sha256": "6dc22d5640ff89ace9e54b4e3db8682a03853aef5ba222cb10b913b6bf9d4a8d"
+        "sha256": "8198663a8e861f6233eec1af1d329029ab3846bd0da70b6fd78d0e4be858b26d"
       },
       "name": "output/parts/scale.json"
     },
     {
       "digest": {
-        "sha256": "80a9cb30dd7acedca300eeaa5af81b732c8a060fdf87c98cddaf1d5f3c90b92f"
+        "sha256": "4a884ad4c035b612615dffcb15b9694a29729dc0e1ed159e9b0b9156992cbe72"
       },
       "name": "output/results.json"
     },
@@ -751,7 +751,7 @@
     },
     {
       "digest": {
-        "sha256": "d367b4dde6f7f4ee1e931faa993a62de739e41008fc7004994e19aa34805b655"
+        "sha256": "22a775c4962a5650837b56855db2c4c7e098c7ed688dc1d57df6819155c3d0c8"
       },
       "name": "scripts/make_figures.py"
     },
@@ -811,7 +811,7 @@
     },
     {
       "digest": {
-        "sha256": "26dd80dba0fecbffe259248b4605455a4e22709d7dc75fa75e57dade1edcfd8e"
+        "sha256": "8e755c70fd445b1db50e2c2f9abc72f95e7b4e0849732ceabc7cfa36a486f837"
       },
       "name": "src/twoprimes/crossover.py"
     },
@@ -847,7 +847,7 @@
     },
     {
       "digest": {
-        "sha256": "b714c617f9fda389a23000b2d2138738a6913f88b42034feb9dce39f8453404a"
+        "sha256": "61e92df6150bae0d432b482ba8ef7cd22d9157e3a12536746ba8a36e983c3718"
       },
       "name": "src/twoprimes/scale.py"
     },
@@ -883,13 +883,13 @@
     },
     {
       "digest": {
-        "sha256": "6060bea67aacdc2b96d7f75cf37e071ae8c92089a7b1536decc21fecc6a34f5e"
+        "sha256": "61ea6c625e9bf5236b77a9d953064f5641b27fc0d8f8370bda9912c1ded45e7a"
       },
       "name": "tests/test_claims.py"
     },
     {
       "digest": {
-        "sha256": "b4fb37c37c3bfb56a9bd6eb466705b63d845a8812b251a54f69597ba5a7e93f8"
+        "sha256": "75c688a48024c71ac956de11050c182965113af5190e9e9fd9044ec35bdb640f"
       },
       "name": "tests/test_crossover.py"
     },
@@ -898,6 +898,12 @@
         "sha256": "e66959b5e4738e4fc2fbb1a11b1172cd3aa9047979a2b4b2d76e738bc4a670d1"
       },
       "name": "tests/test_ecpp_verify.py"
+    },
+    {
+      "digest": {
+        "sha256": "f19d8d9d4c89eb41037e1f60aa598c16af6b2b0c4817ec4462c8947208f2e2bf"
+      },
+      "name": "tests/test_findings_numbers.py"
     },
     {
       "digest": {

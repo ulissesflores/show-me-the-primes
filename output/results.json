@@ -380,12 +380,12 @@
         },
         "reported_by": [
           "Szeider",
-          "Majdoddin"
+          "an independent author"
         ],
         "source_ids": [
           "hexagon-eth-anthropic",
           "szeider-addendum-anthropic",
-          "majdoddin-2026-crossover"
+          "eth-crossover-3sat-2026-10-30"
         ],
         "two_primes_posted": null,
         "verdict": "asymptotic only",
@@ -469,11 +469,11 @@
         "challenge": null,
         "claim": "Las Vegas elliptic-curve discrete logarithm by Semaev index calculus in expected time p^(2/m+o(1)); a crossover exists at log2 log2 p >= 6.292e7.",
         "claim_type": "discrete logarithm",
-        "claimed_by": "Kaarelson",
+        "claimed_by": "an independent author",
         "date": "2026-10-31",
-        "id": "kaarelson-2026-semaev",
+        "id": "ic-ecdlp-2026-claim",
         "outcome": null,
-        "primary_source": "kaarelson-complexity",
+        "primary_source": "ic-ecdlp-complexity",
         "produce_cost": {
           "reason": "No production cost is stated in the cited sources.",
           "source_ids": [],
@@ -483,10 +483,10 @@
           "isogeny-labs"
         ],
         "source_ids": [
-          "kaarelson-complexity",
-          "kaarelson-crossover-v2",
+          "ic-ecdlp-complexity",
+          "ic-ecdlp-crossover-v2",
           "isogeny-pr4672-unverified",
-          "kaarelson-lean-sorry"
+          "ic-ecdlp-lean-sorry"
         ],
         "two_primes_posted": null,
         "verdict": "credible, unverified",
@@ -1026,7 +1026,7 @@
             "b_bits": 256,
             "claimed_win": false,
             "explicit": "yes",
-            "row": "kaarelson",
+            "row": "ic-ecdlp",
             "status": "threshold not met: log2(b) = 8.00 < 6.292e+07",
             "warning": "asymptotic only: no effect at deployed sizes (at most 521 bits); the form is not a statement about P-256, P-384, P-521, secp256k1 or Ed25519"
           },
@@ -1034,7 +1034,7 @@
             "b_bits": 384,
             "claimed_win": false,
             "explicit": "yes",
-            "row": "kaarelson",
+            "row": "ic-ecdlp",
             "status": "threshold not met: log2(b) = 8.58 < 6.292e+07",
             "warning": "asymptotic only: no effect at deployed sizes (at most 521 bits); the form is not a statement about P-256, P-384, P-521, secp256k1 or Ed25519"
           },
@@ -1042,21 +1042,21 @@
             "b_bits": 521,
             "claimed_win": false,
             "explicit": "yes",
-            "row": "kaarelson",
+            "row": "ic-ecdlp",
             "status": "threshold not met: log2(b) = 9.03 < 6.292e+07",
             "warning": "asymptotic only: no effect at deployed sizes (at most 521 bits); the form is not a statement about P-256, P-384, P-521, secp256k1 or Ed25519"
           }
         ],
         "explicit": "yes",
         "form": "p^(2/m + o(1)); stated crossover on log2 log2 p",
-        "id": "kaarelson",
+        "id": "ic-ecdlp",
         "problem": "elliptic-curve discrete logarithm",
         "reading": "the claim bites only when log2(b) >= 6.292e7 (v2), i.e. b above 2^62920000; the author labels the work unverified (Lean proof with a deliberate sorry)",
-        "result": "Kaarelson, Semaev index calculus on elliptic curves",
+        "result": "An independent author, Semaev index calculus on elliptic curves",
         "source_ids": [
-          "kaarelson-crossover-v2",
-          "kaarelson-crossover-v1",
-          "kaarelson-lean-sorry",
+          "ic-ecdlp-crossover-v2",
+          "ic-ecdlp-crossover-v1",
+          "ic-ecdlp-lean-sorry",
           "isogeny-pr4672-unverified"
         ],
         "threshold_log10_b_required": {
@@ -1852,7 +1852,7 @@
       {
         "bits": 896,
         "calibration": true,
-        "hardware": "gpu: H100",
+        "hardware": "gpu: H100 (assumed)",
         "name": "RSA-896",
         "reported_total": 30.0,
         "source_ids": [
@@ -1881,7 +1881,7 @@
       "extrapolation": "extrapolation, not validated: nothing in this repository tests the model at 1024 or 2048 bits",
       "formula": "cost(b) = A * L(b), L(b) = exp(c (b ln 2)^(1/3) (ln(b ln 2))^(2/3))",
       "note_energy": "lower bound: nominal board power and a 2009 energy estimate; it excludes the memory and linear-algebra constraint, which dominates at large sizes, as well as cooling and host machines; the run is not known to be physically realisable at 2048 bits",
-      "note_gpu_models": "RSA-260 ran on B200/GB200/GB300 and RSA-896 on H100; no sourced throughput ratio exists, so anchors are kept per model and the band spans both",
+      "note_gpu_models": "RSA-260 ran on B200/GB200/GB300; RSA-896 is taken as H100 (its source names H100 for the nodes and the sieving, not for the 30 GPU-years total); no sourced throughput ratio exists, so anchors are kept per model and the band spans both",
       "o1": 0,
       "price_source_ids": [
         "h100-runpod-secure-4-39",

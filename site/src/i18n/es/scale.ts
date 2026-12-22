@@ -136,4 +136,11 @@ export const esScale: Readonly<Record<keyof typeof ptScale, string>> = {
   "scale.human.sand": "Si cada grano de arena representara una GPU trabajando durante un año, el récord público equivaldría a una pizca de {grains} granos y la clave que se usa hoy, a entre {min} y {max} metros cúbicos de arena, grano a grano.",
   "scale.human.limits": "Estas imágenes describen únicamente esta extrapolación clásica. No estiman cuánto costaría un ataque cuántico ni cuánto tiempo falta para que sea posible, y no dan margen para aplazar la migración.",
   "scale.human.note": "Al seleccionar cada cifra, se muestran el cálculo y la fuente. Se indican los límites inferior y superior del intervalo, como en la proyección. Los cálculos están en site/src/data/derived.ts.",
+
+  // What did not hold: the failed registered predictions
+  "scale.failed.title": "Lo que no se confirmó",
+  "scale.failed.p1": "Escribimos las predicciones antes de ejecutarlas, y algunas fallaron. Esperábamos que la ley de coste de nuestro modelo siguiera una escalera de factorizaciones que ejecutamos nosotros, con números mucho menores que cualquier clave en uso. No la siguió: el coste real crece más despacio de lo que dice esa ley. También esperábamos que un modelo de GPU más nuevo fuera claramente más rápido que uno más antiguo con el mismo programa; el más antiguo terminó antes, pero el programa recurrió a un ajuste por defecto en ambas, así que esa prueba no clasifica las dos GPU.",
+  "scale.failed.p2": "Qué cambia: las bandas de coste para claves de {mid} y {far} bits no tienen detrás una comprobación de su forma. Léanse como un suelo de la incertidumbre, no como una estimación validada.",
+  "scale.failed.p3": "Los números y todas las predicciones registradas, las que se confirmaron y las que no, están en {link}.",
+  "scale.failed.link": "los resultados del repositorio",
 };

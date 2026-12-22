@@ -188,3 +188,50 @@ anchor). Nothing in sections 1 to 3, A1 or A2 changes.
 - Scope: one program, two sizes, two rented machines. The numbers describe this code on these
   pods; they do not say how a GNFS campaign would scale, nor anything about RSA-2048 by
   themselves.
+
+### A4 — Outcomes against prediction, and one wording error in the anchor (2026-12-22, after all the data)
+
+Written after every registered check had been run. It changes nothing above the "Amendments"
+heading (the hash in `data/preregistration.sha256` still matches that text) and no result; it
+records, in one place, which registered predictions held and which did not, and corrects the wording
+of the anchor in section 1.
+
+- **A1, C2 did not hold.** The registered expectation was that the fixed-constant L[1/3] law (the
+  law of the cost model, with its theoretical constant and o(1) = 0) lies within delta-AIC 2 of the
+  best of the five laws. On the 45 measured runs it is 189.17 away (`c2_expectation_fixed_constant_within_delta_aic_2`
+  is `false` in `data/measure-ladder-analysis.json`). The best law is L[1/2] with a free constant;
+  the exponential in bits is 1.09 away, L[1/3] with a free constant 3.71, the power of bits 19.61.
+  Across 60 to 100 digits, CADO-NFS time grows more slowly than the fixed-constant law says: that
+  law predicted a median of 10,369 s at 100 digits, the observed median is 2,357 s.
+- **A1, C1 held, with a wide band.** The observed 100-digit median (2,357 s) is inside the
+  registered band of 1,771 to 60,719 s, so the registered outcome is "consistent". The band spans a
+  factor of about 34, and the observed value sits at the low end of it.
+- **A1, C3 and C4 (descriptive, no expectation).** The spread between instances of one size has a
+  coefficient of variation of 2.3% to 13.9%. The share of linear algebra in CPU time is 2.8% to
+  3.8% up to 90 digits and about 9% to 10% at 95 and 100 digits.
+- **A2 held.** For `anneal` and for `genetic` both registered verdicts came out as expected:
+  neither scales better than Pollard rho (k = 0.67 and 0.41 against 0.26) and both solve fewer
+  sizes (36 and 52 bits against 76).
+- **A3 did not hold on two of its three checks.** The H100 / B200 Total ratio was expected in
+  [1.1, 2.5]; it came out 0.94 (RSA-100) and 0.90 (110 digits), so the H100 took 6% and 10% less
+  time with this program. On both GPUs the program's autotune found no valid configuration and
+  fell back to a default, so the test measures that fallback and not either GPU at its best; with
+  the authors' own pinned command the exploratory ratio is 1.14 (B200 faster). The Linear Algebra ratio larger than the Sieve ratio did hold, on both sizes. The H100
+  environment check failed: median 36.75 s against 29.18 s (26% away, the limit was 15%).
+- **Section 1, RSA-270:** still `untested` (no compute cost found in a readable source at the last
+  check, 2026-11-27). **Section 2, RSA-250 over RSA-240:** inside the registered tolerance, labelled
+  a consistency check and not a blind test, as registered.
+- **Wording error in the anchor of section 1.** The text says RSA-896 "reported about 30 H100
+  GPU-years in total". Checked against the source on 2026-12-22 (`saweis.net/posts/rsa-896.html`):
+  the post says "about 30 GPU-years of compute time" and does not name a GPU model for that total.
+  It names H100 for the nodes ("up to 256 preemptible nodes of 8 H100 each", 10.07 days) and gives
+  the sieving window as 177,929 GPU-hours (20.3 GPU-years). The anchor is therefore "about 30
+  GPU-years, GPU model not named for the total, H100 named for the fleet and for the sieving".
+  The fleet ceiling (2,048 GPUs for 10.07 days) is about 56 GPU-years, so 30 is not a ceiling
+  figure. Nothing in the frozen text is edited; the corrected wording is the one used in
+  `README.md`, `docs/findings.md` and the site.
+- **Consequence for the conclusions.** The 2048-bit extrapolation was already labelled "not
+  validated"; A1 adds a direct reason: the fixed-constant shape did not describe a measured
+  factoring ladder, so the bands rest on the public anchors (RSA-260 and RSA-896 for GPU-years, and RSA-768 for
+  energy) and on theory, not on a shape check of the model itself. The bands are read as a lower bound on the
+  uncertainty, as they already were.

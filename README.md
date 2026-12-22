@@ -15,7 +15,7 @@ Website (in Portuguese): [showmetheprimes.com](https://showmetheprimes.com/)
 [![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue)](LICENSES/Apache-2.0.txt)
 [![Text and data: CC BY 4.0](https://img.shields.io/badge/text%20%26%20data-CC%20BY%204.0-lightgrey)](LICENSES/CC-BY-4.0.txt)
 [![Python 3.11 | 3.12 | 3.13](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-3776AB)](pyproject.toml)
-[![Tests: 501 passing](https://img.shields.io/badge/tests-501%20passing-brightgreen)](tests/)
+[![Tests: 505 passing](https://img.shields.io/badge/tests-505%20passing-brightgreen)](tests/)
 [![Reproducible: SHA-256 chain](https://img.shields.io/badge/reproducible-SHA--256%20chain-6f42c1)](output/hash-chain.md)
 [![REUSE compliant](https://img.shields.io/badge/REUSE-compliant-green)](REUSE.toml)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18551/badge)](https://www.bestpractices.dev/projects/18551)
@@ -33,6 +33,17 @@ Website (in Portuguese): [showmetheprimes.com](https://showmetheprimes.com/)
 > 761 times the largest array recorded here (1,180); designs on other hardware, such as about
 > 23,000 cat qubits, rest on different assumptions and are not directly comparable.
 
+> [!WARNING]
+> **What did not hold.** We wrote our predictions down before running them, and we report the failed ones up front.
+> We expected the cost law of our model (one fixed constant) to stay within 2 points of the best fit (AIC points,
+> a measure of fit quality) on a ladder of 45 factorizations we ran ourselves, 60 to 100 digits. It is **189 points
+> away**: the real cost grows more slowly than that law says. A second prediction failed too: with one GPU program
+> we expected the B200 to be 1.1 to 2.5 times faster than the H100, and the H100 took 6% and 10% less time. That test
+> also failed its own environment check, and on both GPUs the program fell back to a default setting, so it measures
+> that fallback, not either GPU at its best (with the authors' own settings the B200 was faster). What this changes:
+> the model's bands for 1024 and 2048 bits have no shape check behind them; read them as a lower bound on the
+> uncertainty. Details: [`docs/findings.md`](docs/findings.md#what-did-not-hold).
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/findings-en-dark.svg">
   <img src="assets/brand/findings-en-light.svg" width="100%" alt="Three panels. The claims: 3 of 28 claims since 2021 are verified, and only a factoring claim can be; the rest are not a rate of false claims (3 verified, 1 real but not factoring, 9 credible but unverified, 8 asymptotic only, 7 rumors). The records: the largest RSA challenge number factored in public has 896 bits, against 2048 bits, the common RSA size in use. Qubit counts: 897,864 physical qubits in Gidney's 2025 design for RSA-2048 against 1,180 in the largest array recorded here, 761 times more, log scale, counts only, not capability or a timeline.">
@@ -42,7 +53,7 @@ Website (in Portuguese): [showmetheprimes.com](https://showmetheprimes.com/)
 
 1. **A verification standard, made executable.** `python -m twoprimes verify N p` checks a
    claimed factorization in well under a second and says what N is (an RSA challenge number, a
-   rung of the public challenge ladder, or neither). Producing RSA-896 took about 30 GPU-years;
+   rung of the public challenge ladder, or neither). Producing RSA-896 took about 30 GPU-years, as its author declared;
    checking it takes one division and two primality tests. Every factor of the factored RSA
    challenge numbers is also proved prime by an ECPP certificate (52 of them) that PARI/GP checks.
 2. **A claims register with a fixed taxonomy.** Each of the 28 rows carries a verdict
@@ -84,9 +95,9 @@ The certificate re-check needs PARI/GP (`gp` on the PATH, for example `brew inst
 Expected output (last lines):
 
 ```text
-501 passed
+505 passed
 == verify seal
-seal holds. chain_hash: 92ccaaf6f18b31105605e74a0c49143f412f74e773890cad3b2718a17c11fce4
+seal holds. chain_hash: 77d5c49bb770333fe43a7537aca3d59d1a03c5ea3ef254034c5bda085fb90e93
 provenance verified
 ```
 
@@ -111,7 +122,7 @@ checks every hash.
 ## Results
 
 **Cost of the general number field sieve, in GPU-years.** Bands span the projections from the
-two GPU anchors (RSA-260 on B200-class GPUs, RSA-896 on H100), kept apart because no readable
+two GPU anchors (RSA-260 on B200-class GPUs, RSA-896 taken as H100: the post names H100 for the nodes, not for the 30 GPU-years total), kept apart because no readable
 source gives a throughput ratio between those models.
 
 | Bits | GPU-years | Status |
@@ -125,6 +136,8 @@ tolerance 1.81 to 4.07) passed. Nothing here tests the model at 1024 or 2048 bit
 2048-bit run is not known to be physically realisable; [`docs/findings.md`](docs/findings.md)
 gives energy estimates that leave out infrastructure and indicative dollar costs, under stated
 assumptions, not validated minimum costs of an attack.
+
+The pre-registered shape check on our own measured ladder (60 to 100 digits) did not pass; see the warning at the top and [`docs/findings.md`](docs/findings.md#a1-a-measured-factoring-ladder-60-to-100-digits-amendment-a1).
 
 ![Cost bands of the general number field sieve by key size, measured anchors and projected bands](output/figures/fig-cost-bands.svg)
 
@@ -166,7 +179,7 @@ data collected today may still be sensitive when an attack becomes feasible.
 ## Integrity
 
 ```bash
-uv run python make_provenance.py --verify   # seal holds. chain_hash: 92ccaaf6...1fce4
+uv run python make_provenance.py --verify   # seal holds. chain_hash: 77d5c49b...90e93
 shasum -a 256 -c SHA256SUMS                  # same digests, standard tool
 ```
 

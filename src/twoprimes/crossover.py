@@ -59,7 +59,7 @@ WARNING_DEPLOYED = (
 LOG_BASES = ("log2", "ln")
 
 GOOGLE_CONSTANT = 105.0
-KAARELSON_THRESHOLDS = {"v2": 6.292e7, "v1": 5e11}
+IC_ECDLP_THRESHOLDS = {"v2": 6.292e7, "v1": 5e11}
 MENEZES_LOG2_B = 2.0**17
 TAXONOMY_UNDETERMINED = "no win can be claimed: no explicit constant"
 
@@ -257,11 +257,11 @@ def build_rows() -> list[dict[str, Any]]:
     Returns
     -------
     list of dict
-        Rows for Google, Kaarelson, Bochum (via Menezes), Zhejiang and OpenAI, each with the
-        answer to "explicit constant or threshold?", the form, the threshold when it exists and
-        the identifiers of its sources.
+        Rows for Google, the index-calculus author, Bochum (via Menezes), Zhejiang and
+        OpenAI, each with the answer to "explicit constant or threshold?", the form, the
+        threshold when it exists and the identifiers of its sources.
     """
-    kaa_log10 = {k: sig(v * math.log10(2.0)) for k, v in KAARELSON_THRESHOLDS.items()}
+    kaa_log10 = {k: sig(v * math.log10(2.0)) for k, v in IC_ECDLP_THRESHOLDS.items()}
     menezes_log10 = sig(MENEZES_LOG2_B * math.log10(2.0))
     return [
         {
@@ -282,25 +282,25 @@ def build_rows() -> list[dict[str, Any]]:
             "deployed_checks": _deployed_checks("google-cogentic", "yes", None),
         },
         {
-            "id": "kaarelson",
-            "result": "Kaarelson, Semaev index calculus on elliptic curves",
+            "id": "ic-ecdlp",
+            "result": "An independent author, Semaev index calculus on elliptic curves",
             "problem": "elliptic-curve discrete logarithm",
             "explicit": "yes",
             "form": "p^(2/m + o(1)); stated crossover on log2 log2 p",
-            "threshold_log2_log2_p": KAARELSON_THRESHOLDS,
+            "threshold_log2_log2_p": IC_ECDLP_THRESHOLDS,
             "threshold_log10_b_required": kaa_log10,
             "reading": (
                 "the claim bites only when log2(b) >= 6.292e7 (v2), i.e. b above 2^62920000; "
                 "the author labels the work unverified (Lean proof with a deliberate sorry)"
             ),
             "source_ids": [
-                "kaarelson-crossover-v2",
-                "kaarelson-crossover-v1",
-                "kaarelson-lean-sorry",
+                "ic-ecdlp-crossover-v2",
+                "ic-ecdlp-crossover-v1",
+                "ic-ecdlp-lean-sorry",
                 "isogeny-pr4672-unverified",
             ],
             "conditional_on": None,
-            "deployed_checks": _deployed_checks("kaarelson", "yes", KAARELSON_THRESHOLDS["v2"]),
+            "deployed_checks": _deployed_checks("ic-ecdlp", "yes", IC_ECDLP_THRESHOLDS["v2"]),
         },
         {
             "id": "bochum-via-menezes",

@@ -15,7 +15,7 @@ Site: [showmetheprimes.com](https://showmetheprimes.com/)
 [![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue)](LICENSES/Apache-2.0.txt)
 [![Text and data: CC BY 4.0](https://img.shields.io/badge/text%20%26%20data-CC%20BY%204.0-lightgrey)](LICENSES/CC-BY-4.0.txt)
 [![Python 3.11 | 3.12 | 3.13](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-3776AB)](pyproject.toml)
-[![Tests: 501 passing](https://img.shields.io/badge/tests-501%20passing-brightgreen)](tests/)
+[![Tests: 505 passing](https://img.shields.io/badge/tests-505%20passing-brightgreen)](tests/)
 [![Reproducible: SHA-256 chain](https://img.shields.io/badge/reproducible-SHA--256%20chain-6f42c1)](output/hash-chain.md)
 [![REUSE compliant](https://img.shields.io/badge/REUSE-compliant-green)](REUSE.toml)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18551/badge)](https://www.bestpractices.dev/projects/18551)
@@ -33,6 +33,17 @@ Site: [showmetheprimes.com](https://showmetheprimes.com/)
 > 761 vezes o maior arranjo registrado aqui (1.180); projetos em outro hardware, como cerca de
 > 23.000 qubits cat, se apoiam em hipóteses diferentes e não são diretamente comparáveis.
 
+> [!WARNING]
+> **O que não se confirmou.** Escrevemos as previsões antes de rodar e informamos logo de início as que falharam.
+> Esperávamos que a lei de custo do nosso modelo (uma constante fixa) ficasse a menos de 2 pontos do melhor ajuste
+> (pontos de AIC, uma medida da qualidade do ajuste) numa escada de 45 fatorações que nós mesmos rodamos, de 60 a 100
+> dígitos. Ficou **189 pontos distante**: o custo real cresce mais devagar do que essa lei diz. Uma segunda previsão
+> também falhou: com um mesmo programa de GPU esperávamos o B200 de 1,1 a 2,5 vezes mais rápido que o H100, e o H100
+> levou 6% e 10% menos tempo. Esse teste também falhou na própria checagem de ambiente, e nas duas GPUs o programa caiu
+> num ajuste padrão, então mede esse recurso de reserva, não cada GPU no melhor caso (com os ajustes dos próprios
+> autores, o B200 foi mais rápido). O que isso muda: as faixas do modelo para 1024 e 2048 bits não têm teste de forma
+> por trás; leia-as como piso da incerteza. Detalhes: [`docs/findings.md`](docs/findings.md#what-did-not-hold).
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/findings-pt-BR-dark.svg">
   <img src="assets/brand/findings-pt-BR-light.svg" width="100%" alt="Três painéis. As alegações: 3 de 28 alegações desde 2021 estão verificadas, e só uma alegação de fatoração pode estar; o resto não é uma taxa de alegações falsas (3 verificadas, 1 real, mas não é fatoração, 9 críveis, mas não verificadas, 8 só assintóticas, 7 boatos). Os recordes: o maior número de desafio RSA fatorado em público tem 896 bits, contra 2048 bits, o tamanho de RSA comum em uso. Contagens de qubits: 897.864 qubits físicos no projeto de Gidney de 2025 para o RSA-2048 contra 1.180 no maior arranjo registrado aqui, 761 vezes mais, escala logarítmica, apenas contagens, não capacidade nem cronograma.">
@@ -42,7 +53,7 @@ Site: [showmetheprimes.com](https://showmetheprimes.com/)
 
 1. **Um padrão de verificação, tornado executável.** `python -m twoprimes verify N p` confere uma
    fatoração alegada em bem menos de um segundo e diz o que N é (um número de desafio RSA, um
-   degrau da escada pública de desafios, ou nenhum dos dois). Produzir o RSA-896 levou cerca de 30 GPU-anos;
+   degrau da escada pública de desafios, ou nenhum dos dois). Produzir o RSA-896 levou cerca de 30 GPU-anos, segundo o próprio autor;
    conferi-lo leva uma divisão e dois testes de primalidade. Todo fator dos números de
    desafio RSA fatorados também é provado primo por um certificado ECPP (52 deles) que o PARI/GP confere.
 2. **Um registro de alegações com taxonomia fixa.** Cada uma das 28 linhas traz um veredicto
@@ -84,9 +95,9 @@ A reconferência dos certificados precisa do PARI/GP (`gp` no PATH, por exemplo 
 Saída esperada (últimas linhas):
 
 ```text
-501 passed
+505 passed
 == verify seal
-seal holds. chain_hash: 92ccaaf6f18b31105605e74a0c49143f412f74e773890cad3b2718a17c11fce4
+seal holds. chain_hash: 77d5c49bb770333fe43a7537aca3d59d1a03c5ea3ef254034c5bda085fb90e93
 provenance verified
 ```
 
@@ -111,7 +122,7 @@ confere todos os hashes.
 ## Resultados
 
 **Custo do crivo geral de corpo de números, em GPU-anos.** As faixas abrangem as projeções a partir
-das duas âncoras de GPU (RSA-260 em GPUs da classe B200, RSA-896 em H100), mantidas separadas porque nenhuma
+das duas âncoras de GPU (RSA-260 em GPUs da classe B200, RSA-896 tomado como H100: a fonte cita H100 para os nós, não para o total de 30 GPU-anos), mantidas separadas porque nenhuma
 fonte legível dá uma razão de vazão entre esses modelos.
 
 | Bits | GPU-anos | Situação |
@@ -125,6 +136,8 @@ tolerância 1,81 a 4,07) passou. Nada aqui testa o modelo em 1024 ou 2048 bits, 
 a execução de 2048 bits é fisicamente realizável; [`docs/findings.md`](docs/findings.md)
 traz estimativas de energia que deixam de fora a infraestrutura e custos indicativos em dólares, sob
 hipóteses declaradas, não custos mínimos validados de um ataque.
+
+A verificação de forma pré-registrada, na nossa escada medida (60 a 100 dígitos), não passou; veja o aviso no topo e [`docs/findings.md`](docs/findings.md#a1-a-measured-factoring-ladder-60-to-100-digits-amendment-a1).
 
 ![Faixas de custo do crivo geral de corpo de números por tamanho de chave, âncoras medidas e faixas projetadas](output/figures/fig-cost-bands.svg)
 
@@ -166,7 +179,7 @@ criptografados coletados hoje ainda podem ser sensíveis quando um ataque se tor
 ## Integridade
 
 ```bash
-uv run python make_provenance.py --verify   # seal holds. chain_hash: 92ccaaf6...1fce4
+uv run python make_provenance.py --verify   # seal holds. chain_hash: 77d5c49b...90e93
 shasum -a 256 -c SHA256SUMS                  # same digests, standard tool
 ```
 

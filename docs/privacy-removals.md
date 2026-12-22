@@ -11,7 +11,7 @@ with its reason and the sha256 of the file before and after.
 | `data/n2/h100/env.txt`, `data/n2/b200/env.txt` | five device-identity fields of the full `nvidia-smi -q` dump: Serial Number, GPU UUID, GPU PDI, Chassis Serial Number, GPU Fabric GUID | they identify the rented physical boards and play no part in the measurement; model, architecture, driver, CUDA and VBIOS versions are kept |
 | `scripts/n2_pod.sh` | the full `nvidia-smi -q` dump | replaced by an allow-list of device fields, so that a new run cannot record the identifiers again |
 | `data/sources.lock.json` | working notes in `open_question` and `reason` (references to an internal plan and to a private notes file, to-do reminders, the names of internal tools) | they describe how the research was organised, not the sources; every methodological caveat (paywall, extraction defect, unread primary, Wayback failure) is kept |
-| `site/PRODUCT.md`, `docs/adr/0006-site-test-browser.md`, `site/src/style.css` | quoted private conversation, internal task labels and a domain name not yet registered | a design record states the decision and its reason, not the conversation that led to it |
+| `site/PRODUCT.md`, `docs/adr/0006-site-test-browser.md`, `site/src/style.css` | internal notes, internal task labels and a domain name not yet registered | a design record states the decision and its reason, not the conversation that led to it |
 | `docs/findings.md`, `docs/code-reference.md`, `scripts/make_figures.py`, `scripts/build_certificates.py`, `tests/test_crossover.py` | internal task labels in headings and docstrings | labels of a private plan that a reader cannot resolve |
 
 ## Hashes of the data files (working tree)
@@ -71,6 +71,30 @@ commit was signed again.
 | `site/PRODUCT.md` | `65a7bbb046646d76a49122a133b4c7ad815b7e6a3510835752d60376e4364be3` | `e58bf854b01809f3bc1048761f8a64c38cf337c5087b85ec1815af390baa60f3` |
 | `data/sources.lock.json` | `8c34a85580c36d038e300416d674279fa28b4d08693c032b143d06d7acff4771` | `eafa79a931bb6f4a2ca4d7c03651e30d41782b09a9c3c4402250f0a32891df47` |
 | `site/PRODUCT.md` | `e2e918ed7fbf8b90cbc59c0e355d9c1c219a45de69a42f62447db8f5fe339d63` | `846251eadcb8d64a28d9d39c9e96af3ea8cf94c77bf9f50fee5a9ade38059288` |
+
+## Third pass (2026-12-22): names of private individuals
+
+The register named three people who are not public figures and who did not speak in a public
+capacity that the register needs: the author of a code repository that claims a new
+elliptic-curve algorithm, the owner of a fork of that repository, and the author of a preprint
+about a 3-SAT crossover (known by a handle). Their names were replaced by "an independent
+author" in the prose, the claim and source records, the code labels and the figure, and the
+identifiers that carried them were renamed (`ic-ecdlp-*`, `eth-crossover-3sat-2026-10-30`).
+The address of each source (repository and preprint) and the fact it supports are unchanged, so
+every claim can still be checked. The history before this change is not rewritten: the earlier
+commits still carry the old text, as they were public before this pass. People with public
+standing who spoke in public (the researchers, officers and officials quoted in the register,
+with the address of what they said) stay. The criterion: a person who writes under their own
+name with an institutional or professional standing (a university, a company, an agency, a
+journalistic outlet) and is cited for what they said or published in public stays; a person known
+in the register only by a repository or a handle, with no such standing, is not named. Verbatim
+quotations stay verbatim, except that one third-party sentence has the name inside it replaced by
+a bracketed "[an independent author]".
+
+| File | sha256 before | sha256 after |
+|---|---|---|
+| `data/sources.lock.json` | `a321f204f589a86e6ecd16ee7e72ae9152e5609091ed2215ed3d717c2235f248` | `ff8d3a4fcfbfcf02dbc2078e12eb0104196b3cb925e05f1c99cb4d7ff36982b5` |
+| `data/claims.json` | `650c06cac05a290b8fd3c4324982942a60d4e0277df7bb692fd6d5f66147068e` | `3016dda6a3b50cf15a825753d700f566ff24bb97e5ac26ee413dc080bea6f81c` |
 
 ## Consequences for the seal
 

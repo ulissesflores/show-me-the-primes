@@ -161,7 +161,7 @@ ANCHORS: tuple[Anchor, ...] = (
         896,
         30.0,
         "GPU-years",
-        "gpu: H100",
+        "gpu: H100 (assumed)",
         True,
         ("rsa-896-weis-gpu-years", "rsa-896-weis-h100-nodes"),
         "H100",
@@ -445,7 +445,7 @@ def usd_band(gpu_band: dict[str, Any]) -> dict[str, Any]:
 def energy_kwh_band(bits: float, widen: float = 1.0) -> dict[str, Any]:
     """Project energy in kWh as a band over both energy methods.
 
-    Method A scales the RSA-896 run (H100, 30 GPU-years) by the model and multiplies by the
+    Method A scales the RSA-896 run (30 GPU-years, taken as H100) by the model and multiplies by the
     H100 board power. Method B scales the RSA-768 energy estimate by the model. Both are lower
     bounds: they ignore cooling, host machines and the memory wall of the linear algebra.
 
@@ -631,8 +631,9 @@ def build_part() -> dict[str, Any]:
                 "realisable at 2048 bits"
             ),
             "note_gpu_models": (
-                "RSA-260 ran on B200/GB200/GB300 and RSA-896 on H100; no sourced throughput "
-                "ratio exists, so anchors are kept per model and the band spans both"
+                "RSA-260 ran on B200/GB200/GB300; RSA-896 is taken as H100 (its source names H100 "
+                "for the nodes and the sieving, not for the 30 GPU-years total); no sourced "
+                "throughput ratio exists, so anchors are kept per model and the band spans both"
             ),
             "price_usd_per_gpu_hour": list(PRICE_USD_PER_GPU_HOUR),
             "price_source_ids": PRICE_SOURCE_IDS,

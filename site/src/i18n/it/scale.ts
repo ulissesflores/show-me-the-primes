@@ -136,4 +136,11 @@ export const itScale: Readonly<Record<keyof typeof ptScale, string>> = {
   "scale.human.sand": "Se ogni granello di sabbia rappresentasse una GPU al lavoro per un anno, al record pubblico corrisponderebbe un pizzico di sabbia, {grains} granelli. Per la chiave usata oggi servirebbero da {min} a {max} metri cubi di sabbia, granello per granello.",
   "scale.human.limits": "Queste immagini descrivono soltanto questa estrapolazione basata sul calcolo classico. Non stimano né il costo di un attacco quantistico né quanto tempo manca prima che sia possibile, e non giustificano alcun rinvio della migrazione.",
   "scale.human.note": "Seleziona un numero per vedere il calcolo e la fonte. Gli estremi inferiore e superiore sono quelli della proiezione. I calcoli si trovano in site/src/data/derived.ts.",
+
+  // What did not hold: the failed registered predictions
+  "scale.failed.title": "Ciò che non ha retto",
+  "scale.failed.p1": "Abbiamo scritto le previsioni prima di eseguirle, e alcune sono fallite. Ci aspettavamo che la legge di costo del nostro modello seguisse una scala di fattorizzazioni eseguite da noi, su numeri molto più piccoli di qualsiasi chiave in uso. Non l'ha seguita: il costo reale cresce più lentamente di quanto dica quella legge. Ci aspettavamo anche che un modello di GPU più recente fosse nettamente più veloce di uno più vecchio con lo stesso programma; quello più vecchio ha finito prima, ma il programma è ricaduto su un'impostazione predefinita in entrambe, quindi quel test non mette in classifica le due GPU.",
+  "scale.failed.p2": "Cosa cambia: le fasce di costo per chiavi da {mid} e {far} bit non hanno dietro una verifica della loro forma. Vanno lette come un limite inferiore dell'incertezza, non come una stima convalidata.",
+  "scale.failed.p3": "I numeri e tutte le previsioni registrate, quelle che hanno retto e quelle che no, sono {link}.",
+  "scale.failed.link": "nei risultati del repository",
 };

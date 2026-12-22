@@ -136,4 +136,11 @@ export const enScale: Readonly<Record<keyof typeof ptScale, string>> = {
   "scale.human.sand": "If each grain of sand were a GPU working for a year: the public record is a pinch of {grains} grains; the key used today is {min} to {max} cubic meters of sand, grain by grain.",
   "scale.human.limits": "These images describe only this classical extrapolation. They do not estimate the cost of a quantum attack or the time until one, and they give no room to postpone the migration.",
   "scale.human.note": "Each number opens its calculation and its source. Low and high range, as in the projection; the calculations are in site/src/data/derived.ts.",
+
+  // What did not hold: the failed registered predictions
+  "scale.failed.title": "What did not hold",
+  "scale.failed.p1": "We wrote our predictions down before running them, and some failed. We expected the cost law of our model to fit a ladder of factorizations we ran ourselves, on numbers far smaller than any key in use. It did not: the real cost grows more slowly than that law says. We also expected a newer GPU model to be clearly faster than an older one on the same program; the older one finished sooner, but the program fell back to a default setting on both, so that test does not rank the two GPUs.",
+  "scale.failed.p2": "What this changes: the cost bands for {mid}-bit and {far}-bit keys have no check of their shape behind them. Read them as a lower bound on the uncertainty, not as a validated estimate.",
+  "scale.failed.p3": "The numbers and every registered prediction, the ones that held and the ones that did not, are in {link}.",
+  "scale.failed.link": "the repository's findings",
 };
