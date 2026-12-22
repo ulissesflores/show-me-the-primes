@@ -24,4 +24,4 @@ Carlos Ulisses Flores (ORCID 0000-0002-6034-7765)
 https://github.com/ulissesflores/show-me-the-primes
 """
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"

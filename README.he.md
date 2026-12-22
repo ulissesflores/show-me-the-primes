@@ -96,7 +96,7 @@ uv run python run_all.py
 ```text
 505 passed
 == verify seal
-seal holds. chain_hash: 77d5c49bb770333fe43a7537aca3d59d1a03c5ea3ef254034c5bda085fb90e93
+seal holds. chain_hash: 7c16f1137a0ad7e0b60877be7f1de1760773504e888ad55246f1f3348270b421
 provenance verified
 ```
 
@@ -178,7 +178,7 @@ RESULT: OK. N = p * q with p and q probable primes (not a proof).
 ## שלמות
 
 ```bash
-uv run python make_provenance.py --verify   # seal holds. chain_hash: 77d5c49b...90e93
+uv run python make_provenance.py --verify   # seal holds. chain_hash: 7c16f113...0b421
 shasum -a 256 -c SHA256SUMS                  # same digests, standard tool
 ```
 
@@ -230,12 +230,14 @@ PREREGISTRATION.md    predictions frozen before the cost search
 
 ## ציטוט
 
+גרסה 0.1.1 היא גרסת טרום-פרסום ללא DOI: צטטו את המאגר ואת הגרסה.
+
 ```bibtex
 @software{flores_2026_show_me_the_primes,
   author  = {Flores, Carlos Ulisses},
   title   = {Show Me the Primes: the real order of magnitude of breaking RSA and ECC},
   year    = {2026},
-  version = {0.1.0},
+  version = {0.1.1},
   url     = {https://github.com/ulissesflores/show-me-the-primes}
 }
 ```

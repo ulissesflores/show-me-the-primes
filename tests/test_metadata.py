@@ -61,7 +61,7 @@ def test_versions_agree() -> None:
         zenodo["version"],
         twoprimes.__version__,
     }
-    assert versions == {"0.1.0"}
+    assert versions == {"0.1.1"}
 
 
 def test_zenodo_is_closed() -> None:

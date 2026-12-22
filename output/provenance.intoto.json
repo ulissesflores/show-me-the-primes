@@ -23,7 +23,7 @@
       "byproducts": [
         {
           "digest": {
-            "sha256": "77d5c49bb770333fe43a7537aca3d59d1a03c5ea3ef254034c5bda085fb90e93"
+            "sha256": "7c16f1137a0ad7e0b60877be7f1de1760773504e888ad55246f1f3348270b421"
           },
           "name": "chain_hash"
         }
@@ -793,7 +793,7 @@
     },
     {
       "digest": {
-        "sha256": "e2fd0fcd6b8372c67b59bf4a969d67a60b179df3200e576dc6cae581bd6c6020"
+        "sha256": "1c891faf403e14daa0964e0e993d6f6aed1fc6a1c7cf14b47576a5756edb9018"
       },
       "name": "src/twoprimes/__init__.py"
     },
@@ -943,7 +943,7 @@
     },
     {
       "digest": {
-        "sha256": "9194b83d4681d14275b8fafc81158eb6ad1dc659e3ea69bb27877d2aa7459ab3"
+        "sha256": "d4f95a846f690a0d5275c6af8c17e2ff5c3d9425086eeccdb5f4b92a67df2ce7"
       },
       "name": "tests/test_metadata.py"
     },

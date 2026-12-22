@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it using the metadata below."
 title: "Show Me the Primes: the real order of magnitude of breaking RSA and ECC"
-version: 0.1.0
+version: 0.1.1
 authors:
   - family-names: Flores
     given-names: "Carlos Ulisses"
