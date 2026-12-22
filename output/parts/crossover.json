@@ -61,7 +61,7 @@
           "b_bits": 256,
           "claimed_win": false,
           "explicit": "yes",
-          "row": "kaarelson",
+          "row": "ic-ecdlp",
           "status": "threshold not met: log2(b) = 8.00 < 6.292e+07",
           "warning": "asymptotic only: no effect at deployed sizes (at most 521 bits); the form is not a statement about P-256, P-384, P-521, secp256k1 or Ed25519"
         },
@@ -69,7 +69,7 @@
           "b_bits": 384,
           "claimed_win": false,
           "explicit": "yes",
-          "row": "kaarelson",
+          "row": "ic-ecdlp",
           "status": "threshold not met: log2(b) = 8.58 < 6.292e+07",
           "warning": "asymptotic only: no effect at deployed sizes (at most 521 bits); the form is not a statement about P-256, P-384, P-521, secp256k1 or Ed25519"
         },
@@ -77,21 +77,21 @@
           "b_bits": 521,
           "claimed_win": false,
           "explicit": "yes",
-          "row": "kaarelson",
+          "row": "ic-ecdlp",
           "status": "threshold not met: log2(b) = 9.03 < 6.292e+07",
           "warning": "asymptotic only: no effect at deployed sizes (at most 521 bits); the form is not a statement about P-256, P-384, P-521, secp256k1 or Ed25519"
         }
       ],
       "explicit": "yes",
       "form": "p^(2/m + o(1)); stated crossover on log2 log2 p",
-      "id": "kaarelson",
+      "id": "ic-ecdlp",
       "problem": "elliptic-curve discrete logarithm",
       "reading": "the claim bites only when log2(b) >= 6.292e7 (v2), i.e. b above 2^62920000; the author labels the work unverified (Lean proof with a deliberate sorry)",
-      "result": "Kaarelson, Semaev index calculus on elliptic curves",
+      "result": "An independent author, Semaev index calculus on elliptic curves",
       "source_ids": [
-        "kaarelson-crossover-v2",
-        "kaarelson-crossover-v1",
-        "kaarelson-lean-sorry",
+        "ic-ecdlp-crossover-v2",
+        "ic-ecdlp-crossover-v1",
+        "ic-ecdlp-lean-sorry",
         "isogeny-pr4672-unverified"
       ],
       "threshold_log10_b_required": {

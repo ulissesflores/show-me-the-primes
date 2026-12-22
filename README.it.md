@@ -15,7 +15,7 @@ Sito web (in portoghese): [showmetheprimes.com](https://showmetheprimes.com/)
 [![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue)](LICENSES/Apache-2.0.txt)
 [![Text and data: CC BY 4.0](https://img.shields.io/badge/text%20%26%20data-CC%20BY%204.0-lightgrey)](LICENSES/CC-BY-4.0.txt)
 [![Python 3.11 | 3.12 | 3.13](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-3776AB)](pyproject.toml)
-[![Tests: 501 passing](https://img.shields.io/badge/tests-501%20passing-brightgreen)](tests/)
+[![Tests: 505 passing](https://img.shields.io/badge/tests-505%20passing-brightgreen)](tests/)
 [![Reproducible: SHA-256 chain](https://img.shields.io/badge/reproducible-SHA--256%20chain-6f42c1)](output/hash-chain.md)
 [![REUSE compliant](https://img.shields.io/badge/REUSE-compliant-green)](REUSE.toml)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18551/badge)](https://www.bestpractices.dev/projects/18551)
@@ -33,6 +33,17 @@ Sito web (in portoghese): [showmetheprimes.com](https://showmetheprimes.com/)
 > 761 volte il più grande array registrato qui (1.180); i progetti su altro hardware, come circa
 > 23.000 qubit cat, poggiano su ipotesi diverse e non sono direttamente confrontabili.
 
+> [!WARNING]
+> **Ciò che non ha retto.** Abbiamo scritto le previsioni prima di eseguirle e riportiamo subito quelle fallite.
+> Ci aspettavamo che la legge di costo del nostro modello (una costante fissa) restasse entro 2 punti dal miglior
+> adattamento (punti AIC, una misura della qualità dell'adattamento) su una scala di 45 fattorizzazioni eseguite da
+> noi, da 60 a 100 cifre. È **a 189 punti**: il costo reale cresce più lentamente di quanto dica quella legge. È
+> fallita anche una seconda previsione: con lo stesso programma GPU ci aspettavamo la B200 da 1,1 a 2,5 volte più
+> veloce della H100, e la H100 ha impiegato il 6% e il 10% di tempo in meno. Quel test ha anche fallito il proprio
+> controllo dell'ambiente e su entrambe le GPU il programma è ricaduto su un'impostazione predefinita, quindi misura
+> quel ripiego e non ciascuna GPU al meglio (con le impostazioni degli stessi autori la B200 è stata più veloce). Cosa
+> cambia: le fasce del modello per 1024 e 2048 bit non hanno dietro una verifica della forma; vanno lette come un limite inferiore dell'incertezza. Dettagli: [`docs/findings.md`](docs/findings.md#what-did-not-hold).
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/findings-it-dark.svg">
   <img src="assets/brand/findings-it-light.svg" width="100%" alt="Tre pannelli. Le affermazioni: 3 su 28 affermazioni dal 2021 sono verificate, e solo un'affermazione di fattorizzazione può esserlo; il resto non è un tasso di affermazioni false (3 verificate, 1 reale ma non fattorizzazione, 9 credibili ma non verificate, 8 solo asintotiche, 7 voci). I record: il più grande numero della sfida RSA fattorizzato in pubblico ha 896 bit, contro 2048 bit, la dimensione RSA comune in uso. Conteggi di qubit: 897.864 qubit fisici nel progetto di Gidney del 2025 per RSA-2048 contro 1.180 nel più grande array registrato qui, 761 volte di più, scala logaritmica, solo conteggi, non capacità né calendario.">
@@ -42,7 +53,7 @@ Sito web (in portoghese): [showmetheprimes.com](https://showmetheprimes.com/)
 
 1. **Uno standard di verifica, reso eseguibile.** `python -m twoprimes verify N p` verifica una
    fattorizzazione dichiarata in ben meno di un secondo e dice che cos'è N (un numero della sfida RSA, un
-   gradino della scala pubblica delle sfide, o nessuno dei due). Produrre RSA-896 ha richiesto circa 30 anni-GPU;
+   gradino della scala pubblica delle sfide, o nessuno dei due). Produrre RSA-896 ha richiesto circa 30 anni-GPU, secondo il suo stesso autore;
    verificarlo richiede una divisione e due test di primalità. Ogni fattore dei numeri della
    sfida RSA fattorizzati è anche dimostrato primo da un certificato ECPP (52 di essi) che PARI/GP verifica.
 2. **Un registro di affermazioni con tassonomia fissa.** Ciascuna delle 28 righe riporta un verdetto
@@ -84,9 +95,9 @@ Il ricontrollo dei certificati richiede PARI/GP (`gp` nel PATH, per esempio `bre
 Output atteso (ultime righe):
 
 ```text
-501 passed
+505 passed
 == verify seal
-seal holds. chain_hash: 92ccaaf6f18b31105605e74a0c49143f412f74e773890cad3b2718a17c11fce4
+seal holds. chain_hash: 77d5c49bb770333fe43a7537aca3d59d1a03c5ea3ef254034c5bda085fb90e93
 provenance verified
 ```
 
@@ -111,7 +122,7 @@ verifica ogni hash.
 ## Risultati
 
 **Costo del crivello generale dei campi di numeri, in anni-GPU.** Le fasce coprono le proiezioni a partire
-dalle due ancore GPU (RSA-260 su GPU di classe B200, RSA-896 su H100), tenute separate perché nessuna
+dalle due ancore GPU (RSA-260 su GPU di classe B200, RSA-896 assunto come H100: la fonte indica H100 per i nodi, non per il totale di 30 anni-GPU), tenute separate perché nessuna
 fonte leggibile fornisce un rapporto di throughput tra quei modelli.
 
 | Bit | Anni-GPU | Stato |
@@ -125,6 +136,8 @@ tolleranza 1,81 a 4,07) è stato superato. Nulla qui mette alla prova il modello
 l'esecuzione a 2048 bit sia fisicamente realizzabile; [`docs/findings.md`](docs/findings.md)
 fornisce stime di energia che escludono l'infrastruttura e costi indicativi in dollari, sotto
 ipotesi dichiarate, non costi minimi validati di un attacco.
+
+La verifica di forma preregistrata, sulla nostra scala misurata (da 60 a 100 cifre), non è stata superata; vedi l'avviso in alto e [`docs/findings.md`](docs/findings.md#a1-a-measured-factoring-ladder-60-to-100-digits-amendment-a1).
 
 ![Fasce di costo del crivello generale dei campi di numeri per dimensione della chiave, ancore misurate e fasce proiettate](output/figures/fig-cost-bands.svg)
 
@@ -166,7 +179,7 @@ cifrati raccolti oggi possono essere ancora sensibili quando un attacco diventer
 ## Integrità
 
 ```bash
-uv run python make_provenance.py --verify   # seal holds. chain_hash: 92ccaaf6...1fce4
+uv run python make_provenance.py --verify   # seal holds. chain_hash: 77d5c49b...90e93
 shasum -a 256 -c SHA256SUMS                  # same digests, standard tool
 ```
 

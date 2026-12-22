@@ -15,7 +15,7 @@
 [![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue)](LICENSES/Apache-2.0.txt)
 [![Text and data: CC BY 4.0](https://img.shields.io/badge/text%20%26%20data-CC%20BY%204.0-lightgrey)](LICENSES/CC-BY-4.0.txt)
 [![Python 3.11 | 3.12 | 3.13](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-3776AB)](pyproject.toml)
-[![Tests: 501 passing](https://img.shields.io/badge/tests-501%20passing-brightgreen)](tests/)
+[![Tests: 505 passing](https://img.shields.io/badge/tests-505%20passing-brightgreen)](tests/)
 [![Reproducible: SHA-256 chain](https://img.shields.io/badge/reproducible-SHA--256%20chain-6f42c1)](output/hash-chain.md)
 [![REUSE compliant](https://img.shields.io/badge/REUSE-compliant-green)](REUSE.toml)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18551/badge)](https://www.bestpractices.dev/projects/18551)
@@ -33,6 +33,16 @@
 
 <div dir="rtl">
 
+> [!WARNING]
+> **מה שלא התאשר.** כתבנו את התחזיות לפני שהרצנו אותן, ואנחנו מדווחים תחילה על אלה שנכשלו.
+> ציפינו שחוק העלות של המודל שלנו (קבוע אחד שאינו משתנה) יישאר בטווח של ⁦2⁩ נקודות מההתאמה הטובה ביותר
+> (נקודות ⁦AIC⁩, מדד לאיכות ההתאמה) על סולם של ⁦45⁩ פירוקים שהרצנו בעצמנו, ⁦60⁩ עד ⁦100⁩ ספרות. התוצאה רחוקה
+> ב־**⁦189⁩ נקודות**: העלות האמיתית גדלה לאט יותר ממה שהחוק אומר. גם תחזית שנייה נכשלה: עם אותה תוכנית ⁦GPU⁩
+> ציפינו ש־⁦B200⁩ יהיה מהיר פי ⁦1.1⁩ עד ⁦2.5⁩ מ־⁦H100⁩, וה־⁦H100⁩ השתמש ב־⁦6%⁩ וב־⁦10%⁩ פחות זמן. גם בדיקת הסביבה
+> של אותו מבחן נכשלה, ובשני ה־⁦GPU⁩ התוכנית נפלה להגדרת ברירת מחדל, ולכן המבחן מודד את גיבוי זה ולא כל ⁦GPU⁩ במיטבו
+> (עם ההגדרות של המחברים עצמם ה־⁦B200⁩ היה מהיר יותר). מה זה משנה: לטווחי המודל ל־⁦1024⁩ ול־⁦2048⁩ ביטים אין מאחוריהם
+> בדיקת צורה; יש לקרוא אותם כרף תחתון לאי־הוודאות. פרטים: [`docs/findings.md`](docs/findings.md#what-did-not-hold).
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/findings-he-dark.svg">
   <img src="assets/brand/findings-he-light.svg" width="100%" alt="שלושה לוחות. הטענות: 3 מתוך 28 טענות מאז 2021 מאומתות, ורק טענת פירוק יכולה להיות כזו; השאר אינו שיעור של טענות שגויות (3 מאומתות, 1 אמיתית אך לא פירוק, 9 אמינות אך לא מאומתות, 8 אסימפטוטיות בלבד, 7 שמועות). השיאים: מספר האתגר RSA הגדול ביותר שפורק בפומבי הוא בן 896 ביטים, לעומת 2048 ביטים, גודל RSA נפוץ בשימוש. ספירות קיוביטים: 897,864 קיוביטים פיזיים בתכנון של Gidney מ־2025 עבור RSA-2048 לעומת 1,180 במערך הגדול ביותר שתועד כאן, פי 761, סולם לוגריתמי, ספירות בלבד, לא יכולת ולא לוח זמנים.">
@@ -42,7 +52,7 @@
 
 1. **תקן אימות, שהופך להרצה.** `python -m twoprimes verify N p` בודק
    פירוק נטען בהרבה פחות משנייה ואומר מהו N (מספר אתגר RSA, שלב
-   בסולם האתגרים הציבורי, או אף אחד מהם). הפקת RSA-896 לקחה כ־30 שנות-GPU;
+   בסולם האתגרים הציבורי, או אף אחד מהם). הפקת RSA-896 לקחה כ־30 שנות-GPU, לפי מי שהריץ אותה;
    בדיקתו דורשת חילוק אחד ושני מבחני ראשוניות. כל גורם של מספרי
    האתגר RSA שפורקו מוכח גם כראשוני בתעודת ECPP (52 מהם) ש־PARI/GP בודק.
 2. **רישום טענות עם טקסונומיה קבועה.** כל אחת מ־28 השורות נושאת פסק דין
@@ -84,9 +94,9 @@ uv run python run_all.py
 הפלט הצפוי (השורות האחרונות):
 
 ```text
-501 passed
+505 passed
 == verify seal
-seal holds. chain_hash: 92ccaaf6f18b31105605e74a0c49143f412f74e773890cad3b2718a17c11fce4
+seal holds. chain_hash: 77d5c49bb770333fe43a7537aca3d59d1a03c5ea3ef254034c5bda085fb90e93
 provenance verified
 ```
 
@@ -111,7 +121,7 @@ RESULT: OK. N = p * q with p and q probable primes (not a proof).
 ## תוצאות
 
 **עלות ה־general number field sieve, בשנות-GPU.** הטווחים מכסים את ההקרנות
-משני עוגני ה־GPU (RSA-260 על GPU ממחלקת B200, RSA-896 על H100), שנשמרים נפרדים כי אף
+משני עוגני ה־GPU (RSA-260 על GPU ממחלקת B200, RSA-896 נלקח כ־H100: המקור מציין ⁦H100⁩ עבור הצמתים, לא עבור סך ⁦30⁩ שנות-GPU), שנשמרים נפרדים כי אף
 מקור קריא אינו נותן יחס תפוקה בין הדגמים האלה.
 
 | ביטים | שנות-GPU | מצב |
@@ -125,6 +135,8 @@ RESULT: OK. N = p * q with p and q probable primes (not a proof).
 אם ההרצה ב־2048 ביטים ניתנת למימוש פיזי; [`docs/findings.md`](docs/findings.md)
 נותן הערכות אנרגיה שאינן כוללות תשתית ועלויות מרמזות (אינדיקטיביות) בדולרים, תחת
 הנחות מוצהרות, לא עלויות מינימום מאומתות של התקפה.
+
+בדיקת הצורה שנרשמה מראש, על הסולם שמדדנו (⁦60⁩ עד ⁦100⁩ ספרות), לא עברה; ראו את האזהרה בראש הדף ואת [`docs/findings.md`](docs/findings.md#a1-a-measured-factoring-ladder-60-to-100-digits-amendment-a1).
 
 ![טווחי העלות של ה־general number field sieve לפי גודל מפתח, עוגנים שנמדדו וטווחים מוקרנים](output/figures/fig-cost-bands.svg)
 
@@ -166,7 +178,7 @@ RESULT: OK. N = p * q with p and q probable primes (not a proof).
 ## שלמות
 
 ```bash
-uv run python make_provenance.py --verify   # seal holds. chain_hash: 92ccaaf6...1fce4
+uv run python make_provenance.py --verify   # seal holds. chain_hash: 77d5c49b...90e93
 shasum -a 256 -c SHA256SUMS                  # same digests, standard tool
 ```
 

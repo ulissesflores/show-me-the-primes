@@ -378,7 +378,7 @@
       "claimed_by": "Anthropic",
       "reported_by": [
         "Szeider",
-        "Majdoddin"
+        "an independent author"
       ],
       "verdict": "asymptotic only",
       "verdict_basis": "Unrefereed preprint; theory result with no practical effect shown at deployed key sizes.",
@@ -389,7 +389,7 @@
       "source_ids": [
         "hexagon-eth-anthropic",
         "szeider-addendum-anthropic",
-        "majdoddin-2026-crossover"
+        "eth-crossover-3sat-2026-10-30"
       ],
       "verification": "non-trivial",
       "verification_note": "A machine-checked proof accepted by independent referees; any effect on keys needs an explicit constant.",
@@ -474,11 +474,11 @@
       }
     },
     {
-      "id": "kaarelson-2026-semaev",
+      "id": "ic-ecdlp-2026-claim",
       "date": "2026-10-31",
       "claim": "Las Vegas elliptic-curve discrete logarithm by Semaev index calculus in expected time p^(2/m+o(1)); a crossover exists at log2 log2 p >= 6.292e7.",
       "claim_type": "discrete logarithm",
-      "claimed_by": "Kaarelson",
+      "claimed_by": "an independent author",
       "reported_by": [
         "isogeny-labs"
       ],
@@ -487,12 +487,12 @@
       "outcome": null,
       "two_primes_posted": null,
       "challenge": null,
-      "primary_source": "kaarelson-complexity",
+      "primary_source": "ic-ecdlp-complexity",
       "source_ids": [
-        "kaarelson-complexity",
-        "kaarelson-crossover-v2",
+        "ic-ecdlp-complexity",
+        "ic-ecdlp-crossover-v2",
         "isogeny-pr4672-unverified",
-        "kaarelson-lean-sorry"
+        "ic-ecdlp-lean-sorry"
       ],
       "verification": "non-trivial",
       "verification_note": "Independent verification of the proof (the Lean statement is not enough) and an implementation that solves a discrete log on a challenge curve.",

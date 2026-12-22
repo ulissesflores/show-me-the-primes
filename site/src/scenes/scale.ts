@@ -581,6 +581,19 @@ function humanScale(doc: Document): HTMLElement {
     h(doc, "p", { class: "ruler-note" }, t("scale.human.note")));
 }
 
+/** What did not hold: the failed registered predictions, in words (the numbers live in docs/findings.md). */
+function failed(doc: Document): HTMLElement {
+  const sc = results.scale;
+  const bitsOf = (bits: number): Child => cite(doc, "results", `scale.projections.${sc.projections.findIndex((q) => q.bits === bits && q.status !== "near calibration anchor")}.bits`, "plain");
+  return h(doc, "div", { class: "failed card" },
+    h(doc, "h2", { class: "cap-title" }, t("scale.failed.title")),
+    h(doc, "p", { class: "prose" }, t("scale.failed.p1")),
+    h(doc, "p", { class: "prose" }, ...rich("scale.failed.p2", { mid: bitsOf(1024), far: bitsOf(2048) })),
+    h(doc, "p", { class: "prose" }, ...rich("scale.failed.p3", {
+      link: h(doc, "a", { href: "https://github.com/ulissesflores/show-me-the-primes/blob/main/docs/findings.md#what-did-not-hold" }, t("scale.failed.link")),
+    })));
+}
+
 export function scaleScene(doc: Document): HTMLElement {
   const anchors = results.scale.anchors;
   const top = anchors.reduce((best, a, i) => (a.bits > (anchors[best]?.bits ?? 0) ? i : best), 0);
@@ -593,7 +606,7 @@ export function scaleScene(doc: Document): HTMLElement {
   });
   const l = lesson(doc);
   const measure = table(doc);
-  const section = clause(doc, SCALE, t("scale.title"), statement, l.body, l.keys, humanScale(doc), measure, technical(doc));
+  const section = clause(doc, SCALE, t("scale.title"), statement, l.body, l.keys, humanScale(doc), failed(doc), measure, technical(doc));
   // The lesson comes first; the Statement of Result (the sentence to cite) follows it, above the table.
   const stmt = section.querySelector(":scope > .stmt");
   if (stmt) section.insertBefore(stmt, measure);

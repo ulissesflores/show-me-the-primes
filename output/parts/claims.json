@@ -379,12 +379,12 @@
       },
       "reported_by": [
         "Szeider",
-        "Majdoddin"
+        "an independent author"
       ],
       "source_ids": [
         "hexagon-eth-anthropic",
         "szeider-addendum-anthropic",
-        "majdoddin-2026-crossover"
+        "eth-crossover-3sat-2026-10-30"
       ],
       "two_primes_posted": null,
       "verdict": "asymptotic only",
@@ -468,11 +468,11 @@
       "challenge": null,
       "claim": "Las Vegas elliptic-curve discrete logarithm by Semaev index calculus in expected time p^(2/m+o(1)); a crossover exists at log2 log2 p >= 6.292e7.",
       "claim_type": "discrete logarithm",
-      "claimed_by": "Kaarelson",
+      "claimed_by": "an independent author",
       "date": "2026-10-31",
-      "id": "kaarelson-2026-semaev",
+      "id": "ic-ecdlp-2026-claim",
       "outcome": null,
-      "primary_source": "kaarelson-complexity",
+      "primary_source": "ic-ecdlp-complexity",
       "produce_cost": {
         "reason": "No production cost is stated in the cited sources.",
         "source_ids": [],
@@ -482,10 +482,10 @@
         "isogeny-labs"
       ],
       "source_ids": [
-        "kaarelson-complexity",
-        "kaarelson-crossover-v2",
+        "ic-ecdlp-complexity",
+        "ic-ecdlp-crossover-v2",
         "isogeny-pr4672-unverified",
-        "kaarelson-lean-sorry"
+        "ic-ecdlp-lean-sorry"
       ],
       "two_primes_posted": null,
       "verdict": "credible, unverified",

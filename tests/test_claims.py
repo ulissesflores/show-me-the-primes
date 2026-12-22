@@ -65,7 +65,7 @@ PINNED: dict[str, tuple[str, list[str], str]] = {
         "credible, unverified",
     ),
     "openai-2026-eth": ("OpenAI", [], "asymptotic only"),
-    "anthropic-2026-eth": ("Anthropic", ["Szeider", "Majdoddin"], "asymptotic only"),
+    "anthropic-2026-eth": ("Anthropic", ["Szeider", "an independent author"], "asymptotic only"),
     "ionq-2026-secp256k1": ("Häner et al. (IonQ)", [], "credible, unverified"),
     "li-2026-rsa-2048": ("Li et al.", [], "credible, unverified"),
     "mazor-pass-2026-eth": ("Mazor and Pass", [], "asymptotic only"),
@@ -75,7 +75,7 @@ PINNED: dict[str, tuple[str, list[str], str]] = {
         "asymptotic only",
     ),
     "zhejiang-2026-ecdlp": ("Liu, Zhang and Ren (Zhejiang)", [], "asymptotic only"),
-    "kaarelson-2026-semaev": ("Kaarelson", ["isogeny-labs"], "credible, unverified"),
+    "ic-ecdlp-2026-claim": ("an independent author", ["isogeny-labs"], "credible, unverified"),
     "cogentic-2026-unconditional-factoring": (
         "Google (Cogentic papers)",
         ["Charles Guillemet", "Scott Aaronson"],

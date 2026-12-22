@@ -15,7 +15,7 @@ Sitio web (en portugués): [showmetheprimes.com](https://showmetheprimes.com/)
 [![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue)](LICENSES/Apache-2.0.txt)
 [![Text and data: CC BY 4.0](https://img.shields.io/badge/text%20%26%20data-CC%20BY%204.0-lightgrey)](LICENSES/CC-BY-4.0.txt)
 [![Python 3.11 | 3.12 | 3.13](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-3776AB)](pyproject.toml)
-[![Tests: 501 passing](https://img.shields.io/badge/tests-501%20passing-brightgreen)](tests/)
+[![Tests: 505 passing](https://img.shields.io/badge/tests-505%20passing-brightgreen)](tests/)
 [![Reproducible: SHA-256 chain](https://img.shields.io/badge/reproducible-SHA--256%20chain-6f42c1)](output/hash-chain.md)
 [![REUSE compliant](https://img.shields.io/badge/REUSE-compliant-green)](REUSE.toml)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18551/badge)](https://www.bestpractices.dev/projects/18551)
@@ -33,6 +33,17 @@ Sitio web (en portugués): [showmetheprimes.com](https://showmetheprimes.com/)
 > 761 veces el mayor arreglo registrado aquí (1.180); los diseños en otro hardware, como unos
 > 23.000 cúbits cat, descansan en supuestos distintos y no son directamente comparables.
 
+> [!WARNING]
+> **Lo que no se confirmó.** Escribimos las predicciones antes de ejecutarlas e informamos primero las que fallaron.
+> Esperábamos que la ley de coste de nuestro modelo (una constante fija) quedara a menos de 2 puntos del mejor ajuste
+> (puntos de AIC, una medida de la calidad del ajuste) en una escalera de 45 factorizaciones que ejecutamos nosotros,
+> de 60 a 100 dígitos. Quedó **a 189 puntos**: el coste real crece más despacio de lo que dice esa ley. Una segunda
+> predicción también falló: con un mismo programa de GPU esperábamos la B200 de 1,1 a 2,5 veces más rápida que la
+> H100, y la H100 tardó un 6 % y un 10 % menos. Esa prueba también falló su propia comprobación de entorno, y en ambas
+> GPU el programa recurrió a un ajuste por defecto, de modo que mide ese recurso y no cada GPU en su mejor caso (con
+> los ajustes de los propios autores, la B200 fue más rápida). Qué cambia: las bandas del modelo para 1024 y 2048 bits
+> no tienen detrás una comprobación de forma; léanse como un suelo de la incertidumbre. Detalles: [`docs/findings.md`](docs/findings.md#what-did-not-hold).
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/findings-es-dark.svg">
   <img src="assets/brand/findings-es-light.svg" width="100%" alt="Tres paneles. Las afirmaciones: 3 de 28 afirmaciones desde 2021 están verificadas, y solo una afirmación de factorización puede estarlo; el resto no es una tasa de afirmaciones falsas (3 verificadas, 1 real pero no factorización, 9 creíbles pero no verificadas, 8 solo asintóticas, 7 rumores). Los récords: el mayor número de desafío RSA factorizado en público tiene 896 bits, frente a 2048 bits, el tamaño de RSA habitual en uso. Recuentos de cúbits: 897.864 cúbits físicos en el diseño de Gidney de 2025 para RSA-2048 frente a 1.180 en el mayor arreglo registrado aquí, 761 veces más, escala logarítmica, solo recuentos, no capacidad ni calendario.">
@@ -42,7 +53,7 @@ Sitio web (en portugués): [showmetheprimes.com](https://showmetheprimes.com/)
 
 1. **Un estándar de verificación, hecho ejecutable.** `python -m twoprimes verify N p` comprueba una
    factorización afirmada en mucho menos de un segundo y dice qué es N (un número de desafío RSA, un
-   peldaño de la escalera pública de desafíos, o ninguno de los dos). Producir RSA-896 llevó unos 30 años-GPU;
+   peldaño de la escalera pública de desafíos, o ninguno de los dos). Producir RSA-896 llevó unos 30 años-GPU, según su propio autor;
    comprobarlo lleva una división y dos pruebas de primalidad. Cada factor de los números de
    desafío RSA factorizados también se prueba primo con un certificado ECPP (52 de ellos) que PARI/GP comprueba.
 2. **Un registro de afirmaciones con taxonomía fija.** Cada una de las 28 filas lleva un veredicto
@@ -84,9 +95,9 @@ La reverificación de los certificados necesita PARI/GP (`gp` en el PATH, por ej
 Salida esperada (últimas líneas):
 
 ```text
-501 passed
+505 passed
 == verify seal
-seal holds. chain_hash: 92ccaaf6f18b31105605e74a0c49143f412f74e773890cad3b2718a17c11fce4
+seal holds. chain_hash: 77d5c49bb770333fe43a7537aca3d59d1a03c5ea3ef254034c5bda085fb90e93
 provenance verified
 ```
 
@@ -111,7 +122,7 @@ comprueba todos los hashes.
 ## Resultados
 
 **Coste de la criba general de cuerpos de números, en años-GPU.** Las bandas abarcan las proyecciones a partir
-de las dos anclas de GPU (RSA-260 en GPU de clase B200, RSA-896 en H100), mantenidas separadas porque ninguna
+de las dos anclas de GPU (RSA-260 en GPU de clase B200, RSA-896 tomado como H100: la fuente nombra H100 para los nodos, no para el total de 30 años-GPU), mantenidas separadas porque ninguna
 fuente legible da una razón de rendimiento entre esos modelos.
 
 | Bits | Años-GPU | Estado |
@@ -125,6 +136,8 @@ tolerancia 1,81 a 4,07) se superó. Nada aquí pone a prueba el modelo en 1024 o
 la ejecución de 2048 bits es físicamente realizable; [`docs/findings.md`](docs/findings.md)
 ofrece estimaciones de energía que dejan fuera la infraestructura y costes indicativos en dólares, bajo
 supuestos declarados, no costes mínimos validados de un ataque.
+
+La comprobación de forma preregistrada, sobre nuestra escalera medida (60 a 100 dígitos), no se superó; véase el aviso del inicio y [`docs/findings.md`](docs/findings.md#a1-a-measured-factoring-ladder-60-to-100-digits-amendment-a1).
 
 ![Bandas de coste de la criba general de cuerpos de números por tamaño de clave, anclas medidas y bandas proyectadas](output/figures/fig-cost-bands.svg)
 
@@ -166,7 +179,7 @@ cifrados que se recogen hoy aún pueden ser sensibles cuando un ataque sea facti
 ## Integridad
 
 ```bash
-uv run python make_provenance.py --verify   # seal holds. chain_hash: 92ccaaf6...1fce4
+uv run python make_provenance.py --verify   # seal holds. chain_hash: 77d5c49b...90e93
 shasum -a 256 -c SHA256SUMS                  # same digests, standard tool
 ```
 

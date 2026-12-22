@@ -134,4 +134,11 @@ export const ptScale = {
   "scale.human.sand": "Se cada grão de areia fosse uma GPU trabalhando um ano: o recorde público é uma pitada de {grains} grãos; a chave usada hoje é {min} a {max} metros cúbicos de areia, grão a grão.",
   "scale.human.limits": "Essas imagens descrevem só esta extrapolação clássica. Não estimam o custo de um ataque quântico nem o prazo até ele, e não dão margem para adiar a migração.",
   "scale.human.note": "Cada número abre a conta e a fonte. Faixa baixa e alta, como na projeção; as contas estão em site/src/data/derived.ts.",
+
+  // What did not hold: the failed registered predictions
+  "scale.failed.title": "O que não se confirmou",
+  "scale.failed.p1": "Escrevemos as previsões antes de rodar, e algumas falharam. Esperávamos que a lei de custo do nosso modelo acompanhasse uma escada de fatorações que nós mesmos rodamos, com números bem menores que qualquer chave em uso. Não acompanhou: o custo real cresce mais devagar do que essa lei diz. Esperávamos também que um modelo de GPU mais novo fosse claramente mais rápido que um mais antigo no mesmo programa; o mais antigo terminou antes, mas o programa caiu num ajuste padrão nas duas, então esse teste não classifica as duas GPUs.",
+  "scale.failed.p2": "O que isso muda: as faixas de custo para chaves de {mid} e {far} bits não têm por trás um teste da sua forma. Leia-as como um piso da incerteza, não como estimativa validada.",
+  "scale.failed.p3": "Os números e todas as previsões registradas, as que se confirmaram e as que não, estão {link}.",
+  "scale.failed.link": "nos resultados do repositório",
 } as const;

@@ -640,8 +640,8 @@
     "reported_by": "ellipticnews.wordpress.com"
   },
   {
-    "id": "kaarelson-complexity",
-    "fact": "Kaarelson: Las Vegas, Semaev index calculus, expected time p^{2/m+o(1)} for fixed m (faster than rho for m>=5)",
+    "id": "ic-ecdlp-complexity",
+    "fact": "Independent author: Las Vegas, Semaev index calculus, expected time p^{2/m+o(1)} for fixed m (faster than rho for m>=5)",
     "value": "p^{2/m+o(1)}",
     "quote": "in expected time p<sup>2/m+o(1)</sup> for every fixed m",
     "url": "https://github.com/Slait/fast-ecdlp",
@@ -650,14 +650,14 @@
     "status": "archived",
     "wayback_url": null,
     "sha256": "694f90b9771170003a92856ef431d552aefbd4f03779276ee039b930f756a5c5",
-    "capture": "slait-readme.md",
+    "capture": "ic-ecdlp-fork-readme.md",
     "reason": null,
-    "open_question": "Repo is a fork (Slait) of kaarelkaarelson/fast-ecdlp; original also captured. Not subexponential by itself, contra Zhejiang abstract. ; No Wayback copy: the Internet Archive save failed (HTTP 523, 2026-11-27/28).",
+    "open_question": "Repo is a fork of fast-ecdlp by an independent author; original also captured. Not subexponential by itself, contra Zhejiang abstract. ; No Wayback copy: the Internet Archive save failed (HTTP 523, 2026-11-27/28).",
     "reported_by": null
   },
   {
-    "id": "kaarelson-crossover-v1",
-    "fact": "Kaarelson v1 crossover: log2 log2 p >~ 5e11",
+    "id": "ic-ecdlp-crossover-v1",
+    "fact": "Index calculus v1 (independent author) crossover: log2 log2 p >~ 5e11",
     "value": "log2 log2 p >= 5*10^11",
     "quote": "The guarantee beats rho only once log<sub>2</sub> log<sub>2</sub> p ≳ 5·10<sup>11</sup>",
     "url": "https://github.com/Slait/fast-ecdlp",
@@ -666,14 +666,14 @@
     "status": "archived",
     "wayback_url": null,
     "sha256": "694f90b9771170003a92856ef431d552aefbd4f03779276ee039b930f756a5c5",
-    "capture": "slait-readme.md",
+    "capture": "ic-ecdlp-fork-readme.md",
     "reason": null,
     "open_question": "No Wayback copy: the Internet Archive save failed (HTTP 523, 2026-11-27/28).",
     "reported_by": null
   },
   {
-    "id": "kaarelson-crossover-v2",
-    "fact": "Kaarelson v2 best crossover: log2 log2 p >= 6.292e7",
+    "id": "ic-ecdlp-crossover-v2",
+    "fact": "Index calculus v2 (independent author) best crossover: log2 log2 p >= 6.292e7",
     "value": "log2 log2 p >= 6.292*10^7",
     "quote": "best crossover log<sub>2</sub> log<sub>2</sub> p ≥ 6.292·10<sup>7</sup>",
     "url": "https://github.com/Slait/fast-ecdlp",
@@ -682,13 +682,13 @@
     "status": "archived",
     "wayback_url": null,
     "sha256": "694f90b9771170003a92856ef431d552aefbd4f03779276ee039b930f756a5c5",
-    "capture": "slait-readme.md",
+    "capture": "ic-ecdlp-fork-readme.md",
     "reason": null,
     "open_question": "README says 'about a billion times earlier than version 1' but 5e11/6.292e7 is ~8e3; inconsistent as stated (probably refers to p, not loglog p). ; No Wayback copy: the Internet Archive save failed (HTTP 523, 2026-11-27/28).",
     "reported_by": null
   },
   {
-    "id": "kaarelson-lean-sorry",
+    "id": "ic-ecdlp-lean-sorry",
     "fact": "Lean 'sorry' is deliberate: only Challenge.lean statement (proved in Solution.lean)",
     "value": "1 deliberate sorry",
     "quote": "(the Challenge's theorem, on purpose)",
@@ -698,14 +698,14 @@
     "status": "archived",
     "wayback_url": null,
     "sha256": "f2024750550bd9cee655dd4c7fb7482777b100ae3de42c25102ad34813de8b8b",
-    "capture": "slait-verification.md",
+    "capture": "ic-ecdlp-fork-verification.md",
     "reason": null,
     "open_question": "The 'sorry' in the Lean file is the Challenge statement by design, not a gap. Isogeny-labs assessment flags 'its disclosed sorry'. ; No Wayback copy: the Internet Archive save failed (HTTP 523, 2026-11-27/28).",
     "reported_by": null
   },
   {
-    "id": "kaarelson-no-eprint",
-    "fact": "Kaarelson: ePrint link 'to appear'; AI-produced with Claude Opus 5.5",
+    "id": "ic-ecdlp-no-eprint",
+    "fact": "Independent author: ePrint link 'to appear'; AI-produced with Claude Opus 5.5",
     "value": "no ePrint id",
     "quote": "IACR Cryptology ePrint Archive, link to appear.",
     "url": "https://github.com/Slait/fast-ecdlp",
@@ -714,7 +714,7 @@
     "status": "archived",
     "wayback_url": null,
     "sha256": "694f90b9771170003a92856ef431d552aefbd4f03779276ee039b930f756a5c5",
-    "capture": "slait-readme.md",
+    "capture": "ic-ecdlp-fork-readme.md",
     "reason": null,
     "open_question": "No Wayback copy: the Internet Archive save failed (HTTP 523, 2026-11-27/28).",
     "reported_by": null
@@ -732,7 +732,7 @@
     "sha256": "804af8a99d6e66b8ac043761c86a82d22006b47b99eaa871302e6e4dc2d0f5d5",
     "capture": "isogeny-pr4672.html",
     "reason": null,
-    "open_question": "'unverified' describes THEIR assessment, not a refutation of Kaarelson. ; No Wayback copy: the Internet Archive save failed (HTTP 523, 2026-11-27/28).",
+    "open_question": "'unverified' describes THEIR assessment, not a refutation of the author. ; No Wayback copy: the Internet Archive save failed (HTTP 523, 2026-11-27/28).",
     "reported_by": "github.com"
   },
   {
@@ -768,10 +768,10 @@
     "reported_by": null
   },
   {
-    "id": "zhejiang-describes-akshima-kaarelson",
-    "fact": "Zhejiang abstract calls Akshima et al. and Kaarelson 'Las Vegas subexponential' ECDLP algorithms",
+    "id": "zhejiang-describes-akshima-ic-ecdlp",
+    "fact": "Zhejiang abstract calls Akshima et al. and an independent author 'Las Vegas subexponential' ECDLP algorithms",
     "value": "as stated",
-    "quote": "Akshima et al. (2026) and Kaarelson (2026) obtained Las Vegas subexponential algorithms for the elliptic-curve discrete logarithm problem over prime fields",
+    "quote": "Akshima et al. (2026) and [an independent author] (2026) obtained Las Vegas subexponential algorithms for the elliptic-curve discrete logarithm problem over prime fields",
     "url": "https://eprint.iacr.org/2026/3020",
     "class": "primary",
     "accessed": "2026-11-27",
@@ -780,7 +780,7 @@
     "sha256": "3b4f12245369b5b6fd610dd4eeb7604c46e07b78afbd7310ed88aa18f9358912",
     "capture": "eprint-abs-2026-3020.html",
     "reason": null,
-    "open_question": "Contradicts Kaarelson's own README (p^{2/m}, not subexponential per se): third-party mischaracterisation.",
+    "open_question": "Contradicts the author's own README (p^{2/m}, not subexponential per se): third-party mischaracterisation.",
     "reported_by": null
   },
   {
@@ -2704,8 +2704,8 @@
     "reported_by": null
   },
   {
-    "id": "majdoddin-2026-crossover",
-    "fact": "Majdoddin (arXiv 2610.41622, 2026-10-30): the crossover of Anthropic's 3-SAT algorithm falls to about 2^(8.6e9) variables (from 2^(2.2e12)) and, at clause density one, to about 2^420 clauses (from 2^33858); no algorithm of its class gains below about 2^6000 variables",
+    "id": "eth-crossover-3sat-2026-10-30",
+    "fact": "An independent author (arXiv 2610.41622, 2026-10-30): the crossover of Anthropic's 3-SAT algorithm falls to about 2^(8.6e9) variables (from 2^(2.2e12)) and, at clause density one, to about 2^420 clauses (from 2^33858); no algorithm of its class gains below about 2^6000 variables",
     "value": "crossover about 2^(8.6e9) variables, 2^420 clauses at density one; structural floor about 2^6000 variables",
     "quote": "an asymptotic bound does not say from which input size, the crossover point, they beat the best known algorithms",
     "url": "https://arxiv.org/abs/2610.41622",

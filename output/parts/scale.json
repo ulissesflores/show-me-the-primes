@@ -50,7 +50,7 @@
     {
       "bits": 896,
       "calibration": true,
-      "hardware": "gpu: H100",
+      "hardware": "gpu: H100 (assumed)",
       "name": "RSA-896",
       "reported_total": 30.0,
       "source_ids": [
@@ -79,7 +79,7 @@
     "extrapolation": "extrapolation, not validated: nothing in this repository tests the model at 1024 or 2048 bits",
     "formula": "cost(b) = A * L(b), L(b) = exp(c (b ln 2)^(1/3) (ln(b ln 2))^(2/3))",
     "note_energy": "lower bound: nominal board power and a 2009 energy estimate; it excludes the memory and linear-algebra constraint, which dominates at large sizes, as well as cooling and host machines; the run is not known to be physically realisable at 2048 bits",
-    "note_gpu_models": "RSA-260 ran on B200/GB200/GB300 and RSA-896 on H100; no sourced throughput ratio exists, so anchors are kept per model and the band spans both",
+    "note_gpu_models": "RSA-260 ran on B200/GB200/GB300; RSA-896 is taken as H100 (its source names H100 for the nodes and the sieving, not for the 30 GPU-years total); no sourced throughput ratio exists, so anchors are kept per model and the band spans both",
     "o1": 0,
     "price_source_ids": [
       "h100-runpod-secure-4-39",

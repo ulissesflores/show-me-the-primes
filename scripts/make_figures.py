@@ -233,10 +233,14 @@ def draw_crossover() -> list[Path]:
 
     rows = {r["id"]: r for r in crossover.build_rows()}
     fig, (ax, bx) = plt.subplots(1, 2, figsize=(11.5, 4.6), gridspec_kw={"width_ratios": [3, 2]})
-    labels = ["Kaarelson v2", "Kaarelson v1", "Bochum\n(via Menezes)"]
+    labels = [
+        "Index calculus v2\n(independent author)",
+        "Index calculus v1\n(independent author)",
+        "Bochum\n(via Menezes)",
+    ]
     values = [
-        rows["kaarelson"]["threshold_log2_log2_p"]["v2"],
-        rows["kaarelson"]["threshold_log2_log2_p"]["v1"],
+        rows["ic-ecdlp"]["threshold_log2_log2_p"]["v2"],
+        rows["ic-ecdlp"]["threshold_log2_log2_p"]["v1"],
         rows["bochum-via-menezes"]["threshold_log2_b"],
     ]
     ax.bar(labels, values, color=[BAND, BAND, WARN], alpha=0.75)

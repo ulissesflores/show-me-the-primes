@@ -148,13 +148,13 @@ def test_explicit_constant_column() -> None:
     """The yes / no / labelled column matches the plan, row by row."""
     assert {r: v["explicit"] for r, v in ROWS.items()} == {
         "google-cogentic": "yes",
-        "kaarelson": "yes",
+        "ic-ecdlp": "yes",
         "bochum-via-menezes": "labelled",
         "zhejiang": "no",
         "openai-eth": "no",
     }
     assert ROWS["google-cogentic"]["constant"] == 105.0
-    assert ROWS["kaarelson"]["threshold_log2_log2_p"] == {"v2": 6.292e7, "v1": 5e11}
+    assert ROWS["ic-ecdlp"]["threshold_log2_log2_p"] == {"v2": 6.292e7, "v1": 5e11}
     assert ROWS["bochum-via-menezes"]["threshold_log2_b"] == 2.0**17
     assert "third party" in ROWS["bochum-via-menezes"]["label"]
     for rid in ("zhejiang", "openai-eth"):
@@ -178,13 +178,13 @@ def test_google_constant_is_impractical() -> None:
 def test_required_sizes_are_far_above_deployed_curves() -> None:
     """Every stated threshold needs a field far beyond 521 bits."""
     assert math.log2(521) < 9.03
-    assert ROWS["kaarelson"]["threshold_log10_b_required"]["v2"] == pytest.approx(
+    assert ROWS["ic-ecdlp"]["threshold_log10_b_required"]["v2"] == pytest.approx(
         1.89408e7, rel=1e-5
     )
     assert ROWS["bochum-via-menezes"]["threshold_log10_b_required"] == pytest.approx(
         39456.6, rel=1e-6
     )
-    assert crossover.KAARELSON_THRESHOLDS["v2"] > math.log2(521) * 1e6
+    assert crossover.IC_ECDLP_THRESHOLDS["v2"] > math.log2(521) * 1e6
     assert crossover.MENEZES_LOG2_B > math.log2(521) * 1e3
 
 
