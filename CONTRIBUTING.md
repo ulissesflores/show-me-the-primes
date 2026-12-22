@@ -1,5 +1,7 @@
 # Contributing
 
+**English** · [Português (Brasil)](docs/community/CONTRIBUTING.pt-BR.md) · [Español](docs/community/CONTRIBUTING.es.md) · [Italiano](docs/community/CONTRIBUTING.it.md) · [עברית](docs/community/CONTRIBUTING.he.md)
+
 Thank you for looking. This is a research repository whose numbers are sealed, so a few rules
 differ from an ordinary project.
 
@@ -53,3 +55,5 @@ CC-BY-4.0 for text and data, as stated in `NOTICE`.
 ## Security
 
 Report vulnerabilities privately; see `SECURITY.md`.
+
+Participation is governed by the [Code of Conduct](CODE_OF_CONDUCT.md).
