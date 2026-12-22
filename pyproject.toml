@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "show-me-the-primes"
-version = "0.1.0"
+version = "0.1.1"
 description = "Show Me the Primes: the real order of magnitude of breaking RSA and ECC"
 requires-python = ">=3.11"
 license = "Apache-2.0"

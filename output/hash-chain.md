@@ -1,6 +1,6 @@
 # Hash chain
 
-- **chain_hash** (SHA-256 over code, tests, declared data and derived results): `77d5c49bb770333fe43a7537aca3d59d1a03c5ea3ef254034c5bda085fb90e93`
+- **chain_hash** (SHA-256 over code, tests, declared data and derived results): `7c16f1137a0ad7e0b60877be7f1de1760773504e888ad55246f1f3348270b421`
 - Recompute with `python make_provenance.py --verify`; cross-check with `shasum -a 256 -c SHA256SUMS`.
 - The chain depends on file bytes only. Running `python run_all.py` on any machine rebuilds the derived results and must reproduce this value.
 
@@ -24,7 +24,7 @@
 - `26f5cbd3ae995359b4f1c399adb58bad2580ebfc6f79726a2dea79f1d274dbc3`  scripts/run_measure_ladder.py
 - `d9c569465d861a0dad8de4b69c8746b1cb4a2b36665ecb0a9615af85504d0a34`  scripts/run_n2.py
 - `4947bb3b6b14b29c9dc09563308283a5394b2aeb5bed746873497995df19ee34`  scripts/verify_paper_numbers.py
-- `e2fd0fcd6b8372c67b59bf4a969d67a60b179df3200e576dc6cae581bd6c6020`  src/twoprimes/__init__.py
+- `1c891faf403e14daa0964e0e993d6f6aed1fc6a1c7cf14b47576a5756edb9018`  src/twoprimes/__init__.py
 - `25275e4d20d550d58d129ac09ee09c59e8ddf53d17f9e171fecafbc4ae78115a`  src/twoprimes/__main__.py
 - `404c3c41e76cabb9ccf6fe030f6264c69e0af8a8fbcec578262f8fb0b0bc8e7b`  src/twoprimes/claims.py
 - `8e755c70fd445b1db50e2c2f9abc72f95e7b4e0849732ceabc7cfa36a486f837`  src/twoprimes/crossover.py
@@ -52,7 +52,7 @@
 - `6a82acf4f004354c13be8e053866986e8f18ba99e5e2744c323f5e0167fddb3f`  tests/test_lab_audit.py
 - `e00c6e8988e11f2c3fdb18858f12df82a9017dd2a6b6f32af0290e14c98c5da2`  tests/test_ladder.py
 - `94aa6f528d542f441f647ca2522174b1e0a3c39f74fbe0ad7ca03645b0509bf0`  tests/test_ladder_fit.py
-- `9194b83d4681d14275b8fafc81158eb6ad1dc659e3ea69bb27877d2aa7459ab3`  tests/test_metadata.py
+- `d4f95a846f690a0d5275c6af8c17e2ff5c3d9425086eeccdb5f4b92a67df2ce7`  tests/test_metadata.py
 - `b547d9f2073960ddaabddf94b21161b2604c0f008f957fd4e5a3425691cb97b9`  tests/test_metamorphic.py
 - `c737c5d443e0772e2d23ef44e2859978d6c8e08ed5578b23e3fdf002d9e7c9b6`  tests/test_nums_series.py
 - `cd2621786da4183f028e9799be2a384e3660ae69a17a5b7aca9dc4a1d420d092`  tests/test_paper_numbers.py
@@ -188,7 +188,7 @@
 - Recorded, not hashed: these values vary by machine or toolchain, or are upgraded after the seal, so folding them into chain_hash would break the guarantee.
 - platform: `macOS-26.7.5-arm64-arm-64bit-Mach-O`
 - python: `3.14.10`
-- git_commit: `2f5f89638c7ce2a8ae305f9eccaa431c2bb441a2`
+- git_commit: `ac3ad5bf9bcc9e452ef88c6b94164690f64db5b3`
 - `42a621a28ed0c95014c1c6d76815d32ecbec90b437b20fc23900f6a5e650fc0f`  data/preregistration.sha256.ots
 - `90c9d58ca563e65a52e853dec206e1ca68c2d353f4b6570b3a6565d9b30293db`  requirements.lock
 - `67ea081f3bf45c3a36187e9f316007170d9d30637a101073d8cfcc4a53796fc7`  uv.lock

@@ -1,6 +1,6 @@
 {
   "title": "Show Me the Primes: the real order of magnitude of breaking RSA and ECC",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "upload_type": "software",
   "access_right": "closed",
   "license": "Apache-2.0",
