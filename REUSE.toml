@@ -30,6 +30,7 @@ path = [
   "CITATION.cff",
   "codemeta.json",
   ".zenodo.json",
+  ".bestpractices.json",
 ]
 precedence = "closest"
 SPDX-FileCopyrightText = "2026 Carlos Ulisses Flores (Codex Hash Ltda.)"
