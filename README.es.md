@@ -41,13 +41,13 @@ Sitio web (en portugués): [showmetheprimes.com](https://showmetheprimes.com/)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/findings-es-dark.svg">
-  <img src="assets/brand/findings-es-light.svg" width="100%" alt="Tres paneles. Las afirmaciones: 3 de 28 afirmaciones desde 2021 están verificadas, y solo una afirmación de factorización puede estarlo; el resto no es una tasa de afirmaciones falsas (3 verificadas, 1 real pero no factorización, 9 creíbles pero no verificadas, 8 solo asintóticas, 7 rumores). Los récords: el mayor número de desafío RSA factorizado en público tiene 896 bits, frente a 2048 bits, un tamaño de RSA en uso. Recuentos de cúbits: 897.864 cúbits físicos en el diseño de Gidney de 2025 para RSA-2048 frente a 1.180 en el mayor arreglo registrado aquí, 761 veces más, escala logarítmica, solo recuentos, no capacidad ni calendario.">
+  <img src="assets/brand/findings-es-light.svg" width="100%" alt="Tres paneles. Las afirmaciones: 3 de 28 afirmaciones desde 2021 están verificadas, y solo una afirmación de factorización puede estarlo; el resto no es una tasa de afirmaciones falsas (3 verificadas, 1 real pero no factorización, 9 creíbles pero no verificadas, 8 solo asintóticas, 7 rumores). Los récords: el mayor número de desafío RSA factorizado en público tiene 896 bits, frente a 2048 bits, un tamaño de RSA en uso. Recuentos de cúbits: 897.864 cúbits físicos en el diseño de Gidney de 2025 para RSA-2048 frente a 1.180 en el mayor arreglo registrado aquí, 761 veces la cantidad, escala logarítmica, solo recuentos, no capacidad ni calendario.">
 </picture>
 
 ## Qué aporta esto
 
 1. **Un estándar de verificación, hecho ejecutable.** `python -m twoprimes verify N p` comprueba una
-   factorización afirmada (mediana de 3 a 39 ms por llamada en los 26 números de desafío RSA factorizados, en un portátil) y dice qué es N (un número de desafío RSA, un
+   factorización afirmada y dice qué es N (un número de desafío RSA, un
    peldaño de la escalera pública de desafíos, o ninguno de los dos). Producir RSA-896 llevó unos 30 años-GPU, según su propio autor;
    comprobarlo lleva una división y dos pruebas de primalidad. Cada factor de los números de
    desafío RSA factorizados también se prueba primo con un certificado ECPP (52 de ellos) que PARI/GP comprueba.
@@ -85,7 +85,7 @@ uv run python make_provenance.py --verify
 uv run python run_all.py
 ```
 
-La comprobación cruzada de los certificados con PARI/GP necesita `gp` en el PATH (por ejemplo `brew install pari` o `apt install pari-gp`); sin él, cuatro pruebas se omiten en local y fallan en CI. La salida siguiente supone que está instalado.
+PARI/GP (por ejemplo `brew install pari` o `apt install pari-gp`) hace la comprobación cruzada de los certificados. La salida siguiente supone que está instalado.
 
 Salida esperada (últimas líneas):
 
@@ -180,7 +180,7 @@ shasum -a 256 -c SHA256SUMS                  # same digests, standard tool
 ```
 
 El chain hash cubre código, pruebas, datos declarados y resultados derivados; las figuras y los
-archivos de lock tienen sus propios hashes en `output/provenance.json`; todos ellos y la plataforma quedan fuera del chain hash
+archivos de lock tienen sus propios hashes en `output/provenance.json`; las figuras, los archivos de lock y la plataforma quedan fuera del chain hash
 porque varían de una máquina a otra
 ([`REPRODUCIBILITY.md`](REPRODUCIBILITY.md), dos sellos). El hash del prerregistro lleva un sello
 RFC 3161 (FreeTSA) y una prueba OpenTimestamps (`data/preregistration.sha256.*`).

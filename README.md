@@ -39,13 +39,13 @@ Website (in Portuguese): [showmetheprimes.com](https://showmetheprimes.com/)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/findings-en-dark.svg">
-  <img src="assets/brand/findings-en-light.svg" width="100%" alt="Three panels. The claims: 3 of 28 claims since 2021 are verified, and only a factoring claim can be; the rest are not a rate of false claims (3 verified, 1 real but not factoring, 9 credible but unverified, 8 asymptotic only, 7 rumors). The records: the largest RSA challenge number factored in public has 896 bits, against 2048 bits, an RSA size in use. Qubit counts: 897,864 physical qubits in Gidney's 2025 design for RSA-2048 against 1,180 in the largest array recorded here, 761 times more, log scale, counts only, not capability or a timeline.">
+  <img src="assets/brand/findings-en-light.svg" width="100%" alt="Three panels. The claims: 3 of 28 claims since 2021 are verified, and only a factoring claim can be; the rest are not a rate of false claims (3 verified, 1 real but not factoring, 9 credible but unverified, 8 asymptotic only, 7 rumors). The records: the largest RSA challenge number factored in public has 896 bits, against 2048 bits, an RSA size in use. Qubit counts: 897,864 physical qubits in Gidney's 2025 design for RSA-2048 against 1,180 in the largest array recorded here, 761 times as many, log scale, counts only, not capability or a timeline.">
 </picture>
 
 ## What this contributes
 
 1. **A verification standard, made executable.** `python -m twoprimes verify N p` checks a
-   claimed factorization (median 3 to 39 ms per call for the 26 factored RSA challenge numbers, on one laptop) and says what N is (an RSA challenge number, a
+   claimed factorization and says what N is (an RSA challenge number, a
    rung of the public challenge ladder, or neither). Producing RSA-896 took about 30 GPU-years, as its author declared;
    checking it takes one division and two primality tests. Every factor of the factored RSA
    challenge numbers is also proved prime by an ECPP certificate (52 of them) that PARI/GP checks.
@@ -83,7 +83,7 @@ uv run python make_provenance.py --verify
 uv run python run_all.py
 ```
 
-The PARI/GP cross-check of the certificates needs `gp` on the PATH (for example `brew install pari` or `apt install pari-gp`); without it, four tests are skipped locally and fail in CI. The output below assumes it is installed.
+PARI/GP (for example `brew install pari` or `apt install pari-gp`) cross-checks the certificates. The output below assumes it is installed.
 
 Expected output (last lines):
 

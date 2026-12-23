@@ -40,13 +40,13 @@ Site: [showmetheprimes.com](https://showmetheprimes.com/)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/findings-pt-BR-dark.svg">
-  <img src="assets/brand/findings-pt-BR-light.svg" width="100%" alt="Três painéis. As alegações: 3 de 28 alegações desde 2021 estão verificadas, e só uma alegação de fatoração pode estar; o resto não é uma taxa de alegações falsas (3 verificadas, 1 real, mas não é fatoração, 9 críveis, mas não verificadas, 8 só assintóticas, 7 boatos). Os recordes: o maior número de desafio RSA fatorado em público tem 896 bits, contra 2048 bits, um tamanho de RSA em uso. Contagens de qubits: 897.864 qubits físicos no projeto de Gidney de 2025 para o RSA-2048 contra 1.180 no maior arranjo registrado aqui, 761 vezes mais, escala logarítmica, apenas contagens, não capacidade nem cronograma.">
+  <img src="assets/brand/findings-pt-BR-light.svg" width="100%" alt="Três painéis. As alegações: 3 de 28 alegações desde 2021 estão verificadas, e só uma alegação de fatoração pode ser verificada; o resto não é uma taxa de alegações falsas (3 verificadas, 1 real, mas não é fatoração, 9 críveis, mas não verificadas, 8 só assintóticas, 7 boatos). Os recordes: o maior número de desafio RSA fatorado em público tem 896 bits, contra 2048 bits, um tamanho de RSA em uso. Contagens de qubits: 897.864 qubits físicos no projeto de Gidney de 2025 para o RSA-2048 contra 1.180 no maior arranjo registrado aqui, 761 vezes a quantidade, escala logarítmica, apenas contagens, não capacidade nem cronograma.">
 </picture>
 
 ## O que este trabalho contribui
 
 1. **Um padrão de verificação, tornado executável.** `python -m twoprimes verify N p` confere uma
-   fatoração alegada (mediana de 3 a 39 ms por chamada nos 26 números de desafio RSA fatorados, num laptop) e diz o que N é (um número de desafio RSA, um
+   fatoração alegada e diz o que N é (um número de desafio RSA, um
    degrau da escada pública de desafios, ou nenhum dos dois). Produzir o RSA-896 levou cerca de 30 GPU-anos, segundo o próprio autor;
    conferi-lo leva uma divisão e dois testes de primalidade. Todo fator dos números de
    desafio RSA fatorados também é provado primo por um certificado ECPP (52 deles) que o PARI/GP confere.
@@ -84,7 +84,7 @@ uv run python make_provenance.py --verify
 uv run python run_all.py
 ```
 
-A conferência cruzada dos certificados com o PARI/GP precisa do `gp` no PATH (por exemplo `brew install pari` ou `apt install pari-gp`); sem ele, quatro testes são pulados na máquina local e falham no CI. A saída abaixo supõe que ele está instalado.
+O PARI/GP (por exemplo `brew install pari` ou `apt install pari-gp`) faz a conferência cruzada dos certificados. A saída abaixo supõe que ele está instalado.
 
 Saída esperada (últimas linhas):
 

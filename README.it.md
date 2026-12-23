@@ -41,13 +41,13 @@ Sito web (in portoghese): [showmetheprimes.com](https://showmetheprimes.com/)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/findings-it-dark.svg">
-  <img src="assets/brand/findings-it-light.svg" width="100%" alt="Tre pannelli. Le affermazioni: 3 su 28 affermazioni dal 2021 sono verificate, e solo un'affermazione di fattorizzazione può esserlo; il resto non è un tasso di affermazioni false (3 verificate, 1 reale ma non fattorizzazione, 9 credibili ma non verificate, 8 solo asintotiche, 7 voci). I record: il più grande numero della sfida RSA fattorizzato in pubblico ha 896 bit, contro 2048 bit, una dimensione RSA in uso. Conteggi di qubit: 897.864 qubit fisici nel progetto di Gidney del 2025 per RSA-2048 contro 1.180 nel più grande array registrato qui, 761 volte di più, scala logaritmica, solo conteggi, non capacità né calendario.">
+  <img src="assets/brand/findings-it-light.svg" width="100%" alt="Tre pannelli. Le affermazioni: 3 su 28 affermazioni dal 2021 sono verificate, e solo un'affermazione di fattorizzazione può esserlo; il resto non è un tasso di affermazioni false (3 verificate, 1 reale ma non fattorizzazione, 9 credibili ma non verificate, 8 solo asintotiche, 7 voci). I record: il più grande numero della sfida RSA fattorizzato in pubblico ha 896 bit, contro 2048 bit, una dimensione RSA in uso. Conteggi di qubit: 897.864 qubit fisici nel progetto di Gidney del 2025 per RSA-2048 contro 1.180 nel più grande array registrato qui, 761 volte tanto, scala logaritmica, solo conteggi, non capacità né calendario.">
 </picture>
 
 ## Cosa apporta questo lavoro
 
 1. **Uno standard di verifica, reso eseguibile.** `python -m twoprimes verify N p` verifica una
-   fattorizzazione dichiarata (mediana da 3 a 39 ms per chiamata per i 26 numeri della sfida RSA fattorizzati, su un portatile) e dice che cos'è N (un numero della sfida RSA, un
+   fattorizzazione dichiarata e dice che cos'è N (un numero della sfida RSA, un
    gradino della scala pubblica delle sfide, o nessuno dei due). Produrre RSA-896 ha richiesto circa 30 anni-GPU, secondo il suo stesso autore;
    verificarlo richiede una divisione e due test di primalità. Ogni fattore dei numeri della
    sfida RSA fattorizzati è anche dimostrato primo da un certificato ECPP (52 di essi) che PARI/GP verifica.
@@ -85,7 +85,7 @@ uv run python make_provenance.py --verify
 uv run python run_all.py
 ```
 
-Il controllo incrociato dei certificati con PARI/GP richiede `gp` nel PATH (per esempio `brew install pari` o `apt install pari-gp`); senza, quattro test vengono saltati in locale e falliscono in CI. L'output seguente presuppone che sia installato.
+PARI/GP (per esempio `brew install pari` o `apt install pari-gp`) esegue il controllo incrociato dei certificati. L'output seguente presuppone che sia installato.
 
 Output atteso (ultime righe):
 
