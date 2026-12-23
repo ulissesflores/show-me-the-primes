@@ -10,7 +10,7 @@
       "resolvedDependencies": [
         {
           "digest": {
-            "sha256": "67ea081f3bf45c3a36187e9f316007170d9d30637a101073d8cfcc4a53796fc7"
+            "sha256": "4ded4a4d3df0c7ebe5f36cd0608fde78ede6bb925206f36e6ffc746ed5954adb"
           },
           "uri": "uv.lock"
         }

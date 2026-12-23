@@ -28,21 +28,16 @@ Sitio web (en portugués): [showmetheprimes.com](https://showmetheprimes.com/)
 > distintos (récords de factorización, estimaciones de recursos, resultados teóricos, informes) y solo una
 > afirmación de factorización puede zanjarse con sus primos: **3 están verificadas**, las factorizaciones de
 > RSA-260, RSA-270 y RSA-896, cuyos dos primos están publicados y, multiplicados, dan N. Los
-> demás recuentos no son una tasa de afirmaciones falsas. El mayor número de desafío RSA factorizado en
-> público tiene **896 bits**; el tamaño de RSA habitual en uso es 2048, y los sistemas más antiguos aún llevan claves menores. El diseño de Gidney de 2025 para RSA-2048 necesita **897.864 cúbits físicos**,
-> 761 veces el mayor arreglo registrado aquí (1.180); los diseños en otro hardware, como unos
-> 23.000 cúbits cat, descansan en supuestos distintos y no son directamente comparables.
+> demás recuentos no son una tasa de afirmaciones falsas. El mayor número de desafío RSA factorizado en público tiene
+> **896 bits**; el tamaño de RSA habitual en uso es 2048, y los sistemas más antiguos aún llevan claves menores.
 
 > [!WARNING]
-> **Lo que no se confirmó.** Escribimos las predicciones antes de ejecutarlas e informamos primero las que fallaron.
-> Esperábamos que la ley de coste de nuestro modelo (una constante fija) quedara a menos de 2 puntos del mejor ajuste
-> (puntos de AIC, una medida de la calidad del ajuste) en una escalera de 45 factorizaciones que ejecutamos nosotros,
-> de 60 a 100 dígitos. Quedó **a 189 puntos**: el coste real crece más despacio de lo que dice esa ley. Una segunda
-> predicción también falló: con un mismo programa de GPU esperábamos la B200 de 1,1 a 2,5 veces más rápida que la
-> H100, y la H100 tardó un 6 % y un 10 % menos. Esa prueba también falló su propia comprobación de entorno, y en ambas
-> GPU el programa recurrió a un ajuste por defecto, de modo que mide ese recurso y no cada GPU en su mejor caso (con
-> los ajustes de los propios autores, la B200 fue más rápida). Qué cambia: las bandas del modelo para 1024 y 2048 bits
-> no tienen detrás una comprobación de forma; léanse como un suelo de la incertidumbre. Detalles: [`docs/findings.md`](docs/findings.md#what-did-not-hold).
+> **Lo que no se confirmó.** Fallaron dos predicciones escritas antes de ejecutar. Se esperaba que la ley de coste del modelo
+> quedara a no más de 2 puntos de AIC (una medida de la calidad del ajuste) del mejor ajuste en 45 factorizaciones que
+> ejecutamos; quedó **a 189 puntos**, porque el coste real crece más despacio. La segunda esperaba que la B200 fuera más
+> rápida que la H100 con un mismo programa de GPU; la H100 tardó menos, en una prueba que también falló su propia comprobación
+> de entorno. Por eso las bandas para 1024 y 2048 bits no tienen detrás una comprobación de forma: léanse como un suelo de la
+> incertidumbre. Detalles: [`docs/findings.md`](docs/findings.md#what-did-not-hold).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/findings-es-dark.svg">
@@ -52,13 +47,13 @@ Sitio web (en portugués): [showmetheprimes.com](https://showmetheprimes.com/)
 ## Qué aporta esto
 
 1. **Un estándar de verificación, hecho ejecutable.** `python -m twoprimes verify N p` comprueba una
-   factorización afirmada en mucho menos de un segundo y dice qué es N (un número de desafío RSA, un
+   factorización afirmada (de 3 a 39 ms en los 26 números de desafío RSA factorizados, en un portátil) y dice qué es N (un número de desafío RSA, un
    peldaño de la escalera pública de desafíos, o ninguno de los dos). Producir RSA-896 llevó unos 30 años-GPU, según su propio autor;
    comprobarlo lleva una división y dos pruebas de primalidad. Cada factor de los números de
    desafío RSA factorizados también se prueba primo con un certificado ECPP (52 de ellos) que PARI/GP comprueba.
 2. **Un registro de afirmaciones con taxonomía fija.** Cada una de las 28 filas lleva un veredicto
-   (`verified`, `real, not factoring`, `credible, unverified`, `asymptotic only`, `rumor`), cómo se
-   podría comprobar, y fuentes fechadas cuyas frases citadas llevan hash
+   (`verified`, `real, not factoring`, `credible, unverified`, `asymptotic only`, `rumor`), una
+   categoría de verificación y fuentes fechadas con citas y, cuando está disponible, el hash de la captura
    (`data/sources.lock.json`, 181 entradas de fuentes, archivadas siempre que fue posible archivar).
 3. **Un modelo de coste calibrado que informa bandas, no puntos.** La ley de escala de la criba general
    de cuerpos de números, calibrada con los récords públicos y comprobada contra una tolerancia congelada en
@@ -69,7 +64,7 @@ Sitio web (en portugués): [showmetheprimes.com](https://showmetheprimes.com/)
 | | |
 |---|---|
 | Pregunta | ¿Qué tan lejos están los resultados públicos de romper las claves RSA y ECC en uso? |
-| Datos | 5 récords de factorización usados como anclas, 15 filas cuánticas, 28 afirmaciones, 181 entradas de fuentes fechadas |
+| Datos | 5 récords de factorización usados como anclas (3 calibran el modelo), 15 filas cuánticas, 28 afirmaciones, 181 entradas de fuentes fechadas |
 | Método | Modelo de coste de GNFS con tolerancia prerregistrada; umbrales invertidos para afirmaciones asintóticas; simulación clásica de Shor para 15 y 21 |
 | Prueba de los objetos centrales | Certificados de primalidad ECPP para cada factor de los números de desafío RSA factorizados, recomprobados por las pruebas |
 | Integridad | Chain hash SHA-256 sobre código, pruebas, datos y resultados; `SHA256SUMS`; declaración in-toto; RFC 3161 y OpenTimestamps sobre el prerregistro |
@@ -90,7 +85,7 @@ uv run python make_provenance.py --verify
 uv run python run_all.py
 ```
 
-La reverificación de los certificados necesita PARI/GP (`gp` en el PATH, por ejemplo `brew install pari` o `apt install pari-gp`); sin él, esa prueba se omite.
+La reverificación de los certificados necesita PARI/GP (`gp` en el PATH, por ejemplo `brew install pari` o `apt install pari-gp`); sin él, se omiten cuatro pruebas. La salida siguiente supone que está instalado.
 
 Salida esperada (últimas líneas):
 
@@ -117,13 +112,13 @@ RESULT: OK. N = p * q with p and q probable primes (not a proof).
 ```
 
 Sin ninguna configuración: `colab/replication.ipynb` clona el repositorio, reconstruye los resultados y
-comprueba todos los hashes.
+comprueba el sello y todas las entradas de `SHA256SUMS`.
 
 ## Resultados
 
 **Coste de la criba general de cuerpos de números, en años-GPU.** Las bandas abarcan las proyecciones a partir
-de las dos anclas de GPU (RSA-260 en GPU de clase B200, RSA-896 tomado como H100: la fuente nombra H100 para los nodos, no para el total de 30 años-GPU), mantenidas separadas porque ninguna
-fuente legible da una razón de rendimiento entre esos modelos.
+de las dos anclas de GPU (RSA-260 en GPU de clase B200, RSA-896 tomado como H100: la fuente nombra H100 para los nodos, no para el total de 30 años-GPU), mantenidas separadas porque no
+encontramos una razón de rendimiento publicada que se aplique a esos modelos.
 
 | Bits | Años-GPU | Estado |
 |---|---|---|
@@ -139,7 +134,7 @@ supuestos declarados, no costes mínimos validados de un ataque.
 
 La comprobación de forma preregistrada, sobre nuestra escalera medida (60 a 100 dígitos), no se superó; véase el aviso del inicio y [`docs/findings.md`](docs/findings.md#a1-a-measured-factoring-ladder-60-to-100-digits-amendment-a1).
 
-![Bandas de coste de la criba general de cuerpos de números por tamaño de clave, anclas medidas y bandas proyectadas](output/figures/fig-cost-bands.svg)
+![Bandas de coste de la criba general de cuerpos de números por tamaño de clave, anclas informadas por las fuentes y bandas proyectadas](output/figures/fig-cost-bands.svg)
 
 **Afirmaciones asintóticas frente a curvas elípticas en uso.** Para las dos formas de exponente modeladas
 (Zhejiang y Bochum), con los términos de orden inferior puestos a cero, la constante necesaria para
@@ -147,20 +142,20 @@ superar el ataque genérico de 2^128 en 256 bits es menor que 0,9. Ninguna de la
 material citado no establece ninguna victoria práctica en 256, 384 o 521 bits; los umbrales son
 ilustrativos, no un análisis de seguridad.
 
-![Umbrales de cruce de las afirmaciones asintóticas frente a los tamaños de curva elíptica en uso](output/figures/fig-crossover.svg)
+![Umbrales de cruce para los tamaños de curva elíptica en uso y, aparte, una comparación de factorización a 2048 bits](output/figures/fig-crossover.svg)
 
 **Cuántico.** La búsqueda de orden de Shor, simulada de forma clásica, factoriza 15 y 21 y muestra las bases
-que fallan. El diseño de Gidney de 2025 para RSA-2048 necesita 897.864 cúbits físicos con un error de puerta de 0,1%;
-el mayor arreglo físico registrado aquí tiene 1.180 y el único chip por debajo del umbral de la tabla tiene 105.
-La razón es una banda, de 761 a 8.551 veces: compara recuentos de cúbits, no capacidad utilizable, y
-no es un calendario. La tabla también incluye estimaciones en otro hardware (unos 23.000 cúbits cat, sin
+que fallan. El diseño de Gidney de 2025 para RSA-2048 necesita **897.864 cúbits físicos** con un error de
+puerta de 0,1%, 761 veces el mayor arreglo registrado aquí (1.180); el único chip por debajo del umbral de la tabla tiene
+105, así que la razón es una banda, de 761 a 8.551 veces. Compara recuentos de cúbits, no capacidad utilizable, y no es un
+calendario. La tabla también incluye estimaciones en otro hardware (unos 23.000 cúbits cat, sin
 revisión por pares, suponiendo que no hay inversiones de bit) que no son directamente comparables.
 
 **El laboratorio de ataques.** Siete ataques clásicos (división por tanteo, rho de Pollard, p-1 de Pollard, Fermat,
-primo compartido, Wiener, exponente pequeño) recuperan claves débiles sintéticas de 63 a 128 bits y fallan
-donde deben fallar. El laboratorio rechaza cualquier módulo superior a 256 bits ([ADR-0005](docs/adr/0005-ethics.md)).
+primo compartido, Wiener, exponente pequeño) recuperan los factores, o el mensaje en el último, en ejemplos
+sintéticos de 63 a 128 bits; en cinco de los siete, una prueba también cubre un caso que debe fallar. El laboratorio rechaza cualquier módulo superior a 256 bits ([ADR-0005](docs/adr/0005-ethics.md)).
 
-Los números principales de esta sección están afirmados por `tests/test_readme.py` contra `output/results.json`; el laboratorio de ataques tiene sus propias pruebas (`tests/test_lab.py`).
+Números principales seleccionados de esta sección se comprueban en `tests/test_readme.py` contra `output/results.json`; el laboratorio de ataques tiene sus propias pruebas (`tests/test_lab.py`).
 
 ## Qué se afirma y qué no
 
@@ -171,7 +166,8 @@ Los números principales de esta sección están afirmados por `tests/test_readm
 | El veredicto de cada afirmación sigue la taxonomía y sus fuentes a 2026-12-10 | Cualquier juicio sobre las personas que hicieron o difundieron una afirmación | Los hashes criptográficos de las fuentes archivadas en `data/sources.lock.json` |
 
 Dos primos zanjan una afirmación de factorización; las afirmaciones sobre métodos, costes, firmas u otros
-problemas necesitan otra evidencia, y el registro dice cuál. El repositorio no toma posición sobre
+problemas necesitan otra evidencia. El registro marca toda afirmación de factorización como `two-primes`, incluidas dos sobre
+la complejidad de factorizar, que los primos por sí solos no zanjarían. El repositorio no toma posición sobre
 cuándo existirá un ordenador cuántico criptográficamente relevante. La ausencia de una ruptura pública de RSA-2048
 no es motivo para aplazar la migración poscuántica: la migración lleva años, y los datos
 cifrados que se recogen hoy aún pueden ser sensibles cuando un ataque sea factible.
@@ -183,8 +179,9 @@ uv run python make_provenance.py --verify   # seal holds. chain_hash: 7c16f113..
 shasum -a 256 -c SHA256SUMS                  # same digests, standard tool
 ```
 
-El chain hash cubre código, pruebas, datos declarados y resultados derivados; las figuras, los archivos de lock y
-la plataforma se registran pero no entran en el hash porque varían de una máquina a otra
+El chain hash cubre código, pruebas, datos declarados y resultados derivados; las figuras y los
+archivos de lock tienen sus propios hashes en `output/provenance.json`; ellos y la plataforma quedan fuera del chain hash
+porque varían de una máquina a otra
 ([`REPRODUCIBILITY.md`](REPRODUCIBILITY.md), dos sellos). El hash del prerregistro lleva un sello
 RFC 3161 (FreeTSA) y una prueba OpenTimestamps (`data/preregistration.sha256.*`).
 
@@ -203,7 +200,7 @@ swh:1:dir:3357dccb903287c1bb746dd1159492c7bebfc7e1   # source tree of v0.1.0
 src/twoprimes/        verifier, cost model, crossover, quantum table, claims, attack lab
 data/                 records, claims, archived sources, ECPP certificates, timestamps
 output/               results.json, parts, figures, hash chain, in-toto statement
-tests/                every published number as an assertion
+tests/                numerical and behavioural tests
 scripts/              builders of data and figures
 site/                 static website built from output/results.json
 docs/                 findings, algorithm, architecture, code reference, ADRs
@@ -226,7 +223,8 @@ PREREGISTRATION.md    predictions frozen before the cost search
 **Carlos Ulisses Flores**, Codex Hash Research Laboratory (Codex Hash Ltda.)
 
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0000-0002-6034-7765)
-[![Website](https://img.shields.io/badge/website-ulissesflores.com-111111)](https://ulissesflores.com)
+[![Website](https://img.shields.io/badge/website-ulissesflores.com-111111)](https://ulissesflores.com) ·
+Página de este repositorio: https://ulissesflores.com/es/repositorios/show-me-the-primes
 [![Lattes](https://img.shields.io/badge/Lattes-CNPq-005A9C)](http://lattes.cnpq.br/6905246706890561)
 
 ## Cita
