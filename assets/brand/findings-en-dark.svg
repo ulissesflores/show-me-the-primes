@@ -2815,8 +2815,8 @@ z
     </g>
    </g>
    <g id="text_18">
-    <!-- 2048 bits: common RSA size in use -->
-    <g style="fill: #ff7a59" transform="translate(563.090208 360) scale(0.12 -0.12)">
+    <!-- 2048 bits: an RSA size in use -->
+    <g style="fill: #ff7a59" transform="translate(596.257083 360) scale(0.12 -0.12)">
      <defs>
       <path id="Nunito-ExtraLight-86" d="M 2669 -45 
 Q 2528 -45 2451 32 
@@ -2889,28 +2889,24 @@ z
      <use xlink:href="#Nunito-ExtraLight-6c" transform="translate(384.296875 0)"/>
      <use xlink:href="#Nunito-ExtraLight-af" transform="translate(432.59375 0)"/>
      <use xlink:href="#Nunito-ExtraLight-a9" transform="translate(455.890625 0)"/>
-     <use xlink:href="#Nunito-ExtraLight-46" transform="translate(481.984375 0)"/>
-     <use xlink:href="#Nunito-ExtraLight-60" transform="translate(527.484375 0)"/>
-     <use xlink:href="#Nunito-ExtraLight-5d" transform="translate(583.484375 0)"/>
-     <use xlink:href="#Nunito-ExtraLight-5d" transform="translate(669.578125 0)"/>
-     <use xlink:href="#Nunito-ExtraLight-60" transform="translate(755.671875 0)"/>
-     <use xlink:href="#Nunito-ExtraLight-5e" transform="translate(811.671875 0)"/>
-     <use xlink:href="#Nunito-ExtraLight-a9" transform="translate(868.875 0)"/>
-     <use xlink:href="#Nunito-ExtraLight-2d" transform="translate(894.96875 0)"/>
-     <use xlink:href="#Nunito-ExtraLight-2e" transform="translate(962.171875 0)"/>
-     <use xlink:href="#Nunito-ExtraLight-1" transform="translate(1023.671875 0)"/>
-     <use xlink:href="#Nunito-ExtraLight-a9" transform="translate(1096.96875 0)"/>
-     <use xlink:href="#Nunito-ExtraLight-6c" transform="translate(1123.0625 0)"/>
-     <use xlink:href="#Nunito-ExtraLight-52" transform="translate(1171.359375 0)"/>
-     <use xlink:href="#Nunito-ExtraLight-7a" transform="translate(1195.0625 0)"/>
-     <use xlink:href="#Nunito-ExtraLight-4a" transform="translate(1240.65625 0)"/>
-     <use xlink:href="#Nunito-ExtraLight-a9" transform="translate(1294.0625 0)"/>
-     <use xlink:href="#Nunito-ExtraLight-52" transform="translate(1320.15625 0)"/>
-     <use xlink:href="#Nunito-ExtraLight-5e" transform="translate(1343.859375 0)"/>
-     <use xlink:href="#Nunito-ExtraLight-a9" transform="translate(1401.0625 0)"/>
-     <use xlink:href="#Nunito-ExtraLight-6f" transform="translate(1427.15625 0)"/>
-     <use xlink:href="#Nunito-ExtraLight-6c" transform="translate(1483.65625 0)"/>
-     <use xlink:href="#Nunito-ExtraLight-4a" transform="translate(1531.953125 0)"/>
+     <use xlink:href="#Nunito-ExtraLight-3d" transform="translate(481.984375 0)"/>
+     <use xlink:href="#Nunito-ExtraLight-5e" transform="translate(535.28125 0)"/>
+     <use xlink:href="#Nunito-ExtraLight-a9" transform="translate(592.484375 0)"/>
+     <use xlink:href="#Nunito-ExtraLight-2d" transform="translate(618.578125 0)"/>
+     <use xlink:href="#Nunito-ExtraLight-2e" transform="translate(685.78125 0)"/>
+     <use xlink:href="#Nunito-ExtraLight-1" transform="translate(747.28125 0)"/>
+     <use xlink:href="#Nunito-ExtraLight-a9" transform="translate(820.578125 0)"/>
+     <use xlink:href="#Nunito-ExtraLight-6c" transform="translate(846.671875 0)"/>
+     <use xlink:href="#Nunito-ExtraLight-52" transform="translate(894.96875 0)"/>
+     <use xlink:href="#Nunito-ExtraLight-7a" transform="translate(918.671875 0)"/>
+     <use xlink:href="#Nunito-ExtraLight-4a" transform="translate(964.265625 0)"/>
+     <use xlink:href="#Nunito-ExtraLight-a9" transform="translate(1017.671875 0)"/>
+     <use xlink:href="#Nunito-ExtraLight-52" transform="translate(1043.765625 0)"/>
+     <use xlink:href="#Nunito-ExtraLight-5e" transform="translate(1067.46875 0)"/>
+     <use xlink:href="#Nunito-ExtraLight-a9" transform="translate(1124.671875 0)"/>
+     <use xlink:href="#Nunito-ExtraLight-6f" transform="translate(1150.765625 0)"/>
+     <use xlink:href="#Nunito-ExtraLight-6c" transform="translate(1207.265625 0)"/>
+     <use xlink:href="#Nunito-ExtraLight-4a" transform="translate(1255.5625 0)"/>
     </g>
    </g>
    <g id="text_19">

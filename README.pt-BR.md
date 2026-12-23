@@ -28,37 +28,31 @@ Site: [showmetheprimes.com](https://showmetheprimes.com/)
 > diferentes (recordes de fatoração, estimativas de recursos, resultados teóricos, relatos) e só uma
 > alegação de fatoração pode ser decidida pelos seus primos: **3 estão verificadas**, as fatorações de
 > RSA-260, RSA-270 e RSA-896, cujos dois primos estão publicados e, multiplicados, dão N. As
-> demais contagens não são uma taxa de alegações falsas. O maior número de desafio RSA fatorado em
-> público tem **896 bits**; o tamanho de RSA comum em uso é 2048, e sistemas mais antigos ainda carregam chaves menores. O projeto de Gidney de 2025 para o RSA-2048 precisa de **897.864 qubits físicos**,
-> 761 vezes o maior arranjo registrado aqui (1.180); projetos em outro hardware, como cerca de
-> 23.000 qubits cat, se apoiam em hipóteses diferentes e não são diretamente comparáveis.
+> demais contagens não são uma taxa de alegações falsas. O maior número de desafio RSA fatorado em público tem **896 bits**.
+> O RSA-2048 é um tamanho em uso.
 
 > [!WARNING]
-> **O que não se confirmou.** Escrevemos as previsões antes de rodar e informamos logo de início as que falharam.
-> Esperávamos que a lei de custo do nosso modelo (uma constante fixa) ficasse a menos de 2 pontos do melhor ajuste
-> (pontos de AIC, uma medida da qualidade do ajuste) numa escada de 45 fatorações que nós mesmos rodamos, de 60 a 100
-> dígitos. Ficou **189 pontos distante**: o custo real cresce mais devagar do que essa lei diz. Uma segunda previsão
-> também falhou: com um mesmo programa de GPU esperávamos o B200 de 1,1 a 2,5 vezes mais rápido que o H100, e o H100
-> levou 6% e 10% menos tempo. Esse teste também falhou na própria checagem de ambiente, e nas duas GPUs o programa caiu
-> num ajuste padrão, então mede esse recurso de reserva, não cada GPU no melhor caso (com os ajustes dos próprios
-> autores, o B200 foi mais rápido). O que isso muda: as faixas do modelo para 1024 e 2048 bits não têm teste de forma
-> por trás; leia-as como piso da incerteza. Detalhes: [`docs/findings.md`](docs/findings.md#what-did-not-hold).
+> **O que não se confirmou.** Duas previsões escritas antes de rodar falharam. Esperava-se a lei de custo do modelo a no
+> máximo 2 pontos de AIC (uma medida da qualidade do ajuste) do melhor ajuste em 45 fatorações que rodamos; ela ficou a
+> **189 pontos**, porque o custo real cresce mais devagar. A segunda previa o B200 mais rápido que o H100 com um mesmo
+> programa de GPU; o H100 levou menos tempo, num teste que também falhou na própria checagem de ambiente. Por isso as faixas
+> para 1024 e 2048 bits não têm teste de forma por trás: leia-as como piso da incerteza. Detalhes: [`docs/findings.md`](docs/findings.md#what-did-not-hold).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/findings-pt-BR-dark.svg">
-  <img src="assets/brand/findings-pt-BR-light.svg" width="100%" alt="Três painéis. As alegações: 3 de 28 alegações desde 2021 estão verificadas, e só uma alegação de fatoração pode estar; o resto não é uma taxa de alegações falsas (3 verificadas, 1 real, mas não é fatoração, 9 críveis, mas não verificadas, 8 só assintóticas, 7 boatos). Os recordes: o maior número de desafio RSA fatorado em público tem 896 bits, contra 2048 bits, o tamanho de RSA comum em uso. Contagens de qubits: 897.864 qubits físicos no projeto de Gidney de 2025 para o RSA-2048 contra 1.180 no maior arranjo registrado aqui, 761 vezes mais, escala logarítmica, apenas contagens, não capacidade nem cronograma.">
+  <img src="assets/brand/findings-pt-BR-light.svg" width="100%" alt="Três painéis. As alegações: 3 de 28 alegações desde 2021 estão verificadas, e só uma alegação de fatoração pode ser verificada; o resto não é uma taxa de alegações falsas (3 verificadas, 1 real, mas não é fatoração, 9 críveis, mas não verificadas, 8 só assintóticas, 7 boatos). Os recordes: o maior número de desafio RSA fatorado em público tem 896 bits, contra 2048 bits, um tamanho de RSA em uso. Contagens de qubits: 897.864 qubits físicos no projeto de Gidney de 2025 para o RSA-2048 contra 1.180 no maior arranjo registrado aqui, 761 vezes a quantidade, escala logarítmica, apenas contagens, não capacidade nem cronograma.">
 </picture>
 
 ## O que este trabalho contribui
 
 1. **Um padrão de verificação, tornado executável.** `python -m twoprimes verify N p` confere uma
-   fatoração alegada em bem menos de um segundo e diz o que N é (um número de desafio RSA, um
+   fatoração alegada e diz o que N é (um número de desafio RSA, um
    degrau da escada pública de desafios, ou nenhum dos dois). Produzir o RSA-896 levou cerca de 30 GPU-anos, segundo o próprio autor;
    conferi-lo leva uma divisão e dois testes de primalidade. Todo fator dos números de
    desafio RSA fatorados também é provado primo por um certificado ECPP (52 deles) que o PARI/GP confere.
 2. **Um registro de alegações com taxonomia fixa.** Cada uma das 28 linhas traz um veredicto
-   (`verified`, `real, not factoring`, `credible, unverified`, `asymptotic only`, `rumor`), como ela
-   poderia ser conferida, e fontes datadas cujas frases citadas têm hash
+   (`verified`, `real, not factoring`, `credible, unverified`, `asymptotic only`, `rumor`), uma
+   categoria de verificação e fontes datadas com citações e, quando disponível, o hash da captura
    (`data/sources.lock.json`, 181 entradas de fontes, arquivadas sempre que foi possível arquivar).
 3. **Um modelo de custo calibrado que informa faixas, não pontos.** A lei de escala do crivo geral
    de corpo de números, calibrada nos recordes públicos e conferida contra uma tolerância congelada em
@@ -69,7 +63,7 @@ Site: [showmetheprimes.com](https://showmetheprimes.com/)
 | | |
 |---|---|
 | Pergunta | Quão longe os resultados públicos estão de quebrar as chaves RSA e ECC em uso? |
-| Dados | 5 recordes de fatoração usados como âncoras, 15 linhas quânticas, 28 alegações, 181 entradas de fontes datadas |
+| Dados | 5 recordes de fatoração usados como âncoras (3 calibram o modelo), 15 linhas quânticas, 28 alegações, 181 entradas de fontes datadas |
 | Método | Modelo de custo do GNFS com tolerância pré-registrada; limiares invertidos para alegações assintóticas; simulação clássica de Shor para 15 e 21 |
 | Prova dos objetos centrais | Certificados de primalidade ECPP para todo fator dos números de desafio RSA fatorados, reconferidos pelos testes |
 | Integridade | Chain hash SHA-256 sobre código, testes, dados e resultados; `SHA256SUMS`; declaração in-toto; RFC 3161 e OpenTimestamps no pré-registro |
@@ -90,7 +84,7 @@ uv run python make_provenance.py --verify
 uv run python run_all.py
 ```
 
-A reconferência dos certificados precisa do PARI/GP (`gp` no PATH, por exemplo `brew install pari` ou `apt install pari-gp`); sem ele, esse teste é pulado.
+O PARI/GP (por exemplo `brew install pari` ou `apt install pari-gp`) faz a conferência cruzada dos certificados. A saída abaixo supõe que ele está instalado.
 
 Saída esperada (últimas linhas):
 
@@ -117,13 +111,13 @@ RESULT: OK. N = p * q with p and q probable primes (not a proof).
 ```
 
 Sem nenhuma configuração: `colab/replication.ipynb` clona o repositório, reconstrói os resultados e
-confere todos os hashes.
+confere o selo e todas as entradas de `SHA256SUMS`.
 
 ## Resultados
 
 **Custo do crivo geral de corpo de números, em GPU-anos.** As faixas abrangem as projeções a partir
-das duas âncoras de GPU (RSA-260 em GPUs da classe B200, RSA-896 tomado como H100: a fonte cita H100 para os nós, não para o total de 30 GPU-anos), mantidas separadas porque nenhuma
-fonte legível dá uma razão de vazão entre esses modelos.
+das duas âncoras de GPU (RSA-260 em GPUs da classe B200, RSA-896 tomado como H100: a fonte cita H100 para os nós, não para o total de 30 GPU-anos), mantidas separadas porque não
+encontramos razão de vazão publicada que se aplique a esses modelos.
 
 | Bits | GPU-anos | Situação |
 |---|---|---|
@@ -139,7 +133,7 @@ hipóteses declaradas, não custos mínimos validados de um ataque.
 
 A verificação de forma pré-registrada, na nossa escada medida (60 a 100 dígitos), não passou; veja o aviso no topo e [`docs/findings.md`](docs/findings.md#a1-a-measured-factoring-ladder-60-to-100-digits-amendment-a1).
 
-![Faixas de custo do crivo geral de corpo de números por tamanho de chave, âncoras medidas e faixas projetadas](output/figures/fig-cost-bands.svg)
+![Faixas de custo do crivo geral de corpo de números por tamanho de chave, âncoras informadas pelas fontes e faixas projetadas](output/figures/fig-cost-bands.svg)
 
 **Alegações assintóticas contra curvas elípticas em uso.** Para as duas formas de expoente modeladas
 (Zhejiang e Bochum), com os termos de ordem inferior iguais a zero, a constante necessária para
@@ -147,20 +141,19 @@ vencer o ataque genérico de 2^128 em 256 bits é menor que 0,9. Nenhuma das fon
 material citado não estabelece nenhuma vitória prática em 256, 384 ou 521 bits; os limiares são
 ilustrativos, não uma análise de segurança.
 
-![Limiares de cruzamento das alegações assintóticas contra os tamanhos de curvas elípticas em uso](output/figures/fig-crossover.svg)
+![Limiares de cruzamento para os tamanhos de curva elíptica em uso e, à parte, uma comparação de fatoração em 2048 bits](output/figures/fig-crossover.svg)
 
 **Quântico.** A busca de ordem de Shor, simulada classicamente, fatora 15 e 21 e mostra as bases
-que falham. O projeto de Gidney de 2025 para o RSA-2048 precisa de 897.864 qubits físicos com 0,1% de erro de porta;
-o maior arranjo físico registrado aqui tem 1.180 e o único chip abaixo do limiar na tabela tem 105.
-A razão é uma faixa, de 761 a 8.551 vezes: ela compara contagens de qubits, não capacidade utilizável, e
-não é um cronograma. A tabela também traz estimativas em outro hardware (cerca de 23.000 qubits cat, sem
+que falham. O projeto de Gidney de 2025 para o RSA-2048 precisa de **897.864 qubits físicos** com 0,1% de erro
+de porta, 761 vezes o maior arranjo registrado aqui (1.180); o único chip abaixo do limiar na tabela tem 105, então a razão
+é uma faixa, de 761 a 8.551 vezes. Ela compara contagens de qubits, não capacidade utilizável, e não é um cronograma. A tabela também traz estimativas em outro hardware (cerca de 23.000 qubits cat, sem
 revisão por pares, supondo ausência de inversões de bit) que não são diretamente comparáveis.
 
 **O laboratório de ataques.** Sete ataques clássicos (divisão por tentativa, rho de Pollard, p-1 de Pollard, Fermat,
-primo compartilhado, Wiener, expoente pequeno) recuperam chaves fracas sintéticas de 63 a 128 bits e falham
-onde devem falhar. O laboratório recusa qualquer módulo acima de 256 bits ([ADR-0005](docs/adr/0005-ethics.md)).
+primo compartilhado, Wiener, expoente pequeno) recuperam os fatores, ou a mensagem no último, em exemplos
+sintéticos de 63 a 128 bits; em cinco dos sete, um teste também cobre um caso que deve falhar. O laboratório recusa qualquer módulo acima de 256 bits ([ADR-0005](docs/adr/0005-ethics.md)).
 
-Os números principais desta seção são afirmados por `tests/test_readme.py` contra `output/results.json`; o laboratório de ataques tem testes próprios (`tests/test_lab.py`).
+Números principais selecionados desta seção são conferidos por `tests/test_readme.py` contra `output/results.json`; o laboratório de ataques tem testes próprios (`tests/test_lab.py`).
 
 ## O que é e o que não é afirmado
 
@@ -171,7 +164,8 @@ Os números principais desta seção são afirmados por `tests/test_readme.py` c
 | O veredicto de cada alegação segue a taxonomia e suas fontes em 2026-12-10 | Qualquer juízo sobre as pessoas que fizeram ou repassaram uma alegação | Os hashes criptográficos das fontes arquivadas em `data/sources.lock.json` |
 
 Dois primos decidem uma alegação de fatoração; alegações sobre métodos, custos, assinaturas ou outros
-problemas precisam de outra evidência, e o registro diz qual. O repositório não toma posição sobre
+problemas precisam de outra evidência. O registro marca toda alegação de fatoração como `two-primes`, inclusive duas sobre a
+complexidade de fatorar, que os primos sozinhos não decidiriam. O repositório não toma posição sobre
 quando existirá um computador quântico criptograficamente relevante. A ausência de uma quebra pública do RSA-2048
 não é motivo para adiar a migração para a criptografia pós-quântica: a migração leva anos, e dados
 criptografados coletados hoje ainda podem ser sensíveis quando um ataque se tornar viável.
@@ -183,8 +177,9 @@ uv run python make_provenance.py --verify   # seal holds. chain_hash: 7c16f113..
 shasum -a 256 -c SHA256SUMS                  # same digests, standard tool
 ```
 
-O chain hash cobre código, testes, dados declarados e resultados derivados; figuras, arquivos de lock e
-a plataforma são registrados, mas não entram no hash porque variam de máquina para máquina
+O chain hash cobre código, testes, dados declarados e resultados derivados; figuras e
+arquivos de lock têm hashes próprios em `output/provenance.json`; eles e a plataforma ficam fora do chain hash porque variam
+de máquina para máquina
 ([`REPRODUCIBILITY.md`](REPRODUCIBILITY.md), dois selos). O hash do pré-registro leva um carimbo
 RFC 3161 (FreeTSA) e uma prova OpenTimestamps (`data/preregistration.sha256.*`).
 
@@ -203,7 +198,7 @@ swh:1:dir:3357dccb903287c1bb746dd1159492c7bebfc7e1   # source tree of v0.1.0
 src/twoprimes/        verifier, cost model, crossover, quantum table, claims, attack lab
 data/                 records, claims, archived sources, ECPP certificates, timestamps
 output/               results.json, parts, figures, hash chain, in-toto statement
-tests/                every published number as an assertion
+tests/                numerical and behavioural tests
 scripts/              builders of data and figures
 site/                 static website built from output/results.json
 docs/                 findings, algorithm, architecture, code reference, ADRs
@@ -226,7 +221,8 @@ PREREGISTRATION.md    predictions frozen before the cost search
 **Carlos Ulisses Flores**, Codex Hash Research Laboratory (Codex Hash Ltda.)
 
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0000-0002-6034-7765)
-[![Website](https://img.shields.io/badge/website-ulissesflores.com-111111)](https://ulissesflores.com)
+[![Website](https://img.shields.io/badge/website-ulissesflores.com-111111)](https://ulissesflores.com) ·
+Página deste repositório: https://ulissesflores.com/repositorios/show-me-the-primes
 [![Lattes](https://img.shields.io/badge/Lattes-CNPq-005A9C)](http://lattes.cnpq.br/6905246706890561)
 
 ## Citação

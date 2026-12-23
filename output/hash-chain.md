@@ -188,10 +188,10 @@
 - Recorded, not hashed: these values vary by machine or toolchain, or are upgraded after the seal, so folding them into chain_hash would break the guarantee.
 - platform: `macOS-26.7.5-arm64-arm-64bit-Mach-O`
 - python: `3.14.10`
-- git_commit: `ac3ad5bf9bcc9e452ef88c6b94164690f64db5b3`
+- git_commit: `e435d12d0d15b64a08310aa1f4894600348fb57d`
 - `42a621a28ed0c95014c1c6d76815d32ecbec90b437b20fc23900f6a5e650fc0f`  data/preregistration.sha256.ots
 - `90c9d58ca563e65a52e853dec206e1ca68c2d353f4b6570b3a6565d9b30293db`  requirements.lock
-- `67ea081f3bf45c3a36187e9f316007170d9d30637a101073d8cfcc4a53796fc7`  uv.lock
+- `4ded4a4d3df0c7ebe5f36cd0608fde78ede6bb925206f36e6ffc746ed5954adb`  uv.lock
 - `92a04de574222256112e5b8f85f261f9e74c25af9ae9228ef7de86a49e9337af`  output/figures/fig-cost-bands.png
 - `69c23cbc6375b1b565c2c1d3da69f2f141e373e87406aee57041ef54e8d157a7`  output/figures/fig-cost-bands.svg
 - `77848ad619cc5ccb2ff60cff5d5976c888c1f2efa1f9c2c4ec754ee54ce2e369`  output/figures/fig-crossover.png

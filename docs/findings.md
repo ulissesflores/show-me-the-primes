@@ -27,10 +27,6 @@ Held: A1 C1 (the 100-digit median is inside the registered band, which is wide: 
 A3 Linear Algebra ratio above the Sieve ratio, and the RSA-250 over RSA-240 consistency check.
 RSA-270 stays **untested** (no cost found in a readable source).
 
-One wording error was also corrected: the anchor of RSA-896 is "about 30 GPU-years" as the post says
-it. The post names H100 for the nodes and for the sieving window, not for the total (details in
-"Projections" below and in A4).
-
 ## Cost model and bands
 
 **Model.** `cost(b) = A x L(b)`, `L(b) = exp(c (b ln 2)^(1/3) (ln(b ln 2))^(2/3))`,
@@ -267,6 +263,9 @@ text or as an explicit reason why no figure exists (never a bare number):
 |---|---|---|
 | two-primes | 8 | multiply the posted primes back to N and test both for primality |
 | non-trivial | 20 | referees, a reproduction, or a machine that does not exist; `verification_note` says which |
+
+Every factoring claim is in the first row, including two claims about the complexity of factoring
+(`rumor-2026-factoring-in-p` and `cogentic-2026-unconditional-factoring`) that primes alone would not settle.
 
 For the three verified factorizations the asymmetry is the whole story: checking takes one
 multiplication and two probable-prime tests, well under a second on a laptop, while producing
