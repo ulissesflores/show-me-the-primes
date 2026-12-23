@@ -28,25 +28,25 @@ Site: [showmetheprimes.com](https://showmetheprimes.com/)
 > diferentes (recordes de fatoração, estimativas de recursos, resultados teóricos, relatos) e só uma
 > alegação de fatoração pode ser decidida pelos seus primos: **3 estão verificadas**, as fatorações de
 > RSA-260, RSA-270 e RSA-896, cujos dois primos estão publicados e, multiplicados, dão N. As
-> demais contagens não são uma taxa de alegações falsas. O maior número de desafio RSA fatorado em público tem **896 bits**;
-> o tamanho de RSA comum em uso é 2048, e sistemas mais antigos ainda carregam chaves menores.
+> demais contagens não são uma taxa de alegações falsas. O maior número de desafio RSA fatorado em público tem **896 bits**.
+> O RSA-2048 é um tamanho em uso.
 
 > [!WARNING]
 > **O que não se confirmou.** Duas previsões escritas antes de rodar falharam. Esperava-se a lei de custo do modelo a no
 > máximo 2 pontos de AIC (uma medida da qualidade do ajuste) do melhor ajuste em 45 fatorações que rodamos; ela ficou a
-> **189 pontos**, porque o custo real cresce mais devagar. A segunda esperava o B200 mais rápido que o H100 com um mesmo
+> **189 pontos**, porque o custo real cresce mais devagar. A segunda previa o B200 mais rápido que o H100 com um mesmo
 > programa de GPU; o H100 levou menos tempo, num teste que também falhou na própria checagem de ambiente. Por isso as faixas
 > para 1024 e 2048 bits não têm teste de forma por trás: leia-as como piso da incerteza. Detalhes: [`docs/findings.md`](docs/findings.md#what-did-not-hold).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/findings-pt-BR-dark.svg">
-  <img src="assets/brand/findings-pt-BR-light.svg" width="100%" alt="Três painéis. As alegações: 3 de 28 alegações desde 2021 estão verificadas, e só uma alegação de fatoração pode estar; o resto não é uma taxa de alegações falsas (3 verificadas, 1 real, mas não é fatoração, 9 críveis, mas não verificadas, 8 só assintóticas, 7 boatos). Os recordes: o maior número de desafio RSA fatorado em público tem 896 bits, contra 2048 bits, o tamanho de RSA comum em uso. Contagens de qubits: 897.864 qubits físicos no projeto de Gidney de 2025 para o RSA-2048 contra 1.180 no maior arranjo registrado aqui, 761 vezes mais, escala logarítmica, apenas contagens, não capacidade nem cronograma.">
+  <img src="assets/brand/findings-pt-BR-light.svg" width="100%" alt="Três painéis. As alegações: 3 de 28 alegações desde 2021 estão verificadas, e só uma alegação de fatoração pode estar; o resto não é uma taxa de alegações falsas (3 verificadas, 1 real, mas não é fatoração, 9 críveis, mas não verificadas, 8 só assintóticas, 7 boatos). Os recordes: o maior número de desafio RSA fatorado em público tem 896 bits, contra 2048 bits, um tamanho de RSA em uso. Contagens de qubits: 897.864 qubits físicos no projeto de Gidney de 2025 para o RSA-2048 contra 1.180 no maior arranjo registrado aqui, 761 vezes mais, escala logarítmica, apenas contagens, não capacidade nem cronograma.">
 </picture>
 
 ## O que este trabalho contribui
 
 1. **Um padrão de verificação, tornado executável.** `python -m twoprimes verify N p` confere uma
-   fatoração alegada (3 a 39 ms nos 26 números de desafio RSA fatorados, num laptop) e diz o que N é (um número de desafio RSA, um
+   fatoração alegada (mediana de 3 a 39 ms por chamada nos 26 números de desafio RSA fatorados, num laptop) e diz o que N é (um número de desafio RSA, um
    degrau da escada pública de desafios, ou nenhum dos dois). Produzir o RSA-896 levou cerca de 30 GPU-anos, segundo o próprio autor;
    conferi-lo leva uma divisão e dois testes de primalidade. Todo fator dos números de
    desafio RSA fatorados também é provado primo por um certificado ECPP (52 deles) que o PARI/GP confere.
@@ -84,7 +84,7 @@ uv run python make_provenance.py --verify
 uv run python run_all.py
 ```
 
-A reconferência dos certificados precisa do PARI/GP (`gp` no PATH, por exemplo `brew install pari` ou `apt install pari-gp`); sem ele, quatro testes são pulados. A saída abaixo supõe que ele está instalado.
+A conferência cruzada dos certificados com o PARI/GP precisa do `gp` no PATH (por exemplo `brew install pari` ou `apt install pari-gp`); sem ele, quatro testes são pulados na máquina local e falham no CI. A saída abaixo supõe que ele está instalado.
 
 Saída esperada (últimas linhas):
 

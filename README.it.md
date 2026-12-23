@@ -29,25 +29,25 @@ Sito web (in portoghese): [showmetheprimes.com](https://showmetheprimes.com/)
 > un'affermazione di fattorizzazione può essere decisa dai suoi primi: **3 sono verificate**, le fattorizzazioni di
 > RSA-260, RSA-270 e RSA-896, i cui due primi sono pubblicati e moltiplicati restituiscono N. Gli
 > altri conteggi non sono un tasso di affermazioni false. Il più grande numero della sfida RSA fattorizzato in pubblico ha
-> **896 bit**; la dimensione RSA comune in uso è 2048, e i sistemi più vecchi hanno ancora chiavi più piccole.
+> **896 bit**. RSA-2048 è una dimensione in uso.
 
 > [!WARNING]
 > **Ciò che non ha retto.** Due previsioni scritte prima delle esecuzioni sono fallite. Ci si aspettava la legge di costo del
 > modello entro 2 punti AIC (una misura della qualità dell'adattamento) dal miglior adattamento su 45 fattorizzazioni eseguite
-> da noi; è **a 189 punti**, perché il costo reale cresce più lentamente. La seconda si aspettava la B200 più veloce della H100
+> da noi; è **a 189 punti**, perché il costo reale cresce più lentamente. La seconda prevedeva la B200 più veloce della H100
 > con lo stesso programma GPU; la H100 ha impiegato meno tempo, in un test che ha anche fallito il proprio controllo
 > dell'ambiente. Perciò le fasce per 1024 e 2048 bit non hanno dietro una verifica della forma: vanno lette come un limite
 > inferiore dell'incertezza. Dettagli: [`docs/findings.md`](docs/findings.md#what-did-not-hold).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/findings-it-dark.svg">
-  <img src="assets/brand/findings-it-light.svg" width="100%" alt="Tre pannelli. Le affermazioni: 3 su 28 affermazioni dal 2021 sono verificate, e solo un'affermazione di fattorizzazione può esserlo; il resto non è un tasso di affermazioni false (3 verificate, 1 reale ma non fattorizzazione, 9 credibili ma non verificate, 8 solo asintotiche, 7 voci). I record: il più grande numero della sfida RSA fattorizzato in pubblico ha 896 bit, contro 2048 bit, la dimensione RSA comune in uso. Conteggi di qubit: 897.864 qubit fisici nel progetto di Gidney del 2025 per RSA-2048 contro 1.180 nel più grande array registrato qui, 761 volte di più, scala logaritmica, solo conteggi, non capacità né calendario.">
+  <img src="assets/brand/findings-it-light.svg" width="100%" alt="Tre pannelli. Le affermazioni: 3 su 28 affermazioni dal 2021 sono verificate, e solo un'affermazione di fattorizzazione può esserlo; il resto non è un tasso di affermazioni false (3 verificate, 1 reale ma non fattorizzazione, 9 credibili ma non verificate, 8 solo asintotiche, 7 voci). I record: il più grande numero della sfida RSA fattorizzato in pubblico ha 896 bit, contro 2048 bit, una dimensione RSA in uso. Conteggi di qubit: 897.864 qubit fisici nel progetto di Gidney del 2025 per RSA-2048 contro 1.180 nel più grande array registrato qui, 761 volte di più, scala logaritmica, solo conteggi, non capacità né calendario.">
 </picture>
 
 ## Cosa apporta questo lavoro
 
 1. **Uno standard di verifica, reso eseguibile.** `python -m twoprimes verify N p` verifica una
-   fattorizzazione dichiarata (da 3 a 39 ms per i 26 numeri della sfida RSA fattorizzati, su un portatile) e dice che cos'è N (un numero della sfida RSA, un
+   fattorizzazione dichiarata (mediana da 3 a 39 ms per chiamata per i 26 numeri della sfida RSA fattorizzati, su un portatile) e dice che cos'è N (un numero della sfida RSA, un
    gradino della scala pubblica delle sfide, o nessuno dei due). Produrre RSA-896 ha richiesto circa 30 anni-GPU, secondo il suo stesso autore;
    verificarlo richiede una divisione e due test di primalità. Ogni fattore dei numeri della
    sfida RSA fattorizzati è anche dimostrato primo da un certificato ECPP (52 di essi) che PARI/GP verifica.
@@ -85,7 +85,7 @@ uv run python make_provenance.py --verify
 uv run python run_all.py
 ```
 
-Il ricontrollo dei certificati richiede PARI/GP (`gp` nel PATH, per esempio `brew install pari` o `apt install pari-gp`); senza, quattro test vengono saltati. L'output seguente presuppone che sia installato.
+Il controllo incrociato dei certificati con PARI/GP richiede `gp` nel PATH (per esempio `brew install pari` o `apt install pari-gp`); senza, quattro test vengono saltati in locale e falliscono in CI. L'output seguente presuppone che sia installato.
 
 Output atteso (ultime righe):
 

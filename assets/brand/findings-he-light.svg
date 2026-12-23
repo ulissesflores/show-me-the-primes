@@ -2156,29 +2156,34 @@ z
     </g>
    </g>
    <g id="text_18">
-    <!-- 2048 ביט: גודל RSA נפוץ בשימוש -->
+    <!-- 2048 ביט: גודל RSA שנמצא בשימוש -->
     <g style="fill: #b5401f" transform="translate(446.666667 360) scale(0.12 -0.12)">
      <defs>
-      <path id="DejaVuSans-53b" d="M 916 3509 
-L 1413 2797 
-Q 1731 2341 1913 1863 
-Q 2278 2006 2440 2311 
-Q 2603 2616 2603 3088 
-L 2603 3500 
-L 3178 3500 
-L 3178 3088 
-Q 3178 2741 3083 2450 
-Q 2988 2159 2825 1962 
-Q 2663 1766 2463 1636 
-Q 2263 1506 2038 1450 
-L 2038 -1331 
-L 1456 -1331 
-L 1456 1188 
-Q 1456 1438 1367 1705 
-Q 1278 1972 1183 2137 
-Q 1088 2303 934 2531 
-L 275 3509 
-L 916 3509 
+      <path id="DejaVuSans-53c" d="M 2363 444 
+L 275 3500 
+L 956 3500 
+L 2166 1728 
+Q 2178 1738 2200 1753 
+Q 2275 1806 2315 1840 
+Q 2356 1875 2425 1956 
+Q 2494 2038 2531 2123 
+Q 2569 2209 2598 2350 
+Q 2628 2491 2628 2663 
+L 2628 3500 
+L 3203 3500 
+L 3203 2922 
+Q 3203 2691 3175 2495 
+Q 3147 2300 3106 2162 
+Q 3066 2025 2994 1904 
+Q 2922 1784 2862 1712 
+Q 2803 1641 2708 1567 
+Q 2613 1494 2556 1461 
+Q 2500 1428 2406 1378 
+L 3216 222 
+L 3216 0 
+L 275 0 
+L 275 444 
+L 2363 444 
 z
 " transform="scale(0.015625)"/>
       <path id="Nunito-ExtraLight-86" d="M 2669 -45 
@@ -2222,29 +2227,30 @@ z
      <use xlink:href="#DejaVuSans-53f" transform="translate(188.375 0)"/>
      <use xlink:href="#DejaVuSans-527" transform="translate(259.21875 0)"/>
      <use xlink:href="#Nunito-ExtraLight-a9" transform="translate(317.03125 0)"/>
-     <use xlink:href="#DejaVuSans-53b" transform="translate(343.125 0)"/>
-     <use xlink:href="#DejaVuSans-52b" transform="translate(397.078125 0)"/>
-     <use xlink:href="#DejaVuSans-53a" transform="translate(424.328125 0)"/>
-     <use xlink:href="#DejaVuSans-536" transform="translate(486.78125 0)"/>
-     <use xlink:href="#Nunito-ExtraLight-a9" transform="translate(526.828125 0)"/>
-     <use xlink:href="#Nunito-ExtraLight-2d" transform="translate(552.921875 0)"/>
-     <use xlink:href="#Nunito-ExtraLight-2e" transform="translate(620.125 0)"/>
-     <use xlink:href="#Nunito-ExtraLight-1" transform="translate(681.625 0)"/>
-     <use xlink:href="#Nunito-ExtraLight-a9" transform="translate(754.921875 0)"/>
-     <use xlink:href="#DejaVuSans-532" transform="translate(781.015625 0)"/>
-     <use xlink:href="#DejaVuSans-529" transform="translate(837.859375 0)"/>
-     <use xlink:href="#DejaVuSans-52b" transform="translate(892.453125 0)"/>
-     <use xlink:href="#DejaVuSans-528" transform="translate(919.703125 0)"/>
-     <use xlink:href="#Nunito-ExtraLight-a9" transform="translate(960.921875 0)"/>
-     <use xlink:href="#Nunito-ExtraLight-af" transform="translate(987.015625 0)"/>
-     <use xlink:href="#DejaVuSans-52e" transform="translate(1010.3125 0)"/>
-     <use xlink:href="#DejaVuSans-52f" transform="translate(1075.15625 0)"/>
-     <use xlink:href="#DejaVuSans-527" transform="translate(1097.515625 0)"/>
-     <use xlink:href="#Nunito-ExtraLight-a9" transform="translate(1155.328125 0)"/>
-     <use xlink:href="#Nunito-ExtraLight-84" transform="translate(1181.421875 0)"/>
-     <use xlink:href="#Nunito-ExtraLight-82" transform="translate(1241.421875 0)"/>
-     <use xlink:href="#Nunito-ExtraLight-86" transform="translate(1301.421875 0)"/>
-     <use xlink:href="#Nunito-ExtraLight-8a" transform="translate(1361.421875 0)"/>
+     <use xlink:href="#DejaVuSans-526" transform="translate(343.125 0)"/>
+     <use xlink:href="#DejaVuSans-53c" transform="translate(409.96875 0)"/>
+     <use xlink:href="#DejaVuSans-534" transform="translate(469.296875 0)"/>
+     <use xlink:href="#DejaVuSans-536" transform="translate(537.21875 0)"/>
+     <use xlink:href="#DejaVuSans-53f" transform="translate(577.265625 0)"/>
+     <use xlink:href="#Nunito-ExtraLight-a9" transform="translate(648.109375 0)"/>
+     <use xlink:href="#Nunito-ExtraLight-2d" transform="translate(674.203125 0)"/>
+     <use xlink:href="#Nunito-ExtraLight-2e" transform="translate(741.40625 0)"/>
+     <use xlink:href="#Nunito-ExtraLight-1" transform="translate(802.90625 0)"/>
+     <use xlink:href="#Nunito-ExtraLight-a9" transform="translate(876.203125 0)"/>
+     <use xlink:href="#DejaVuSans-532" transform="translate(902.296875 0)"/>
+     <use xlink:href="#DejaVuSans-529" transform="translate(959.140625 0)"/>
+     <use xlink:href="#DejaVuSans-52b" transform="translate(1013.734375 0)"/>
+     <use xlink:href="#DejaVuSans-528" transform="translate(1040.984375 0)"/>
+     <use xlink:href="#Nunito-ExtraLight-a9" transform="translate(1082.203125 0)"/>
+     <use xlink:href="#Nunito-ExtraLight-af" transform="translate(1108.296875 0)"/>
+     <use xlink:href="#DejaVuSans-52e" transform="translate(1131.59375 0)"/>
+     <use xlink:href="#DejaVuSans-52f" transform="translate(1196.4375 0)"/>
+     <use xlink:href="#DejaVuSans-527" transform="translate(1218.796875 0)"/>
+     <use xlink:href="#Nunito-ExtraLight-a9" transform="translate(1276.609375 0)"/>
+     <use xlink:href="#Nunito-ExtraLight-84" transform="translate(1302.703125 0)"/>
+     <use xlink:href="#Nunito-ExtraLight-82" transform="translate(1362.703125 0)"/>
+     <use xlink:href="#Nunito-ExtraLight-86" transform="translate(1422.703125 0)"/>
+     <use xlink:href="#Nunito-ExtraLight-8a" transform="translate(1482.703125 0)"/>
     </g>
    </g>
    <g id="text_19">

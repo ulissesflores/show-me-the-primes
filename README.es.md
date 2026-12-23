@@ -29,25 +29,25 @@ Sitio web (en portugués): [showmetheprimes.com](https://showmetheprimes.com/)
 > afirmación de factorización puede zanjarse con sus primos: **3 están verificadas**, las factorizaciones de
 > RSA-260, RSA-270 y RSA-896, cuyos dos primos están publicados y, multiplicados, dan N. Los
 > demás recuentos no son una tasa de afirmaciones falsas. El mayor número de desafío RSA factorizado en público tiene
-> **896 bits**; el tamaño de RSA habitual en uso es 2048, y los sistemas más antiguos aún llevan claves menores.
+> **896 bits**. RSA-2048 es un tamaño en uso.
 
 > [!WARNING]
-> **Lo que no se confirmó.** Fallaron dos predicciones escritas antes de ejecutar. Se esperaba que la ley de coste del modelo
+> **Lo que no se confirmó.** Fallaron dos predicciones escritas antes de las ejecuciones. Se esperaba que la ley de coste del modelo
 > quedara a no más de 2 puntos de AIC (una medida de la calidad del ajuste) del mejor ajuste en 45 factorizaciones que
-> ejecutamos; quedó **a 189 puntos**, porque el coste real crece más despacio. La segunda esperaba que la B200 fuera más
+> ejecutamos; quedó **a 189 puntos**, porque el coste real crece más despacio. La segunda preveía una B200 más
 > rápida que la H100 con un mismo programa de GPU; la H100 tardó menos, en una prueba que también falló su propia comprobación
 > de entorno. Por eso las bandas para 1024 y 2048 bits no tienen detrás una comprobación de forma: léanse como un suelo de la
 > incertidumbre. Detalles: [`docs/findings.md`](docs/findings.md#what-did-not-hold).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/findings-es-dark.svg">
-  <img src="assets/brand/findings-es-light.svg" width="100%" alt="Tres paneles. Las afirmaciones: 3 de 28 afirmaciones desde 2021 están verificadas, y solo una afirmación de factorización puede estarlo; el resto no es una tasa de afirmaciones falsas (3 verificadas, 1 real pero no factorización, 9 creíbles pero no verificadas, 8 solo asintóticas, 7 rumores). Los récords: el mayor número de desafío RSA factorizado en público tiene 896 bits, frente a 2048 bits, el tamaño de RSA habitual en uso. Recuentos de cúbits: 897.864 cúbits físicos en el diseño de Gidney de 2025 para RSA-2048 frente a 1.180 en el mayor arreglo registrado aquí, 761 veces más, escala logarítmica, solo recuentos, no capacidad ni calendario.">
+  <img src="assets/brand/findings-es-light.svg" width="100%" alt="Tres paneles. Las afirmaciones: 3 de 28 afirmaciones desde 2021 están verificadas, y solo una afirmación de factorización puede estarlo; el resto no es una tasa de afirmaciones falsas (3 verificadas, 1 real pero no factorización, 9 creíbles pero no verificadas, 8 solo asintóticas, 7 rumores). Los récords: el mayor número de desafío RSA factorizado en público tiene 896 bits, frente a 2048 bits, un tamaño de RSA en uso. Recuentos de cúbits: 897.864 cúbits físicos en el diseño de Gidney de 2025 para RSA-2048 frente a 1.180 en el mayor arreglo registrado aquí, 761 veces más, escala logarítmica, solo recuentos, no capacidad ni calendario.">
 </picture>
 
 ## Qué aporta esto
 
 1. **Un estándar de verificación, hecho ejecutable.** `python -m twoprimes verify N p` comprueba una
-   factorización afirmada (de 3 a 39 ms en los 26 números de desafío RSA factorizados, en un portátil) y dice qué es N (un número de desafío RSA, un
+   factorización afirmada (mediana de 3 a 39 ms por llamada en los 26 números de desafío RSA factorizados, en un portátil) y dice qué es N (un número de desafío RSA, un
    peldaño de la escalera pública de desafíos, o ninguno de los dos). Producir RSA-896 llevó unos 30 años-GPU, según su propio autor;
    comprobarlo lleva una división y dos pruebas de primalidad. Cada factor de los números de
    desafío RSA factorizados también se prueba primo con un certificado ECPP (52 de ellos) que PARI/GP comprueba.
@@ -85,7 +85,7 @@ uv run python make_provenance.py --verify
 uv run python run_all.py
 ```
 
-La reverificación de los certificados necesita PARI/GP (`gp` en el PATH, por ejemplo `brew install pari` o `apt install pari-gp`); sin él, se omiten cuatro pruebas. La salida siguiente supone que está instalado.
+La comprobación cruzada de los certificados con PARI/GP necesita `gp` en el PATH (por ejemplo `brew install pari` o `apt install pari-gp`); sin él, cuatro pruebas se omiten en local y fallan en CI. La salida siguiente supone que está instalado.
 
 Salida esperada (últimas líneas):
 
@@ -180,7 +180,7 @@ shasum -a 256 -c SHA256SUMS                  # same digests, standard tool
 ```
 
 El chain hash cubre código, pruebas, datos declarados y resultados derivados; las figuras y los
-archivos de lock tienen sus propios hashes en `output/provenance.json`; ellos y la plataforma quedan fuera del chain hash
+archivos de lock tienen sus propios hashes en `output/provenance.json`; todos ellos y la plataforma quedan fuera del chain hash
 porque varían de una máquina a otra
 ([`REPRODUCIBILITY.md`](REPRODUCIBILITY.md), dos sellos). El hash del prerregistro lleva un sello
 RFC 3161 (FreeTSA) y una prueba OpenTimestamps (`data/preregistration.sha256.*`).
